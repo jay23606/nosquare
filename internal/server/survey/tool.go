@@ -40,6 +40,7 @@ const (
 	ToolOutline  = "outline"
 	ToolSheet    = "sheet"
 	ToolReturned = "returned"
+	ToolDraw     = "draw"
 )
 
 // Tool is one question or change.
@@ -116,6 +117,8 @@ func (j *job) tool(ctx context.Context, files map[string][]byte) (*Result, error
 		return j.sheet(ctx, now)
 	case ToolReturned:
 		return j.returned(ctx, now)
+	case ToolDraw:
+		return j.drawing(ctx, now)
 	}
 	return nil, fault.New(fault.Usage, "", "unknown tool")
 }

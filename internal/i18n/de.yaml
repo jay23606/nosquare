@@ -551,6 +551,7 @@
 "licences of the software and fonts inside this program": "Lizenzen der Software und Schriften in diesem Programm"
 "this command takes no argument": "dieser Befehl hat kein Argument"
 "note    more than %d rooms: all that is missing is asked; choose rooms for the shortest list": "Hinweis mehr als %d Räume: alles Fehlende wird gefragt; für die kürzeste Liste Räume wählen"
+"%d drawings are too many for one document; choose a storey": "%d Zeichnungen sind zu viel für ein Dokument; wähle ein Geschoss"
 "give 1 to %d storeys; more can be added later": "gib 1 bis %d Geschosse an; weitere lassen sich später ergänzen"
 "give the building a name": "gib dem Gebäude einen Namen"
 "no such storey": "dieses Geschoss gibt es nicht"

@@ -1,6 +1,7 @@
 package survey
 
 import (
+	"bytes"
 	"cmp"
 	"context"
 	"encoding/json"
@@ -13,13 +14,17 @@ import (
 
 	"github.com/layer87-labs/nosquare/advice"
 	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/canon"
+	"github.com/layer87-labs/nosquare/draw"
 	"github.com/layer87-labs/nosquare/fault"
 	"github.com/layer87-labs/nosquare/internal/i18n"
 	"github.com/layer87-labs/nosquare/storage"
 	"github.com/layer87-labs/nosquare/survey"
 )
 
-// What comes out of a building on paper, and what comes back: measuring sheets.
+// What comes out of a building on paper, and what comes back: measuring sheets and drawings.
+
+const maxPages = 60 // of drawings in one document
 
 // MaxForm is the size of the form with which the browser sends back the values of a sheet it has shown.
 const MaxForm = 1 << 20
@@ -50,6 +55,25 @@ type SheetAnswer struct {
 	Fields int             `json:"fields"`
 	Pages  int             `json:"pages"`
 	Record json.RawMessage `json:"record"`
+}
+
+// Drawings are the types of drawings a page offers.
+var Drawings = []string{"plan", "section", "elevation"}
+
+// DrawArgs choose a drawing.
+type DrawArgs struct {
+	Type      string `json:"type,omitempty" jsonschema:"plan (default), section or elevation"`
+	Storey    string `json:"storey,omitempty" jsonschema:"only this storey, for plans"`
+	Furniture bool   `json:"furniture,omitempty" jsonschema:"show furniture and other free objects"`
+}
+
+// Known fills in the default, and drops a storey where it has no meaning.
+func (a DrawArgs) Known() DrawArgs {
+	a.Type = cmp.Or(a.Type, Drawings[0])
+	if a.Type != Drawings[0] {
+		a.Storey = ""
+	}
+	return a
 }
 
 // ReturnedArgs come with a filled sheet (Tool.PDF).
@@ -369,4 +393,67 @@ func (j *job) returned(ctx context.Context, now *state) (*Result, error) {
 		}
 	}
 	return plainAnswer(out)
+}
+
+// drawing makes one document of all sheets of a type.
+func (j *job) drawing(ctx context.Context, now *state) (*Result, error) {
+	var args DrawArgs
+	if err := j.Input.Tool.arguments(&args); err != nil {
+		return nil, err
+	}
+	args = args.Known()
+	if !slices.Contains(Drawings, args.Type) {
+		return nil, fault.New(fault.Usage, "type", "no such type of drawing; known: %s", strings.Join(Drawings, ", "))
+	}
+	data, err := canon.JSON(now.result.Geometry)
+	if err != nil {
+		return nil, err
+	}
+	g, err := draw.Parse(data) // a drawing shows what every other reader gets
+	if err != nil {
+		return nil, err
+	}
+	m, err := draw.New(ctx, g, j.Input.Tool.Language, 0)
+	if err != nil {
+		return nil, err
+	}
+	request := draw.Request{Types: []string{args.Type}, Storey: args.Storey, Furniture: args.Furniture}
+	count, err := m.Count(request)
+	if err != nil {
+		return nil, err
+	}
+	if count > maxPages {
+		return nil, fault.New(fault.Limit, "", "%d drawings are too many for one document; choose a storey", count)
+	}
+	sheets := make([]*draw.Sheet, count)
+	if err := m.Draw(ctx, request, draw.Meta{Date: lastObserved(now.b)}, func(i int, s *draw.Sheet) error {
+		sheets[i] = s
+		return nil
+	}); err != nil {
+		return nil, err
+	}
+	var out bytes.Buffer
+	if err := draw.PDF(&out, sheets...); err != nil {
+		return nil, err
+	}
+	return &Result{PDF: out.Bytes(), Answer: json.RawMessage("{}")}, nil
+}
+
+// lastObserved is the day of the last measurement, or empty.
+func lastObserved(b *building.Building) string {
+	last := ""
+	for _, s := range b.Sessions {
+		days := []string{path.Base(s.Path)}
+		for _, o := range s.Rows {
+			days = append(days, o.Time)
+		}
+		for _, day := range days {
+			if day = day[:min(len(day), len(time.DateOnly))]; day > last {
+				if _, err := time.Parse(time.DateOnly, day); err == nil {
+					last = day
+				}
+			}
+		}
+	}
+	return last
 }
