@@ -1,0 +1,9 @@
+points:
+  - {id: "p-a", kind: "structure"}
+  - {id: "p-b", kind: "structure"}
+  - {id: "p-c", kind: "structure"}
+  - {id: "p-d", kind: "structure"}
+elements:
+  - {id: "e-steel", type: "core:beam", line: ["p-a", "p-b"], section: "i", level: "top"}
+  - {id: "e-ring", type: "core:ring_beam", line: ["p-a", "p-b", "p-c", "p-d"], closed: true, level: "top"}
+  - {id: "e-lintel", type: "core:lintel", over: "op-hall-door"}

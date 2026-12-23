@@ -1,0 +1,75 @@
+object:
+  name: "Corner bench"
+  names: {de: "Eckbank"}
+  type: "core:bench"
+  corner: "left"
+  note: "Long side along the wall, short side forward on the left as seen from the front; mirror exchanges them"
+params:
+  - {name: "width", default: 1900, min: 100, max: 8000}
+  - {name: "depth", default: 1500, min: 50, max: 5000}
+  - {name: "height", default: 900, min: 20, max: 4000}
+  - {name: "seat_depth", default: 450, min: 200, max: 1000}
+  - {name: "seat_height", default: 460, min: 200, max: 700}
+  - {name: "board", default: 30, min: 10, max: 100}
+  - {name: "boxed", default: 1, min: 0, max: 1}
+colors: {seat: "light_wood", body: "light_wood", back: "light_wood"}
+parts:
+  - name: "seat, long side"
+    shape: "board"
+    at: [0, 0, "seat_height - board"]
+    size: ["width", "seat_depth"]
+    thickness: "board"
+    color: "seat"
+  - name: "seat, short side"
+    shape: "board"
+    at: [0, "seat_depth", "seat_height - board"]
+    size: ["seat_depth", "depth - seat_depth"]
+    thickness: "board"
+    color: "seat"
+  - name: "front, long side"
+    shape: "board"
+    lies: "front"
+    at: ["seat_depth - 60", "seat_depth - 60 - board", 0]
+    size: ["(width - seat_depth + 60) * boxed", "seat_height - board"]
+    thickness: "board"
+    color: "body"
+  - name: "front, short side"
+    shape: "board"
+    lies: "side"
+    at: ["seat_depth - 60 - board", "seat_depth - 60 - board", 0]
+    size: ["(depth - seat_depth + 60 + board) * boxed", "seat_height - board"]
+    thickness: "board"
+    color: "body"
+  - name: "end, long side"
+    shape: "board"
+    lies: "side"
+    at: ["width - board", 0, 0]
+    size: ["seat_depth - 60 - board * boxed", "seat_height - board"]
+    thickness: "board"
+    color: "body"
+  - name: "end, short side"
+    shape: "board"
+    lies: "front"
+    at: [0, "depth - board", 0]
+    size: ["seat_depth - 60 - board * boxed", "seat_height - board"]
+    thickness: "board"
+    color: "body"
+  - name: "corner support"
+    shape: "box"
+    at: ["seat_depth - 110", "seat_depth - 110", 0]
+    size: [50, "50 * (1 - boxed)", "seat_height - board"]
+    color: "body"
+  - name: "back, long side"
+    shape: "board"
+    lies: "front"
+    at: [0, 0, "seat_height"]
+    size: ["width", "height - seat_height"]
+    thickness: "board"
+    color: "back"
+  - name: "back, short side"
+    shape: "board"
+    lies: "side"
+    at: [0, "board", "seat_height"]
+    size: ["depth - board", "height - seat_height"]
+    thickness: "board"
+    color: "back"

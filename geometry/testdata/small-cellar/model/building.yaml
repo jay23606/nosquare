@@ -1,0 +1,4 @@
+building: {id: "bldg-test", name: "Test", datum: {point: "p-cellar-0-0", x_axis_to: "p-cellar-3-0", storey: "s-cellar"}}
+storeys:
+  - {id: "s-cellar", name: "cellar"}
+  - {id: "s-ground", name: "ground"}

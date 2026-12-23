@@ -1,0 +1,31 @@
+{
+  "name": "@nosquare/viewer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read-only 3D viewer for nosquare geometry.json as a web component",
+  "type": "module",
+  "main": "./dist/lib/nosquare-viewer.js",
+  "files": [
+    "dist/lib"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build && vite build --mode lib",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "size": "node scripts/size.mjs"
+  },
+  "dependencies": {
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1",
+    "@types/node": "24.19.4",
+    "@types/three": "0.187.0",
+    "typescript": "6.0.3",
+    "vite": "8.4.0",
+    "vitest": "5.1.1"
+  }
+}

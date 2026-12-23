@@ -1,0 +1,42 @@
+# invented: two rooms beside a hall, attic room above, stairwell window over both storeys
+draft: 1
+drawing: {number: "A-101", revision: a, title: "Ground floor and upper floor", issued: "2026-03-02"}
+sizes: raw
+plaster: 15
+chains:
+  - {axis: x, marks: [W, A, B, C, D, E], values: [300, 4000, 175, 3000, 300], total: 7775}
+  - {axis: y, marks: [S, K, L, M, N, O], values: [300, 2500, 115, 2385, 300], total: 5600}
+  - {axis: x, marks: [W, F1, F2, null, null, E], values: [300, 1500, 1200, 3500, 1275]}
+walls:
+  - {id: outer, name: "Outer wall", thickness: 300, outside: 160, load_bearing: true}
+  - {id: bearing, name: "Load-bearing wall", thickness: 175, load_bearing: true}
+  - {id: partition, name: "Partition", thickness: 115, load_bearing: false}
+storeys:
+  - id: ground
+    name: "Ground floor"
+    elevation: 0
+    floor_build_up: 180
+    ceiling_build_up: 15
+    slab_thickness: 250
+    clear_height: 2700
+    outline: {box: [W, S, E, O]}
+    rooms:
+      - {id: living, name: "Living room", box: [A, K, B, N], use: living}
+      - {id: hall, name: "Hall", corners: [[C, K], [D, K], [D, L], [C, L]]}
+      - {id: stairs, name: "Stairs", box: [C, M, D, N]}
+    openings:
+      - {id: garden, type: window, room: living, span: [F1, F2], side: south, height: 2300, sill: 180}
+      - {id: hall-door, type: door, room: living, to: hall, span: [K, "K+1010"], height: 2300, sill: 0}
+      - {id: stair-window, type: window, room: stairs, span: ["C+900", "C+2100"], side: north, height: 3000, sill: 1000, through: [landing]}
+  - id: upper
+    name: "Upper floor"
+    elevation: 2900
+    floor_build_up: 130
+    slab_thickness: 200
+    clear_height: 2600
+    outline: {box: [W, S, E, O]}
+    rooms:
+      - {id: attic, name: "Attic room", box: [A, K, B, N]}
+      - {id: landing, name: "Landing", box: [C, K, D, N]}
+questions:
+  - "Is the door between living room and hall 1010 or 885 wide?"

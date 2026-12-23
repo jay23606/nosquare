@@ -1,0 +1,8 @@
+[
+  {"kind": "coordinate", "at": "p-out-1", "value": [-300, -300], "sigma": 80, "source": "plan"},
+  {"kind": "coordinate", "at": "p-out-2", "value": [4510, -300], "sigma": 80, "source": "plan"},
+  {"kind": "coordinate", "at": "p-out-3", "value": [4510, 3960], "sigma": 80, "source": "plan"},
+  {"kind": "coordinate", "at": "p-out-4", "value": [-300, 3990], "sigma": 80, "source": "plan"},
+  {"kind": "constraint", "relation": "level", "target": {"room": "r-kitchen", "surface": "floor"}, "to": "s-ground", "sigma": 10, "source": "assumption"},
+  {"kind": "constraint", "relation": "level", "target": {"room": "r-kitchen", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+]

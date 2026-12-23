@@ -1,0 +1,397 @@
+{
+ "building": {"bbox": [[-160, -160, -430], [5875, 5760, 2505]], "datum": {"point": "p-datum", "storey": "s-ground", "x_axis_to": "p-datum-x"}, "ground": null, "id": "bldg-main", "name": "New building", "north_deg": null},
+ "elements": [],
+ "format": "nosquare-geometry",
+ "generator": {"solver": "robust-3", "tool": "nosquare", "version": "0.1.0"},
+ "grid": [],
+ "input_hash": "a1cf97726223c263de3eb62dff26c36981ca7015c97769d4f4eca43f520dec14",
+ "locale": "en",
+ "materials": {"insulation": {"category": "unknown", "color": null, "names": {"en": "insulation"}, "registered": false}, "masonry": {"category": "unknown", "color": null, "names": {"en": "masonry"}, "registered": false}, "plaster": {"category": "unknown", "color": null, "names": {"en": "plaster"}, "registered": false}},
+ "openings": [
+  {
+   "clear_height": null,
+   "clear_width": null,
+   "determined": true,
+   "height": {"determined": true, "provenance": "plan", "sigma": 10, "value": 2100},
+   "hinge": null,
+   "id": "op-store-door",
+   "name": null,
+   "props": {"core.drawing": "A-101"},
+   "provenance": "plan",
+   "quad_inside": [[800, 2930, 0], [1600, 2930, 0], [1600, 2930, 2100], [800, 2930, 2100]],
+   "quad_outside": [[800, 2785, 0], [1600, 2785, 0], [1600, 2785, 2100], [800, 2785, 2100]],
+   "reference": "structural",
+   "rooms": ["r-store", "r-hall"],
+   "sill_height": {"determined": true, "provenance": "assumed", "sigma": 0, "value": 0},
+   "state": "existing",
+   "storey": "s-ground",
+   "swing": null,
+   "type": "core:door",
+   "wall": "w-store-hall",
+   "width": {"determined": true, "provenance": "plan", "sigma": 9.7, "value": 800}
+  }
+ ],
+ "points": [
+  {"determined": true, "id": "p-datum", "kind": "reference", "label": null, "provenance": "plan", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 0, "storey": null, "x": 0, "y": 0, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-datum-x", "kind": "reference", "label": null, "provenance": "plan", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": null, "x": 1000, "y": 0, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-ground-x1", "kind": "outline", "label": null, "provenance": "plan", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": "s-ground", "x": -160, "y": -160, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-ground-x2", "kind": "outline", "label": null, "provenance": "plan", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": "s-ground", "x": 5875, "y": -160, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-ground-x3", "kind": "outline", "label": null, "provenance": "plan", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": "s-ground", "x": 5875, "y": 5760, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-ground-x4", "kind": "outline", "label": null, "provenance": "plan", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": "s-ground", "x": -160, "y": 5760, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-store-1", "kind": "corner", "label": null, "provenance": "plan", "room": "r-store", "sigma_ceiling": 18, "sigma_floor": 5, "sigma_xy": 10.5, "storey": "s-ground", "x": 315, "y": 2930, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-store-2", "kind": "corner", "label": null, "provenance": "plan", "room": "r-store", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10.4, "storey": "s-ground", "x": 2285, "y": 2930, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-store-3", "kind": "corner", "label": null, "provenance": "plan", "room": "r-store", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 2285, "y": 5285, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-store-4", "kind": "corner", "label": null, "provenance": "plan", "room": "r-store", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 315, "y": 5285, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-hall-1", "kind": "corner", "label": null, "provenance": "plan", "room": "r-hall", "sigma_ceiling": 18, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 315, "y": 315, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-hall-2", "kind": "corner", "label": null, "provenance": "plan", "room": "r-hall", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 5400, "y": 315, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-hall-3", "kind": "corner", "label": null, "provenance": "plan", "room": "r-hall", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 5400, "y": 5285, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-hall-4", "kind": "corner", "label": null, "provenance": "plan", "room": "r-hall", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 2430, "y": 5285, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-hall-5", "kind": "corner", "label": null, "provenance": "plan", "room": "r-hall", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 2430, "y": 2785, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-hall-6", "kind": "corner", "label": null, "provenance": "plan", "room": "r-hall", "sigma_ceiling": 18.7, "sigma_floor": 5, "sigma_xy": 10, "storey": "s-ground", "x": 315, "y": 2785, "z": null, "z_ceiling": 2505, "z_floor": 0},
+  {"determined": true, "id": "p-store-door-j1", "kind": "opening_edge", "label": null, "provenance": "plan", "room": "r-store", "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": "s-ground", "x": 800, "y": 2930, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-store-door-j2", "kind": "opening_edge", "label": null, "provenance": "plan", "room": "r-store", "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 10, "storey": "s-ground", "x": 1600, "y": 2930, "z": null, "z_ceiling": null, "z_floor": null}
+ ],
+ "roofs": [],
+ "rooms": [
+  {
+   "area": {"determined": true, "provenance": "plan", "sigma": 0.03, "value": 4.64},
+   "ceiling": {"assumptions": ["o-drawing-a-101-a-0016"], "build_up": {"determined": true, "provenance": "plan", "sigma": 10, "value": 15}, "determined": true, "facets": [[[315, 2930, 2505], [800, 2930, 2505], [1600, 2930, 2505], [2285, 2930, 2505], [2285, 5285, 2505], [315, 5285, 2505]]], "kind": "level", "layers": [], "provenance": "assumed", "sigma": 18.7, "slope": null, "state": "existing"},
+   "clear_height": {"determined": true, "max": 2505, "min": 2505, "provenance": "assumed", "sigma": 19.4},
+   "determined": true,
+   "floor": {"assumptions": ["o-drawing-a-101-a-0014"], "build_up": {"determined": true, "provenance": "plan", "sigma": 10, "value": 180}, "determined": true, "facets": [[[315, 2930, 0], [800, 2930, 0], [1600, 2930, 0], [2285, 2930, 0], [2285, 5285, 0], [315, 5285, 0]]], "kind": "level", "layers": [], "provenance": "assumed", "sigma": 5, "slope": null, "state": "existing"},
+   "id": "r-store",
+   "lod": 1,
+   "name": "Store",
+   "perimeter": 8650,
+   "points": ["p-store-1", "p-store-door-j1", "p-store-door-j2", "p-store-2", "p-store-3", "p-store-4"],
+   "polygon": [[315, 2930], [800, 2930], [1600, 2930], [2285, 2930], [2285, 5285], [315, 5285]],
+   "polygon_top": null,
+   "props": {"core.drawing": "A-101"},
+   "provenance": "plan",
+   "raw": {"area": 4.77, "clear_height": 2700, "polygon": [[300, 2915], [800, 2915], [1600, 2915], [2300, 2915], [2300, 5300], [300, 5300]]},
+   "state": "existing",
+   "storey": "s-ground",
+   "type": "core:room",
+   "volume": 11.6
+  },
+  {
+   "area": {"determined": true, "provenance": "plan", "sigma": 0.06, "value": 19.98},
+   "ceiling": {"assumptions": ["o-drawing-a-101-a-0025"], "build_up": {"determined": true, "provenance": "plan", "sigma": 10, "value": 15}, "determined": true, "facets": [[[315, 315, 2505], [5400, 315, 2505], [5400, 5285, 2505], [2430, 5285, 2505], [2430, 2785, 2505], [315, 2785, 2505]]], "kind": "level", "layers": [], "provenance": "assumed", "sigma": 18.7, "slope": null, "state": "existing"},
+   "clear_height": {"determined": true, "max": 2505, "min": 2505, "provenance": "assumed", "sigma": 19.4},
+   "determined": true,
+   "floor": {"assumptions": ["o-drawing-a-101-a-0023"], "build_up": {"determined": true, "provenance": "plan", "sigma": 10, "value": 180}, "determined": true, "facets": [[[315, 315, 0], [5400, 315, 0], [5400, 5285, 0], [2430, 5285, 0], [2430, 2785, 0], [315, 2785, 0]]], "kind": "level", "layers": [], "provenance": "assumed", "sigma": 5, "slope": null, "state": "existing"},
+   "id": "r-hall",
+   "lod": 1,
+   "name": "Hall",
+   "perimeter": 20110,
+   "points": ["p-hall-1", "p-hall-2", "p-hall-3", "p-hall-4", "p-hall-5", "p-hall-6"],
+   "polygon": [[315, 315], [5400, 315], [5400, 5285], [2430, 5285], [2430, 2785], [315, 2785]],
+   "polygon_top": null,
+   "props": {"core.drawing": "A-101"},
+   "provenance": "plan",
+   "raw": {"area": 20.29, "clear_height": 2700, "polygon": [[300, 300], [5415, 300], [5415, 5300], [2415, 5300], [2415, 2800], [300, 2800]]},
+   "state": "existing",
+   "storey": "s-ground",
+   "type": "core:room",
+   "volume": 50.1
+  }
+ ],
+ "slabs": [
+  {
+   "determined": true,
+   "id": "slab-store",
+   "provenance": "assumed",
+   "room": "r-store",
+   "solids": [
+    {"bottom": [[315, 2930, -180], [800, 2930, -180], [1600, 2930, -180], [2285, 2930, -180], [2285, 5285, -180], [315, 5285, -180]], "role": "build_up", "top": [[315, 2930, 0], [800, 2930, 0], [1600, 2930, 0], [2285, 2930, 0], [2285, 5285, 0], [315, 5285, 0]]},
+    {"bottom": [[315, 2930, -430], [800, 2930, -430], [1600, 2930, -430], [2285, 2930, -430], [2285, 5285, -430], [315, 5285, -430]], "role": "body", "top": [[315, 2930, -180], [800, 2930, -180], [1600, 2930, -180], [2285, 2930, -180], [2285, 5285, -180], [315, 5285, -180]]},
+    {"bottom": [[315, 2785, -430], [2430, 2785, -430], [2430, 2930, -430], [315, 2930, -430]], "role": "under_wall", "top": [[315, 2785, -180], [2430, 2785, -180], [2430, 2930, -180], [315, 2930, -180]]},
+    {"bottom": [[800, 2785, -180], [1600, 2785, -180], [1600, 2930, -180], [800, 2930, -180]], "role": "build_up", "top": [[800, 2785, 0], [1600, 2785, 0], [1600, 2930, 0], [800, 2930, 0]]},
+    {"bottom": [[2285, 2930, -430], [2430, 2930, -430], [2430, 5285, -430], [2285, 5285, -430]], "role": "under_wall", "top": [[2285, 2930, -180], [2430, 2930, -180], [2430, 5285, -180], [2285, 5285, -180]]},
+    {"bottom": [[-160, 5285, -430], [2285, 5285, -430], [2285, 5760, -430], [-160, 5760, -430]], "role": "under_wall", "top": [[-160, 5285, -180], [2285, 5285, -180], [2285, 5760, -180], [-160, 5760, -180]]},
+    {"bottom": [[-160, 2930, -430], [315, 2930, -430], [315, 5285, -430], [-160, 5285, -430]], "role": "under_wall", "top": [[-160, 2930, -180], [315, 2930, -180], [315, 5285, -180], [-160, 5285, -180]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground"
+  },
+  {
+   "determined": true,
+   "id": "slab-hall",
+   "provenance": "assumed",
+   "room": "r-hall",
+   "solids": [
+    {"bottom": [[315, 315, -180], [5400, 315, -180], [5400, 5285, -180], [2430, 5285, -180], [2430, 2785, -180], [315, 2785, -180]], "role": "build_up", "top": [[315, 315, 0], [5400, 315, 0], [5400, 5285, 0], [2430, 5285, 0], [2430, 2785, 0], [315, 2785, 0]]},
+    {"bottom": [[315, 315, -430], [5400, 315, -430], [5400, 5285, -430], [2430, 5285, -430], [2430, 2785, -430], [315, 2785, -430]], "role": "body", "top": [[315, 315, -180], [5400, 315, -180], [5400, 5285, -180], [2430, 5285, -180], [2430, 2785, -180], [315, 2785, -180]]},
+    {"bottom": [[-160, -160, -430], [5875, -160, -430], [5875, 315, -430], [-160, 315, -430]], "role": "under_wall", "top": [[-160, -160, -180], [5875, -160, -180], [5875, 315, -180], [-160, 315, -180]]},
+    {"bottom": [[5400, 315, -430], [5875, 315, -430], [5875, 5760, -430], [5400, 5760, -430]], "role": "under_wall", "top": [[5400, 315, -180], [5875, 315, -180], [5875, 5760, -180], [5400, 5760, -180]]},
+    {"bottom": [[2285, 5285, -430], [5400, 5285, -430], [5400, 5760, -430], [2285, 5760, -430]], "role": "under_wall", "top": [[2285, 5285, -180], [5400, 5285, -180], [5400, 5760, -180], [2285, 5760, -180]]},
+    {"bottom": [[-160, 315, -430], [315, 315, -430], [315, 2930, -430], [-160, 2930, -430]], "role": "under_wall", "top": [[-160, 315, -180], [315, 315, -180], [315, 2930, -180], [-160, 2930, -180]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground"
+  }
+ ],
+ "stairs": [],
+ "storeys": [
+  {
+   "elevation": {"determined": true, "provenance": "assumed", "sigma": 0, "value": 0},
+   "floor_build_up": {"determined": true, "provenance": "plan", "sigma": 10, "value": 180},
+   "gross_area": {"determined": true, "provenance": "plan", "sigma": 0.12, "value": 35.73},
+   "height": null,
+   "id": "s-ground",
+   "name": "Ground floor",
+   "net_area": 24.62,
+   "order": 0,
+   "outline": [[-160, -160], [5875, -160], [5875, 5760], [-160, 5760]],
+   "raw_elevation": {"determined": true, "provenance": "plan", "sigma": 10, "value": -180},
+   "rooms": ["r-store", "r-hall"],
+   "slab_thickness": {"determined": true, "provenance": "plan", "sigma": 10, "value": 250}
+  }
+ ],
+ "systems": [],
+ "types": {
+  "core:door": {"category": "opening", "color": null, "ifc": "IfcDoor", "layer": "core:opening", "names": {"de": "Tür", "en": "Door"}, "registered": true, "symbol": "core:door"},
+  "core:room": {"category": "room", "color": null, "ifc": "IfcSpace", "layer": "core:room", "names": {"de": "Raum", "en": "Room"}, "registered": true, "symbol": "core:room"},
+  "core:wall": {"category": "wall", "color": null, "ifc": "IfcWall", "layer": "core:wall", "names": {"de": "Wand", "en": "Wall"}, "registered": true, "symbol": "core:wall"}
+ },
+ "units": {"angle": "deg", "area": "m2", "length": "mm", "volume": "m3"},
+ "version": "1.3",
+ "walls": [
+  {
+   "build_up": "b-partition",
+   "determined": true,
+   "external": false,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0026"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[315, 2930], [2285, 2930]], "points": ["p-store-1", "p-store-door-j1", "p-store-door-j2", "p-store-2"], "room": "r-store"},
+    {"assumptions": ["o-drawing-a-101-a-0026"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[315, 2785], [2285, 2785]], "points": ["p-hall-5", "p-hall-6"], "room": "r-hall"}
+   ],
+   "footprint": [[[315, 2785], [2430, 2785], [2430, 2930], [315, 2930]]],
+   "id": "w-store-hall",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 115}},
+    {"function": "plaster", "id": "plaster_3", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}}
+   ],
+   "load_bearing": false,
+   "name": null,
+   "openings": ["op-store-door"],
+   "props": {"Pset_WallCommon.LoadBearing": false, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [
+    {"bottom": [[315, 2785, 0], [800, 2785, 0], [800, 2930, 0], [315, 2930, 0]], "role": "pier", "top": [[315, 2785, 2505], [800, 2785, 2505], [800, 2930, 2505], [315, 2930, 2505]]},
+    {"bottom": [[800, 2785, 2100], [1600, 2785, 2100], [1600, 2930, 2100], [800, 2930, 2100]], "role": "above_opening", "top": [[800, 2785, 2505], [1600, 2785, 2505], [1600, 2930, 2505], [800, 2930, 2505]]},
+    {"bottom": [[1600, 2785, 0], [2285, 2785, 0], [2285, 2930, 0], [1600, 2930, 0]], "role": "pier", "top": [[1600, 2785, 2505], [2285, 2785, 2505], [2285, 2930, 2505], [1600, 2930, 2505]]},
+    {"bottom": [[2285, 2785, 0], [2430, 2785, 0], [2430, 2930, 0], [2285, 2930, 0]], "role": "junction", "top": [[2285, 2785, 2505], [2430, 2785, 2505], [2430, 2930, 2505], [2285, 2930, 2505]]},
+    {"bottom": [[315, 2785, -180], [800, 2785, -180], [800, 2930, -180], [315, 2930, -180]], "role": "body", "top": [[315, 2785, 0], [800, 2785, 0], [800, 2930, 0], [315, 2930, 0]]},
+    {"bottom": [[1600, 2785, -180], [2430, 2785, -180], [2430, 2930, -180], [1600, 2930, -180]], "role": "body", "top": [[1600, 2785, 0], [2430, 2785, 0], [2430, 2930, 0], [1600, 2930, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 145, "mean": 145, "min": 145, "provenance": "plan", "sigma": 10.2},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-partition",
+   "determined": true,
+   "external": false,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0027"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[2285, 2930], [2285, 5285]], "points": ["p-store-2", "p-store-3"], "room": "r-store"},
+    {"assumptions": ["o-drawing-a-101-a-0027"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[2430, 2930], [2430, 5285]], "points": ["p-hall-4", "p-hall-5"], "room": "r-hall"}
+   ],
+   "footprint": [[[2285, 2930], [2430, 2930], [2430, 5285], [2285, 5285]]],
+   "id": "w-store-hall-2",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 115}},
+    {"function": "plaster", "id": "plaster_3", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}}
+   ],
+   "load_bearing": false,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.LoadBearing": false, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [{"bottom": [[2285, 2930, 0], [2430, 2930, 0], [2430, 5285, 0], [2285, 5285, 0]], "role": "body", "top": [[2285, 2930, 2505], [2430, 2930, 2505], [2430, 5285, 2505], [2285, 5285, 2505]]}, {"bottom": [[2285, 2930, -180], [2430, 2930, -180], [2430, 5285, -180], [2285, 5285, -180]], "role": "body", "top": [[2285, 2930, 0], [2430, 2930, 0], [2430, 5285, 0], [2285, 5285, 0]]}],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 145, "mean": 145, "min": 145, "provenance": "plan", "sigma": 10},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-outer",
+   "determined": true,
+   "external": true,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0028"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[2285, 5285], [315, 5285]], "points": ["p-store-3", "p-store-4"], "room": "r-store"},
+    {"assumptions": ["o-drawing-a-101-a-0028"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[2285, 5760], [315, 5760]], "points": ["p-ground-x3", "p-ground-x4"], "room": null}
+   ],
+   "footprint": [[[-160, 5285], [2285, 5285], [2285, 5760], [-160, 5760]]],
+   "id": "w-store-out-1",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 300}},
+    {"function": "insulation", "id": "insulation_3", "material": "insulation", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 160}}
+   ],
+   "load_bearing": true,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.IsExternal": true, "Pset_WallCommon.LoadBearing": true, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [
+    {"bottom": [[315, 5285, 0], [2285, 5285, 0], [2285, 5760, 0], [315, 5760, 0]], "role": "body", "top": [[315, 5285, 2505], [2285, 5285, 2505], [2285, 5760, 2505], [315, 5760, 2505]]},
+    {"bottom": [[-160, 5285, 0], [315, 5285, 0], [315, 5760, 0], [-160, 5760, 0]], "role": "junction", "top": [[-160, 5285, 2505], [315, 5285, 2505], [315, 5760, 2505], [-160, 5760, 2505]]},
+    {"bottom": [[-160, 5285, -180], [2285, 5285, -180], [2285, 5760, -180], [-160, 5760, -180]], "role": "body", "top": [[-160, 5285, 0], [2285, 5285, 0], [2285, 5760, 0], [-160, 5760, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 475, "mean": 475, "min": 475, "provenance": "plan", "sigma": 10.6},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-outer",
+   "determined": true,
+   "external": true,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0029"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[315, 5285], [315, 2930]], "points": ["p-store-4", "p-store-1"], "room": "r-store"},
+    {"assumptions": ["o-drawing-a-101-a-0029"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[-160, 5285], [-160, 2930]], "points": ["p-ground-x4", "p-ground-x1"], "room": null}
+   ],
+   "footprint": [[[-160, 2930], [315, 2930], [315, 5285], [-160, 5285]]],
+   "id": "w-store-out-2",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 300}},
+    {"function": "insulation", "id": "insulation_3", "material": "insulation", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 160}}
+   ],
+   "load_bearing": true,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.IsExternal": true, "Pset_WallCommon.LoadBearing": true, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [{"bottom": [[-160, 2930, 0], [315, 2930, 0], [315, 5285, 0], [-160, 5285, 0]], "role": "body", "top": [[-160, 2930, 2505], [315, 2930, 2505], [315, 5285, 2505], [-160, 5285, 2505]]}, {"bottom": [[-160, 2930, -180], [315, 2930, -180], [315, 5285, -180], [-160, 5285, -180]], "role": "body", "top": [[-160, 2930, 0], [315, 2930, 0], [315, 5285, 0], [-160, 5285, 0]]}],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 475, "mean": 475, "min": 475, "provenance": "plan", "sigma": 10.5},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-outer",
+   "determined": true,
+   "external": true,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0030"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[315, 315], [5400, 315]], "points": ["p-hall-1", "p-hall-2"], "room": "r-hall"},
+    {"assumptions": ["o-drawing-a-101-a-0030"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[315, -160], [5400, -160]], "points": ["p-ground-x1", "p-ground-x2"], "room": null}
+   ],
+   "footprint": [[[-160, -160], [5875, -160], [5875, 315], [-160, 315]]],
+   "id": "w-hall-out-1",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 300}},
+    {"function": "insulation", "id": "insulation_3", "material": "insulation", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 160}}
+   ],
+   "load_bearing": true,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.IsExternal": true, "Pset_WallCommon.LoadBearing": true, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [
+    {"bottom": [[315, -160, 0], [5400, -160, 0], [5400, 315, 0], [315, 315, 0]], "role": "body", "top": [[315, -160, 2505], [5400, -160, 2505], [5400, 315, 2505], [315, 315, 2505]]},
+    {"bottom": [[-160, -160, 0], [315, -160, 0], [315, 315, 0], [-160, 315, 0]], "role": "junction", "top": [[-160, -160, 2505], [315, -160, 2505], [315, 315, 2505], [-160, 315, 2505]]},
+    {"bottom": [[5400, -160, 0], [5875, -160, 0], [5875, 315, 0], [5400, 315, 0]], "role": "junction", "top": [[5400, -160, 2505], [5875, -160, 2505], [5875, 315, 2505], [5400, 315, 2505]]},
+    {"bottom": [[-160, -160, -180], [5875, -160, -180], [5875, 315, -180], [-160, 315, -180]], "role": "body", "top": [[-160, -160, 0], [5875, -160, 0], [5875, 315, 0], [-160, 315, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 475, "mean": 475, "min": 475, "provenance": "plan", "sigma": 10},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-outer",
+   "determined": true,
+   "external": true,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0031"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[5400, 315], [5400, 5285]], "points": ["p-hall-2", "p-hall-3"], "room": "r-hall"},
+    {"assumptions": ["o-drawing-a-101-a-0031"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[5875, 315], [5875, 5285]], "points": ["p-ground-x2", "p-ground-x3"], "room": null}
+   ],
+   "footprint": [[[5400, 315], [5875, 315], [5875, 5760], [5400, 5760]]],
+   "id": "w-hall-out-2",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 300}},
+    {"function": "insulation", "id": "insulation_3", "material": "insulation", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 160}}
+   ],
+   "load_bearing": true,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.IsExternal": true, "Pset_WallCommon.LoadBearing": true, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [
+    {"bottom": [[5400, 315, 0], [5875, 315, 0], [5875, 5285, 0], [5400, 5285, 0]], "role": "body", "top": [[5400, 315, 2505], [5875, 315, 2505], [5875, 5285, 2505], [5400, 5285, 2505]]},
+    {"bottom": [[5400, 5285, 0], [5875, 5285, 0], [5875, 5760, 0], [5400, 5760, 0]], "role": "junction", "top": [[5400, 5285, 2505], [5875, 5285, 2505], [5875, 5760, 2505], [5400, 5760, 2505]]},
+    {"bottom": [[5400, 315, -180], [5875, 315, -180], [5875, 5760, -180], [5400, 5760, -180]], "role": "body", "top": [[5400, 315, 0], [5875, 315, 0], [5875, 5760, 0], [5400, 5760, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 475, "mean": 475, "min": 475, "provenance": "plan", "sigma": 10},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-outer",
+   "determined": true,
+   "external": true,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0032"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[5400, 5285], [2430, 5285]], "points": ["p-hall-3", "p-hall-4"], "room": "r-hall"},
+    {"assumptions": ["o-drawing-a-101-a-0032"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[5400, 5760], [2430, 5760]], "points": ["p-ground-x3", "p-ground-x4"], "room": null}
+   ],
+   "footprint": [[[2285, 5285], [5400, 5285], [5400, 5760], [2285, 5760]]],
+   "id": "w-hall-out-3",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 300}},
+    {"function": "insulation", "id": "insulation_3", "material": "insulation", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 160}}
+   ],
+   "load_bearing": true,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.IsExternal": true, "Pset_WallCommon.LoadBearing": true, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [
+    {"bottom": [[2430, 5285, 0], [5400, 5285, 0], [5400, 5760, 0], [2430, 5760, 0]], "role": "body", "top": [[2430, 5285, 2505], [5400, 5285, 2505], [5400, 5760, 2505], [2430, 5760, 2505]]},
+    {"bottom": [[2285, 5285, 0], [2430, 5285, 0], [2430, 5760, 0], [2285, 5760, 0]], "role": "junction", "top": [[2285, 5285, 2505], [2430, 5285, 2505], [2430, 5760, 2505], [2285, 5760, 2505]]},
+    {"bottom": [[2285, 5285, -180], [5400, 5285, -180], [5400, 5760, -180], [2285, 5760, -180]], "role": "body", "top": [[2285, 5285, 0], [5400, 5285, 0], [5400, 5760, 0], [2285, 5760, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 475, "mean": 475, "min": 475, "provenance": "plan", "sigma": 10.3},
+   "type": "core:wall"
+  },
+  {
+   "build_up": "b-outer",
+   "determined": true,
+   "external": true,
+   "faces": [
+    {"assumptions": ["o-drawing-a-101-a-0033"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[315, 2785], [315, 315]], "points": ["p-hall-6", "p-hall-1"], "room": "r-hall"},
+    {"assumptions": ["o-drawing-a-101-a-0033"], "lean": {"determined": true, "provenance": "assumed", "sigma": 5, "value": 0}, "line": [[-160, 2785], [-160, 315]], "points": ["p-ground-x4", "p-ground-x1"], "room": null}
+   ],
+   "footprint": [[[-160, 315], [315, 315], [315, 2930], [-160, 2930]]],
+   "id": "w-hall-out-4",
+   "layers": [
+    {"function": "plaster", "id": "plaster_1", "material": "plaster", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 15}},
+    {"function": "structure", "id": "structure_2", "material": "masonry", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 300}},
+    {"function": "insulation", "id": "insulation_3", "material": "insulation", "remainder": false, "thickness": {"determined": true, "provenance": "plan", "sigma": 2, "value": 160}}
+   ],
+   "load_bearing": true,
+   "name": null,
+   "openings": [],
+   "props": {"Pset_WallCommon.IsExternal": true, "Pset_WallCommon.LoadBearing": true, "core.drawing": "A-101"},
+   "provenance": "plan",
+   "solids": [
+    {"bottom": [[-160, 315, 0], [315, 315, 0], [315, 2785, 0], [-160, 2785, 0]], "role": "body", "top": [[-160, 315, 2505], [315, 315, 2505], [315, 2785, 2505], [-160, 2785, 2505]]},
+    {"bottom": [[-160, 2785, 0], [315, 2785, 0], [315, 2930, 0], [-160, 2930, 0]], "role": "junction", "top": [[-160, 2785, 2505], [315, 2785, 2505], [315, 2930, 2505], [-160, 2930, 2505]]},
+    {"bottom": [[-160, 315, -180], [315, 315, -180], [315, 2930, -180], [-160, 2930, -180]], "role": "body", "top": [[-160, 315, 0], [315, 315, 0], [315, 2930, 0], [-160, 2930, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-ground",
+   "thickness": {"determined": true, "max": 475, "mean": 475, "min": 475, "provenance": "plan", "sigma": 10.4},
+   "type": "core:wall"
+  }
+ ]
+}

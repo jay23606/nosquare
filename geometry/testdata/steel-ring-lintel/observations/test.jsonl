@@ -1,0 +1,13 @@
+{"id": "o-test-1", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-a", "value": [0, 0, 2700]}
+{"id": "o-test-2", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-b", "value": [4000, 0, 2700]}
+{"id": "o-test-3", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-c", "value": [4000, 3000, 2700]}
+{"id": "o-test-4", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-d", "value": [0, 3000, 2700]}
+{"id": "o-test-5", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-steel", "param": "width", "value": 140}
+{"id": "o-test-6", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-steel", "param": "height", "value": 200}
+{"id": "o-test-7", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-steel", "param": "web", "value": 8}
+{"id": "o-test-8", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-steel", "param": "flange", "value": 12}
+{"id": "o-test-9", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-ring", "param": "width", "value": 200}
+{"id": "o-test-10", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-ring", "param": "height", "value": 250}
+{"id": "o-test-11", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-lintel", "param": "height", "value": 240}
+{"id": "o-test-12", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-lintel", "param": "bearing", "value": 200}
+{"id": "o-test-13", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-lintel", "param": "width", "value": 175}

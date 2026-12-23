@@ -1,0 +1,37 @@
+object: {name: "Bed", names: {de: "Bett"}, type: "core:bed", note: "The head is at the wall"}
+params:
+  - {name: "width", default: 1600, min: 100, max: 8000}
+  - {name: "depth", default: 2080, min: 50, max: 5000}
+  - {name: "height", default: 900, min: 20, max: 4000}
+  - {name: "mattress", default: 200, min: 50, max: 500}
+  - {name: "seat_height", default: 500, min: 150, max: 1000}
+colors: {frame: "light_wood", mattress: "white", cover: "fabric"}
+parts:
+  - {name: "headboard", shape: "board", lies: "front", size: ["width", "height"], thickness: 40, color: "frame"}
+  - name: "frame"
+    shape: "box"
+    at: [0, 40, 100]
+    size: ["width", "depth - 40", "seat_height - mattress - 100"]
+    color: "frame"
+  - name: "foot"
+    shape: "box"
+    at: [30, 70, 0]
+    size: [60, 60, 100]
+    color: "frame"
+    repeat: [{count: 2, step: ["width - 120", 0, 0]}, {count: 2, step: [0, "depth - 160", 0]}]
+  - name: "mattress"
+    shape: "box"
+    at: [30, 50, "seat_height - mattress"]
+    size: ["width - 60", "depth - 80", "mattress"]
+    color: "mattress"
+  - name: "cover"
+    shape: "box"
+    at: [15, "depth * 0.35", "seat_height"]
+    size: ["width - 30", "depth * 0.65 - 25", 40]
+    color: "cover"
+  - name: "pillow"
+    shape: "box"
+    at: [80, 90, "seat_height"]
+    size: ["width / 2 - 120", 400, 90]
+    color: "mattress"
+    repeat: [{count: 2, step: ["width / 2 - 40", 0, 0]}]

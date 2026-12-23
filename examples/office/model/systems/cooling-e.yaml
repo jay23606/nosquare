@@ -1,0 +1,1198 @@
+system:
+  id: "sys-cooling-e"
+  type: "hvac:cooling_circuit"
+  name: "Chilled water east"
+  names: {de: "Kältekreis Ost"}
+  medium: "water"
+  source: "n-chiller-e"
+points:
+  - id: "p-cooling-e-9-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-9-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-cooling-e-9-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-cooling-e-9-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-3", "p-south-2-2-4"]}, anchor: "p-south-2-2-3"}
+  - id: "p-cooling-e-9-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-3", "p-south-8-2-4"]}, anchor: "p-south-8-2-4"}
+  - id: "p-cooling-e-10-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-10-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-cooling-e-10-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-cooling-e-10-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-3", "p-south-2-2-4"]}, anchor: "p-south-2-2-3"}
+  - id: "p-cooling-e-10-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-3", "p-south-8-2-4"]}, anchor: "p-south-8-2-3"}
+  - id: "p-cooling-e-11-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-11-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-1", "p-inner-4-2-2"]}, anchor: "p-inner-4-2-2"}
+  - id: "p-cooling-e-11-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-3", "p-south-7-2-4"]}, anchor: "p-south-7-2-4"}
+  - id: "p-cooling-e-12-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-12-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-1", "p-inner-4-2-2"]}, anchor: "p-inner-4-2-2"}
+  - id: "p-cooling-e-12-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-3", "p-south-7-2-4"]}, anchor: "p-south-7-2-3"}
+  - id: "p-cooling-e-13-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-13-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-1", "p-inner-3-2-2"]}, anchor: "p-inner-3-2-1"}
+  - id: "p-cooling-e-13-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-3", "p-south-6-2-4"]}, anchor: "p-south-6-2-4"}
+  - id: "p-cooling-e-14-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-14-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-1", "p-inner-3-2-2"]}, anchor: "p-inner-3-2-2"}
+  - id: "p-cooling-e-14-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-3", "p-south-6-2-4"]}, anchor: "p-south-6-2-3"}
+  - id: "p-cooling-e-15-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-15-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-cooling-e-15-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-cooling-e-15-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-3", "p-south-2-2-4"]}, anchor: "p-south-2-2-3"}
+  - id: "p-cooling-e-15-5"
+    kind: "route"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-3", "p-south-5-2-4"]}, anchor: "p-south-5-2-4"}
+  - id: "p-cooling-e-16-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-cooling-e-16-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-cooling-e-16-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-cooling-e-16-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-3", "p-south-2-2-4"]}, anchor: "p-south-2-2-3"}
+  - id: "p-cooling-e-16-5"
+    kind: "route"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-3", "p-south-5-2-4"]}, anchor: "p-south-5-2-3"}
+  - id: "p-cooling-e-23-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-23-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-23-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-23-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-cooling-e-23-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-3", "p-south-8-1-4"]}, anchor: "p-south-8-1-4"}
+  - id: "p-cooling-e-24-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-24-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-24-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-24-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-cooling-e-24-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-3", "p-south-8-1-4"]}, anchor: "p-south-8-1-3"}
+  - id: "p-cooling-e-25-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-25-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-cooling-e-25-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-3", "p-south-7-1-4"]}, anchor: "p-south-7-1-4"}
+  - id: "p-cooling-e-26-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-26-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-cooling-e-26-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-3", "p-south-7-1-4"]}, anchor: "p-south-7-1-3"}
+  - id: "p-cooling-e-27-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-27-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}, anchor: "p-inner-3-1-1"}
+  - id: "p-cooling-e-27-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-3", "p-south-6-1-4"]}, anchor: "p-south-6-1-4"}
+  - id: "p-cooling-e-28-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-28-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}, anchor: "p-inner-3-1-2"}
+  - id: "p-cooling-e-28-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-3", "p-south-6-1-4"]}, anchor: "p-south-6-1-3"}
+  - id: "p-cooling-e-29-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-29-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-29-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-29-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-cooling-e-29-5"
+    kind: "route"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-3", "p-void-hall-1-4"]}, anchor: "p-void-hall-1-3"}
+  - id: "p-cooling-e-30-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-30-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-30-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-30-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-cooling-e-30-5"
+    kind: "route"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-3", "p-void-hall-1-4"]}, anchor: "p-void-hall-1-3"}
+  - id: "p-cooling-e-31-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-31-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-31-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-31-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-cooling-e-31-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-cooling-e-32-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-32-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-32-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-32-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-cooling-e-32-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-cooling-e-33-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-33-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-33-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-33-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-cooling-e-33-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}, anchor: "p-open-e-1-1"}
+  - id: "p-cooling-e-34-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-34-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-cooling-e-34-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-cooling-e-34-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-cooling-e-34-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}, anchor: "p-open-e-1-1"}
+  - id: "p-cooling-e-35-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-35-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}, anchor: "p-north-8-1-2"}
+  - id: "p-cooling-e-35-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}, anchor: "p-open-e-1-4"}
+  - id: "p-cooling-e-36-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-36-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}, anchor: "p-north-8-1-2"}
+  - id: "p-cooling-e-36-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}, anchor: "p-open-e-1-4"}
+  - id: "p-cooling-e-37-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-37-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}, anchor: "p-north-8-1-2"}
+  - id: "p-cooling-e-37-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-cooling-e-38-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-cooling-e-38-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}, anchor: "p-north-8-1-2"}
+  - id: "p-cooling-e-38-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-cooling-e-45-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-45-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-cooling-e-45-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-cooling-e-45-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-cooling-e-45-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-3", "p-south-8-0-4"]}, anchor: "p-south-8-0-4"}
+  - id: "p-cooling-e-46-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-46-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-cooling-e-46-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-cooling-e-46-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-cooling-e-46-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-3", "p-south-8-0-4"]}, anchor: "p-south-8-0-3"}
+  - id: "p-cooling-e-47-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-47-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-2"}
+  - id: "p-cooling-e-47-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-3", "p-south-7-0-4"]}, anchor: "p-south-7-0-4"}
+  - id: "p-cooling-e-48-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-48-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-2"}
+  - id: "p-cooling-e-48-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-3", "p-south-7-0-4"]}, anchor: "p-south-7-0-3"}
+  - id: "p-cooling-e-49-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-49-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-1", "p-inner-3-0-2"]}, anchor: "p-inner-3-0-1"}
+  - id: "p-cooling-e-49-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-3", "p-south-6-0-4"]}, anchor: "p-south-6-0-4"}
+  - id: "p-cooling-e-50-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-50-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-1", "p-inner-3-0-2"]}, anchor: "p-inner-3-0-2"}
+  - id: "p-cooling-e-50-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-3", "p-south-6-0-4"]}, anchor: "p-south-6-0-3"}
+  - id: "p-cooling-e-51-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-51-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-cooling-e-51-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-cooling-e-51-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-cooling-e-51-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-cooling-e-52-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-52-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-cooling-e-52-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-cooling-e-52-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-cooling-e-52-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-cooling-e-53-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-53-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-cooling-e-53-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-cooling-e-53-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-cooling-e-53-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-4", "p-open-e-0-1"]}, anchor: "p-open-e-0-1"}
+  - id: "p-cooling-e-54-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-54-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-cooling-e-54-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-cooling-e-54-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-cooling-e-54-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-4", "p-open-e-0-1"]}, anchor: "p-open-e-0-1"}
+  - id: "p-cooling-e-55-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-55-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-1", "p-north-8-0-2"]}, anchor: "p-north-8-0-2"}
+  - id: "p-cooling-e-55-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-4", "p-open-e-0-1"]}, anchor: "p-open-e-0-4"}
+  - id: "p-cooling-e-56-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-56-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-1", "p-north-8-0-2"]}, anchor: "p-north-8-0-2"}
+  - id: "p-cooling-e-56-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-4", "p-open-e-0-1"]}, anchor: "p-open-e-0-4"}
+  - id: "p-cooling-e-57-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-57-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-1", "p-north-8-0-2"]}, anchor: "p-north-8-0-2"}
+  - id: "p-cooling-e-57-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+  - id: "p-cooling-e-58-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-cooling-e-58-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-1", "p-north-8-0-2"]}, anchor: "p-north-8-0-2"}
+  - id: "p-cooling-e-58-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+nodes:
+  - id: "n-chiller-e"
+    name: "Chiller on the roof"
+    names: {de: "Kältemaschine auf dem Dach"}
+    type: "hvac:chiller"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-cooling-riser-e-2"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-chiller-valve-e-supply"
+    name: "Valve chiller, east, supply"
+    names: {de: "Absperrventil Kälte, Ost, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-chiller-valve-e-return"
+    name: "Valve chiller, east, return"
+    names: {de: "Absperrventil Kälte, Ost, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-valve-e-2-supply"
+    name: "Valve chiller, E2, supply"
+    names: {de: "Absperrventil Kälte, E2, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-valve-e-2-return"
+    name: "Valve chiller, E2, return"
+    names: {de: "Absperrventil Kälte, E2, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-manifold-e-2"
+    name: "Chilled water manifold"
+    names: {de: "Kältekreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-3"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+  - id: "n-fan-coil-e-2-1"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-3", "p-south-8-2-4"]}, anchor: "p-south-8-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-2-2"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-3", "p-south-7-2-4"]}, anchor: "p-south-7-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-2-3"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-3", "p-south-6-2-4"]}, anchor: "p-south-6-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-2-4"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-3", "p-south-5-2-4"]}, anchor: "p-south-5-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-cooling-riser-e-1"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-cooling-valve-e-1-supply"
+    name: "Valve chiller, E1, supply"
+    names: {de: "Absperrventil Kälte, E1, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-valve-e-1-return"
+    name: "Valve chiller, E1, return"
+    names: {de: "Absperrventil Kälte, E1, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-manifold-e-1"
+    name: "Chilled water manifold"
+    names: {de: "Kältekreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-3"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+  - id: "n-fan-coil-e-1-1"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-3", "p-south-8-1-4"]}, anchor: "p-south-8-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-2"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-3", "p-south-7-1-4"]}, anchor: "p-south-7-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-3"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-3", "p-south-6-1-4"]}, anchor: "p-south-6-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-4"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-3", "p-void-hall-1-4"]}, anchor: "p-void-hall-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-5"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-6"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}, anchor: "p-open-e-1-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-7"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}, anchor: "p-open-e-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-1-8"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-cooling-riser-e-0"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+  - id: "n-cooling-valve-e-0-supply"
+    name: "Valve chiller, E0, supply"
+    names: {de: "Absperrventil Kälte, E0, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-valve-e-0-return"
+    name: "Valve chiller, E0, return"
+    names: {de: "Absperrventil Kälte, E0, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cooling-manifold-e-0"
+    name: "Chilled water manifold"
+    names: {de: "Kältekreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-3"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+  - id: "n-fan-coil-e-0-1"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-3", "p-south-8-0-4"]}, anchor: "p-south-8-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-0-2"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-3", "p-south-7-0-4"]}, anchor: "p-south-7-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-0-3"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-3", "p-south-6-0-4"]}, anchor: "p-south-6-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-0-4"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-0-5"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-4", "p-open-e-0-1"]}, anchor: "p-open-e-0-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-0-6"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-4", "p-open-e-0-1"]}, anchor: "p-open-e-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-fan-coil-e-0-7"
+    type: "hvac:fan_coil"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+segments:
+  - id: "g-cooling-e-1"
+    type: "hvac:pipe"
+    from: "n-chiller-e/supply"
+    to: "n-chiller-valve-e-supply/in"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-2"
+    type: "hvac:pipe"
+    from: "n-chiller-valve-e-supply/out"
+    to: "n-cooling-riser-e-2/supply"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-3"
+    type: "hvac:pipe"
+    from: "n-chiller-e/return"
+    to: "n-chiller-valve-e-return/in"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-4"
+    type: "hvac:pipe"
+    from: "n-chiller-valve-e-return/out"
+    to: "n-cooling-riser-e-2/return"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-5"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-2/supply-2"
+    to: "n-cooling-valve-e-2-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-6"
+    type: "hvac:pipe"
+    from: "n-cooling-valve-e-2-supply/out"
+    to: "n-cooling-manifold-e-2/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-7"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-2/return-2"
+    to: "n-cooling-valve-e-2-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-8"
+    type: "hvac:pipe"
+    from: "n-cooling-valve-e-2-return/out"
+    to: "n-cooling-manifold-e-2/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-9"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/supply-2"
+    to: "n-fan-coil-e-2-1/supply"
+    route:
+      - {via: "p-cooling-e-9-1"}
+      - {via: "p-cooling-e-9-2"}
+      - {via: "p-cooling-e-9-3"}
+      - {via: "p-cooling-e-9-4"}
+      - {via: "p-cooling-e-9-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-10"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/return-2"
+    to: "n-fan-coil-e-2-1/return"
+    route:
+      - {via: "p-cooling-e-10-1"}
+      - {via: "p-cooling-e-10-2"}
+      - {via: "p-cooling-e-10-3"}
+      - {via: "p-cooling-e-10-4"}
+      - {via: "p-cooling-e-10-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-11"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/supply-3"
+    to: "n-fan-coil-e-2-2/supply"
+    route: [{via: "p-cooling-e-11-1"}, {via: "p-cooling-e-11-2"}, {via: "p-cooling-e-11-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-12"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/return-3"
+    to: "n-fan-coil-e-2-2/return"
+    route: [{via: "p-cooling-e-12-1"}, {via: "p-cooling-e-12-2"}, {via: "p-cooling-e-12-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-13"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/supply-4"
+    to: "n-fan-coil-e-2-3/supply"
+    route: [{via: "p-cooling-e-13-1"}, {via: "p-cooling-e-13-2"}, {via: "p-cooling-e-13-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-14"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/return-4"
+    to: "n-fan-coil-e-2-3/return"
+    route: [{via: "p-cooling-e-14-1"}, {via: "p-cooling-e-14-2"}, {via: "p-cooling-e-14-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-15"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/supply-5"
+    to: "n-fan-coil-e-2-4/supply"
+    route:
+      - {via: "p-cooling-e-15-1"}
+      - {via: "p-cooling-e-15-2"}
+      - {via: "p-cooling-e-15-3"}
+      - {via: "p-cooling-e-15-4"}
+      - {via: "p-cooling-e-15-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-16"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-2/return-5"
+    to: "n-fan-coil-e-2-4/return"
+    route:
+      - {via: "p-cooling-e-16-1"}
+      - {via: "p-cooling-e-16-2"}
+      - {via: "p-cooling-e-16-3"}
+      - {via: "p-cooling-e-16-4"}
+      - {via: "p-cooling-e-16-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-17"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-2/supply-3"
+    to: "n-cooling-riser-e-1/supply"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-18"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-2/return-3"
+    to: "n-cooling-riser-e-1/return"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-19"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-1/supply-2"
+    to: "n-cooling-valve-e-1-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-20"
+    type: "hvac:pipe"
+    from: "n-cooling-valve-e-1-supply/out"
+    to: "n-cooling-manifold-e-1/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-21"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-1/return-2"
+    to: "n-cooling-valve-e-1-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-22"
+    type: "hvac:pipe"
+    from: "n-cooling-valve-e-1-return/out"
+    to: "n-cooling-manifold-e-1/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-23"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-2"
+    to: "n-fan-coil-e-1-1/supply"
+    route:
+      - {via: "p-cooling-e-23-1"}
+      - {via: "p-cooling-e-23-2"}
+      - {via: "p-cooling-e-23-3"}
+      - {via: "p-cooling-e-23-4"}
+      - {via: "p-cooling-e-23-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-24"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-2"
+    to: "n-fan-coil-e-1-1/return"
+    route:
+      - {via: "p-cooling-e-24-1"}
+      - {via: "p-cooling-e-24-2"}
+      - {via: "p-cooling-e-24-3"}
+      - {via: "p-cooling-e-24-4"}
+      - {via: "p-cooling-e-24-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-25"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-3"
+    to: "n-fan-coil-e-1-2/supply"
+    route: [{via: "p-cooling-e-25-1"}, {via: "p-cooling-e-25-2"}, {via: "p-cooling-e-25-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-26"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-3"
+    to: "n-fan-coil-e-1-2/return"
+    route: [{via: "p-cooling-e-26-1"}, {via: "p-cooling-e-26-2"}, {via: "p-cooling-e-26-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-27"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-4"
+    to: "n-fan-coil-e-1-3/supply"
+    route: [{via: "p-cooling-e-27-1"}, {via: "p-cooling-e-27-2"}, {via: "p-cooling-e-27-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-28"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-4"
+    to: "n-fan-coil-e-1-3/return"
+    route: [{via: "p-cooling-e-28-1"}, {via: "p-cooling-e-28-2"}, {via: "p-cooling-e-28-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-29"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-5"
+    to: "n-fan-coil-e-1-4/supply"
+    route:
+      - {via: "p-cooling-e-29-1"}
+      - {via: "p-cooling-e-29-2"}
+      - {via: "p-cooling-e-29-3"}
+      - {via: "p-cooling-e-29-4"}
+      - {via: "p-cooling-e-29-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-30"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-5"
+    to: "n-fan-coil-e-1-4/return"
+    route:
+      - {via: "p-cooling-e-30-1"}
+      - {via: "p-cooling-e-30-2"}
+      - {via: "p-cooling-e-30-3"}
+      - {via: "p-cooling-e-30-4"}
+      - {via: "p-cooling-e-30-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-31"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-6"
+    to: "n-fan-coil-e-1-5/supply"
+    route:
+      - {via: "p-cooling-e-31-1"}
+      - {via: "p-cooling-e-31-2"}
+      - {via: "p-cooling-e-31-3"}
+      - {via: "p-cooling-e-31-4"}
+      - {via: "p-cooling-e-31-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-32"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-6"
+    to: "n-fan-coil-e-1-5/return"
+    route:
+      - {via: "p-cooling-e-32-1"}
+      - {via: "p-cooling-e-32-2"}
+      - {via: "p-cooling-e-32-3"}
+      - {via: "p-cooling-e-32-4"}
+      - {via: "p-cooling-e-32-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-33"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-7"
+    to: "n-fan-coil-e-1-6/supply"
+    route:
+      - {via: "p-cooling-e-33-1"}
+      - {via: "p-cooling-e-33-2"}
+      - {via: "p-cooling-e-33-3"}
+      - {via: "p-cooling-e-33-4"}
+      - {via: "p-cooling-e-33-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-34"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-7"
+    to: "n-fan-coil-e-1-6/return"
+    route:
+      - {via: "p-cooling-e-34-1"}
+      - {via: "p-cooling-e-34-2"}
+      - {via: "p-cooling-e-34-3"}
+      - {via: "p-cooling-e-34-4"}
+      - {via: "p-cooling-e-34-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-35"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-8"
+    to: "n-fan-coil-e-1-7/supply"
+    route: [{via: "p-cooling-e-35-1"}, {via: "p-cooling-e-35-2"}, {via: "p-cooling-e-35-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-36"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-8"
+    to: "n-fan-coil-e-1-7/return"
+    route: [{via: "p-cooling-e-36-1"}, {via: "p-cooling-e-36-2"}, {via: "p-cooling-e-36-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-37"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/supply-9"
+    to: "n-fan-coil-e-1-8/supply"
+    route: [{via: "p-cooling-e-37-1"}, {via: "p-cooling-e-37-2"}, {via: "p-cooling-e-37-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-38"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-1/return-9"
+    to: "n-fan-coil-e-1-8/return"
+    route: [{via: "p-cooling-e-38-1"}, {via: "p-cooling-e-38-2"}, {via: "p-cooling-e-38-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-39"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-1/supply-3"
+    to: "n-cooling-riser-e-0/supply"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-40"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-1/return-3"
+    to: "n-cooling-riser-e-0/return"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-cooling-e-41"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-0/supply-2"
+    to: "n-cooling-valve-e-0-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-42"
+    type: "hvac:pipe"
+    from: "n-cooling-valve-e-0-supply/out"
+    to: "n-cooling-manifold-e-0/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-43"
+    type: "hvac:pipe"
+    from: "n-cooling-riser-e-0/return-2"
+    to: "n-cooling-valve-e-0-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-44"
+    type: "hvac:pipe"
+    from: "n-cooling-valve-e-0-return/out"
+    to: "n-cooling-manifold-e-0/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-cooling-e-45"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-2"
+    to: "n-fan-coil-e-0-1/supply"
+    route:
+      - {via: "p-cooling-e-45-1"}
+      - {via: "p-cooling-e-45-2"}
+      - {via: "p-cooling-e-45-3"}
+      - {via: "p-cooling-e-45-4"}
+      - {via: "p-cooling-e-45-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-46"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-2"
+    to: "n-fan-coil-e-0-1/return"
+    route:
+      - {via: "p-cooling-e-46-1"}
+      - {via: "p-cooling-e-46-2"}
+      - {via: "p-cooling-e-46-3"}
+      - {via: "p-cooling-e-46-4"}
+      - {via: "p-cooling-e-46-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-47"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-3"
+    to: "n-fan-coil-e-0-2/supply"
+    route: [{via: "p-cooling-e-47-1"}, {via: "p-cooling-e-47-2"}, {via: "p-cooling-e-47-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-48"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-3"
+    to: "n-fan-coil-e-0-2/return"
+    route: [{via: "p-cooling-e-48-1"}, {via: "p-cooling-e-48-2"}, {via: "p-cooling-e-48-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-49"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-4"
+    to: "n-fan-coil-e-0-3/supply"
+    route: [{via: "p-cooling-e-49-1"}, {via: "p-cooling-e-49-2"}, {via: "p-cooling-e-49-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-50"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-4"
+    to: "n-fan-coil-e-0-3/return"
+    route: [{via: "p-cooling-e-50-1"}, {via: "p-cooling-e-50-2"}, {via: "p-cooling-e-50-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-51"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-5"
+    to: "n-fan-coil-e-0-4/supply"
+    route:
+      - {via: "p-cooling-e-51-1"}
+      - {via: "p-cooling-e-51-2"}
+      - {via: "p-cooling-e-51-3"}
+      - {via: "p-cooling-e-51-4"}
+      - {via: "p-cooling-e-51-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-52"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-5"
+    to: "n-fan-coil-e-0-4/return"
+    route:
+      - {via: "p-cooling-e-52-1"}
+      - {via: "p-cooling-e-52-2"}
+      - {via: "p-cooling-e-52-3"}
+      - {via: "p-cooling-e-52-4"}
+      - {via: "p-cooling-e-52-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-53"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-6"
+    to: "n-fan-coil-e-0-5/supply"
+    route:
+      - {via: "p-cooling-e-53-1"}
+      - {via: "p-cooling-e-53-2"}
+      - {via: "p-cooling-e-53-3"}
+      - {via: "p-cooling-e-53-4"}
+      - {via: "p-cooling-e-53-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-54"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-6"
+    to: "n-fan-coil-e-0-5/return"
+    route:
+      - {via: "p-cooling-e-54-1"}
+      - {via: "p-cooling-e-54-2"}
+      - {via: "p-cooling-e-54-3"}
+      - {via: "p-cooling-e-54-4"}
+      - {via: "p-cooling-e-54-5"}
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-55"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-7"
+    to: "n-fan-coil-e-0-6/supply"
+    route: [{via: "p-cooling-e-55-1"}, {via: "p-cooling-e-55-2"}, {via: "p-cooling-e-55-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-56"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-7"
+    to: "n-fan-coil-e-0-6/return"
+    route: [{via: "p-cooling-e-56-1"}, {via: "p-cooling-e-56-2"}, {via: "p-cooling-e-56-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-57"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/supply-8"
+    to: "n-fan-coil-e-0-7/supply"
+    route: [{via: "p-cooling-e-57-1"}, {via: "p-cooling-e-57-2"}, {via: "p-cooling-e-57-3"}]
+    props: {core.size: [25], core.material: "steel"}
+  - id: "g-cooling-e-58"
+    type: "hvac:pipe"
+    from: "n-cooling-manifold-e-0/return-8"
+    to: "n-fan-coil-e-0-7/return"
+    route: [{via: "p-cooling-e-58-1"}, {via: "p-cooling-e-58-2"}, {via: "p-cooling-e-58-3"}]
+    props: {core.size: [25], core.material: "steel"}

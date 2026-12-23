@@ -1,0 +1,28 @@
+{{define "main"}}<div class="page">
+<div class="head"><h1>{{.T "buildings.title"}}</h1>{{if and .Data.Cards (not .Data.Guest)}}<a class="btn primary" href="/buildings/new">{{.T "buildings.new"}}</a>{{end}}</div>
+{{range .Data.Offers}}<section class="card offer"><div><strong>{{.BuildingName}}</strong>
+  <p>{{$.T "invitation.about" "inviter" .Inviter "building" .BuildingName}} <span class="muted">{{$.T (print "invitation.role_" .Role)}}</span></p></div>
+  <form method="post" action="/invitations/{{.ID}}" class="pair"><button class="btn primary" name="action" value="accept">{{$.T "invitation.accept"}}</button>
+  <button class="btn" name="action" value="decline">{{$.T "invitation.decline"}}</button></form></section>{{end}}
+{{if .Data.Guest}}<section class="card">
+  <h2>{{.T "buildings.guest_title"}}</h2><p class="muted">{{.T "buildings.guest"}}</p>
+  {{if .Data.Asked}}<p role="status"><strong>{{.T "buildings.asked"}}</strong></p>
+  {{else if .Data.Ask}}<form method="post" action="/buildings/ask"><button class="btn primary">{{.T "buildings.ask"}}</button></form>{{end}}</section>
+{{else if not .Data.Cards}}<section class="card empty">
+  <h2>{{.T "buildings.empty_title"}}</h2><p class="muted">{{.T "buildings.empty"}}</p>
+  <p><a class="btn primary" href="/buildings/new">{{.T "buildings.new"}}</a></p></section>{{end}}
+<ul class="cards">{{range .Data.Cards}}
+  <li><a class="card tile" href="/buildings/{{.ID}}">
+    <span class="drawing">{{.Drawing}}</span>
+    <span class="about"><strong>{{.Name}}</strong>
+      <small>{{.Info.Storeys}} {{$.T "buildings.storeys"}} · {{.Info.Rooms}} {{$.T "buildings.rooms"}} · {{printf "%.0f" .Info.NetArea}} m²</small>
+      <small>{{$.T "buildings.updated"}} <time datetime="{{$.Machine .UpdatedAt}}">{{$.Date .UpdatedAt}}</time></small></span>
+    <span class="tags"><span class="badge">{{$.T (print "role." .Role)}}</span>{{if gt .Members 1}}<span class="badge">{{.Members}} {{$.T "buildings.members"}}</span>{{end}}</span>
+  </a></li>{{end}}
+</ul>
+{{if .Data.Deleted}}<section class="card">
+  <h2>{{.T "buildings.deleted"}}</h2><p class="muted">{{.T "buildings.deleted_about"}}</p>
+  <ul class="rows">{{range .Data.Deleted}}<li><div class="grow"><strong>{{.Name}}</strong> <small><time datetime="{{$.Machine .DeletedAt}}">{{$.Date .DeletedAt}}</time></small></div>
+    <form method="post" action="/buildings/{{.ID}}/restore"><button class="btn small">{{$.T "buildings.restore"}}</button></form></li>{{end}}</ul>
+</section>{{end}}
+</div>{{end}}

@@ -1,0 +1,353 @@
+import type { Layer, Node, P3, Room, Solid, Surface } from '../contract.ts';
+import { featureEdges, objectEdges } from '../geometry/edges.ts';
+import { boxSolid, clampSolid, cylinderSolid, emptyMesh, type Mesh, placeSolids, pushPrism, pushRing, pushTriangle, uncoveredSides } from '../geometry/mesh.ts';
+import { openingParts } from '../geometry/opening.ts';
+import { pushTube } from '../geometry/tube.ts';
+import { type Entity, inRing, type Model } from '../model.ts';
+import type { PartInput, Role } from './batch.ts';
+import { BELOW_FLOOR, Covered } from './covered.ts';
+import { type FixturePart, fixtureParts } from './fixtures.ts';
+
+/** Tops of cut walls are drawn darker, which makes a storey seen from above read like a plan. */
+const CUT_SHADE = 0.34;
+
+/**
+ * Lets a wall face overlap its neighbours by a hair. Pieces of different height meet along one line without sharing
+ * vertices; without the overlap single pixels of the background shine through there.
+ */
+function overlap(q: [P3, P3, P3, P3]): [P3, P3, P3, P3] {
+  const HAIR = 0.5;
+  const [dx, dy] = [q[1][0] - q[0][0], q[1][1] - q[0][1]];
+  const k = HAIR / (Math.hypot(dx, dy) || 1);
+  const at = (p: P3, side: number, up: number): P3 => [p[0] + side * dx * k, p[1] + side * dy * k, p[2] + up * HAIR];
+  return [at(q[0], -1, -1), at(q[1], 1, -1), at(q[2], 1, 1), at(q[3], -1, 1)];
+}
+
+const ringEdges = (ring: P3[]): [P3, P3][] => ring.map((p, i) => [p, ring[(i + 1) % ring.length]]);
+
+/** Visible surface of a layered build-up: the first existing layer, else what was measured. */
+export function finishColor(model: Model, surface: Surface, fallback: string): string {
+  const layer = surface.layers.find((l) => (l.state ?? 'existing') === 'existing' && l.function !== 'insulation');
+  return layer ? materialColor(model, layer.material, fallback) : fallback;
+}
+
+const CATEGORY_COLORS: Record<string, string> = { wood: 'wood', ceramic: 'tile', stone: 'tile', textile: 'carpet', concrete: 'concrete', glass: 'glass', metal: 'metal', masonry: 'brick', roof_tile: 'roof', gravel: 'gravel', planting: 'planting', photovoltaics: 'solar' };
+
+export function materialColor(model: Model, material: string, fallback: string): string {
+  const known = model.geo.materials[material];
+  if (known?.registered) return CATEGORY_COLORS[known.category] ?? fallback;
+  const m = material.toLowerCase();
+  const table: [RegExp, string][] = [
+    [/oak|wood|timber|parquet|spruce|pine|larch|board|beech|osb|laminate|cork/, 'wood'],
+    [/tile|ceramic|porcelain|stone|slate|terrazzo|marble|granite/, 'tile'],
+    [/carpet|textile|linoleum|vinyl|rubber/, 'carpet'],
+    [/concrete|screed|cement/, 'concrete'],
+    [/glass/, 'glass'],
+    [/steel|metal|zinc|alumin/, 'metal'],
+    [/clay|brick/, 'brick'],
+  ];
+  return table.find(([re]) => re.test(m))?.[1] ?? fallback;
+}
+
+function shift(ring: P3[], dz: number): P3[] {
+  return ring.map((p) => [p[0], p[1], p[2] + dz]);
+}
+
+/** Colour of a device as it looks in the room; the colour of its system is used when that layer is on. */
+function deviceColor(type: string): string {
+  if (/luminaire|spotlight/.test(type)) return 'lamp';
+  if (/wc|basin|bathtub|shower|urinal|sink|radiator|socket|switch|push_button|outlet|blank_box|presence|access_point|diffuser|room_controller/.test(type)) return 'ceramic';
+  return 'device';
+}
+
+/** Shapes of a node in the room by colour: discs for lamps, fixtures as they look, else its proxy box. */
+export function nodeParts(n: Node): FixturePart[] {
+  const [w = 80, d = 40, h = 80] = n.size;
+  const forward = n.mount && n.mount !== 'wall' ? -d / 2 : 0;
+  const low: P3 = [n.position[0] - n.direction[1] * forward, n.position[1] + n.direction[0] * forward, n.position[2] - h / 2];
+  return fixtureParts(n.type, low, n.direction, [w, d, h]) ?? [{ color: deviceColor(n.type), solids: nodeSolids(n) }];
+}
+
+function nodeSolids(n: Node): Solid[] {
+  const [w = 80, d = 40, h = 80] = n.size;
+  const round = /luminaire|spotlight|access_point|presence|smoke|detector/.test(n.type) && w === d;
+  // Up to version 1.0 nothing said how a device is mounted; only round ones were taken by their middle.
+  const forward = n.mount && n.mount !== 'wall' && !round && !/junction$/.test(n.type) ? -d / 2 : 0;
+  const low: P3 = [n.position[0] - n.direction[1] * forward, n.position[1] + n.direction[0] * forward, n.position[2] - h / 2];
+  if (round) return [cylinderSolid(low, w / 2, h, 24)];
+  if (/junction$/.test(n.type)) return [cylinderSolid(low, Math.min(w, 70) / 2, Math.min(h, 70), 12)];
+  const back = (depth: number, up = 0): P3 => [low[0] - n.direction[1] * depth, low[1] + n.direction[0] * depth, low[2] + up];
+  if (/storage|tank/.test(n.type) && w === d) return [cylinderSolid(back(d / 2), w / 2, h, 28)];
+  return [boxSolid(low, n.direction, w, d, h)];
+}
+
+/**
+ * Slabs in the file end at the walls of their room. What is missing under a wall that stands on no other wall is filled
+ * here, so that a section shows one floor and not a row of plates.
+ */
+export function wallBases(model: Model): { wall: string; storey: string; solids: Solid[] }[] {
+  const { geo } = model;
+  if (geo.slabs.some((s) => s.solids.some((x) => x.role === 'under_wall'))) return []; // since 1.1 the file has them
+  const heights = (solids: Solid[], side: 'bottom' | 'top') => solids.flatMap((s) => s[side].map((p) => p[2]));
+  return geo.walls.flatMap((w) => {
+    const slabs = geo.slabs.filter((s) => s.storey === w.storey && s.state !== 'planned' && w.faces.some((f) => f.room === s.room));
+    if (!slabs.length || !w.solids.length) return [];
+    const base = Math.min(...heights(w.solids, 'bottom'));
+    const low = Math.min(...slabs.flatMap((s) => heights(s.solids, 'bottom')));
+    if (low > base - 20) return [];
+    const below = geo.walls.filter((x) => x.storey !== w.storey && x.solids.length && Math.min(...heights(x.solids, 'bottom')) < low && Math.max(...heights(x.solids, 'top')) > base - 60);
+    const carried = (x: number, y: number) => below.some((b) => b.footprint.some((ring) => inRing(ring, x, y)));
+    const solids = w.footprint
+      .filter((ring) => {
+        const c = [0, 1].map((k) => ring.reduce((n, p) => n + p[k], 0) / ring.length);
+        return ![c, ...ring.map((p) => [c[0] + (p[0] - c[0]) * 0.9, c[1] + (p[1] - c[1]) * 0.9])].every((p) => carried(p[0], p[1]));
+      })
+      .map((ring): Solid => ({ role: 'body', bottom: ring.map((p): P3 => [p[0], p[1], low]), top: ring.map((p): P3 => [p[0], p[1], base]) }));
+    return solids.length ? [{ wall: w.id, storey: w.storey, solids }] : [];
+  });
+}
+
+/** Turns the building into drawable parts. Pure: no renderer, so tests can look at the result. */
+export function buildParts(model: Model): PartInput[] {
+  const { geo } = model;
+  const parts: PartInput[] = [];
+  const level = (id: string | null) => (id === null ? 0 : (model.order.get(id) ?? 0));
+  const dashedOf = (e: Entity) => !e.status.determined || e.status.state === 'planned' || e.status.state === 'removed';
+  const entity = (id: string) => model.entities.get(id)!;
+  const covered = new Covered(geo);
+
+  const solidsPart = (e: Entity, role: Role, color: string, solids: Solid[], levels: number[], extra: Partial<PartInput> = {}, underside?: string) => {
+    const mesh = emptyMesh();
+    const side = solids.length > 1 ? uncoveredSides(solids) : undefined;
+    for (const s of solids) pushPrism(mesh, s, { side, noBottom: !!underside });
+    const edges = objectEdges(solids);
+    parts.push({ entity: e, role, color, mesh, edges, levels, solids, dashed: dashedOf(e), ...extra });
+    if (!underside) return;
+    const below = emptyMesh();
+    for (const s of solids) pushRing(below, s.bottom, 1, true);
+    parts.push({ entity: e, role, color: underside, mesh: below, edges: [], levels, dashed: false, ...extra });
+  };
+
+  /** What passes several storeys is cut at their floors, so that each storey shows its own piece. */
+  const storeyPieces = (solids: Solid[], levels: number[]): [number, Solid[]][] => {
+    const sorted = [...levels].sort((a, b) => a - b);
+    const floor = (k: number) => model.storey(model.storeyIds[k])?.elevation.value ?? 0;
+    return sorted
+      .map((l, i): [number, Solid[]] => {
+        const low = i === 0 ? -Infinity : floor(l);
+        const high = i === sorted.length - 1 ? Infinity : floor(l + 1);
+        return [l, sorted.length === 1 ? solids : solids.map((s) => clampSolid(s, low, high)).filter((s) => s !== null)];
+      })
+      .filter(([, piece]) => piece.length > 0);
+  };
+
+  // Edges of all walls are found together, so corners, junctions and storeys show no seams.
+  const wallEdges = featureEdges(geo.walls.flatMap((w, owner) => w.solids.map((solid) => ({ owner, group: level(w.storey), solid }))));
+  for (const storey of geo.storeys) {
+    const open = uncoveredSides(geo.walls.filter((w) => w.storey === storey.id).flatMap((w) => w.solids));
+    const under = ([a, b, c, d]: [P3, P3, P3, P3]): [P3, P3, P3, P3] => [a, b, covered.lowered(storey.id, c), covered.lowered(storey.id, d)];
+    geo.walls.forEach((w, i) => {
+      if (w.storey !== storey.id) return;
+      const e = entity(w.id);
+      const look = geo.types[w.type]?.appearance ?? (/glass|curtain/.test(w.type) ? 'glass' : /railing/.test(w.type) ? 'bars' : 'opaque');
+      const kind = look === 'glass' ? 'glass' : 'wall';
+      const color = kind === 'glass' ? 'glass' : look === 'bars' ? 'metal' : w.external ? 'facade' : 'wall';
+      const base = { entity: e, role: kind as Role, color, levels: [level(w.storey)], dashed: dashedOf(e) };
+      const mesh = emptyMesh();
+      const inner = emptyMesh();
+      const own = uncoveredSides(w.solids);
+      for (const s of w.solids) {
+        pushPrism(mesh, s, { side: (k, q) => open(k, q).map(under).map(overlap), noTop: true });
+        pushRing(mesh, covered.top(w.storey, s.top) ? shift(s.top, -BELOW_FLOOR) : s.top, s.role === 'below_opening' ? 1 : CUT_SHADE);
+        // Faces towards other walls: needed only when the neighbour is faded or hidden.
+        s.bottom.forEach((a, k) => {
+          const j = (k + 1) % s.bottom.length;
+          const quad: [P3, P3, P3, P3] = [a, s.bottom[j], s.top[j], s.top[k]];
+          if (open(k, quad)[0] === quad) return;
+          const free = open(k, quad).reduce((n, q) => n + q[3][2] - q[0][2], 0);
+          const mine = own(k, quad);
+          if (mine.reduce((n, q) => n + q[3][2] - q[0][2], 0) - free < 1) return;
+          for (const [p, q, r, t] of mine) {
+            pushTriangle(inner, p, q, r);
+            pushTriangle(inner, p, r, t);
+          }
+        });
+      }
+      const lines = covered.split(w.storey, wallEdges.get(i)?.plain ?? []);
+      parts.push({ ...base, mesh, edges: lines.open, solids: w.solids });
+      if (lines.under.length) parts.push({ ...base, mesh: emptyMesh(), edges: lines.under, when: 'storey' });
+      if (inner.position.length) parts.push({ ...base, mesh: inner, when: 'apart' });
+      const joint = wallEdges.get(i)?.joint;
+      if (joint) parts.push({ ...base, mesh: emptyMesh(), edges: joint, when: 'storey' });
+    });
+  }
+
+  for (const o of geo.openings) {
+    const e = entity(o.id);
+    const p = openingParts(o);
+    const at = (o.storeys ?? [o.storey]).map(level);
+    const door = /door/.test(o.type);
+    const perStorey = (role: Role, color: string, solids: Solid[], extra: Partial<PartInput> = {}) => {
+      for (const [l, piece] of storeyPieces(solids, at)) solidsPart(e, role, color, piece, [l], extra);
+    };
+    perStorey('frame', 'frame', p.frame);
+    perStorey('leaf-open', 'leaf', p.leafOpen);
+    perStorey('leaf-closed', 'leaf', p.leafClosed);
+    perStorey('glass', 'glass', p.glass, { edges: [] });
+    if (!p.frame.length && !door) {
+      // A passage has no body: a thin threshold makes it selectable.
+      const mesh = emptyMesh();
+      const [a, b] = o.quad_inside;
+      const [c, d] = o.quad_outside;
+      const ring = [a, b, d, c].map((q): P3 => [q[0], q[1], q[2] + 2]);
+      const flip = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0;
+      pushRing(mesh, ring, 1, flip);
+      parts.push({ entity: e, role: 'floor', color: 'threshold', mesh, levels: [level(o.storey)] });
+    } else if (o.quad_inside[0][2] - (model.storey(o.storey)?.elevation.value ?? 0) < 30) {
+      const mesh = emptyMesh();
+      const [a, b] = o.quad_inside;
+      const [c, d] = o.quad_outside;
+      const flip = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0;
+      pushRing(mesh, [a, b, d, c].map((q): P3 => [q[0], q[1], q[2] + 2]), 1, flip);
+      parts.push({ entity: e, role: 'floor', color: 'threshold', mesh, levels: [level(o.storey)] });
+    }
+  }
+
+  for (const r of geo.rooms) roomParts(r);
+  function roomParts(r: Room) {
+    const e = entity(r.id);
+    const at = [level(r.storey)];
+    if (r.floor.facets.length) {
+      const mesh = emptyMesh();
+      for (const f of r.floor.facets) pushRing(mesh, f);
+      parts.push({ entity: e, role: 'floor', color: finishColor(model, r.floor, 'floor'), mesh, levels: at, state: r.floor.state });
+    }
+    if (!r.ceiling.facets.length) return;
+    const ceiling = (dz: number, state: string, color: string) => {
+      const mesh = emptyMesh();
+      for (const f of r.ceiling.facets) pushRing(mesh, shift(f, dz - 3), 1, true); // clear of the slab above
+      parts.push({ entity: e, role: 'ceiling', color, mesh, edges: state === 'planned' ? r.ceiling.facets.flatMap((f) => ringEdges(shift(f, dz))) : [], levels: at, state, dashed: state === 'planned' });
+    };
+    ceiling(0, r.ceiling.state, finishColor(model, r.ceiling, 'ceiling'));
+    const hung: Layer[] = r.ceiling.layers.filter((l) => (l.drop?.value ?? 0) > 0);
+    for (const l of hung) ceiling(-l.drop!.value!, l.state ?? 'existing', 'ceiling');
+  }
+
+  /** Does the storey below reach under this piece? */
+  const carried = (storey: string, x: Solid) => {
+    const below = geo.storeys[level(storey) - 1];
+    const c = [0, 1].map((k) => x.bottom.reduce((n, p) => n + p[k], 0) / x.bottom.length);
+    return !!below && [below.outline, ...(below.outline_parts ?? [])].some((ring) => ring && inRing(ring, c[0], c[1]));
+  };
+  for (const s of geo.slabs) {
+    const e = entity(s.id);
+    const mesh = emptyMesh();
+    // The floor of the room is the top of the slab; drawing both would flicker.
+    const finished = (geo.rooms.find((r) => r.id === s.room)?.floor.facets.length ?? 0) > 0;
+    const plates = s.solids.filter((x) => x.role !== 'under_wall');
+    const onWall = emptyMesh();
+    for (const x of plates) {
+      const side = (_: number, q: [P3, P3, P3, P3]) => {
+        if (!covered.onWall(s.storey, q[0], q[1], q[2][2])) return [q];
+        pushTriangle(onWall, q[0], q[1], q[2]);
+        pushTriangle(onWall, q[0], q[2], q[3]);
+        return [];
+      };
+      pushPrism(mesh, x, { noTop: finished, side });
+    }
+    const top = Math.max(...plates.flatMap((x) => x.top.map((p) => p[2])));
+    const base = { entity: e, role: 'slab' as Role, color: 'concrete', levels: [level(s.storey)], dashed: dashedOf(e) };
+    const inFace = ([a, b]: [P3, P3]) => (a[2] + b[2]) / 2 < top - 1 && covered.onWall(s.storey, a, b, top);
+    const lines = objectEdges(plates);
+    parts.push({ ...base, mesh, edges: lines.filter((l) => !inFace(l)), solids: plates });
+    if (onWall.position.length) parts.push({ ...base, mesh: onWall, edges: lines.filter(inFace), when: 'storey' });
+    const bones = s.solids.filter((x) => x.role !== 'build_up');
+    solidsPart(e, 'slab', 'concrete', bones, [level(s.storey)], { when: 'bones' });
+    const hidden = s.solids.filter((x) => x.role === 'under_wall');
+    if (!hidden.length) continue;
+    // Those over a storey below show only in a section, those on the ground also from outside.
+    for (const [solids, when] of [[hidden.filter((x) => carried(s.storey, x)), 'cut'], [hidden.filter((x) => !carried(s.storey, x)), undefined]] as const) {
+      if (!solids.length) continue;
+      const below = emptyMesh();
+      for (const x of solids) pushPrism(below, x);
+      parts.push({ entity: e, role: 'slab', color: 'concrete', mesh: below, levels: [level(s.storey)], solids, when });
+    }
+  }
+
+  for (const f of wallBases(model)) {
+    const mesh = emptyMesh();
+    for (const s of f.solids) pushPrism(mesh, s);
+    parts.push({ entity: entity(f.wall), role: 'slab', color: 'concrete', mesh, levels: [level(f.storey)], solids: f.solids, when: 'cut' });
+  }
+
+  for (const r of geo.roofs) {
+    const e = entity(r.id);
+    const glass = /skylight|glass/.test(r.type);
+    const flat = r.planes.every((p) => p.pitch_deg < 8);
+    const fallback = glass ? 'glass' : flat || /metal|zinc|steel|alumin|slate|bitumen|membrane/.test((r.planes[0]?.material ?? '').toLowerCase()) ? 'metal' : 'roof';
+    const byColor = new Map<string, Solid[]>();
+    for (const p of r.planes.filter((p) => p.ring.length === p.underside.length)) {
+      const color = p.material && geo.materials[p.material]?.registered ? materialColor(model, p.material, fallback) : fallback;
+      byColor.set(color, [...(byColor.get(color) ?? []), { role: 'body', bottom: p.underside, top: p.ring }]);
+    }
+    for (const [color, solids] of byColor) solidsPart(e, 'roof', color, solids, [level(e.storey)], {}, glass ? undefined : 'ceiling'); // plaster seen from below
+    if (r.cheeks?.length) solidsPart(e, 'roof', 'facade', r.cheeks, [level(e.storey)]);
+  }
+
+  for (const s of geo.stairs) solidsPart(entity(s.id), 'stair', 'stair', s.solids, [level(s.from)]);
+
+  for (const x of geo.elements) {
+    const e = entity(x.id);
+    const [w = 300, d = 300, h = 300] = x.size;
+    const solids = x.solids.length ? x.solids : [boxSolid(x.position, x.direction, w, d, h)];
+    const levels = (x.storeys.length ? x.storeys : [x.storey]).map(level);
+    const free = x.object === undefined ? undefined : geo.objects[x.object];
+    if (free) {
+      for (const p of free.parts) solidsPart(e, p.color === 'glass' ? 'glass' : 'element', p.color, placeSolids(p.solids, x.position, x.direction), levels);
+      continue;
+    }
+    const shape = fixtureParts(x.type, x.position, x.direction, [w, d, h]);
+    if (shape) {
+      for (const p of shape) solidsPart(e, 'element', p.color, p.solids, levels);
+      continue;
+    }
+    const kind = x.type.split(':')[1] ?? '';
+    const hollow = /void/.test(kind);
+    const color = hollow ? 'void' : /boxed/.test(kind) ? 'wall' : geo.types[x.type]?.group === 'structure' || /beam|joist|column/.test(kind) ? materialColor(model, String(x.props['core.material'] ?? (/ring|lintel|upstand/.test(kind) ? 'concrete' : 'timber')), 'wood') : /chimney/.test(kind) ? 'brick' : /window|skylight/.test(kind) ? 'glass' : /lift/.test(kind) ? 'metal' : geo.types[x.type]?.appearance === 'glass' ? 'glass' : typeof x.props['core.material'] === 'string' ? materialColor(model, x.props['core.material'], 'element') : 'element';
+    for (const [l, piece] of storeyPieces(solids, levels)) solidsPart(e, hollow ? 'void' : color === 'glass' ? 'glass' : 'element', color, piece, [l]);
+  }
+
+  const systemColor = (type: string) => geo.types[type]?.color ?? 'system';
+  for (const system of geo.systems) {
+    const color = systemColor(system.type);
+    for (const n of system.nodes) {
+      const e = entity(n.id);
+      const at = [level(n.storey)];
+      if (n.surface) {
+        const mesh = emptyMesh();
+        const up = n.surface.on === 'ceiling' ? -4 : 4;
+        pushRing(mesh, shift(n.surface.polygon, up), 1, up < 0);
+        parts.push({ entity: e, role: 'heated', color, mesh, edges: ringEdges(shift(n.surface.polygon, up)), levels: at, dashed: true });
+        if (n.surface.pattern) {
+          const tube = emptyMesh();
+          pushTube(tube, shift(n.surface.pattern, up * 3), [18], 5);
+          parts.push({ entity: e, role: 'pattern', color, mesh: tube, levels: at });
+        }
+        continue;
+      }
+      for (const p of nodeParts(n)) solidsPart(e, 'node', p.color, p.solids, at, { layerColor: color });
+    }
+    for (const g of system.segments) {
+      const mesh: Mesh = emptyMesh();
+      // Thin runs are drawn thicker than they are: at 1:1 they would vanish at building scale.
+      const flue = (g.size?.length ?? 0) > 1;
+      const least = system.type.startsWith('elec') || system.type.startsWith('net') ? 22 : 30;
+      const size = flue ? g.size! : [Math.max(least, g.size?.[0] ?? 0)];
+      const heights = pushTube(mesh, g.polyline, size, size[0] > 60 ? 12 : 6);
+      const levels = [...new Set(g.polyline.map((p) => model.levelAt(p[2])))].sort((a, b) => a - b);
+      const all = levels.length ? Array.from({ length: levels.at(-1)! - levels[0] + 1 }, (_, i) => levels[0] + i) : [0];
+      parts.push({ entity: entity(g.id), role: 'tube', color, mesh, levels: all, vertexLevels: heights.map((z) => model.levelAt(z)), line: g.polyline });
+    }
+  }
+  return parts;
+}

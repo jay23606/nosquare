@@ -1,0 +1,1999 @@
+system:
+  id: "sys-network"
+  type: "net:ethernet"
+  name: "Data network"
+  names: {de: "Datennetz"}
+  source: "n-fibre-entry"
+points:
+  - id: "p-network-1-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-network-1-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-network-1-3"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-network-2-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-network-2-2"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-1", "p-closet-w-0-2"]}, anchor: "p-closet-w-0-2"}
+  - id: "p-network-2-3"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-3-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-3-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+  - id: "p-network-3-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-network-4-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-4-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+  - id: "p-network-4-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-4"
+  - id: "p-network-5-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-5-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-3", "p-inner-2-0-4"]}, anchor: "p-inner-2-0-3"}
+  - id: "p-network-5-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-network-6-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-6-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-3", "p-inner-2-0-4"]}, anchor: "p-inner-2-0-3"}
+  - id: "p-network-6-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-4"
+  - id: "p-network-7-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-7-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-3"}
+  - id: "p-network-7-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-1", "p-open-w-0-2"]}, anchor: "p-open-w-0-1"}
+  - id: "p-network-8-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-8-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-3"}
+  - id: "p-network-8-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-3", "p-open-w-0-4"]}, anchor: "p-open-w-0-3"}
+  - id: "p-network-9-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-9-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-network-9-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-network-9-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-network-9-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-2"}
+  - id: "p-network-10-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-10-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-3"}
+  - id: "p-network-10-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+  - id: "p-network-11-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-11-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-3", "p-inner-2-0-4"]}, anchor: "p-inner-2-0-3"}
+  - id: "p-network-11-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-1", "p-south-3-0-2"]}, anchor: "p-south-3-0-2"}
+  - id: "p-network-12-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-12-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-3", "p-wc-access-w-0-4"]}
+      anchor: "p-wc-access-w-0-3"
+  - id: "p-network-12-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-3"}
+  - id: "p-network-13-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-13-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-3"}
+  - id: "p-network-13-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-0", edge: ["p-north-2-0-3", "p-north-2-0-4"]}, anchor: "p-north-2-0-3"}
+  - id: "p-network-14-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-14-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-3", "p-inner-2-0-4"]}, anchor: "p-inner-2-0-3"}
+  - id: "p-network-14-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-0", edge: ["p-north-3-0-3", "p-north-3-0-4"]}, anchor: "p-north-3-0-3"}
+  - id: "p-network-15-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+  - id: "p-network-15-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-4"}
+  - id: "p-network-15-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-3", "p-north-4-0-4"]}, anchor: "p-north-4-0-3"}
+  - id: "p-network-17-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-17-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+  - id: "p-network-17-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-network-18-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-18-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+  - id: "p-network-18-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-4"
+  - id: "p-network-19-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-19-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-3", "p-inner-2-1-4"]}, anchor: "p-inner-2-1-3"}
+  - id: "p-network-19-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-network-20-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-20-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-3", "p-inner-2-1-4"]}, anchor: "p-inner-2-1-3"}
+  - id: "p-network-20-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-4"
+  - id: "p-network-21-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-21-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-3"}
+  - id: "p-network-21-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-1", "p-open-w-1-2"]}, anchor: "p-open-w-1-1"}
+  - id: "p-network-22-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-22-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-3"}
+  - id: "p-network-22-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-3", "p-open-w-1-4"]}, anchor: "p-open-w-1-3"}
+  - id: "p-network-23-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-23-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-3", "p-inner-1-1-4"]}, anchor: "p-inner-1-1-4"}
+  - id: "p-network-23-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-network-23-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-network-23-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}, anchor: "p-south-1-1-2"}
+  - id: "p-network-24-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-24-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-3", "p-inner-1-1-4"]}, anchor: "p-inner-1-1-3"}
+  - id: "p-network-24-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+  - id: "p-network-25-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-25-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-3", "p-inner-2-1-4"]}, anchor: "p-inner-2-1-3"}
+  - id: "p-network-25-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}, anchor: "p-south-3-1-2"}
+  - id: "p-network-26-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-26-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-3", "p-wc-access-w-1-4"]}
+      anchor: "p-wc-access-w-1-3"
+  - id: "p-network-26-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-3"}
+  - id: "p-network-27-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-27-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-3", "p-inner-1-1-4"]}, anchor: "p-inner-1-1-3"}
+  - id: "p-network-27-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}, anchor: "p-north-2-1-3"}
+  - id: "p-network-28-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-28-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-3", "p-inner-2-1-4"]}, anchor: "p-inner-2-1-3"}
+  - id: "p-network-28-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}, anchor: "p-north-3-1-3"}
+  - id: "p-network-29-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+  - id: "p-network-29-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-4"}
+  - id: "p-network-29-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}, anchor: "p-north-4-1-3"}
+  - id: "p-network-31-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-31-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+  - id: "p-network-31-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-network-32-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-32-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+  - id: "p-network-32-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-4"
+  - id: "p-network-33-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-33-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-3", "p-inner-2-2-4"]}, anchor: "p-inner-2-2-3"}
+  - id: "p-network-33-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-network-34-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-34-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-3", "p-inner-2-2-4"]}, anchor: "p-inner-2-2-3"}
+  - id: "p-network-34-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-4"
+  - id: "p-network-35-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-35-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-3"}
+  - id: "p-network-35-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-1", "p-open-w-2-2"]}, anchor: "p-open-w-2-1"}
+  - id: "p-network-36-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-36-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-3"}
+  - id: "p-network-36-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-3", "p-open-w-2-4"]}, anchor: "p-open-w-2-3"}
+  - id: "p-network-37-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-37-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-3", "p-inner-1-2-4"]}, anchor: "p-inner-1-2-4"}
+  - id: "p-network-37-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-network-37-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-network-37-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-1", "p-south-1-2-2"]}, anchor: "p-south-1-2-2"}
+  - id: "p-network-38-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-38-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-3", "p-inner-1-2-4"]}, anchor: "p-inner-1-2-3"}
+  - id: "p-network-38-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-network-39-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-39-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-3", "p-inner-2-2-4"]}, anchor: "p-inner-2-2-3"}
+  - id: "p-network-39-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-1", "p-south-3-2-2"]}, anchor: "p-south-3-2-2"}
+  - id: "p-network-40-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-40-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-3", "p-inner-1-2-4"]}, anchor: "p-inner-1-2-4"}
+  - id: "p-network-40-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-network-40-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-network-40-5"
+    kind: "route"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-2"}
+  - id: "p-network-41-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-41-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-3", "p-wc-access-w-2-4"]}
+      anchor: "p-wc-access-w-2-3"
+  - id: "p-network-41-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-3"}
+  - id: "p-network-42-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-42-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-3", "p-inner-1-2-4"]}, anchor: "p-inner-1-2-3"}
+  - id: "p-network-42-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-2", edge: ["p-north-2-2-3", "p-north-2-2-4"]}, anchor: "p-north-2-2-3"}
+  - id: "p-network-43-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-43-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-3", "p-inner-2-2-4"]}, anchor: "p-inner-2-2-3"}
+  - id: "p-network-43-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-2", edge: ["p-north-3-2-3", "p-north-3-2-4"]}, anchor: "p-north-3-2-3"}
+  - id: "p-network-44-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+  - id: "p-network-44-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-4"}
+  - id: "p-network-44-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-3", "p-north-4-2-4"]}, anchor: "p-north-4-2-3"}
+  - id: "p-network-45-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-network-45-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-network-45-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-network-45-4"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-46-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-46-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-3", "p-wc-men-e-0-4"]}, anchor: "p-wc-men-e-0-4"}
+  - id: "p-network-46-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-network-47-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-47-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-3", "p-wc-men-e-0-4"]}, anchor: "p-wc-men-e-0-4"}
+  - id: "p-network-47-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-3"
+  - id: "p-network-48-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-48-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-3", "p-inner-3-0-4"]}, anchor: "p-inner-3-0-4"}
+  - id: "p-network-48-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-network-49-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-49-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-3", "p-inner-3-0-4"]}, anchor: "p-inner-3-0-4"}
+  - id: "p-network-49-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-3"
+  - id: "p-network-50-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-50-2"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+  - id: "p-network-50-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-1", "p-open-e-0-2"]}, anchor: "p-open-e-0-1"}
+  - id: "p-network-51-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-51-2"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+  - id: "p-network-51-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-3", "p-open-e-0-4"]}, anchor: "p-open-e-0-3"}
+  - id: "p-network-52-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-52-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-network-52-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-network-52-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+  - id: "p-network-52-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-2"}
+  - id: "p-network-53-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-53-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+  - id: "p-network-53-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-1", "p-south-7-0-2"]}, anchor: "p-south-7-0-2"}
+  - id: "p-network-54-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-54-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-3", "p-inner-3-0-4"]}, anchor: "p-inner-3-0-3"}
+  - id: "p-network-54-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-1", "p-south-6-0-2"]}, anchor: "p-south-6-0-2"}
+  - id: "p-network-55-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-55-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-3", "p-wc-access-e-0-4"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-network-55-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-3"}
+  - id: "p-network-56-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-56-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+  - id: "p-network-56-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-0", edge: ["p-north-7-0-3", "p-north-7-0-4"]}, anchor: "p-north-7-0-3"}
+  - id: "p-network-57-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-57-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-3", "p-inner-3-0-4"]}, anchor: "p-inner-3-0-3"}
+  - id: "p-network-57-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-0", edge: ["p-north-6-0-3", "p-north-6-0-4"]}, anchor: "p-north-6-0-3"}
+  - id: "p-network-58-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+  - id: "p-network-58-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-3"}
+  - id: "p-network-58-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-0", edge: ["p-north-5-0-3", "p-north-5-0-4"]}, anchor: "p-north-5-0-3"}
+  - id: "p-network-60-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-60-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-3", "p-wc-men-e-1-4"]}, anchor: "p-wc-men-e-1-4"}
+  - id: "p-network-60-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-2"
+  - id: "p-network-61-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-61-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-3", "p-wc-men-e-1-4"]}, anchor: "p-wc-men-e-1-4"}
+  - id: "p-network-61-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-3"
+  - id: "p-network-62-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-62-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-3", "p-inner-3-1-4"]}, anchor: "p-inner-3-1-4"}
+  - id: "p-network-62-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-2"
+  - id: "p-network-63-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-63-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-3", "p-inner-3-1-4"]}, anchor: "p-inner-3-1-4"}
+  - id: "p-network-63-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-3"
+  - id: "p-network-64-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-64-2"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-network-64-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-1"}
+  - id: "p-network-65-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-65-2"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-network-65-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-3"}
+  - id: "p-network-66-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-66-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-network-66-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-network-66-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+  - id: "p-network-66-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}, anchor: "p-south-8-1-2"}
+  - id: "p-network-67-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-67-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-3", "p-inner-4-1-4"]}, anchor: "p-inner-4-1-3"}
+  - id: "p-network-67-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}, anchor: "p-south-7-1-2"}
+  - id: "p-network-68-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-68-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-3", "p-inner-3-1-4"]}, anchor: "p-inner-3-1-3"}
+  - id: "p-network-68-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}, anchor: "p-south-6-1-2"}
+  - id: "p-network-69-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-69-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-3", "p-wc-access-e-1-4"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-network-69-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-3"}
+  - id: "p-network-70-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-70-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-3", "p-inner-4-1-4"]}, anchor: "p-inner-4-1-3"}
+  - id: "p-network-70-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-1", edge: ["p-north-7-1-3", "p-north-7-1-4"]}, anchor: "p-north-7-1-3"}
+  - id: "p-network-71-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-71-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-3", "p-inner-3-1-4"]}, anchor: "p-inner-3-1-3"}
+  - id: "p-network-71-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-1", edge: ["p-north-6-1-3", "p-north-6-1-4"]}, anchor: "p-north-6-1-3"}
+  - id: "p-network-72-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+  - id: "p-network-72-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-3"}
+  - id: "p-network-72-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-1", edge: ["p-north-5-1-3", "p-north-5-1-4"]}, anchor: "p-north-5-1-3"}
+  - id: "p-network-74-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-74-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-3", "p-wc-men-e-2-4"]}, anchor: "p-wc-men-e-2-4"}
+  - id: "p-network-74-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-2"
+  - id: "p-network-75-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-75-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-3", "p-wc-men-e-2-4"]}, anchor: "p-wc-men-e-2-4"}
+  - id: "p-network-75-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-3"
+  - id: "p-network-76-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-76-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-3", "p-inner-3-2-4"]}, anchor: "p-inner-3-2-4"}
+  - id: "p-network-76-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-2"
+  - id: "p-network-77-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-77-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-3", "p-inner-3-2-4"]}, anchor: "p-inner-3-2-4"}
+  - id: "p-network-77-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-3"
+  - id: "p-network-78-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-78-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-network-78-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-network-78-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-network-78-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-1", "p-south-8-2-2"]}, anchor: "p-south-8-2-2"}
+  - id: "p-network-79-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-79-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-3", "p-inner-4-2-4"]}, anchor: "p-inner-4-2-3"}
+  - id: "p-network-79-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-1", "p-south-7-2-2"]}, anchor: "p-south-7-2-2"}
+  - id: "p-network-80-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-80-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-3", "p-inner-3-2-4"]}, anchor: "p-inner-3-2-3"}
+  - id: "p-network-80-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-1", "p-south-6-2-2"]}, anchor: "p-south-6-2-2"}
+  - id: "p-network-81-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-81-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-network-81-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-network-81-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-network-81-5"
+    kind: "route"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-1", "p-south-5-2-2"]}, anchor: "p-south-5-2-2"}
+  - id: "p-network-82-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-82-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-3", "p-wc-access-e-2-4"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-network-82-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-3"}
+  - id: "p-network-83-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-83-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-3", "p-inner-4-2-4"]}, anchor: "p-inner-4-2-3"}
+  - id: "p-network-83-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-2", edge: ["p-north-7-2-3", "p-north-7-2-4"]}, anchor: "p-north-7-2-3"}
+  - id: "p-network-84-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-84-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-3", "p-inner-3-2-4"]}, anchor: "p-inner-3-2-3"}
+  - id: "p-network-84-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-2", edge: ["p-north-6-2-3", "p-north-6-2-4"]}, anchor: "p-north-6-2-3"}
+  - id: "p-network-85-1"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+  - id: "p-network-85-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-3"}
+  - id: "p-network-85-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-2", edge: ["p-north-5-2-3", "p-north-5-2-4"]}, anchor: "p-north-5-2-3"}
+nodes:
+  - id: "n-fibre-entry"
+    name: "Fibre termination"
+    names: {de: "Glasfaseranschluss"}
+    type: "net:entry"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-core-rack"
+    name: "Core switch rack"
+    names: {de: "Zentraler Netzwerkschrank"}
+    type: "net:rack"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-rack-w-0"
+    name: "Floor distributor W0"
+    names: {de: "Etagenverteiler Daten W0"}
+    type: "net:rack"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+      - {id: "out-13", role: "out"}
+      - {id: "out-14", role: "out"}
+  - id: "n-ap-w-0-1"
+    name: "Access point W0.1"
+    names: {de: "Access Point W0.1"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-0-2"
+    name: "Access point W0.2"
+    names: {de: "Access Point W0.2"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-4"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-0-3"
+    name: "Access point W0.3"
+    names: {de: "Access Point W0.3"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-0-4"
+    name: "Access point W0.4"
+    names: {de: "Access Point W0.4"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-4"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-0-5"
+    name: "Access point W0.5"
+    names: {de: "Access Point W0.5"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-1", "p-open-w-0-2"]}, anchor: "p-open-w-0-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-0-6"
+    name: "Access point W0.6"
+    names: {de: "Access Point W0.6"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-3", "p-open-w-0-4"]}, anchor: "p-open-w-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-1"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-2"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-3"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-1", "p-south-3-0-2"]}, anchor: "p-south-3-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-4"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-5"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-2-0", edge: ["p-north-2-0-3", "p-north-2-0-4"]}, anchor: "p-north-2-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-6"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-3-0", edge: ["p-north-3-0-3", "p-north-3-0-4"]}, anchor: "p-north-3-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-0-7"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-3", "p-north-4-0-4"]}, anchor: "p-north-4-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-rack-w-1"
+    name: "Floor distributor W1"
+    names: {de: "Etagenverteiler Daten W1"}
+    type: "net:rack"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+      - {id: "out-13", role: "out"}
+      - {id: "out-14", role: "out"}
+  - id: "n-ap-w-1-1"
+    name: "Access point W1.1"
+    names: {de: "Access Point W1.1"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-1-2"
+    name: "Access point W1.2"
+    names: {de: "Access Point W1.2"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-4"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-1-3"
+    name: "Access point W1.3"
+    names: {de: "Access Point W1.3"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-1-4"
+    name: "Access point W1.4"
+    names: {de: "Access Point W1.4"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-4"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-1-5"
+    name: "Access point W1.5"
+    names: {de: "Access Point W1.5"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-1", "p-open-w-1-2"]}, anchor: "p-open-w-1-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-1-6"
+    name: "Access point W1.6"
+    names: {de: "Access Point W1.6"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-3", "p-open-w-1-4"]}, anchor: "p-open-w-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-1"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}, anchor: "p-south-1-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-2"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-3"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}, anchor: "p-south-3-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-4"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-5"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}, anchor: "p-north-2-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-6"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}, anchor: "p-north-3-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-1-7"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}, anchor: "p-north-4-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-rack-w-2"
+    name: "Floor distributor W2"
+    names: {de: "Etagenverteiler Daten W2"}
+    type: "net:rack"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+      - {id: "out-13", role: "out"}
+      - {id: "out-14", role: "out"}
+  - id: "n-ap-w-2-1"
+    name: "Access point W2.1"
+    names: {de: "Access Point W2.1"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-2-2"
+    name: "Access point W2.2"
+    names: {de: "Access Point W2.2"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-4"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-2-3"
+    name: "Access point W2.3"
+    names: {de: "Access Point W2.3"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-2-4"
+    name: "Access point W2.4"
+    names: {de: "Access Point W2.4"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-4"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-2-5"
+    name: "Access point W2.5"
+    names: {de: "Access Point W2.5"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-1", "p-open-w-2-2"]}, anchor: "p-open-w-2-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-w-2-6"
+    name: "Access point W2.6"
+    names: {de: "Access Point W2.6"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-3", "p-open-w-2-4"]}, anchor: "p-open-w-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-1"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-1", "p-south-1-2-2"]}, anchor: "p-south-1-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-2"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-3"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-1", "p-south-3-2-2"]}, anchor: "p-south-3-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-4"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-5"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-6"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-2-2", edge: ["p-north-2-2-3", "p-north-2-2-4"]}, anchor: "p-north-2-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-7"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-3-2", edge: ["p-north-3-2-3", "p-north-3-2-4"]}, anchor: "p-north-3-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-w-2-8"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-3", "p-north-4-2-4"]}, anchor: "p-north-4-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-rack-e-0"
+    name: "Floor distributor E0"
+    names: {de: "Etagenverteiler Daten E0"}
+    type: "net:rack"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+      - {id: "out-13", role: "out"}
+      - {id: "out-14", role: "out"}
+  - id: "n-ap-e-0-1"
+    name: "Access point E0.1"
+    names: {de: "Access Point E0.1"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-0-2"
+    name: "Access point E0.2"
+    names: {de: "Access Point E0.2"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-0-3"
+    name: "Access point E0.3"
+    names: {de: "Access Point E0.3"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-0-4"
+    name: "Access point E0.4"
+    names: {de: "Access Point E0.4"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-3", "p-corridor-n-0-4"]}
+      anchor: "p-corridor-n-0-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-0-5"
+    name: "Access point E0.5"
+    names: {de: "Access Point E0.5"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-1", "p-open-e-0-2"]}, anchor: "p-open-e-0-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-0-6"
+    name: "Access point E0.6"
+    names: {de: "Access Point E0.6"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-3", "p-open-e-0-4"]}, anchor: "p-open-e-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-1"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-2"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-1", "p-south-7-0-2"]}, anchor: "p-south-7-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-3"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-1", "p-south-6-0-2"]}, anchor: "p-south-6-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-4"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-5"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-7-0", edge: ["p-north-7-0-3", "p-north-7-0-4"]}, anchor: "p-north-7-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-6"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-6-0", edge: ["p-north-6-0-3", "p-north-6-0-4"]}, anchor: "p-north-6-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-0-7"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-5-0", edge: ["p-north-5-0-3", "p-north-5-0-4"]}, anchor: "p-north-5-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-rack-e-1"
+    name: "Floor distributor E1"
+    names: {de: "Etagenverteiler Daten E1"}
+    type: "net:rack"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+      - {id: "out-13", role: "out"}
+      - {id: "out-14", role: "out"}
+  - id: "n-ap-e-1-1"
+    name: "Access point E1.1"
+    names: {de: "Access Point E1.1"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-1-2"
+    name: "Access point E1.2"
+    names: {de: "Access Point E1.2"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-1-3"
+    name: "Access point E1.3"
+    names: {de: "Access Point E1.3"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-1-4"
+    name: "Access point E1.4"
+    names: {de: "Access Point E1.4"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      anchor: "p-corridor-n-1-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-1-5"
+    name: "Access point E1.5"
+    names: {de: "Access Point E1.5"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-1-6"
+    name: "Access point E1.6"
+    names: {de: "Access Point E1.6"}
+    type: "net:access_point"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-1"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}, anchor: "p-south-8-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-2"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}, anchor: "p-south-7-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-3"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}, anchor: "p-south-6-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-4"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-5"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-7-1", edge: ["p-north-7-1-3", "p-north-7-1-4"]}, anchor: "p-north-7-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-6"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-6-1", edge: ["p-north-6-1-3", "p-north-6-1-4"]}, anchor: "p-north-6-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-1-7"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-5-1", edge: ["p-north-5-1-3", "p-north-5-1-4"]}, anchor: "p-north-5-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-rack-e-2"
+    name: "Floor distributor E2"
+    names: {de: "Etagenverteiler Daten E2"}
+    type: "net:rack"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+  - id: "n-ap-e-2-1"
+    name: "Access point E2.1"
+    names: {de: "Access Point E2.1"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-2-2"
+    name: "Access point E2.2"
+    names: {de: "Access Point E2.2"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-2-3"
+    name: "Access point E2.3"
+    names: {de: "Access Point E2.3"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-e-2-4"
+    name: "Access point E2.4"
+    names: {de: "Access Point E2.4"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-3", "p-corridor-n-2-4"]}
+      anchor: "p-corridor-n-2-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-1"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-1", "p-south-8-2-2"]}, anchor: "p-south-8-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-2"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-1", "p-south-7-2-2"]}, anchor: "p-south-7-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-3"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-1", "p-south-6-2-2"]}, anchor: "p-south-6-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-4"
+    type: "net:outlet"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-1", "p-south-5-2-2"]}, anchor: "p-south-5-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-5"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-6"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-7-2", edge: ["p-north-7-2-3", "p-north-7-2-4"]}, anchor: "p-north-7-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-7"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-6-2", edge: ["p-north-6-2-3", "p-north-6-2-4"]}, anchor: "p-north-6-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-e-2-8"
+    type: "net:outlet"
+    placement: {host: {room: "r-north-5-2", edge: ["p-north-5-2-3", "p-north-5-2-4"]}, anchor: "p-north-5-2-3"}
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-network-1"
+    type: "net:cable"
+    from: "n-fibre-entry/out"
+    to: "n-core-rack/in"
+    route: [{via: "p-network-1-1"}, {via: "p-network-1-2"}, {via: "p-network-1-3"}]
+    props: {net.cable: "single-mode fibre", core.size: [6]}
+  - id: "g-network-2"
+    type: "net:cable"
+    from: "n-core-rack/out"
+    to: "n-rack-w-0/in"
+    route: [{via: "p-network-2-1"}, {via: "p-network-2-2"}, {via: "p-network-2-3"}]
+    props: {net.cable: "multi-mode fibre", core.size: [6]}
+  - id: "g-network-3"
+    type: "net:cable"
+    from: "n-rack-w-0/out"
+    to: "n-ap-w-0-1/in"
+    route: [{via: "p-network-3-1"}, {via: "p-network-3-2"}, {via: "p-network-3-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-4"
+    type: "net:cable"
+    from: "n-rack-w-0/out-2"
+    to: "n-ap-w-0-2/in"
+    route: [{via: "p-network-4-1"}, {via: "p-network-4-2"}, {via: "p-network-4-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-5"
+    type: "net:cable"
+    from: "n-rack-w-0/out-3"
+    to: "n-ap-w-0-3/in"
+    route: [{via: "p-network-5-1"}, {via: "p-network-5-2"}, {via: "p-network-5-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-6"
+    type: "net:cable"
+    from: "n-rack-w-0/out-4"
+    to: "n-ap-w-0-4/in"
+    route: [{via: "p-network-6-1"}, {via: "p-network-6-2"}, {via: "p-network-6-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-7"
+    type: "net:cable"
+    from: "n-rack-w-0/out-5"
+    to: "n-ap-w-0-5/in"
+    route: [{via: "p-network-7-1"}, {via: "p-network-7-2"}, {via: "p-network-7-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-8"
+    type: "net:cable"
+    from: "n-rack-w-0/out-6"
+    to: "n-ap-w-0-6/in"
+    route: [{via: "p-network-8-1"}, {via: "p-network-8-2"}, {via: "p-network-8-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-9"
+    type: "net:cable"
+    from: "n-rack-w-0/out-7"
+    to: "n-data-w-0-1/in"
+    route:
+      - {via: "p-network-9-1"}
+      - {via: "p-network-9-2"}
+      - {via: "p-network-9-3"}
+      - {via: "p-network-9-4"}
+      - {via: "p-network-9-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-10"
+    type: "net:cable"
+    from: "n-rack-w-0/out-8"
+    to: "n-data-w-0-2/in"
+    route: [{via: "p-network-10-1"}, {via: "p-network-10-2"}, {via: "p-network-10-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-11"
+    type: "net:cable"
+    from: "n-rack-w-0/out-9"
+    to: "n-data-w-0-3/in"
+    route: [{via: "p-network-11-1"}, {via: "p-network-11-2"}, {via: "p-network-11-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-12"
+    type: "net:cable"
+    from: "n-rack-w-0/out-10"
+    to: "n-data-w-0-4/in"
+    route: [{via: "p-network-12-1"}, {via: "p-network-12-2"}, {via: "p-network-12-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-13"
+    type: "net:cable"
+    from: "n-rack-w-0/out-11"
+    to: "n-data-w-0-5/in"
+    route: [{via: "p-network-13-1"}, {via: "p-network-13-2"}, {via: "p-network-13-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-14"
+    type: "net:cable"
+    from: "n-rack-w-0/out-12"
+    to: "n-data-w-0-6/in"
+    route: [{via: "p-network-14-1"}, {via: "p-network-14-2"}, {via: "p-network-14-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-15"
+    type: "net:cable"
+    from: "n-rack-w-0/out-13"
+    to: "n-data-w-0-7/in"
+    route: [{via: "p-network-15-1"}, {via: "p-network-15-2"}, {via: "p-network-15-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-16"
+    type: "net:cable"
+    from: "n-rack-w-0/out-14"
+    to: "n-rack-w-1/in"
+    route: []
+    props: {net.cable: "multi-mode fibre", core.size: [6]}
+  - id: "g-network-17"
+    type: "net:cable"
+    from: "n-rack-w-1/out"
+    to: "n-ap-w-1-1/in"
+    route: [{via: "p-network-17-1"}, {via: "p-network-17-2"}, {via: "p-network-17-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-18"
+    type: "net:cable"
+    from: "n-rack-w-1/out-2"
+    to: "n-ap-w-1-2/in"
+    route: [{via: "p-network-18-1"}, {via: "p-network-18-2"}, {via: "p-network-18-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-19"
+    type: "net:cable"
+    from: "n-rack-w-1/out-3"
+    to: "n-ap-w-1-3/in"
+    route: [{via: "p-network-19-1"}, {via: "p-network-19-2"}, {via: "p-network-19-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-20"
+    type: "net:cable"
+    from: "n-rack-w-1/out-4"
+    to: "n-ap-w-1-4/in"
+    route: [{via: "p-network-20-1"}, {via: "p-network-20-2"}, {via: "p-network-20-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-21"
+    type: "net:cable"
+    from: "n-rack-w-1/out-5"
+    to: "n-ap-w-1-5/in"
+    route: [{via: "p-network-21-1"}, {via: "p-network-21-2"}, {via: "p-network-21-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-22"
+    type: "net:cable"
+    from: "n-rack-w-1/out-6"
+    to: "n-ap-w-1-6/in"
+    route: [{via: "p-network-22-1"}, {via: "p-network-22-2"}, {via: "p-network-22-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-23"
+    type: "net:cable"
+    from: "n-rack-w-1/out-7"
+    to: "n-data-w-1-1/in"
+    route:
+      - {via: "p-network-23-1"}
+      - {via: "p-network-23-2"}
+      - {via: "p-network-23-3"}
+      - {via: "p-network-23-4"}
+      - {via: "p-network-23-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-24"
+    type: "net:cable"
+    from: "n-rack-w-1/out-8"
+    to: "n-data-w-1-2/in"
+    route: [{via: "p-network-24-1"}, {via: "p-network-24-2"}, {via: "p-network-24-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-25"
+    type: "net:cable"
+    from: "n-rack-w-1/out-9"
+    to: "n-data-w-1-3/in"
+    route: [{via: "p-network-25-1"}, {via: "p-network-25-2"}, {via: "p-network-25-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-26"
+    type: "net:cable"
+    from: "n-rack-w-1/out-10"
+    to: "n-data-w-1-4/in"
+    route: [{via: "p-network-26-1"}, {via: "p-network-26-2"}, {via: "p-network-26-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-27"
+    type: "net:cable"
+    from: "n-rack-w-1/out-11"
+    to: "n-data-w-1-5/in"
+    route: [{via: "p-network-27-1"}, {via: "p-network-27-2"}, {via: "p-network-27-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-28"
+    type: "net:cable"
+    from: "n-rack-w-1/out-12"
+    to: "n-data-w-1-6/in"
+    route: [{via: "p-network-28-1"}, {via: "p-network-28-2"}, {via: "p-network-28-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-29"
+    type: "net:cable"
+    from: "n-rack-w-1/out-13"
+    to: "n-data-w-1-7/in"
+    route: [{via: "p-network-29-1"}, {via: "p-network-29-2"}, {via: "p-network-29-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-30"
+    type: "net:cable"
+    from: "n-rack-w-1/out-14"
+    to: "n-rack-w-2/in"
+    route: []
+    props: {net.cable: "multi-mode fibre", core.size: [6]}
+  - id: "g-network-31"
+    type: "net:cable"
+    from: "n-rack-w-2/out"
+    to: "n-ap-w-2-1/in"
+    route: [{via: "p-network-31-1"}, {via: "p-network-31-2"}, {via: "p-network-31-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-32"
+    type: "net:cable"
+    from: "n-rack-w-2/out-2"
+    to: "n-ap-w-2-2/in"
+    route: [{via: "p-network-32-1"}, {via: "p-network-32-2"}, {via: "p-network-32-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-33"
+    type: "net:cable"
+    from: "n-rack-w-2/out-3"
+    to: "n-ap-w-2-3/in"
+    route: [{via: "p-network-33-1"}, {via: "p-network-33-2"}, {via: "p-network-33-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-34"
+    type: "net:cable"
+    from: "n-rack-w-2/out-4"
+    to: "n-ap-w-2-4/in"
+    route: [{via: "p-network-34-1"}, {via: "p-network-34-2"}, {via: "p-network-34-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-35"
+    type: "net:cable"
+    from: "n-rack-w-2/out-5"
+    to: "n-ap-w-2-5/in"
+    route: [{via: "p-network-35-1"}, {via: "p-network-35-2"}, {via: "p-network-35-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-36"
+    type: "net:cable"
+    from: "n-rack-w-2/out-6"
+    to: "n-ap-w-2-6/in"
+    route: [{via: "p-network-36-1"}, {via: "p-network-36-2"}, {via: "p-network-36-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-37"
+    type: "net:cable"
+    from: "n-rack-w-2/out-7"
+    to: "n-data-w-2-1/in"
+    route:
+      - {via: "p-network-37-1"}
+      - {via: "p-network-37-2"}
+      - {via: "p-network-37-3"}
+      - {via: "p-network-37-4"}
+      - {via: "p-network-37-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-38"
+    type: "net:cable"
+    from: "n-rack-w-2/out-8"
+    to: "n-data-w-2-2/in"
+    route: [{via: "p-network-38-1"}, {via: "p-network-38-2"}, {via: "p-network-38-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-39"
+    type: "net:cable"
+    from: "n-rack-w-2/out-9"
+    to: "n-data-w-2-3/in"
+    route: [{via: "p-network-39-1"}, {via: "p-network-39-2"}, {via: "p-network-39-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-40"
+    type: "net:cable"
+    from: "n-rack-w-2/out-10"
+    to: "n-data-w-2-4/in"
+    route:
+      - {via: "p-network-40-1"}
+      - {via: "p-network-40-2"}
+      - {via: "p-network-40-3"}
+      - {via: "p-network-40-4"}
+      - {via: "p-network-40-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-41"
+    type: "net:cable"
+    from: "n-rack-w-2/out-11"
+    to: "n-data-w-2-5/in"
+    route: [{via: "p-network-41-1"}, {via: "p-network-41-2"}, {via: "p-network-41-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-42"
+    type: "net:cable"
+    from: "n-rack-w-2/out-12"
+    to: "n-data-w-2-6/in"
+    route: [{via: "p-network-42-1"}, {via: "p-network-42-2"}, {via: "p-network-42-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-43"
+    type: "net:cable"
+    from: "n-rack-w-2/out-13"
+    to: "n-data-w-2-7/in"
+    route: [{via: "p-network-43-1"}, {via: "p-network-43-2"}, {via: "p-network-43-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-44"
+    type: "net:cable"
+    from: "n-rack-w-2/out-14"
+    to: "n-data-w-2-8/in"
+    route: [{via: "p-network-44-1"}, {via: "p-network-44-2"}, {via: "p-network-44-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-45"
+    type: "net:cable"
+    from: "n-core-rack/out-2"
+    to: "n-rack-e-0/in"
+    route: [{via: "p-network-45-1"}, {via: "p-network-45-2"}, {via: "p-network-45-3"}, {via: "p-network-45-4"}]
+    props: {net.cable: "multi-mode fibre", core.size: [6]}
+  - id: "g-network-46"
+    type: "net:cable"
+    from: "n-rack-e-0/out"
+    to: "n-ap-e-0-1/in"
+    route: [{via: "p-network-46-1"}, {via: "p-network-46-2"}, {via: "p-network-46-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-47"
+    type: "net:cable"
+    from: "n-rack-e-0/out-2"
+    to: "n-ap-e-0-2/in"
+    route: [{via: "p-network-47-1"}, {via: "p-network-47-2"}, {via: "p-network-47-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-48"
+    type: "net:cable"
+    from: "n-rack-e-0/out-3"
+    to: "n-ap-e-0-3/in"
+    route: [{via: "p-network-48-1"}, {via: "p-network-48-2"}, {via: "p-network-48-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-49"
+    type: "net:cable"
+    from: "n-rack-e-0/out-4"
+    to: "n-ap-e-0-4/in"
+    route: [{via: "p-network-49-1"}, {via: "p-network-49-2"}, {via: "p-network-49-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-50"
+    type: "net:cable"
+    from: "n-rack-e-0/out-5"
+    to: "n-ap-e-0-5/in"
+    route: [{via: "p-network-50-1"}, {via: "p-network-50-2"}, {via: "p-network-50-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-51"
+    type: "net:cable"
+    from: "n-rack-e-0/out-6"
+    to: "n-ap-e-0-6/in"
+    route: [{via: "p-network-51-1"}, {via: "p-network-51-2"}, {via: "p-network-51-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-52"
+    type: "net:cable"
+    from: "n-rack-e-0/out-7"
+    to: "n-data-e-0-1/in"
+    route:
+      - {via: "p-network-52-1"}
+      - {via: "p-network-52-2"}
+      - {via: "p-network-52-3"}
+      - {via: "p-network-52-4"}
+      - {via: "p-network-52-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-53"
+    type: "net:cable"
+    from: "n-rack-e-0/out-8"
+    to: "n-data-e-0-2/in"
+    route: [{via: "p-network-53-1"}, {via: "p-network-53-2"}, {via: "p-network-53-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-54"
+    type: "net:cable"
+    from: "n-rack-e-0/out-9"
+    to: "n-data-e-0-3/in"
+    route: [{via: "p-network-54-1"}, {via: "p-network-54-2"}, {via: "p-network-54-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-55"
+    type: "net:cable"
+    from: "n-rack-e-0/out-10"
+    to: "n-data-e-0-4/in"
+    route: [{via: "p-network-55-1"}, {via: "p-network-55-2"}, {via: "p-network-55-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-56"
+    type: "net:cable"
+    from: "n-rack-e-0/out-11"
+    to: "n-data-e-0-5/in"
+    route: [{via: "p-network-56-1"}, {via: "p-network-56-2"}, {via: "p-network-56-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-57"
+    type: "net:cable"
+    from: "n-rack-e-0/out-12"
+    to: "n-data-e-0-6/in"
+    route: [{via: "p-network-57-1"}, {via: "p-network-57-2"}, {via: "p-network-57-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-58"
+    type: "net:cable"
+    from: "n-rack-e-0/out-13"
+    to: "n-data-e-0-7/in"
+    route: [{via: "p-network-58-1"}, {via: "p-network-58-2"}, {via: "p-network-58-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-59"
+    type: "net:cable"
+    from: "n-rack-e-0/out-14"
+    to: "n-rack-e-1/in"
+    route: []
+    props: {net.cable: "multi-mode fibre", core.size: [6]}
+  - id: "g-network-60"
+    type: "net:cable"
+    from: "n-rack-e-1/out"
+    to: "n-ap-e-1-1/in"
+    route: [{via: "p-network-60-1"}, {via: "p-network-60-2"}, {via: "p-network-60-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-61"
+    type: "net:cable"
+    from: "n-rack-e-1/out-2"
+    to: "n-ap-e-1-2/in"
+    route: [{via: "p-network-61-1"}, {via: "p-network-61-2"}, {via: "p-network-61-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-62"
+    type: "net:cable"
+    from: "n-rack-e-1/out-3"
+    to: "n-ap-e-1-3/in"
+    route: [{via: "p-network-62-1"}, {via: "p-network-62-2"}, {via: "p-network-62-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-63"
+    type: "net:cable"
+    from: "n-rack-e-1/out-4"
+    to: "n-ap-e-1-4/in"
+    route: [{via: "p-network-63-1"}, {via: "p-network-63-2"}, {via: "p-network-63-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-64"
+    type: "net:cable"
+    from: "n-rack-e-1/out-5"
+    to: "n-ap-e-1-5/in"
+    route: [{via: "p-network-64-1"}, {via: "p-network-64-2"}, {via: "p-network-64-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-65"
+    type: "net:cable"
+    from: "n-rack-e-1/out-6"
+    to: "n-ap-e-1-6/in"
+    route: [{via: "p-network-65-1"}, {via: "p-network-65-2"}, {via: "p-network-65-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-66"
+    type: "net:cable"
+    from: "n-rack-e-1/out-7"
+    to: "n-data-e-1-1/in"
+    route:
+      - {via: "p-network-66-1"}
+      - {via: "p-network-66-2"}
+      - {via: "p-network-66-3"}
+      - {via: "p-network-66-4"}
+      - {via: "p-network-66-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-67"
+    type: "net:cable"
+    from: "n-rack-e-1/out-8"
+    to: "n-data-e-1-2/in"
+    route: [{via: "p-network-67-1"}, {via: "p-network-67-2"}, {via: "p-network-67-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-68"
+    type: "net:cable"
+    from: "n-rack-e-1/out-9"
+    to: "n-data-e-1-3/in"
+    route: [{via: "p-network-68-1"}, {via: "p-network-68-2"}, {via: "p-network-68-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-69"
+    type: "net:cable"
+    from: "n-rack-e-1/out-10"
+    to: "n-data-e-1-4/in"
+    route: [{via: "p-network-69-1"}, {via: "p-network-69-2"}, {via: "p-network-69-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-70"
+    type: "net:cable"
+    from: "n-rack-e-1/out-11"
+    to: "n-data-e-1-5/in"
+    route: [{via: "p-network-70-1"}, {via: "p-network-70-2"}, {via: "p-network-70-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-71"
+    type: "net:cable"
+    from: "n-rack-e-1/out-12"
+    to: "n-data-e-1-6/in"
+    route: [{via: "p-network-71-1"}, {via: "p-network-71-2"}, {via: "p-network-71-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-72"
+    type: "net:cable"
+    from: "n-rack-e-1/out-13"
+    to: "n-data-e-1-7/in"
+    route: [{via: "p-network-72-1"}, {via: "p-network-72-2"}, {via: "p-network-72-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-73"
+    type: "net:cable"
+    from: "n-rack-e-1/out-14"
+    to: "n-rack-e-2/in"
+    route: []
+    props: {net.cable: "multi-mode fibre", core.size: [6]}
+  - id: "g-network-74"
+    type: "net:cable"
+    from: "n-rack-e-2/out"
+    to: "n-ap-e-2-1/in"
+    route: [{via: "p-network-74-1"}, {via: "p-network-74-2"}, {via: "p-network-74-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-75"
+    type: "net:cable"
+    from: "n-rack-e-2/out-2"
+    to: "n-ap-e-2-2/in"
+    route: [{via: "p-network-75-1"}, {via: "p-network-75-2"}, {via: "p-network-75-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-76"
+    type: "net:cable"
+    from: "n-rack-e-2/out-3"
+    to: "n-ap-e-2-3/in"
+    route: [{via: "p-network-76-1"}, {via: "p-network-76-2"}, {via: "p-network-76-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-77"
+    type: "net:cable"
+    from: "n-rack-e-2/out-4"
+    to: "n-ap-e-2-4/in"
+    route: [{via: "p-network-77-1"}, {via: "p-network-77-2"}, {via: "p-network-77-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-78"
+    type: "net:cable"
+    from: "n-rack-e-2/out-5"
+    to: "n-data-e-2-1/in"
+    route:
+      - {via: "p-network-78-1"}
+      - {via: "p-network-78-2"}
+      - {via: "p-network-78-3"}
+      - {via: "p-network-78-4"}
+      - {via: "p-network-78-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-79"
+    type: "net:cable"
+    from: "n-rack-e-2/out-6"
+    to: "n-data-e-2-2/in"
+    route: [{via: "p-network-79-1"}, {via: "p-network-79-2"}, {via: "p-network-79-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-80"
+    type: "net:cable"
+    from: "n-rack-e-2/out-7"
+    to: "n-data-e-2-3/in"
+    route: [{via: "p-network-80-1"}, {via: "p-network-80-2"}, {via: "p-network-80-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-81"
+    type: "net:cable"
+    from: "n-rack-e-2/out-8"
+    to: "n-data-e-2-4/in"
+    route:
+      - {via: "p-network-81-1"}
+      - {via: "p-network-81-2"}
+      - {via: "p-network-81-3"}
+      - {via: "p-network-81-4"}
+      - {via: "p-network-81-5"}
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-82"
+    type: "net:cable"
+    from: "n-rack-e-2/out-9"
+    to: "n-data-e-2-5/in"
+    route: [{via: "p-network-82-1"}, {via: "p-network-82-2"}, {via: "p-network-82-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-83"
+    type: "net:cable"
+    from: "n-rack-e-2/out-10"
+    to: "n-data-e-2-6/in"
+    route: [{via: "p-network-83-1"}, {via: "p-network-83-2"}, {via: "p-network-83-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-84"
+    type: "net:cable"
+    from: "n-rack-e-2/out-11"
+    to: "n-data-e-2-7/in"
+    route: [{via: "p-network-84-1"}, {via: "p-network-84-2"}, {via: "p-network-84-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-85"
+    type: "net:cable"
+    from: "n-rack-e-2/out-12"
+    to: "n-data-e-2-8/in"
+    route: [{via: "p-network-85-1"}, {via: "p-network-85-2"}, {via: "p-network-85-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}

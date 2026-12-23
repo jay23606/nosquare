@@ -1,0 +1,82 @@
+points:
+  - {id: "p-stair-w-0-1", kind: "stair"}
+  - {id: "p-stair-w-0-2", kind: "stair"}
+  - {id: "p-stair-w-0-3", kind: "stair"}
+  - {id: "p-stair-w-0-4", kind: "stair"}
+  - {id: "p-stair-e-0-1", kind: "stair"}
+  - {id: "p-stair-e-0-2", kind: "stair"}
+  - {id: "p-stair-e-0-3", kind: "stair"}
+  - {id: "p-stair-e-0-4", kind: "stair"}
+  - {id: "p-atrium-stair-0-1", kind: "stair"}
+  - {id: "p-atrium-stair-0-2", kind: "stair"}
+  - {id: "p-atrium-stair-0-3", kind: "stair"}
+  - {id: "p-atrium-stair-0-4", kind: "stair"}
+  - {id: "p-stair-w-1-1", kind: "stair"}
+  - {id: "p-stair-w-1-2", kind: "stair"}
+  - {id: "p-stair-w-1-3", kind: "stair"}
+  - {id: "p-stair-w-1-4", kind: "stair"}
+  - {id: "p-stair-e-1-1", kind: "stair"}
+  - {id: "p-stair-e-1-2", kind: "stair"}
+  - {id: "p-stair-e-1-3", kind: "stair"}
+  - {id: "p-stair-e-1-4", kind: "stair"}
+  - {id: "p-atrium-stair-1-1", kind: "stair"}
+  - {id: "p-atrium-stair-1-2", kind: "stair"}
+  - {id: "p-atrium-stair-1-3", kind: "stair"}
+  - {id: "p-atrium-stair-1-4", kind: "stair"}
+elements:
+  - id: "e-stair-w-0"
+    name: "Escape stair W"
+    names: {de: "Fluchttreppe West"}
+    type: "core:stair"
+    from: "s-level-0"
+    to: "s-level-1"
+    flights:
+      - {line: ["p-stair-w-0-1", "p-stair-w-0-2"], risers: 11}
+      - {line: ["p-stair-w-0-3", "p-stair-w-0-4"], risers: 11}
+  - id: "e-stair-e-0"
+    name: "Escape stair E"
+    names: {de: "Fluchttreppe Ost"}
+    type: "core:stair"
+    from: "s-level-0"
+    to: "s-level-1"
+    flights:
+      - {line: ["p-stair-e-0-1", "p-stair-e-0-2"], risers: 11}
+      - {line: ["p-stair-e-0-3", "p-stair-e-0-4"], risers: 11}
+  - id: "e-atrium-stair-0"
+    name: "Open stair in the atrium"
+    names: {de: "Freitreppe im Atrium"}
+    type: "core:stair"
+    from: "s-level-0"
+    to: "s-level-1"
+    flights:
+      - {line: ["p-atrium-stair-0-1", "p-atrium-stair-0-2"], risers: 11}
+      - {line: ["p-atrium-stair-0-3", "p-atrium-stair-0-4"], risers: 11}
+    props: {core.material: "steel and oak"}
+  - id: "e-stair-w-1"
+    name: "Escape stair W"
+    names: {de: "Fluchttreppe West"}
+    type: "core:stair"
+    from: "s-level-1"
+    to: "s-level-2"
+    flights:
+      - {line: ["p-stair-w-1-1", "p-stair-w-1-2"], risers: 11}
+      - {line: ["p-stair-w-1-3", "p-stair-w-1-4"], risers: 11}
+  - id: "e-stair-e-1"
+    name: "Escape stair E"
+    names: {de: "Fluchttreppe Ost"}
+    type: "core:stair"
+    from: "s-level-1"
+    to: "s-level-2"
+    flights:
+      - {line: ["p-stair-e-1-1", "p-stair-e-1-2"], risers: 11}
+      - {line: ["p-stair-e-1-3", "p-stair-e-1-4"], risers: 11}
+  - id: "e-atrium-stair-1"
+    name: "Open stair in the atrium"
+    names: {de: "Freitreppe im Atrium"}
+    type: "core:stair"
+    from: "s-level-1"
+    to: "s-level-2"
+    flights:
+      - {line: ["p-atrium-stair-1-1", "p-atrium-stair-1-2"], risers: 11}
+      - {line: ["p-atrium-stair-1-3", "p-atrium-stair-1-4"], risers: 11}
+    props: {core.material: "steel and oak"}

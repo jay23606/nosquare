@@ -1,0 +1,294 @@
+system: {id: "sys-circuit-lights", type: "elec:circuit", name: "Lights", names: {de: "Beleuchtung"}, source: "n-board"}
+points:
+  - id: "p-circuit-lights-2-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-2-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-4"}
+  - id: "p-circuit-lights-2-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+  - id: "p-circuit-lights-3-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-3-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-4"}
+  - id: "p-circuit-lights-3-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-3"}
+  - id: "p-circuit-lights-4-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-4-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-4-3"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-4"}
+  - id: "p-circuit-lights-5-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-5-2"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-2"}
+  - id: "p-circuit-lights-5-3"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-1", "p-hall-2"]}, anchor: "p-hall-2"}
+  - id: "p-circuit-lights-5-4"
+    kind: "route"
+    placement: {host: {room: "r-study", edge: ["p-study-1", "p-study-2"]}, anchor: "p-study-1"}
+  - id: "p-circuit-lights-5-5"
+    kind: "route"
+    placement: {host: {room: "r-study", edge: ["p-study-2", "p-study-3"]}, anchor: "p-study-2"}
+  - id: "p-circuit-lights-6-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-6-2"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-2"}
+  - id: "p-circuit-lights-6-3"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-2"}
+  - id: "p-circuit-lights-7-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-7-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-7-3"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-1", "p-utility-2"]}, anchor: "p-utility-1"}
+  - id: "p-circuit-lights-8-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-8-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-lights-8-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-1"}
+  - id: "p-circuit-lights-9-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-9-2"
+    kind: "route"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-2", "p-child-2-4"]}, anchor: "p-child-2-2"}
+  - id: "p-circuit-lights-9-3"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-5"]}, anchor: "p-bedroom-4"}
+  - id: "p-circuit-lights-10-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-10-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-10-3"
+    kind: "route"
+    placement: {host: {room: "r-child-1", edge: ["p-child-1-4", "p-child-1-5"]}, anchor: "p-child-1-5"}
+  - id: "p-circuit-lights-11-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-11-2"
+    kind: "route"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-2", "p-child-2-4"]}, anchor: "p-child-2-2"}
+  - id: "p-circuit-lights-11-3"
+    kind: "route"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-1", "p-child-2-2"]}, anchor: "p-child-2-1"}
+  - id: "p-circuit-lights-12-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-12-2"
+    kind: "route"
+    placement: {host: {room: "r-landing", edge: ["p-landing-2", "p-landing-4"]}, anchor: "p-landing-2"}
+  - id: "p-circuit-lights-12-3"
+    kind: "route"
+    placement: {host: {room: "r-landing", edge: ["p-landing-2", "p-landing-4"]}, anchor: "p-landing-2"}
+  - id: "p-circuit-lights-13-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-13-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-lights-13-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+nodes:
+  - id: "n-actuator-light"
+    name: "Switch actuator 12 channels"
+    names: {de: "Schaltaktor 12-fach"}
+    type: "net:knx_actuator"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+      - {id: "out-10", role: "out"}
+      - {id: "out-11", role: "out"}
+      - {id: "out-12", role: "out"}
+      - {id: "in-2", role: "in"}
+      - {id: "out-13", role: "out"}
+  - id: "n-light-living-a"
+    name: "Light living room, sofa"
+    names: {de: "Licht Wohnzimmer, Sofa"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-living-b"
+    name: "Light living room, table"
+    names: {de: "Licht Wohnzimmer, Tisch"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-kitchen"
+    name: "Light kitchen"
+    names: {de: "Licht Küche"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-study"
+    name: "Light study"
+    names: {de: "Licht Arbeitszimmer"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-study", edge: ["p-study-2", "p-study-3"]}, anchor: "p-study-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-hall"
+    name: "Light hall"
+    names: {de: "Licht Diele"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-utility"
+    name: "Light utility room"
+    names: {de: "Licht Hauswirtschaftsraum"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-utility", edge: ["p-utility-1", "p-utility-2"]}, anchor: "p-utility-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-shower"
+    name: "Light shower room"
+    names: {de: "Licht Duschbad"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-bedroom"
+    name: "Light bedroom"
+    names: {de: "Licht Schlafzimmer"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-5"]}, anchor: "p-bedroom-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-child-1"
+    name: "Light child 1"
+    names: {de: "Licht Kind 1"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-child-1", edge: ["p-child-1-4", "p-child-1-5"]}, anchor: "p-child-1-5"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-child-2"
+    name: "Light child 2"
+    names: {de: "Licht Kind 2"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-1", "p-child-2-2"]}, anchor: "p-child-2-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-landing"
+    name: "Light landing"
+    names: {de: "Licht Flur"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-landing", edge: ["p-landing-2", "p-landing-4"]}, anchor: "p-landing-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-light-bath"
+    name: "Light bathroom"
+    names: {de: "Licht Bad"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-circuit-lights-1"
+    type: "elec:cable"
+    from: "n-board/out-9"
+    to: "n-actuator-light/in"
+    route: []
+    props: {elec.cable: "H07V-K 1.5", core.size: [3]}
+  - id: "g-circuit-lights-2"
+    type: "elec:cable"
+    from: "n-actuator-light/out"
+    to: "n-light-living-a/in"
+    route: [{via: "p-circuit-lights-2-1"}, {via: "p-circuit-lights-2-2"}, {via: "p-circuit-lights-2-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-3"
+    type: "elec:cable"
+    from: "n-actuator-light/out-2"
+    to: "n-light-living-b/in"
+    route: [{via: "p-circuit-lights-3-1"}, {via: "p-circuit-lights-3-2"}, {via: "p-circuit-lights-3-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-4"
+    type: "elec:cable"
+    from: "n-actuator-light/out-3"
+    to: "n-light-kitchen/in"
+    route: [{via: "p-circuit-lights-4-1"}, {via: "p-circuit-lights-4-2"}, {via: "p-circuit-lights-4-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-5"
+    type: "elec:cable"
+    from: "n-actuator-light/out-4"
+    to: "n-light-study/in"
+    route:
+      - {via: "p-circuit-lights-5-1"}
+      - {via: "p-circuit-lights-5-2"}
+      - {via: "p-circuit-lights-5-3"}
+      - {via: "p-circuit-lights-5-4"}
+      - {via: "p-circuit-lights-5-5"}
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-6"
+    type: "elec:cable"
+    from: "n-actuator-light/out-5"
+    to: "n-light-hall/in"
+    route: [{via: "p-circuit-lights-6-1"}, {via: "p-circuit-lights-6-2"}, {via: "p-circuit-lights-6-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-7"
+    type: "elec:cable"
+    from: "n-actuator-light/out-6"
+    to: "n-light-utility/in"
+    route: [{via: "p-circuit-lights-7-1"}, {via: "p-circuit-lights-7-2"}, {via: "p-circuit-lights-7-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-8"
+    type: "elec:cable"
+    from: "n-actuator-light/out-7"
+    to: "n-light-shower/in"
+    route: [{via: "p-circuit-lights-8-1"}, {via: "p-circuit-lights-8-2"}, {via: "p-circuit-lights-8-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-9"
+    type: "elec:cable"
+    from: "n-actuator-light/out-8"
+    to: "n-light-bedroom/in"
+    route: [{via: "p-circuit-lights-9-1"}, {via: "p-circuit-lights-9-2"}, {via: "p-circuit-lights-9-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-10"
+    type: "elec:cable"
+    from: "n-actuator-light/out-9"
+    to: "n-light-child-1/in"
+    route: [{via: "p-circuit-lights-10-1"}, {via: "p-circuit-lights-10-2"}, {via: "p-circuit-lights-10-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-11"
+    type: "elec:cable"
+    from: "n-actuator-light/out-10"
+    to: "n-light-child-2/in"
+    route: [{via: "p-circuit-lights-11-1"}, {via: "p-circuit-lights-11-2"}, {via: "p-circuit-lights-11-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-12"
+    type: "elec:cable"
+    from: "n-actuator-light/out-11"
+    to: "n-light-landing/in"
+    route: [{via: "p-circuit-lights-12-1"}, {via: "p-circuit-lights-12-2"}, {via: "p-circuit-lights-12-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-lights-13"
+    type: "elec:cable"
+    from: "n-actuator-light/out-12"
+    to: "n-light-bath/in"
+    route: [{via: "p-circuit-lights-13-1"}, {via: "p-circuit-lights-13-2"}, {via: "p-circuit-lights-13-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}

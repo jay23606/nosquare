@@ -1,0 +1,200 @@
+package geometry
+
+import (
+	"cmp"
+	"math"
+	"slices"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/internal/plane"
+)
+
+func (w *work) roof(e *building.Element) *Roof {
+	var ids []string
+	for _, p := range e.Planes {
+		ids = append(ids, p.Points...)
+	}
+	if !w.known(ids...) || slices.ContainsFunc(ids, func(p string) bool { _, ok := w.freeZ[p]; return !ok }) {
+		w.skip(e.ID, "undetermined", e.ID)
+		return nil
+	}
+	result := &Roof{
+		ID: e.ID, Named: e.Named, Type: e.Type, Props: e.Props, State: e.State.Or(), Provenance: w.weakest(ids...),
+		Determined: w.determined(ids...),
+	}
+	thickness := assume(200)
+	if q := w.dims.get(e.ID, "thickness"); q != nil {
+		thickness = *q
+	}
+	for _, p := range e.Planes {
+		height := map[Point2]float64{}
+		for _, id := range p.Points {
+			height[w.xy[id]] = w.freeZ[id]
+		}
+		ring := w.at(p.Points)
+		if ring.DoubleArea() < 0 {
+			slices.Reverse(ring)
+		}
+		ring = ring.Clean()
+		if len(ring) < 3 {
+			w.skip(e.ID, "undetermined", e.ID)
+			continue
+		}
+		top := liftTo(ring, func(at Point2) float64 { return height[at] })
+		fit := plane.Fit(top)
+		slant := math.Hypot(1, fit.Gradient())
+		drop := thickness.number() * slant
+		one := RoofPlane{
+			ID: p.ID, Thickness: thickness, Material: p.Material, Pitch: r1(math.Atan(fit.Gradient()) * 180 / math.Pi),
+			Area: plane.Round(ring.SquareMetres()*slant, 2),
+		}
+		for _, q := range top {
+			one.Ring = append(one.Ring, q.Round())
+			one.Underside = append(one.Underside, Point3{q[0], q[1], q[2] - drop}.Round())
+		}
+		if fit.Gradient() >= 1e-3 {
+			one.Azimuth = pointer(direction(-fit.A, -fit.B))
+		}
+		result.Planes = append(result.Planes, one)
+		w.undersides = append(w.undersides, underside{plane.Polygon(ring), plane.Fit(one.Underside)})
+	}
+	return result
+}
+
+// standing is a wall solid as an obstacle.
+type standing struct {
+	low, high float64
+	shape     plane.Shape
+}
+
+// cheeks closes the upright gaps where one roof plane ends above another, as at the sides of dormers and cross
+// gables. Where a wall stands in the gap only the part below its foot is added. Eaves outside the plan stay open.
+func (w *work) cheeks() {
+	type slope struct {
+		owner       *Roof
+		ring        plane.Ring
+		shape       plane.Shape
+		top, soffit plane.Plane
+	}
+	var slopes []slope
+	for _, r := range w.out.Roofs {
+		for _, p := range r.Planes {
+			ring := plane.PlanRing(p.Ring)
+			slopes = append(slopes, slope{r, ring, plane.Polygon(ring), plane.Fit(p.Ring), plane.Fit(p.Underside)})
+		}
+	}
+	if len(slopes) == 0 {
+		return
+	}
+	var plan []plane.Ring
+	for _, s := range w.b.Storeys {
+		plan = append(plan, w.outlines[s.ID]...)
+	}
+	outline := union(w, plan)
+	var solids []standing
+	for _, x := range w.out.Walls {
+		for _, s := range x.Solids {
+			low, high := math.Inf(1), math.Inf(-1)
+			for i := range s.Bottom {
+				low, high = min(low, s.Bottom[i][2]), max(high, s.Top[i][2])
+			}
+			solids = append(solids, standing{low, high, plane.Polygon(plane.PlanRing(s.Bottom))})
+		}
+	}
+	slices.SortStableFunc(solids, func(a, b standing) int { return cmp.Or(cmp.Compare(a.low, b.low), cmp.Compare(a.high, b.high)) })
+	for _, upper := range slopes {
+		w.At(upper.owner.ID)
+		for i, a := range upper.ring {
+			c := upper.ring[(i+1)%len(upper.ring)]
+			u, length := plane.Unit(a, c), plane.Dist(a, c)
+			outside := plane.Polygon(plane.Rectangle(a, u, plane.Left(u), [2]float64{0, length}, [2]float64{-5, -1}))
+			for _, lower := range slopes {
+				if w.Err() != nil {
+					return
+				}
+				if !lower.shape.Near(outside, 0) {
+					continue
+				}
+				for _, beside := range w.Parts(w.Intersection(outside, lower.shape)) {
+					from, to, ok := gapBetween(beside, a, u, length, upper.soffit, lower.top)
+					if !ok {
+						continue
+					}
+					foot := plane.Polygon(plane.Rectangle(a, u, plane.Left(u), [2]float64{from, to}, [2]float64{0, 100}))
+					for _, part := range w.freeOfWalls(w.Intersection(foot, outline), solids, lower.soffit) {
+						ring := part.shape.Outline()
+						low := liftTo(ring, lower.soffit.Z)
+						high := make([]Point3, len(ring))
+						tallest := 0.0
+						for k, p := range ring {
+							high[k] = p.At(max(low[k][2], min(upper.soffit.Z(p), part.limit)))
+							tallest = max(tallest, high[k][2]-low[k][2])
+						}
+						if tallest > 10 {
+							upper.owner.Cheeks = append(upper.owner.Cheeks, w.prism("body", low, high))
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+// gapBetween finds the part of an edge along which one roof plane ends above another.
+func gapBetween(beside plane.Shape, a, u Point2, length float64, soffit, top plane.Plane) (from, to float64, ok bool) {
+	from, to = math.Inf(1), math.Inf(-1)
+	for _, r := range beside.Rings() {
+		for _, p := range r {
+			t := p.Sub(a).Dot(u)
+			from, to = min(from, t), max(to, t)
+		}
+	}
+	from, to = max(from, 0), min(to, length)
+	p, q := a.Add(from, u), a.Add(to, u)
+	atFrom, atTo := soffit.Z(p)-top.Z(p), soffit.Z(q)-top.Z(q)
+	if max(atFrom, atTo) < 10 || to-from < 50 {
+		return 0, 0, false
+	}
+	if min(atFrom, atTo) < 0 { // the planes meet on the way
+		meet := from + (to-from)*atFrom/(atFrom-atTo)
+		if atFrom < 0 {
+			from = meet
+		} else {
+			to = meet
+		}
+	}
+	return from, to, true
+}
+
+type limited struct {
+	shape plane.Shape
+	limit float64
+}
+
+// freeOfWalls cuts a strip into pieces with the height up to which no wall stands there.
+func (w *work) freeOfWalls(foot plane.Shape, solids []standing, soffit plane.Plane) []limited {
+	var result []limited
+	for _, s := range solids {
+		if !s.shape.Near(foot, 0) {
+			continue
+		}
+		found := false
+		for _, p := range w.Parts(w.Intersection(foot, s.shape)) {
+			lowest := math.Inf(1)
+			for _, q := range p.Outline() {
+				lowest = min(lowest, soffit.Z(q))
+			}
+			// a wall that ends below the lower roof does not close the gap above it
+			if s.high > lowest+10 {
+				result, found = append(result, limited{p, s.low}), true
+			}
+		}
+		if found {
+			foot = w.Difference(foot, s.shape)
+		}
+	}
+	for _, p := range w.Parts(foot) {
+		result = append(result, limited{p, math.Inf(1)})
+	}
+	return result
+}

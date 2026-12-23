@@ -1,0 +1,16 @@
+storey: {id: "s-attic", outline: []}
+rooms:
+  - id: "r-attic"
+    name: "r-attic"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-attic-0d5-0d5", "p-attic-5d5-0d5", "p-attic-5d5-3d5", "p-attic-0d5-3d5"]
+    floor: {surface: "level"}
+    ceiling: {surface: "roof"}
+walls: []
+openings: []
+points:
+  - {id: "p-attic-0d5-0d5", kind: "corner"}
+  - {id: "p-attic-5d5-0d5", kind: "corner"}
+  - {id: "p-attic-5d5-3d5", kind: "corner"}
+  - {id: "p-attic-0d5-3d5", kind: "corner"}

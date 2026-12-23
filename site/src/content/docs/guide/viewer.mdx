@@ -1,0 +1,62 @@
+---
+title: Using the viewer
+description: Move around, find a valve, cut the house open, share a view.
+---
+
+import Shot from '../../../components/Shot.astro';
+
+The viewer runs in the browser, on a computer or a phone. [Open it with an example](../../viewer/?building=detached-house&lang=en).
+
+<figure>
+  <Shot name="viewer" alt="Viewer with all water pipes, the washbasin selected and its details on the right" sizes="46rem" />
+  <figcaption>All water lines, with the upstairs washbasin selected. The valves are listed on the left, the details on the right.</figcaption>
+</figure>
+
+## Move
+
+| | Mouse | Touch |
+|---|---|---|
+| Turn | drag | one finger |
+| Move | right button and drag | two fingers |
+| Zoom | wheel | pinch |
+| Enter a room, select a thing | click | tap |
+
+## Find things
+
+- <kbd>Ctrl</kbd> <kbd>K</kbd> or <kbd>/</kbd> opens the search. Type "washbasin" or "bedroom".
+- The buttons **Water**, **Power** and **Data** show all lines of that kind and make the walls transparent. The heating counts as water.
+- Click a tap, a socket or a pipe. The panel shows the connected run, the way to the source and what shuts it off.
+
+"No valve recorded" means exactly that. There may still be one in the house.
+
+## See inside
+
+- **Section** cuts the building open. Move the cut with the slider.
+- **Roof** hides ceilings and roof.
+- **Walk** takes you through the rooms at eye level.
+- **Colour by source**, in the layers panel, shows what was measured, what comes from a plan and what is assumed.
+
+## Keys
+
+| Key | |
+|---|---|
+| <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> | turn, from above, walk |
+| <kbd>4</kbd> <kbd>5</kbd> <kbd>6</kbd> | solid, transparent, wireframe |
+| <kbd>V</kbd> <kbd>C</kbd> <kbd>X</kbd> | section, ceilings and roof, pull storeys apart |
+| <kbd>M</kbd> <kbd>L</kbd> <kbd>N</kbd> | dimensions, measure a distance, names |
+| <kbd>R</kbd> <kbd>O</kbd> | control relations, switch lamps |
+| <kbd>B</kbd> | building and layers |
+| <kbd>H</kbd> <kbd>Esc</kbd> | start view, one step back |
+| arrows, <kbd>+</kbd> <kbd>-</kbd> | move the camera |
+
+The shortcuts work in the full viewer. A view embedded in a page leaves the keyboard to the page.
+
+## Share a view
+
+The address changes with the view. Copy it and the other person sees the same thing, for example [the way from the washbasin to its valves](../../viewer/?building=detached-house&lang=en#group=water&sel=n-basin-bath).
+
+A link only works for people who can open the same building file. Your own building stays on your computer until you put it somewhere.
+
+## Your own building
+
+Drop `derived/geometry.json` onto the viewer page. The file is read in the browser and goes nowhere. To put the viewer on your own page, see the [viewer component](../../reference/viewer/).

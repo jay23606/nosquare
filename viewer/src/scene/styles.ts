@@ -1,0 +1,271 @@
+import { Color } from 'three';
+import type { Entity, Model } from '../model.ts';
+import { isShutOff } from '../disciplines.ts';
+import { PropertyColors } from '../properties.ts';
+import type { ViewState } from '../state.ts';
+import { HIDDEN, type Part, type Style } from './batch.ts';
+
+export type Theme = 'light' | 'dark';
+
+/** Material colours per theme: light and dark. Muted on purpose, so that systems and the selection stand out. */
+const TOKENS: Record<string, [string, string]> = {
+  facade: ['#efeeec', '#8f8f96'],
+  wall: ['#f3f2f0', '#9a9aa2'],
+  void: ['#e9d8a6', '#6b5b2e'],
+  ceiling: ['#fafaf9', '#a1a1aa'],
+  floor: ['#dcd8d0', '#6b6a6e'],
+  wood: ['#dccbb2', '#8a7355'],
+  tile: ['#cfd6d9', '#6d7980'],
+  carpet: ['#c9c6cf', '#6a6873'],
+  concrete: ['#c9c8c4', '#64646a'],
+  brick: ['#c08d76', '#85604f'],
+  roof: ['#b9806b', '#7a5043'],
+  gravel: ['#c9c5bb', '#6f6c66'],
+  planting: ['#a9bd8f', '#5f7350'],
+  solar: ['#52627d', '#36455e'],
+  metal: ['#aab0b7', '#767c85'],
+  ceramic: ['#fbfbfa', '#d0d0d6'],
+  dark: ['#3d4148', '#1d1f24'],
+  device: ['#dfe1e4', '#8f939b'],
+  stair: ['#dfcaa9', '#8d785b'],
+  element: ['#d4d2cd', '#77777e'],
+  frame: ['#ffffff', '#c4c4cc'],
+  leaf: ['#e3d3bb', '#a08a6c'],
+  threshold: ['#d3cec4', '#625f60'],
+  glass: ['#aecbd9', '#8fb9d6'],
+  lamp: ['#fff3cf', '#d9cfae'],
+  // of free objects, the same as in the pictures of the command line
+  light_wood: ['#dec6a0', '#9c8359'],
+  dark_wood: ['#6e4e36', '#4d3626'],
+  white: ['#f4f4f2', '#c8c8ce'],
+  light_grey: ['#d2d4d6', '#9a9ca2'],
+  grey: ['#96999d', '#6c6f75'],
+  dark_grey: ['#56595e', '#3a3c41'],
+  black: ['#2a2b2e', '#161719'],
+  fabric: ['#9e96a0', '#746d78'],
+  dark_fabric: ['#525668', '#3b3e4c'],
+  stone: ['#b2aca2', '#7b766e'],
+  green: ['#6e9458', '#55733f'],
+  lit: ['#ffc933', '#ffd257'],
+  system: ['#71717a', '#a1a1aa'],
+};
+const ACCENT: [string, string] = ['#2563eb', '#60a5fa'];
+const EDGE: [string, string] = ['#3f3f46', '#0b0b0d'];
+const EDGE_CLEAR: [string, string] = ['#52525b', '#d4d4d8'];
+
+export const PROVENANCE_COLORS: Record<string, string> = { survey: '#1f9e89', plan: '#e0a526', assumed: '#c2477f', undetermined: '#8b8b94' };
+export const SIGMA_CLASSES: { max: number; color: string }[] = [
+  { max: 5, color: '#1f9e89' },
+  { max: 15, color: '#8cbf4d' },
+  { max: 40, color: '#e9b32f' },
+  { max: Infinity, color: '#d9603b' },
+];
+export const NO_SIGMA_COLOR = '#a1a1aa';
+
+const cache = new Map<string, [number, number, number]>();
+export function linear(hex: string): [number, number, number] {
+  let c = cache.get(hex);
+  if (!c) {
+    const x = new Color(hex);
+    cache.set(hex, (c = [x.r, x.g, x.b]));
+  }
+  return c;
+}
+export const accent = (theme: Theme) => ACCENT[theme === 'dark' ? 1 : 0];
+
+const mix = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] => [
+  a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t,
+];
+
+export function qualityColor(e: Entity, by: 'provenance' | 'uncertainty'): string {
+  if (!e.status.determined) return PROVENANCE_COLORS.undetermined;
+  if (by === 'provenance') return PROVENANCE_COLORS[e.status.provenance] ?? NO_SIGMA_COLOR;
+  if (e.sigma === null) return NO_SIGMA_COLOR;
+  return SIGMA_CLASSES.find((c) => e.sigma! <= c.max)!.color;
+}
+
+/** Behind plaster, or below the lowest floor. */
+function buried(e: Entity, lowest: number): boolean {
+  return e.kind === 'node' && (e.data.hidden || e.data.position[2] < lowest);
+}
+
+export interface StyleInput {
+  state: ViewState;
+  model: Model;
+  theme: Theme;
+  /** Storey index to show alone, or null. */
+  level: number | null;
+  /** Objects of the traced run. */
+  traced: Set<string>;
+  hover: string | null;
+  /** Walls between the camera and the focused room. */
+  cutaway: Set<string>;
+  /** Objects hidden one by one. */
+  hidden: Set<string>;
+  lit: Set<string>;
+  /** State set through the API: colour, open or closed. */
+  overrides: Map<string, { color?: string; open?: boolean }>;
+}
+
+/** Shut-off valves stand out as soon as their system is shown. */
+export const VALVE = '#e11d48';
+
+const LAYER: Partial<Record<Part['role'], ViewState['hide'][number]>> = {
+  wall: 'walls', slab: 'slabs', floor: 'slabs', roof: 'roofs', stair: 'stairs', element: 'elements', void: 'voids', frame: 'openings', 'leaf-open': 'openings', 'leaf-closed': 'openings',
+};
+const XRAY: Partial<Record<Part['role'], number>> = { wall: 0.1, slab: 0.05, floor: 0.16, ceiling: 0.03, roof: 0.07, stair: 0.22, element: 0.4, void: 0.14, frame: 0.18, 'leaf-open': 0.16, 'leaf-closed': 0.16, glass: 0.08 };
+
+export function makeStyler(input: StyleInput): (part: Part) => Style {
+  const { state, model, theme, level, traced, hover, cutaway, hidden, lit, overrides } = input;
+  const t = theme === 'dark' ? 1 : 0;
+  const systems = new Set(state.systems);
+  const states = new Set<string>(state.states);
+  const hide = new Set<string>(state.hide);
+  const off = new Set(state.off);
+  const bones = state.structure === 'only';
+  const walk = state.view === 'walk';
+  const acc = linear(ACCENT[t]);
+  const litRooms = new Set([...lit].flatMap((id) => model.entities.get(id)?.rooms ?? []));
+  const showCover = state.cover && (walk || level === null) && state.view !== 'top';
+  const selected = state.sel;
+  const apart = (state.room !== null && !walk) || hidden.size > 0 || bones;
+  const cut = state.cutZ !== null || state.cutV !== null;
+  const property = ['natural', 'provenance', 'uncertainty'].includes(state.color) ? null : new PropertyColors(model, state.color);
+  const lowest = Math.min(...model.geo.storeys.map((s) => s.elevation.value ?? 0));
+
+  return (part) => {
+    const e = part.entity;
+    const role = part.role;
+    const member = traced.has(e.id);
+    const isSelected = selected === e.id;
+    if (hidden.has(e.id) && !isSelected) return HIDDEN;
+    if (!states.has(part.state) && !isSelected) return HIDDEN;
+    if (level !== null && !part.levels.includes(level)) return HIDDEN;
+    if (e.kind === 'element' && !isSelected) {
+      if (off.has(model.groupOf(e)) || (state.structure === 'none' && model.isStructure(e))) return HIDDEN;
+    }
+    if (level !== null && !walk && !bones && !isSelected && model.overhead.has(e.id)) return HIDDEN;
+    // Slabs without their floor build-up have a body of their own.
+    if (e.kind === 'slab' && bones !== (part.when === 'bones')) return HIDDEN;
+    if (part.when === 'apart' && !apart) return HIDDEN;
+    if (part.when === 'cut' && !cut) return HIDDEN;
+    if (role === 'void' && !cut && state.mode === 'solid' && !isSelected) return HIDDEN;
+    if (part.when === 'storey' && level === null && !state.explode) return HIDDEN;
+
+    const inSystem = role === 'node' || role === 'tube' || role === 'pattern' || role === 'heated';
+    if (bones && !inSystem && !isSelected && !model.isStructure(e)) return HIDDEN;
+    if (inSystem) {
+      const on = model.isPartOf(e, systems) || member || isSelected;
+      const visibleDevice = role === 'node' && !bones && !buried(e, lowest) && !hide.has('fixtures');
+      if (!on && !visibleDevice) return HIDDEN;
+    } else {
+      const layer = role === 'glass' ? (e.kind === 'opening' ? 'openings' : e.kind === 'wall' ? 'walls' : e.kind === 'roof' ? 'roofs' : 'elements') : LAYER[role];
+      if (layer && hide.has(layer)) return HIDDEN;
+    }
+    if ((role === 'ceiling' || e.kind === 'roof') && !showCover) return HIDDEN;
+    if (role === 'leaf-open' || role === 'leaf-closed') {
+      const open = overrides.get(e.id)?.open ?? true;
+      if (open !== (role === 'leaf-open')) return HIDDEN;
+    }
+
+    const own = part.layerColor && (member || isSelected || model.isPartOf(e, systems)) ? part.layerColor : part.color;
+    let color = linear(TOKENS[own]?.[t] ?? own);
+    let alpha = role === 'glass' ? 0.34 : role === 'void' ? 0.16 : role === 'heated' ? 0.14 : role === 'pattern' ? 0.6 : 1;
+    let edge = linear(EDGE[t]);
+    let edgeAlpha = role === 'floor' || role === 'ceiling' ? (part.eCount ? 0.6 : 0) : theme === 'dark' ? 0.75 : 0.5;
+    let seeThrough = false;
+
+    const bucket = property?.of(e);
+    if (property) {
+      color = linear(bucket?.color ?? (theme === 'dark' ? '#6b6b73' : '#ececea'));
+      if (role === 'glass' && bucket) alpha = 0.6;
+    } else if (state.color !== 'natural' && role !== 'glass') {
+      const q = linear(qualityColor(e, state.color as 'provenance' | 'uncertainty'));
+      color = mix(q, [1, 1, 1], theme === 'dark' ? 0 : 0.12);
+    }
+    const override = overrides.get(e.id);
+    if (override?.color) color = linear(override.color);
+    if (lit.has(e.id)) color = linear(TOKENS.lit[t]);
+    else if (e.kind === 'room' && litRooms.has(e.id) && state.color === 'natural') color = mix(color, linear('#ffd98a'), 0.55);
+
+    if (part.state === 'planned') alpha = Math.min(alpha, 0.45);
+    if (part.state === 'removed') {
+      alpha = Math.min(alpha, 0.2);
+      edge = linear('#dc2626');
+    }
+    if (part.state === 'under_construction' && state.color === 'natural') edge = linear('#b45309');
+
+    if (state.mode === 'wire') {
+      alpha = inSystem && (model.isPartOf(e, systems) || member) ? alpha : 0;
+      edge = linear(EDGE_CLEAR[t]);
+      edgeAlpha = inSystem ? 0.6 : 0.75;
+      seeThrough = !inSystem;
+    } else if (state.mode === 'xray' && !inSystem) {
+      alpha = Math.min(alpha, XRAY[role] ?? 0.12);
+      edge = linear(EDGE_CLEAR[t]);
+      edgeAlpha = e.kind === 'opening' ? 0.16 : 0.3;
+      if (systems.size) {
+        alpha *= 0.5;
+        edgeAlpha *= e.kind === 'opening' ? 0.4 : 0.6;
+      }
+      seeThrough = true;
+    }
+    // With walls transparent only the chosen systems are of interest.
+    if (role === 'node' && state.mode !== 'solid' && systems.size && !model.isPartOf(e, systems) && !member) {
+      alpha = 0.12;
+      edgeAlpha = 0.12;
+      seeThrough = true;
+    }
+
+    // Everything outside the focused room steps back.
+    if (state.room && !walk) {
+      const related = e.rooms.includes(state.room);
+      if (!related && !member && !isSelected) {
+        alpha = Math.min(alpha, inSystem ? 0.12 : 0.05);
+        edge = linear(EDGE_CLEAR[t]);
+        edgeAlpha = Math.min(edgeAlpha, 0.07);
+        seeThrough = true;
+      } else if (e.kind === 'opening' && cutaway.has(e.data.wall) && !isSelected) {
+        return HIDDEN; // frames in front of the room would read as furniture
+      } else if (cutaway.has(e.id) && !isSelected) {
+        alpha = Math.min(alpha, 0.04);
+        edgeAlpha = 0; // for the same reason: the outline of a window around the sink looks like a cupboard
+        seeThrough = true;
+      }
+    }
+    // With one value chosen, only objects with it stay solid.
+    if (property && state.value !== null && bucket?.id !== state.value && !isSelected) {
+      alpha = Math.min(alpha, 0.08);
+      edge = linear(EDGE_CLEAR[t]);
+      edgeAlpha = Math.min(edgeAlpha, 0.12);
+      seeThrough = true;
+    }
+    // While a run is traced, other systems step back.
+    if (traced.size && inSystem && !member && !isSelected) {
+      alpha = Math.min(alpha, 0.14);
+      edgeAlpha = Math.min(edgeAlpha, 0.15);
+    }
+
+    const valve = role === 'node' && model.isPartOf(e, systems) && isShutOff(model, e.type);
+    if (valve) {
+      color = linear(VALVE);
+      alpha = 1;
+    }
+
+    const highlight = isSelected || member || valve;
+    if (isSelected) {
+      const strong = role === 'floor' || role === 'ceiling' ? 0.35 : role === 'glass' ? 0.5 : 0.62;
+      if (state.room !== e.id) color = mix(color, acc, strong);
+      edge = acc;
+      edgeAlpha = Math.max(edgeAlpha, 0.95);
+      if (state.mode !== 'wire' || inSystem) alpha = Math.max(alpha, role === 'glass' ? 0.45 : role === 'heated' ? 0.3 : 0.55);
+      seeThrough = false;
+    } else if (hover === e.id && !seeThrough) {
+      color = mix(color, acc, 0.22);
+    } else if (hover === e.id) {
+      color = mix(color, acc, 0.5);
+      alpha = Math.max(alpha, 0.22);
+    }
+    return { visible: true, color, alpha, edge, edgeAlpha, highlight: highlight && role !== 'floor' && role !== 'ceiling' && role !== 'glass', seeThrough };
+  };
+}

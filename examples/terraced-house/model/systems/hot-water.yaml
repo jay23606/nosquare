@@ -1,0 +1,164 @@
+system:
+  id: "sys-hot-water"
+  type: "plumb:hot_water"
+  name: "Hot water"
+  names: {de: "Warmwasser"}
+  medium: "water"
+  source: "n-boiler"
+  fed_by: "sys-cold-water"
+points:
+  - id: "p-hot-water-3-1"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+  - id: "p-hot-water-3-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-4"}
+  - id: "p-hot-water-3-3"
+    kind: "route"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-4"}
+  - id: "p-hot-water-4-1"
+    kind: "route"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-4"}
+  - id: "p-hot-water-4-2"
+    kind: "route"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-4"}
+  - id: "p-hot-water-4-3"
+    kind: "route"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-1"}
+  - id: "p-hot-water-6-1"
+    kind: "route"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-4"}
+  - id: "p-hot-water-6-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-2", "p-kitchen-3"]}, anchor: "p-kitchen-3"}
+  - id: "p-hot-water-6-3"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-2", "p-kitchen-3"]}, anchor: "p-kitchen-3"}
+  - id: "p-hot-water-8-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-4"}
+  - id: "p-hot-water-8-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-4"}
+  - id: "p-hot-water-8-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-hot-water-10-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-4"}
+  - id: "p-hot-water-10-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-3"]}, anchor: "p-bath-3"}
+  - id: "p-hot-water-10-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-3", "p-bath-4"]}, anchor: "p-bath-3"}
+nodes:
+  - id: "n-hot-branch-ground"
+    name: "Hot water branch"
+    names: {de: "Abzweig Warmwasser"}
+    type: "plumb:junction"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-4"}
+    ports: [{id: "out", role: "out"}, {id: "in", role: "in"}, {id: "out-2", role: "out"}, {id: "out-3", role: "out"}]
+  - id: "n-hot-branch-upper"
+    name: "Hot water branch"
+    names: {de: "Abzweig Warmwasser"}
+    type: "plumb:junction"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-hot-riser-valve"
+    name: "Valve hot water, upper floor"
+    names: {de: "Absperrventil Warmwasser, Obergeschoss"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-water-valve-basin-ground"
+    name: "Valve hot water, washbasin"
+    names: {de: "Absperrventil Warmwasser, Waschtisch"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-4", "p-washroom-1"]}, anchor: "p-washroom-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-water-valve-kitchen-sink"
+    name: "Valve hot water, kitchen sink"
+    names: {de: "Absperrventil Warmwasser, Küchenspüle"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-2", "p-kitchen-3"]}, anchor: "p-kitchen-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-water-valve-basin-upper"
+    name: "Valve hot water, washbasin"
+    names: {de: "Absperrventil Warmwasser, Waschtisch"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-water-valve-shower-upper"
+    name: "Valve hot water, shower"
+    names: {de: "Absperrventil Warmwasser, Dusche"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-bath", edge: ["p-bath-3", "p-bath-4"]}, anchor: "p-bath-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+segments:
+  - id: "g-hot-water-1"
+    type: "plumb:pipe"
+    from: "n-hot-branch-ground/out"
+    to: "n-hot-riser-valve/in"
+    route: []
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-2"
+    type: "plumb:pipe"
+    from: "n-hot-riser-valve/out"
+    to: "n-hot-branch-upper/in"
+    route: []
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-3"
+    type: "plumb:pipe"
+    from: "n-boiler/hot"
+    to: "n-hot-branch-ground/in"
+    route: [{via: "p-hot-water-3-1"}, {via: "p-hot-water-3-2"}, {via: "p-hot-water-3-3"}]
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-4"
+    type: "plumb:pipe"
+    from: "n-hot-branch-ground/out-2"
+    to: "n-hot-water-valve-basin-ground/in"
+    route: [{via: "p-hot-water-4-1"}, {via: "p-hot-water-4-2"}, {via: "p-hot-water-4-3"}]
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-5"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-basin-ground/out"
+    to: "n-basin-ground/in-2"
+    route: []
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-6"
+    type: "plumb:pipe"
+    from: "n-hot-branch-ground/out-3"
+    to: "n-hot-water-valve-kitchen-sink/in"
+    route: [{via: "p-hot-water-6-1"}, {via: "p-hot-water-6-2"}, {via: "p-hot-water-6-3"}]
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-7"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-kitchen-sink/out"
+    to: "n-kitchen-sink/in-2"
+    route: []
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-8"
+    type: "plumb:pipe"
+    from: "n-hot-branch-upper/out"
+    to: "n-hot-water-valve-basin-upper/in"
+    route: [{via: "p-hot-water-8-1"}, {via: "p-hot-water-8-2"}, {via: "p-hot-water-8-3"}]
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-9"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-basin-upper/out"
+    to: "n-basin-upper/in-2"
+    route: []
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-10"
+    type: "plumb:pipe"
+    from: "n-hot-branch-upper/out-2"
+    to: "n-hot-water-valve-shower-upper/in"
+    route: [{via: "p-hot-water-10-1"}, {via: "p-hot-water-10-2"}, {via: "p-hot-water-10-3"}]
+    props: {core.size: [15], core.material: "copper"}
+  - id: "g-hot-water-11"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-shower-upper/out"
+    to: "n-shower-upper/in-2"
+    route: []
+    props: {core.size: [15], core.material: "copper"}

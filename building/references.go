@@ -1,0 +1,404 @@
+package building
+
+import (
+	"context"
+	"fmt"
+	"maps"
+	"slices"
+	"strings"
+
+	"github.com/layer87-labs/nosquare/fault"
+	"github.com/layer87-labs/nosquare/observation"
+)
+
+// references collects every id that points nowhere or to the wrong kind of object.
+type references struct {
+	b        *Building
+	problems fault.List
+}
+
+func (r *references) fail(place, format string, args ...any) {
+	r.problems = append(r.problems, fault.New(fault.Ref, place, format, args...))
+}
+
+// need checks a reference; an empty one is not there and therefore fine.
+func (r *references) need(id, place string, categories ...string) bool {
+	if id == "" {
+		return true
+	}
+	e, exists := r.b.index[id]
+	switch {
+	case !exists:
+		r.fail(place, "%s does not exist", id)
+	case !slices.Contains(categories, e.category):
+		r.fail(place, "%s is a %s, expected %s", id, e.category, strings.Join(categories, " or "))
+	default:
+		return true
+	}
+	return false
+}
+
+func (r *references) points(ids []string, place string) bool {
+	ok := true
+	for _, id := range ids {
+		ok = r.need(id, place, categoryPoint) && ok
+	}
+	return ok
+}
+
+// edge checks that both ends of a face are on the ring of its room or storey.
+func (r *references) edge(f Face, place string) {
+	host, category := f.Room, categoryRoom
+	if host == "" {
+		host, category = f.Outline, categoryStorey
+	}
+	ok := r.points(f.Edge, place)
+	if !r.need(host, place, category) || !ok {
+		return
+	}
+	var rings [][]string
+	if f.Room != "" {
+		rings = [][]string{r.b.Room(host).Boundary}
+	} else {
+		rings = r.b.Storey(host).Rings()
+	}
+	known := map[string]bool{}
+	for _, ring := range rings {
+		if containsAll(ring, f.Edge) {
+			return
+		}
+		for _, p := range ring {
+			known[p] = true
+		}
+	}
+	missing := slices.DeleteFunc(slices.Clone(f.Edge), func(p string) bool { return known[p] })
+	if len(missing) == 0 {
+		missing = []string{strings.Join(f.Edge, " and ")}
+	}
+	for _, p := range missing {
+		r.fail(place, "%s is not on the ring of %s", p, host)
+	}
+}
+
+func (r *references) placement(p *Placement, place string) {
+	if p == nil {
+		return
+	}
+	ends := p.Host.Edge
+	if p.Host.Room != "" {
+		r.edge(Face{Room: p.Host.Room, Edge: ends}, place)
+	} else {
+		if !r.need(p.Host.Element, place, categoryElement) {
+			return
+		}
+		element := r.b.Element(p.Host.Element)
+		ends = element.Run
+		if len(ends) == 0 || element.Room == "" {
+			r.fail(place, "%s has no run in a room to mount something on", p.Host.Element)
+		}
+	}
+	if !slices.Contains(ends, p.Anchor) {
+		r.fail(place, "anchor %s is not an end of the host edge", p.Anchor)
+	}
+}
+
+func (l *loader) references(ctx context.Context) error {
+	r := &references{b: l.b}
+	datum := l.b.Info.Datum
+	const place = "model/building.yaml: /building/datum"
+	r.need(datum.Point, place, categoryPoint)
+	r.need(datum.XAxisTo, place, categoryPoint)
+	r.need(datum.Storey, place, categoryStorey)
+	for _, check := range []func(){
+		r.allPoints, r.allStoreys, r.allRooms, r.allElements, r.allSystems, r.allBindings,
+		func() { l.b.withdrawn = r.observations(l.b.Sessions) },
+	} {
+		if err := ctx.Err(); err != nil {
+			return err
+		}
+		check()
+	}
+	return r.problems.Err()
+}
+
+func (r *references) place(id string) string { return r.b.index[id].file + " (" + id + ")" }
+
+func (r *references) allPoints() {
+	for _, p := range r.b.Points {
+		r.points(p.On, r.place(p.ID))
+		r.placement(p.Placement, r.place(p.ID))
+	}
+	for _, a := range r.b.Grid {
+		r.points(a.Points, r.place(a.ID))
+	}
+}
+
+func (r *references) allStoreys() {
+	for _, s := range r.b.Storeys {
+		for _, ring := range s.Rings() {
+			r.points(ring, r.place(s.ID)+" outline")
+			if len(ring) < 3 {
+				r.fail(r.place(s.ID), "an outline needs three points or none")
+			}
+		}
+	}
+}
+
+func (r *references) allRooms() {
+	for _, s := range r.b.Storeys {
+		for _, room := range s.Rooms {
+			place := r.place(room.ID)
+			r.points(room.Boundary, place)
+			for i, surface := range []Surface{room.Floor, room.Ceiling} {
+				part := []string{"floor", "ceiling"}[i]
+				for _, line := range surface.Breaklines {
+					for _, p := range line {
+						if !slices.Contains(room.Boundary, p) {
+							r.fail(place+" "+part, "break line end %s is not on the boundary", p)
+						}
+					}
+				}
+				for _, x := range surface.Openings {
+					r.need(x, place+" "+part, categoryElement)
+				}
+			}
+		}
+		for _, w := range s.Walls {
+			for _, f := range w.Faces {
+				r.edge(f, r.place(w.ID))
+			}
+			if w.BuildUp != nil {
+				r.need(*w.BuildUp, r.place(w.ID), categoryBuildUp)
+			}
+		}
+		for _, o := range s.Openings {
+			r.opening(o)
+		}
+	}
+}
+
+func (r *references) opening(o *Opening) {
+	place := r.place(o.ID)
+	r.need(o.Host, place, categoryWall)
+	jambs := slices.Concat(o.Jambs.Inside, o.Jambs.Outside)
+	r.points(jambs, place)
+	if o.Hinge != "" && !slices.Contains(jambs, o.Hinge) {
+		r.fail(place, "hinge %s is not a jamb of the opening", o.Hinge)
+	}
+	r.need(o.Swing, place, categoryRoom)
+	for _, sash := range o.Sashes {
+		if sash.From >= sash.To {
+			r.fail(place, "a sash ends before it starts")
+			break
+		}
+	}
+	for _, w := range o.Continues {
+		if r.need(w, place, categoryWall) && r.need(o.Host, place, categoryWall) &&
+			r.b.StoreyIndex(r.b.Owner(o.Host)) >= r.b.StoreyIndex(r.b.Owner(w)) {
+			r.fail(place, "%s is not above %s", w, o.Host)
+		}
+	}
+}
+
+func (r *references) allElements() {
+	for _, e := range r.b.Elements {
+		place := r.place(e.ID)
+		r.placement(e.Placement, place)
+		for _, s := range append(slices.Clone(e.Passes), e.From, e.To) {
+			r.need(s, place, categoryStorey)
+		}
+		r.need(e.Room, place, categoryRoom)
+		r.need(e.Over, place, categoryOpening)
+		r.need(e.Around, place, categoryElement)
+		r.need(e.Towards, place, categoryPoint)
+		for _, s := range e.Slabs {
+			r.need(s, place, categoryStorey)
+		}
+		if len(e.Slabs) > 0 && (len(e.Outline) > 0) == (e.Around != "") {
+			r.fail(place, "a slab opening has either an outline or an element it goes around")
+		}
+		r.object(e, place)
+		r.points(e.Line, place)
+		r.points(e.Outline, place)
+		r.points(e.Run, place)
+		for _, f := range e.Flights {
+			r.points(f.Line, place)
+		}
+		for _, p := range e.Planes {
+			r.points(p.Points, place)
+		}
+		switch {
+		case len(e.Flights) > 0 && (e.From == "" || e.To == ""):
+			r.fail(place, "a stair needs the storeys it leads from and to")
+		case len(e.Run) > 0 && e.Room == "":
+			r.fail(place, "an element with a run needs its room")
+		}
+	}
+}
+
+func (r *references) object(e *Element, place string) {
+	if e.Object == "" {
+		return
+	}
+	t := r.b.Template(e.Object)
+	if t == nil {
+		r.fail(place, "there is no object template %s", e.Object)
+		return
+	}
+	if e.Placement == nil {
+		r.fail(place, "an object needs its placement")
+	}
+	for _, name := range slices.Sorted(maps.Keys(e.Colors)) {
+		if _, ok := t.Colors[name]; !ok {
+			r.fail(place, "%s has no colour with the name %s", e.Object, name)
+		}
+	}
+}
+
+func (r *references) allSystems() {
+	for _, s := range r.b.Systems {
+		for _, optional := range []struct {
+			id       *string
+			category string
+		}{{s.Source, categoryNode}, {s.FedBy, categorySystem}} {
+			if optional.id != nil {
+				r.need(*optional.id, r.place(s.ID), optional.category)
+			}
+		}
+		for _, n := range s.Nodes {
+			r.placement(n.Placement, r.place(n.ID))
+			if n.Surface != nil {
+				r.need(n.Surface.Host, r.place(n.ID), categoryRoom)
+			}
+		}
+		for _, g := range s.Segments {
+			r.end(g.From, r.place(g.ID)+" from")
+			r.end(g.To, r.place(g.ID)+" to")
+			for _, v := range g.Route {
+				r.need(v.Via, r.place(g.ID), categoryPoint)
+			}
+		}
+		for _, c := range s.Controls {
+			r.need(c.From, r.place(c.ID), categoryNode)
+			r.need(c.To, r.place(c.ID), categoryNode)
+		}
+	}
+}
+
+func (r *references) end(end, place string) {
+	id, port, _ := strings.Cut(end, "/")
+	if !r.need(id, place, categoryNode) {
+		return
+	}
+	if !slices.ContainsFunc(r.b.Node(id).Ports, func(p Port) bool { return p.ID == port }) {
+		r.fail(place, "%s has no port %s", id, port)
+	}
+}
+
+func (r *references) allBindings() {
+	for _, x := range r.b.Bindings {
+		r.need(x.Target, "model/bindings", categoryNode, categoryRoom, categoryOpening, categoryWall, categoryElement, categorySystem)
+	}
+}
+
+// observations checks all rows and returns those that were withdrawn with an older revision of a drawing.
+func (r *references) observations(sessions []Session) map[string]bool {
+	withdrawn := r.b.withdrawnRows(sessions)
+	seen := map[string]bool{}
+	for _, s := range sessions {
+		for _, o := range s.Rows {
+			if seen[o.ID] {
+				r.problems = append(r.problems, fault.New(fault.DuplicateID, s.Path, "%s is used twice", o.ID))
+			}
+			seen[o.ID] = true
+		}
+	}
+	for _, s := range sessions {
+		for _, o := range s.Rows {
+			place := fmt.Sprintf("%s (%s)", s.Path, o.ID)
+			if o.Supersedes != "" && !seen[o.Supersedes] {
+				r.fail(place, "superseded observation %s does not exist", o.Supersedes)
+			}
+			switch o.Kind {
+			case observation.Photo, observation.Note, observation.Skip:
+			default:
+				if !withdrawn[o.ID] {
+					r.observation(o, place)
+				}
+			}
+		}
+	}
+	return withdrawn
+}
+
+func (r *references) observation(o *observation.Observation, place string) {
+	from, to, at := []string{categoryPoint}, []string{categoryPoint}, []string{categoryPoint}
+	switch o.Kind {
+	case observation.LevelTransfer:
+		from = []string{categoryStorey, categoryRoom, categoryPoint}
+		to = from
+	case observation.Constraint:
+		to = []string{categoryStorey}
+	case observation.Chain:
+		if n := len(o.Points); n > 0 && n != len(o.Values) && n != len(o.Values)+1 {
+			r.fail(place, "a chain has one point more than dimensions")
+		}
+	case observation.Thickness:
+		at = []string{categoryPoint, categoryOpening}
+	}
+	if o.Kind == observation.Property {
+		if r.b.props(o.Target.ID) == nil {
+			r.fail(place, "%s cannot have properties", cmpOr(o.Target.ID, "a property without a target"))
+		}
+		return
+	}
+	r.need(o.From, place, from...)
+	r.need(o.To, place, to...)
+	r.need(o.At, place, at...)
+	r.need(o.Wall, place, categoryWall)
+	r.points(o.Chord, place)
+	r.points(o.Points, place)
+	t := o.Target
+	if t.ID != "" {
+		r.dimensionTarget(t.ID, place)
+		return
+	}
+	roomExists := r.need(t.Room, place, categoryRoom)
+	if !r.need(t.Wall, place, categoryWall) || !roomExists || t.Wall == "" || t.Room == "" {
+		return
+	}
+	if !slices.ContainsFunc(r.b.Wall(t.Wall).Faces, func(f Face) bool { return f.Room == t.Room }) {
+		r.fail(place, "%s has no face towards %s", t.Wall, t.Room)
+	}
+}
+
+func (r *references) dimensionTarget(target, place string) {
+	owner, rest, layered := strings.Cut(target, "/")
+	ok := r.need(owner, place, categoryOpening, categoryElement, categoryNode, categoryPoint, categoryWall,
+		categoryBuildUp, categoryRoom, categoryBuilding, categorySegment, categoryStorey)
+	if !ok || !layered {
+		return
+	}
+	var layers []Layer
+	name := rest
+	switch object := r.b.index[owner].object.(type) {
+	case *Room:
+		var part string
+		part, name, _ = strings.Cut(rest, "/")
+		switch part {
+		case "floor":
+			layers = object.Floor.Layers
+		case "ceiling":
+			layers = object.Ceiling.Layers
+		}
+	case *BuildUp:
+		layers = object.Layers
+	case *Wall:
+		if buildUp := r.b.BuildUp(object); buildUp != nil {
+			layers = buildUp.Layers
+		}
+	}
+	if !slices.ContainsFunc(layers, func(l Layer) bool { return l.ID == name }) {
+		r.fail(place, "%s has no layer %s", owner, rest)
+	}
+}

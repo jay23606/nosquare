@@ -1,0 +1,27 @@
+object:
+  name: "Wall shelf"
+  names: {de: "Wandregal"}
+  type: "core:shelf"
+  note: "One or several boards on the wall; mount it with a height above the floor"
+params:
+  - {name: "width", default: 1000, min: 100, max: 8000}
+  - {name: "depth", default: 250, min: 50, max: 5000}
+  - {name: "height", default: 30, min: 20, max: 4000}
+  - {name: "shelves", default: 1, min: 1, max: 20}
+  - {name: "board", default: 30, min: 5, max: 100}
+colors: {body: "light_wood", bracket: "dark_grey"}
+parts:
+  - name: "shelf"
+    shape: "board"
+    size: ["width", "depth"]
+    thickness: "board"
+    color: "body"
+    repeat: [{count: "shelves", span: [0, 0, "height - board"]}]
+  - name: "bracket"
+    shape: "prism"
+    along: "x"
+    at: ["width * 0.15", 0, "height - board"]
+    outline: [[0, 0], ["depth * 0.7", 0], [0, -120]]
+    length: 20
+    color: "bracket"
+    repeat: [{count: 2, step: ["width * 0.7 - 20", 0, 0]}]

@@ -1,0 +1,179 @@
+system:
+  id: "sys-supply"
+  type: "elec:supply"
+  name: "Electrical supply"
+  names: {de: "Stromzuführung"}
+  source: "n-power-entry"
+points:
+  - id: "p-supply-1-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+  - id: "p-supply-1-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+  - id: "p-supply-2-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+  - id: "p-supply-2-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-supply-2-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-supply-2-4"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-3", "p-inner-1-0-4"]}, anchor: "p-inner-1-0-4"}
+  - id: "p-supply-2-5"
+    kind: "route"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-4"}
+  - id: "p-supply-5-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+  - id: "p-supply-5-2"
+    kind: "route"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-3"}
+nodes:
+  - id: "n-power-entry"
+    name: "Transformer connection"
+    names: {de: "Trafoanschluss"}
+    type: "elec:service_entry"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-main-board"
+    name: "Main distribution board"
+    names: {de: "Hauptverteiler"}
+    type: "elec:board"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-board-w-0"
+    name: "Floor distribution board W0"
+    names: {de: "Unterverteiler W0"}
+    type: "elec:board"
+    placement: {host: {room: "r-closet-w-0", edge: ["p-closet-w-0-3", "p-closet-w-0-4"]}, anchor: "p-closet-w-0-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+  - id: "n-board-w-1"
+    name: "Floor distribution board W1"
+    names: {de: "Unterverteiler W1"}
+    type: "elec:board"
+    placement: {host: {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}, anchor: "p-closet-w-1-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+  - id: "n-board-w-2"
+    name: "Floor distribution board W2"
+    names: {de: "Unterverteiler W2"}
+    type: "elec:board"
+    placement: {host: {room: "r-closet-w-2", edge: ["p-closet-w-2-3", "p-closet-w-2-4"]}, anchor: "p-closet-w-2-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-board-e-0"
+    name: "Floor distribution board E0"
+    names: {de: "Unterverteiler E0"}
+    type: "elec:board"
+    placement: {host: {room: "r-closet-e-0", edge: ["p-closet-e-0-3", "p-closet-e-0-4"]}, anchor: "p-closet-e-0-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+  - id: "n-board-e-1"
+    name: "Floor distribution board E1"
+    names: {de: "Unterverteiler E1"}
+    type: "elec:board"
+    placement: {host: {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}, anchor: "p-closet-e-1-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+  - id: "n-board-e-2"
+    name: "Floor distribution board E2"
+    names: {de: "Unterverteiler E2"}
+    type: "elec:board"
+    placement: {host: {room: "r-closet-e-2", edge: ["p-closet-e-2-3", "p-closet-e-2-4"]}, anchor: "p-closet-e-2-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+segments:
+  - id: "g-supply-1"
+    type: "elec:cable"
+    from: "n-power-entry/out"
+    to: "n-main-board/in"
+    route: [{via: "p-supply-1-1"}, {via: "p-supply-1-2"}]
+    props: {elec.cable: "NYCWY 4x240", core.size: [80]}
+  - id: "g-supply-2"
+    type: "elec:cable"
+    from: "n-main-board/out"
+    to: "n-board-w-0/in"
+    route:
+      - {via: "p-supply-2-1"}
+      - {via: "p-supply-2-2"}
+      - {via: "p-supply-2-3"}
+      - {via: "p-supply-2-4"}
+      - {via: "p-supply-2-5"}
+    props: {elec.cable: "NYY-J 5x95", core.size: [55]}
+  - id: "g-supply-3"
+    type: "elec:cable"
+    from: "n-board-w-0/out-7"
+    to: "n-board-w-1/in"
+    route: []
+    props: {elec.cable: "NYY-J 5x70", core.size: [48]}
+  - id: "g-supply-4"
+    type: "elec:cable"
+    from: "n-board-w-1/out-7"
+    to: "n-board-w-2/in"
+    route: []
+    props: {elec.cable: "NYY-J 5x70", core.size: [48]}
+  - id: "g-supply-5"
+    type: "elec:cable"
+    from: "n-main-board/out-2"
+    to: "n-board-e-0/in"
+    route: [{via: "p-supply-5-1"}, {via: "p-supply-5-2"}]
+    props: {elec.cable: "NYY-J 5x95", core.size: [55]}
+  - id: "g-supply-6"
+    type: "elec:cable"
+    from: "n-board-e-0/out-7"
+    to: "n-board-e-1/in"
+    route: []
+    props: {elec.cable: "NYY-J 5x70", core.size: [48]}
+  - id: "g-supply-7"
+    type: "elec:cable"
+    from: "n-board-e-1/out-7"
+    to: "n-board-e-2/in"
+    route: []
+    props: {elec.cable: "NYY-J 5x70", core.size: [48]}

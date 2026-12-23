@@ -1,0 +1,40 @@
+object:
+  name: "Kitchen base units"
+  names: {de: "Küchen-Unterschränke"}
+  type: "core:kitchen_unit"
+  note: "Row of base units with a worktop; columns is the number of units"
+params:
+  - {name: "width", default: 1800, min: 100, max: 8000}
+  - {name: "depth", default: 600, min: 50, max: 5000}
+  - {name: "height", default: 900, min: 20, max: 4000}
+  - {name: "columns", default: 3, min: 1, max: 20}
+  - {name: "top", default: 38, min: 0, max: 120}
+  - {name: "plinth", default: 100, min: 0, max: 300}
+colors: {body: "white", front: "white", top: "wood", plinth: "dark_grey", handle: "metal"}
+parts:
+  - {name: "plinth", shape: "box", size: ["width", "depth - 80", "plinth"], color: "plinth"}
+  - name: "body"
+    shape: "box"
+    at: [0, 0, "plinth"]
+    size: ["width", "depth - 40", "height - top - plinth"]
+    color: "body"
+  - name: "front"
+    shape: "board"
+    lies: "front"
+    at: [2, "depth - 40", "plinth + 2"]
+    size: ["width / columns - 4", "height - top - plinth - 6"]
+    thickness: 20
+    color: "front"
+    repeat: [{count: "columns", step: ["width / columns", 0, 0]}]
+  - name: "handle"
+    shape: "box"
+    at: ["width / columns * 0.3", "depth - 20", "height - top - 60"]
+    size: ["width / columns * 0.4", 18, 12]
+    color: "handle"
+    repeat: [{count: "columns", step: ["width / columns", 0, 0]}]
+  - name: "worktop"
+    shape: "board"
+    at: [0, 0, "height - top"]
+    size: ["width", "depth"]
+    thickness: "top"
+    color: "top"

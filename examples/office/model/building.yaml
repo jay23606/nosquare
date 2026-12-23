@@ -1,0 +1,85 @@
+building:
+  id: "bldg-office"
+  name: "Office building"
+  names: {de: "Bürogebäude"}
+  description: "Invented example: three storeys, two cores, glazed atrium, axis grid 8.10 m"
+  datum: {point: "p-level-0-x1", x_axis_to: "p-level-0-x2", storey: "s-level-0"}
+storeys:
+  - {id: "s-level-0", name: "Ground floor", names: {de: "Erdgeschoss"}}
+  - {id: "s-level-1", name: "First floor", names: {de: "1. Obergeschoss"}}
+  - {id: "s-level-2", name: "Second floor", names: {de: "2. Obergeschoss"}}
+build_ups:
+  - id: "b-facade"
+    name: "Glazed facade 250"
+    layers:
+      - {id: "panel", function: "cladding", material: "aluminium panel"}
+      - {id: "insulation", function: "insulation", material: "mineral wool"}
+      - {id: "cladding", function: "cladding", material: "ceramic rainscreen"}
+  - id: "b-core"
+    name: "Core wall 250"
+    layers: [{id: "concrete", function: "structure", material: "fair-faced reinforced concrete"}]
+  - id: "b-wet"
+    name: "Installation wall 150"
+    layers:
+      - {id: "board_a", function: "cladding", material: "gypsum board, tiled"}
+      - {id: "studs", function: "infill", material: "metal studs with mineral wool"}
+      - {id: "board_b", function: "cladding", material: "gypsum board, tiled"}
+  - id: "b-light"
+    name: "Partition 100"
+    layers:
+      - {id: "board_a", function: "cladding", material: "gypsum board"}
+      - {id: "studs", function: "infill", material: "metal studs with mineral wool"}
+      - {id: "board_b", function: "cladding", material: "gypsum board"}
+grid:
+  - {id: "ax-1", name: "1", points: ["p-ax-1-1", "p-ax-1-2"]}
+  - {id: "ax-2", name: "2", points: ["p-ax-2-1", "p-ax-2-2"]}
+  - {id: "ax-3", name: "3", points: ["p-ax-3-1", "p-ax-3-2"]}
+  - {id: "ax-4", name: "4", points: ["p-ax-4-1", "p-ax-4-2"]}
+  - {id: "ax-5", name: "5", points: ["p-ax-5-1", "p-ax-5-2"]}
+  - {id: "ax-6", name: "6", points: ["p-ax-6-1", "p-ax-6-2"]}
+  - {id: "ax-7", name: "7", points: ["p-ax-7-1", "p-ax-7-2"]}
+  - {id: "ax-8", name: "8", points: ["p-ax-8-1", "p-ax-8-2"]}
+  - {id: "ax-9", name: "9", points: ["p-ax-9-1", "p-ax-9-2"]}
+  - {id: "ax-10", name: "10", points: ["p-ax-10-1", "p-ax-10-2"]}
+  - {id: "ax-11", name: "11", points: ["p-ax-11-1", "p-ax-11-2"]}
+  - {id: "ax-12", name: "12", points: ["p-ax-12-1", "p-ax-12-2"]}
+  - {id: "ax-13", name: "13", points: ["p-ax-13-1", "p-ax-13-2"]}
+  - {id: "ax-a", name: "A", points: ["p-ax-a-1", "p-ax-a-2"]}
+  - {id: "ax-b", name: "B", points: ["p-ax-b-1", "p-ax-b-2"]}
+  - {id: "ax-c", name: "C", points: ["p-ax-c-1", "p-ax-c-2"]}
+  - {id: "ax-d", name: "D", points: ["p-ax-d-1", "p-ax-d-2"]}
+points:
+  - {id: "p-ax-1-1", kind: "axis"}
+  - {id: "p-ax-1-2", kind: "axis"}
+  - {id: "p-ax-2-1", kind: "axis"}
+  - {id: "p-ax-2-2", kind: "axis"}
+  - {id: "p-ax-3-1", kind: "axis"}
+  - {id: "p-ax-3-2", kind: "axis"}
+  - {id: "p-ax-4-1", kind: "axis"}
+  - {id: "p-ax-4-2", kind: "axis"}
+  - {id: "p-ax-5-1", kind: "axis"}
+  - {id: "p-ax-5-2", kind: "axis"}
+  - {id: "p-ax-6-1", kind: "axis"}
+  - {id: "p-ax-6-2", kind: "axis"}
+  - {id: "p-ax-7-1", kind: "axis"}
+  - {id: "p-ax-7-2", kind: "axis"}
+  - {id: "p-ax-8-1", kind: "axis"}
+  - {id: "p-ax-8-2", kind: "axis"}
+  - {id: "p-ax-9-1", kind: "axis"}
+  - {id: "p-ax-9-2", kind: "axis"}
+  - {id: "p-ax-10-1", kind: "axis"}
+  - {id: "p-ax-10-2", kind: "axis"}
+  - {id: "p-ax-11-1", kind: "axis"}
+  - {id: "p-ax-11-2", kind: "axis"}
+  - {id: "p-ax-12-1", kind: "axis"}
+  - {id: "p-ax-12-2", kind: "axis"}
+  - {id: "p-ax-13-1", kind: "axis"}
+  - {id: "p-ax-13-2", kind: "axis"}
+  - {id: "p-ax-a-1", kind: "axis"}
+  - {id: "p-ax-a-2", kind: "axis"}
+  - {id: "p-ax-b-1", kind: "axis"}
+  - {id: "p-ax-b-2", kind: "axis"}
+  - {id: "p-ax-c-1", kind: "axis"}
+  - {id: "p-ax-c-2", kind: "axis"}
+  - {id: "p-ax-d-1", kind: "axis"}
+  - {id: "p-ax-d-2", kind: "axis"}

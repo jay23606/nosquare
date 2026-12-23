@@ -1,0 +1,114 @@
+system: {id: "sys-network", type: "net:ethernet", name: "Data network", names: {de: "Datennetz"}, source: "n-telecom"}
+points:
+  - id: "p-network-2-1"
+    kind: "route"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-3"}
+  - id: "p-network-2-2"
+    kind: "route"
+    placement: {host: {room: "r-parlour", edge: ["p-parlour-4", "p-parlour-1"]}, anchor: "p-parlour-4"}
+  - id: "p-network-3-1"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-2", "p-studio-4"]}, anchor: "p-studio-4"}
+  - id: "p-network-3-2"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-5", "p-studio-1"]}, anchor: "p-studio-5"}
+  - id: "p-network-3-3"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-5", "p-studio-1"]}, anchor: "p-studio-5"}
+  - id: "p-network-4-1"
+    kind: "route"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-3"}
+  - id: "p-network-4-2"
+    kind: "route"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-3"}
+  - id: "p-network-4-3"
+    kind: "route"
+    placement: {host: {room: "r-stair-hall", edge: ["p-stair-hall-2", "p-stair-hall-3"]}, anchor: "p-stair-hall-2"}
+  - id: "p-network-5-1"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-2", "p-studio-4"]}, anchor: "p-studio-4"}
+  - id: "p-network-5-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-attic", edge: ["p-landing-attic-2", "p-landing-attic-3"]}
+      anchor: "p-landing-attic-3"
+  - id: "p-network-5-3"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-attic", edge: ["p-landing-attic-3", "p-landing-attic-4"]}
+      anchor: "p-landing-attic-3"
+nodes:
+  - id: "n-telecom"
+    name: "Telephone entry"
+    names: {de: "Telefonanschluss"}
+    type: "net:entry"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-3"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-rack"
+    name: "Network cabinet"
+    names: {de: "Netzwerkschrank"}
+    type: "net:rack"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+  - id: "n-data-parlour"
+    name: "Data outlet parlour"
+    names: {de: "Datendose Stube"}
+    type: "net:outlet"
+    placement: {host: {room: "r-parlour", edge: ["p-parlour-4", "p-parlour-1"]}, anchor: "p-parlour-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-data-studio"
+    name: "Data outlet studio"
+    names: {de: "Datendose Atelier"}
+    type: "net:outlet"
+    placement: {host: {room: "r-studio", edge: ["p-studio-5", "p-studio-1"]}, anchor: "p-studio-5"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-ground"
+    name: "Access point stair hall"
+    names: {de: "Access Point Treppenhaus"}
+    type: "net:access_point"
+    placement: {host: {room: "r-stair-hall", edge: ["p-stair-hall-2", "p-stair-hall-3"]}, anchor: "p-stair-hall-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-ap-attic"
+    name: "Access point attic landing"
+    names: {de: "Access Point Flur Dachgeschoss"}
+    type: "net:access_point"
+    placement:
+      host: {room: "r-landing-attic", edge: ["p-landing-attic-3", "p-landing-attic-4"]}
+      anchor: "p-landing-attic-3"
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-network-1"
+    type: "net:cable"
+    from: "n-telecom/out"
+    to: "n-rack/in"
+    route: []
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-2"
+    type: "net:cable"
+    from: "n-rack/out"
+    to: "n-data-parlour/in"
+    route: [{via: "p-network-2-1"}, {via: "p-network-2-2"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-3"
+    type: "net:cable"
+    from: "n-rack/out-2"
+    to: "n-data-studio/in"
+    route: [{via: "p-network-3-1"}, {via: "p-network-3-2"}, {via: "p-network-3-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-4"
+    type: "net:cable"
+    from: "n-rack/out-3"
+    to: "n-ap-ground/in"
+    route: [{via: "p-network-4-1"}, {via: "p-network-4-2"}, {via: "p-network-4-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}
+  - id: "g-network-5"
+    type: "net:cable"
+    from: "n-rack/out-4"
+    to: "n-ap-attic/in"
+    route: [{via: "p-network-5-1"}, {via: "p-network-5-2"}, {via: "p-network-5-3"}]
+    props: {net.cable: "Cat 7", core.size: [8]}

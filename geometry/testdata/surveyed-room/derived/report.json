@@ -1,0 +1,15 @@
+{
+ "conflicts": [],
+ "defaults": [],
+ "folded_rooms": [],
+ "input_hash": "b638316b16291fff35eedd0f77971745faa55c8b9d4a1f2ee7a6f0b7afb379ec",
+ "largest_residuals": [{"id": "o-2026-01-10-a-001", "residual": 0, "sigma": 3, "standardized": null}, {"id": "o-2026-01-10-a-002", "residual": 0, "sigma": 3, "standardized": null}, {"id": "o-2026-01-10-a-003", "residual": 0, "sigma": 3, "standardized": null}, {"id": "o-2026-01-10-a-004", "residual": 0, "sigma": 3, "standardized": null}, {"id": "o-2026-01-10-a-005", "residual": 0, "sigma": 3, "standardized": null}],
+ "overridden_assumptions": [],
+ "quality": {"rooms": {"r-a": {"grade": "view", "sigma": 5.2}}, "storeys": {"s-ground": {"grade": "view", "sigma": 5.2}}},
+ "redundancy": {"checkable": 0, "measurements": 5},
+ "scatter": 1,
+ "skipped": [],
+ "straightness": null,
+ "suspects": [],
+ "undetermined_points": []
+}

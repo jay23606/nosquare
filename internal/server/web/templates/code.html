@@ -1,0 +1,11 @@
+{{define "main"}}<section class="narrow card">
+  <h1>{{.T "code.title"}}</h1>
+  <p>{{.T "code.about"}}</p>
+  {{if .Data.Problem}}{{template "problem" .}}{{end}}
+  <form method="post" action="/sign-in/code" class="stack">
+    <label>{{.T "field.code"}}
+      <input class="code" name="code" required autofocus autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" maxlength="12" placeholder="ABCD-2345"></label>
+    <button class="btn primary">{{.T "code.confirm"}}</button>
+  </form>
+  <p class="small muted">{{.T "code.nothing"}} <a href="/sign-in">{{.T "code.again"}}</a></p>
+</section>{{end}}

@@ -1,0 +1,7 @@
+elements:
+  - id: "e-chimney"
+    name: "Chimney"
+    names: {de: "Schornstein"}
+    type: "core:chimney"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+    passes: ["s-ground", "s-upper", "s-attic"]

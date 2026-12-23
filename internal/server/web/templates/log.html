@@ -1,0 +1,6 @@
+{{define "main"}}<div class="column">
+<div class="head"><h1>{{.T "log.title"}}</h1><a class="btn" href="/buildings/{{.Data.Building.ID}}">{{.T "building.back"}}</a></div>
+<section class="card"><p class="muted">{{.T "log.about" "name" .Data.Building.Name}}</p>
+<ul class="rows">{{range .Data.Entries}}<li><div class="grow"><strong>{{$.T (print "log." .Action)}}</strong>{{with .Details.role}} <span class="badge">{{$.T (print "role." .)}}</span>{{end}}
+  <small><time datetime="{{$.Machine .At}}">{{$.Date .At}}</time>{{if .Actor}} {{$.T "versions.by"}} {{.Actor}}{{end}}{{with .Details.client}} {{$.T "versions.with"}} {{.}}{{end}}</small></div></li>{{end}}</ul></section>
+</div>{{end}}

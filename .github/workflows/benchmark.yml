@@ -1,0 +1,49 @@
+# Measures the solver on synthetic houses with known coordinates; the numbers are in docs/reports/phase-0.md.
+name: benchmark
+on:
+  workflow_dispatch:
+    inputs:
+      houses:
+        description: Houses per profile and condition
+        default: "200"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: benchmark-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  measure:
+    strategy:
+      fail-fast: false
+      matrix:
+        run: [empty, bulge-5, bulge-10, scatter-1.5, lived-in, lived-in-bulge-10, advice]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      CGO_ENABLED: 0
+      GOFLAGS: -mod=readonly
+      RUN: ${{ matrix.run }}
+      HOUSES: ${{ inputs.houses || '200' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: |
+          set -o pipefail
+          if [ "$RUN" = advice ]; then
+            go run ./internal/cmd/benchmark -advice -houses 40 | tee "$RUN.jsonl"
+          else
+            go run ./internal/cmd/benchmark -conditions "$RUN" -houses "$HOUSES" | tee "$RUN.jsonl"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: benchmark-${{ matrix.run }}
+          path: "*.jsonl"
+          retention-days: 1

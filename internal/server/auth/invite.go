@@ -1,0 +1,58 @@
+package auth
+
+import (
+	"context"
+	"errors"
+	"time"
+
+	"github.com/layer87-labs/nosquare/internal/server/i18n"
+	"github.com/layer87-labs/nosquare/internal/server/store"
+)
+
+// ErrTooManyInvitations is returned when an account or an address has had its share for today.
+var ErrTooManyInvitations = errors.New("too many invitations")
+
+// Mails to one address in a day. The second number is for all accounts together: nobody is to be pestered, and still a
+// single account cannot use up the share of the others.
+const (
+	invitationsPerInviter = 3
+	invitationsPerAddress = 10
+)
+
+// Invite offers a role in a building to an address and sends one mail. The mail carries no text a person can choose, such
+// as names, so that it is of no use for spam; it names the confirmed address of whoever invites.
+func (s *Service) Invite(ctx context.Context, by store.Actor, origin store.Origin, inviter, account, building, email, role, language string) (string, error) {
+	secret := Secret()
+	var id string
+	err := s.Store.As(ctx, by, func(tx *store.Tx) (err error) {
+		// first, so that somebody without the right to invite uses up nothing
+		if id, err = tx.Invite(ctx, building, email, role, store.Hash(secret), InvitationValid, s.Config.Limits.Members); err != nil {
+			return err
+		}
+		ok, err := tx.Allow(ctx,
+			store.Rate{Bucket: "invite:" + account, Limit: s.Config.Limits.InvitationsPerDay, Window: 24 * time.Hour},
+			store.Rate{Bucket: addressBucket("invited-by-"+account, email), Limit: invitationsPerInviter, Window: 24 * time.Hour},
+			store.Rate{Bucket: addressBucket("invited", email), Limit: invitationsPerAddress, Window: 24 * time.Hour})
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return ErrTooManyInvitations
+		}
+		if err := tx.Queue(ctx, store.Mail{
+			Kind: store.MailInvitation, Recipient: email, TraceID: origin.TraceID,
+			Subject: i18n.T(language, "mail.invitation.subject", "instance", s.Config.InstanceName),
+			Body: i18n.T(language, "mail.invitation.body", "instance", s.Config.InstanceName, "host", s.Config.BaseURL.Host,
+				"inviter", inviter, "address", email, "link", s.Config.BaseURL.String()+"/invitation?token="+secret),
+		}, 24*time.Hour); err != nil {
+			return err
+		}
+		// the address stays out of the log, which is kept longer than the invitation
+		return tx.Audit(ctx, origin, building, "invitation.create", id, map[string]string{"role": role})
+	})
+	if err != nil {
+		return "", err
+	}
+	s.Kick()
+	return id, nil
+}

@@ -1,0 +1,42 @@
+elements:
+  - id: "e-corner-bench-1"
+    type: "core:bench"
+    object: "corner-bench"
+    name: "Corner bench"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, anchor: "p-kitchen-4", align: "side"}
+  - id: "e-table-1"
+    type: "core:table"
+    object: "table"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, anchor: "p-kitchen-4", align: "side"}
+  - id: "e-chair-1"
+    type: "core:chair"
+    object: "chair"
+    placement:
+      host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}
+      anchor: "p-kitchen-4"
+      align: "side"
+      turn: 180
+  - id: "e-chair-2"
+    type: "core:chair"
+    object: "chair"
+    placement:
+      host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}
+      anchor: "p-kitchen-4"
+      align: "side"
+      turn: 180
+  - id: "e-kitchen-base-1"
+    type: "core:kitchen_unit"
+    object: "kitchen-base"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, anchor: "p-kitchen-1", align: "side"}
+  - id: "e-shelf-1"
+    type: "core:shelf"
+    object: "shelf"
+    placement: {host: {room: "r-living", edge: ["p-living-1", "p-living-2"]}, anchor: "p-living-2", align: "side"}
+  - id: "e-sofa-1"
+    type: "core:sofa"
+    object: "sofa"
+    placement: {host: {room: "r-living", edge: ["p-living-4", "p-living-1"]}, anchor: "p-living-1"}
+  - id: "e-bed-1"
+    type: "core:bed"
+    object: "bed"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-1", "p-bedroom-2"]}, anchor: "p-bedroom-2"}

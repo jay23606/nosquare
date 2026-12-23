@@ -1,0 +1,119 @@
+# Architecture
+
+Nosquare is one Go module and one binary: command line and optional server with MCP tools (`nosquare serve`, see [server.md](server.md)). The viewer is TypeScript and part of the binary.
+
+**Why Go.** A server that runs on somebody's infrastructure should not bring an interpreter with a package tree. The result is one static file without cgo, for Linux, macOS and Windows, with the same bytes on every processor.
+
+## Packages
+
+```mermaid
+flowchart LR
+    F[(files:<br/>directory, memory,<br/>later PostgreSQL)] -->|building.Reader| B[building]
+    C[canon] --> B
+    S[schema] --> B
+    R[registry] --> B
+    O[observation] --> B
+    B --> G[geometry]
+    V[solve] --> G
+    G -->|geometry.json| K[check] & N[network] & W[viewer] & D[draw, sheet]
+    K & N & W --> CLI[internal/cli]
+```
+
+| Package | Task |
+|---|---|
+| `canon` | YAML, JSON and JSONL that keep comments and order and are written in exactly one way |
+| `schema`, `registry` | JSON Schemas; types and materials |
+| `observation` | what was measured: sources, revisions, what replaces what |
+| `building` | loads, checks and extends a building through a small storage interface |
+| `solve` | interface for the adjustment, the robust solver, advice on the next measurement |
+| `geometry` | derives `geometry.json` and `report.json` from a building |
+| `advice` | which measurements help most next, from the catalogue of the measuring sheet |
+| `object` | templates of free objects: library, arithmetic, solids |
+| `furniture`, `property` | put objects into rooms; record, dictate and list properties, CSV |
+| `network`, `check` | valves and ways; findings, progress, next step |
+| `viewer` | the built 3D viewer: `http.Handler` and single HTML file |
+| `survey` | what can be measured, sheets, import, dictation, fixtures |
+| `storage` | directory and memory |
+| `internal/plane` | polygons, offsets, triangles; the only place that knows the geometry library |
+| `internal/pdf` | writes and reads PDF forms |
+| `internal/synth`, `internal/cmd/benchmark` | random houses with known coordinates and the benchmark of the solver; for development, not part of a release |
+
+Rules for domain packages: no HTTP, no database, no file paths, no global state, no logging. They take a `context.Context` and return errors with stable codes (`fault`). A loaded `Building` never changes and may be used by several goroutines. `Derive` has no side effects; `Result.Write` stores.
+
+## Untrusted input
+
+The server derives buildings of strangers. Every limit is an option with a default.
+
+| Limit | Default | Where |
+|---|---|---|
+| size of a file, of all files, number of files | 32 MB, 64 MB, 10 000 | `building.Limits` |
+| objects, observations | 200 000 each | `building.Limits` |
+| points in one connected group | 1500 | `solve.Robust.MaxPoints` |
+| unknown heights, solids | 6000, 200 000 | `geometry.Options` |
+| a template: size, solids, distance from its origin, length and nesting of a formula | 64 KiB, 1000, 50 m, 200 characters, 20 | `object` |
+| distance from the datum | 10 km | `internal/plane` |
+| time | the deadline of the context | everywhere |
+
+Memory of the solver grows with the square of a connected group. The equations are solved with a sparse decomposition: the office (1294 points in several groups) takes about 0.1 s. The slowest part is the uncertainty of plan values: a single group of 1444 points that all come from a drawing takes 10 s, nearly all of it for this. The solver stops within milliseconds of the end of its context. Lower `MaxPoints` before raising the memory of a server. Loaders, polygon code, templates of objects and `Derive` are fuzzed in CI.
+
+The polygon library expects outlines that do not cross or touch themselves and otherwise returns wrong areas without an error. `internal/plane` therefore checks every outline from the input and untangles it: what is enclosed an odd number of times counts. Corners that differ in the last bits only have the same effect, so all lie on a grid of 1e-6 mm. A corner that lies on a side of another shape, but for rounding, becomes a corner of that side. More than 2000 crossings are refused.
+
+A single polygon operation is not interrupted by the context, only the steps between them are. The server should therefore also limit how many derivations run at once.
+
+## Equal results
+
+`geometry/golden_test.go` compares the three examples and the small buildings in `geometry/testdata` byte by byte, on Linux (x86, ARM), macOS and Windows. After an intended change: `go test ./geometry -run ByteByByte -update`, then read the diff. `draw/golden_test.go` does the same with checksums of the drawings (`go test ./draw -run Golden -update`).
+
+### The solver
+
+`solve/golden_test.go` compares the solver with 20 frozen problems (`solve/testdata`), solved independently with another library: the examples and generated houses with crooked walls, furniture, wrong values and half-measured doors. Coordinates agree within 0.01 mm where they are known to 100 mm, uncertainties within 1 %, suspects and advice in the same order. What the solver does on purpose:
+
+| Rule | Why |
+|---|---|
+| A half-measured door is placed by the edge that was measured along the wall; a brace from across the room counts only if there is nothing better | A brace that meets the wall almost squarely says little about the place along it and could move the door, and the room behind it, by up to 1 m. The two golden problems with this mistake are compared with the true house |
+| Errors of plan values are related: correlation exp(-(d / 1 m)²) for two drawn points at distance d. Only the uncertainty changes, not the position | A wall drawn in the wrong place moves every corner that touches it. Taken as independent, the corners confirm each other and the result looks too certain |
+| A point is determined when the measurements hold it within 150 mm | Otherwise one loose door edge makes nearly every point of a house undetermined |
+| Advice keeps the relation between two parts of the house that a value has connected | Otherwise the following measurements are valued wrongly |
+
+## Dependencies
+
+Go itself: the older of the two supported release lines, raised with every security release; CI runs `govulncheck`. All modules are pure Go and permissive.
+
+| Module | For | Remark |
+|---|---|---|
+| `go.yaml.in/yaml/v3` | reading YAML with comments | writing is our own |
+| `santhosh-tekuri/jsonschema/v6` | JSON Schema 2020-12 | |
+| `peterstace/simplefeatures` | polygon operations, a port of JTS | the order of its results is not fixed; `internal/plane` sorts them |
+| `gonum.org/v1/gonum` | dense algebra; the solver has its own sparse decomposition | |
+| `golang.org/x/image` | widths of the letters on measuring sheets | |
+| `golang.org/x/text` | messages of the schema library | |
+| `jackc/pgx/v5` | PostgreSQL, only in the server | |
+| `modelcontextprotocol/go-sdk` | connection of AI clients, only in the server | |
+
+## Good to know
+
+- PDF programs fill in forms in different ways: test measuring sheets with files from more of them.
+- The examples are plain files. Change them like any building, then run `go test ./geometry -run ByteByByte -update`.
+- Synthetic houses for tests and the benchmark come from `internal/synth`.
+
+## New code
+
+New packages read `*geometry.Geometry` and nothing else where they can. New commands are one entry in `internal/cli/cli.go`.
+
+## Building
+
+```sh
+npm --prefix viewer ci && npm --prefix viewer run build
+go build -tags viewer ./cmd/nosquare     # without the tag everything but view and export html works
+go test ./...
+```
+
+## What runs in GitHub Actions
+
+| Workflow | When | What |
+|---|---|---|
+| `ci` | pull requests, `main`, every week | formatting, vet, staticcheck, govulncheck, licences, private data; all tests on ARM, macOS and Windows, on Linux with the race detector; the server with PostgreSQL; 60 s per fuzz target; the viewer in a browser; the image with Docker Compose |
+| `ci`, started by hand | before a release | the same with ten minutes per fuzz target |
+| `site` | pull requests that touch the website | builds and tests it; it is published only when started by hand |
+| `release` | tag `v*` on `main` | `ci`, then programs, image and chart with signatures, and a draft of the release |
+| `benchmark` | by hand | the numbers of the accuracy study |

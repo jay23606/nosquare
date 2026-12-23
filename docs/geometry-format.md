@@ -1,0 +1,157 @@
+# geometry.json, format 1.3
+
+The contract between the core and every view (viewer, drawings, exports). The authority is the JSON Schema
+[`schema/geometry.schema.json`](../schema/geometry.schema.json); every field has its meaning there. This page explains the ideas behind it. Real files: `examples/*/derived/geometry.json`.
+
+## Versioning
+
+- `format` is always `nosquare-geometry`, `version` is `major.minor`.
+- A minor version only adds fields or enum values. A reader accepts every minor version of its major version, ignores unknown keys and draws unknown enum values and types generically.
+- A renamed or removed field is a new major version.
+- 1.1 added `names`, `building.ground`, `materials`, `node.mount`, `segment.storeys`, `opening.sashes`, `system.fed_by`, the solid roles `under_wall` and `string`, `roof.cheeks` and `discipline`, `shut_off`, `appearance`, `mount` on types.
+
+**1.1** adds `ceiling.void`, `storeys[].outline_parts`, `types[].outdoor` and the ceiling kind `roof`. The first three are present only where they apply.
+
+**1.3** adds properties, objects of one's own and niches. Files of buildings without them differ from 1.2 in the version only.
+
+**1.2** adds what a building from construction drawings needs. All of it is absent where nothing is known:
+
+| Where | New |
+|---|---|
+| `elements` | `load_bearing`, and for structural members `section`, `count`, `pitch_deg`, `opening` (of a lintel) |
+| `types` | `group` of elements for switching them on and off: `structure`, `chimney`, `furniture`, … |
+| `walls` | `load_bearing` |
+| `openings` | `walls` and `storeys` when an opening goes through several, from the bottom up; the quads show the whole opening |
+| `storeys` | `floor_build_up`, `raw_elevation`, `slab_thickness` |
+| `floor`, `ceiling` | `build_up`: from the finished surface to the raw structure |
+| `rooms` | `raw`: polygon, area and clear height without plaster and floor |
+| `stairs` | `reference: raw` when the risers divide the height between raw slabs |
+| top level | `slab_openings` |
+| solids | role `build_up`: floor layers on top of the raw slab. Without a `slab_thickness` a slab is one `body` as before |
+
+## Conventions
+
+| Topic | Rule |
+|---|---|
+| Units | mm, degrees, m² (`area`), m³ (`volume`) |
+| Axes | right-handed, x and y in plan, z up. Origin at `building.datum.point`, z = 0 at the finished floor of `building.datum.storey` |
+| Rounding | coordinates to 0.1 mm, areas to 0.01 m² |
+| Rings | not closed (last point ≠ first point), counter-clockwise seen from above, **never with holes**: a surface with a hole is split into several rings |
+| Solids | prisms: `bottom` and `top` have the same number of vertices and `bottom[i]` belongs to `top[i]`. Tops may slope. Draw both rings and one quad per side |
+| Names | `name` is always there; `names` holds translations by language (`{"de": "Küche"}`) and may be missing. Show `names[lang]`, else `name` |
+| Ids | permanent; use them as the key for selection, never the name |
+| Angles | counter-clockwise from +x. `north_deg` is the direction of north; `null` when unknown |
+
+## How sure is it
+
+Every object carries `determined` and `provenance`, every measured value `sigma` (1 σ) as well.
+
+- `provenance`: `survey` (measured on site), `plan` (read off a drawing), `assumed`.
+- `determined: false`: a measurement is missing. The values are placeholders (e.g. 2500 mm clear height) and a view must show that, for example dashed.
+- `measured` on a room that is not determined says what of it was measured on site: `sides` as pairs of corners, `height` true for the clear height, and `missing`, what it takes to determine the room: `sides`, `diagonal`, `openings` (their places along the walls), `height`. Without the key nothing was measured. The corners in `points` say on their own whether the shape is known.
+- A *quantity* is `{"value": 360, "sigma": 5.2, "provenance": "plan", "determined": true}`; `value` is `null` when nothing is known.
+- `assumptions` on floors, ceilings and wall faces lists the observations that assume "level" or "plumb". The list becomes empty when a spirit-level reading replaces the assumption.
+- `state` on every object: `existing`, `planned`, `under_construction`, `removed`. Views show `existing` by default.
+
+An object that cannot be placed at all is left out; `derived/report.json` and `nosquare check` name it.
+
+## Top level
+
+| Key | Content |
+|---|---|
+| `building`, `units`, `generator`, `input_hash`, `locale` | header. `building.bbox` is the lower and upper corner of everything solid, `building.ground` the level of the terrain (or `null`) |
+| `storeys` | elevation, height to the next storey, outside `outline`, areas, room ids. Order: bottom to top |
+| `rooms` | `polygon` (finished wall surface), `floor` and `ceiling` surfaces, area, clear height, volume. `polygon_top` only when a wall leans |
+| `walls` | `solids` (openings already cut), `footprint` (uncut plan shape with junctions), two `faces`, `thickness` as min/max/mean, `layers` |
+| `openings` | quads on both wall faces, width, height, sill, clear passage, hinge and swing |
+| `slabs` | construction below each room's floor, continued under the walls (role `under_wall`). A storey that lies on the ground, also one over a small cellar, has one flat underside 250 mm below its lowest floor; nobody measured that thickness, so these slabs are `assumed`. With a `slab_thickness` of the storey or room the slab has exactly that; walls then reach down to the raw slab |
+| `roofs` | planes with top surface and underside |
+| `stairs` | risers, rise, going, walking line, one solid per step and landing |
+| `elements` | columns, beams, joists, chimneys, lifts, fixtures: a box or a set of solids |
+| `slab_openings` | holes in slabs that belong to no stair; everything is already cut, the outline is for plans |
+| `systems` | one entry per network: `nodes`, `segments`, `controls` |
+| `grid` | named axes |
+| `objects` | since 1.3: shapes of free objects by key, shared by all elements that look the same |
+| `properties` | since 1.3: the registered properties that occur in `props`: names, kind, unit, the types they belong to (`for`), names of the values that occur |
+| `property_sources` | since 1.3: id -> key -> where a recorded property comes from |
+| `points` | all named points with position and uncertainty; for measuring sheets and dimension chains |
+| `types` | display names per locale, category, layer, symbol, colour and IFC class of every type in use; also `discipline`, `mount`, `shut_off`, `appearance` |
+| `materials` | every material text in use: names, `category` and colour. `registered: false`: not in the registry, draw it neutrally |
+
+Home Assistant bindings are deliberately **not** in this file. They stay in `model/bindings/` and are joined by id.
+
+## Rooms and surfaces
+
+`floor.facets` and `ceiling.facets` are planar rings with a height per vertex; together they cover the surface. A level floor has one facet, a roof slope one per bend, an uneven floor is triangulated. `kind: none` means open: an atrium has no floor on its upper storeys. Stairwells are cut out.
+
+`kind: roof` means the ceiling follows the roof; its facets may end at different heights where a dormer begins. `void` on a ceiling is empty space behind it: `start` mm into the structure, `height` as a quantity. The slab above ends at its far side, so a section shows the gap. The same space is listed in `elements` as `void-<room>` with the type `core:ceiling_void` and one solid per facet; it is empty and never counts as material.
+
+`layers` describes the build-up from the room into the structure. A layer with a `drop` hangs that far in front of the measured surface: a suspended ceiling. Raw joists today and a ceiling later is the same room with a layer `state: planned`. `clear_height` counts existing layers only.
+
+## Walls and openings
+
+- Face 0 is the inside; for an inner wall it is one of the two rooms. `faces[].room` is `null` outside.
+- `layers` run from face 0 to face 1. `remainder: true`: the thickness was not measured but follows from the wall thickness minus the other layers.
+- Solid roles: `body` (wall without opening), `pier`, `below_opening`, `above_opening`, `junction`. A plan cut at height h consists of the solids with bottom ≤ h < top.
+- `quad_inside` and `quad_outside` list the same corners: bottom at jamb 0, bottom at jamb 1, top at jamb 1, top at jamb 0.
+- `reference` says whether width and height mean the finished reveal or the raw opening. A door with `reference: structural` and 885 × 2010 has its passage in `clear_width` and `clear_height`.
+- `sashes` divide the width: `from` and `to` run from 0 (jamb 0) to 1, `kind` is how the sash opens, `hinge` its jamb. Without the list nothing is known about the division.
+- `hinge` is the jamb index, `swing` the face to whose side the leaf opens.
+
+## Elements
+
+`size` is width, depth, height; for beams run length and cross-section. `position` is the middle of the back side at the bottom, `direction` the unit vector along the width. Beams have an `axis` (middle of the underside), joists a `spacing` and one solid per joist.
+
+Free objects (since 1.3) have an `object`, a key in `objects`, and empty `solids`. The parts of the shape are solids with a colour name (`wood`, `white`, `metal`, ...); x runs along `direction`, y to its left, z up, from `position`. With `u = direction` and `v = (-u.y, u.x)` a point is at `position + x·u + y·v + z`. In Go: `Geometry.ObjectSolids`.
+
+`props` of any object holds its properties. A value of `null` means: not known.
+
+Structural members with a `section` have `size` = length, width, height of the cross-section; `axis` is the middle of the underside of the first one, `count` and `spacing` describe the array. Profiles (`i`, `u`, `l`, `t`) and round members consist of several solids, so there may be more solids than `count`. The sides of a solid are flat, its ends may be inclined: `bottom` and `top` are not above each other for a rafter.
+
+## Systems
+
+- The layer of everything in a system is its `type` (`plumb:cold_water`, `elec:circuit`, `net:knx`).
+- A node belongs to one system. Other systems connect to it by listing it in `foreign_nodes`: the heat pump belongs to the heating and is also the end of a circuit.
+- `segments[].polyline` runs from port to port; its first and last point equal the `position` of the ports named in `from` and `to` (`<node>/<port>`).
+- `source` is the node a network starts from. Follow the segments from there to trace a pipe; `nosquare.network.trace` does it and uses planned segments only where no existing way leads to the source.
+- `fed_by` names the system that feeds this one: hot water is fed by the cold water in front of the tank.
+- A node whose type has `shut_off: true` closes the pipe. `nosquare.network.shut_off`, or `nosquare trace <id>`, returns the nearest valves towards the source, continuing in the `fed_by` system. No answer means that no valve is recorded, not that there is none.
+- `types[].discipline` of the system type groups networks: `water`, `power`, `control`, `gas`, `ventilation`, `exhaust`.
+- `mount` says what `position` means: `wall` the middle of the back, `ceiling` and `floor` the middle of the footprint, `inline` a fitting in a pipe.
+- `segments[].storeys` lists every storey a run passes.
+- `controls` are logical relations, not cables: a push button acts on an actuator channel, the channel on a luminaire.
+- `hidden: true`: behind plaster. `gang` groups the inserts of a multi-gang frame. `mounting_height` counts from the finished floor. `element` names the beam a luminaire is mounted on.
+- `surface` with `pattern`: heated area and a schematic pipe run, not the real one.
+
+## Example
+
+Shortened: one wall with a door, one circuit. A complete file has every top-level key.
+
+```json
+{
+ "format": "nosquare-geometry", "version": "1.3",
+ "units": {"length": "mm", "angle": "deg", "area": "m2", "volume": "m3"},
+ "walls": [{
+  "id": "w-study-hall", "type": "core:wall", "storey": "s-ground", "external": false, "state": "existing",
+  "faces": [
+   {"room": "r-study", "points": ["p-study-2", "p-study-door-j1", "p-study-door-j2", "p-study-3"],
+    "line": [[3360, 4360], [3360, 8360]], "assumptions": ["o-assumed-0025"],
+    "lean": {"value": 0, "sigma": 5, "provenance": "assumed", "determined": true}},
+   {"room": "r-hall", "points": ["p-hall-4", "p-hall-1"], "line": [[3505, 4360], [3505, 8360]], "assumptions": ["o-assumed-0025"],
+    "lean": {"value": 0, "sigma": 5, "provenance": "assumed", "determined": true}}],
+  "solids": [{"role": "above_opening",
+   "bottom": [[3360, 4467.5, 2010], [3505, 4467.5, 2010], [3505, 5352.5, 2010], [3360, 5352.5, 2010]],
+   "top": [[3360, 4467.5, 2800], [3505, 4467.5, 2800], [3505, 5352.5, 2800], [3360, 5352.5, 2800]]}],
+  "thickness": {"min": 145, "max": 145, "mean": 145, "sigma": 30, "provenance": "plan", "determined": true},
+  "openings": ["op-study-door"], "provenance": "plan", "determined": true
+ }],
+ "systems": [{
+  "id": "sys-circuit-cooker", "type": "elec:circuit", "name": "Cooker", "source": "n-board", "foreign_nodes": ["n-board"],
+  "nodes": [{"id": "n-cooker", "type": "elec:connection", "room": "r-kitchen", "position": [10360, 1460, 400],
+   "mounting_height": 400, "hidden": false, "ports": [{"id": "in", "role": "in", "position": [10360, 1460, 400]}]}],
+  "segments": [{"id": "g-circuit-cooker-1", "from": "n-board/out-4", "to": "n-cooker/in",
+   "polyline": [[6965, 6060, 1400], [6965, 6060, 2650], [10360, 6060, 2650], [10360, 1460, 2650], [10360, 1460, 400]]}],
+  "controls": []
+ }]
+}
+```

@@ -1,0 +1,16 @@
+storey: {id: "s-ground", outline: []}
+points:
+  - {id: "p-a1", kind: "corner"}
+  - {id: "p-a2", kind: "corner"}
+  - {id: "p-a3", kind: "corner"}
+  - {id: "p-a4", kind: "corner"}
+rooms:
+  - id: "r-a"
+    name: "A"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-a1", "p-a2", "p-a3", "p-a4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+walls: []
+openings: []

@@ -1,0 +1,27 @@
+findings:
+  - id: "f-step-kitchen"
+    rule: "level_change_between_rooms"
+    objects: ["r-stair-hall", "r-kitchen", "op-kitchen-door"]
+    status: "confirmed"
+    derived: {value: 100, sigma: 3, unit: "mm"}
+    confirmation:
+      statement: "The kitchen lies one step higher above an old vaulted cellar"
+      by: "surveyor"
+      at: "2026-01-10"
+      valid_within: 10
+  - id: "f-slope-bedroom"
+    rule: "surface_not_level"
+    objects: ["r-bedroom", "floor"]
+    status: "confirmed"
+    derived: {value: 11.7, sigma: 1, unit: "mm/m"}
+    confirmation:
+      statement: "Floor sags towards the street, known for decades"
+      by: "surveyor"
+      at: "2026-01-10"
+      valid_within: 3
+  - id: "f-lean-bedroom"
+    rule: "wall_out_of_plumb"
+    objects: ["w-bedroom-out-1", "r-bedroom"]
+    status: "confirmed"
+    derived: {value: 14, sigma: 1, unit: "mm/m"}
+    confirmation: {statement: "Street wall leans outwards", by: "surveyor", at: "2026-01-10", valid_within: 3}

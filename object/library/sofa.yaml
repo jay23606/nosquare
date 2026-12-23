@@ -1,0 +1,40 @@
+object: {name: "Sofa", names: {de: "Sofa"}, type: "core:sofa", note: ""}
+params:
+  - {name: "width", default: 2100, min: 100, max: 8000}
+  - {name: "depth", default: 900, min: 50, max: 5000}
+  - {name: "height", default: 800, min: 20, max: 4000}
+  - {name: "seat_height", default: 430, min: 200, max: 700}
+  - {name: "seats", default: 3, min: 1, max: 10}
+  - {name: "arms", default: 180, min: 0, max: 500}
+colors: {body: "fabric", cushion: "fabric", foot: "dark_wood"}
+parts:
+  - name: "foot"
+    shape: "box"
+    at: [40, 40, 0]
+    size: [50, 50, 80]
+    color: "foot"
+    repeat: [{count: 2, step: ["width - 130", 0, 0]}, {count: 2, step: [0, "depth - 130", 0]}]
+  - name: "base"
+    shape: "box"
+    at: ["arms", 0, 80]
+    size: ["width - 2 * arms", "depth", "seat_height - 230"]
+    color: "body"
+  - name: "arm"
+    shape: "box"
+    at: [0, 0, 80]
+    size: ["arms", "depth", "seat_height + 90"]
+    color: "body"
+    repeat: [{count: 2, step: ["width - arms", 0, 0]}]
+  - name: "cushion"
+    shape: "box"
+    at: ["arms + 5", 220, "seat_height - 150"]
+    size: ["(width - 2 * arms) / seats - 10", "depth - 220", 150]
+    color: "cushion"
+    repeat: [{count: "seats", step: ["(width - 2 * arms) / seats", 0, 0]}]
+  - name: "back"
+    shape: "prism"
+    along: "x"
+    at: ["arms", 0, "seat_height - 150"]
+    outline: [[0, 0], [220, 0], [220, 150], [130, "height - seat_height + 150"], [0, "height - seat_height + 150"]]
+    length: "width - 2 * arms"
+    color: "body"

@@ -1,0 +1,10 @@
+{"id": "o-test-1", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-a", "value": [0, 0, 5000]}
+{"id": "o-test-2", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-b", "value": [0, 3000, 9000]}
+{"id": "o-test-3", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-c", "value": [6000, 0]}
+{"id": "o-test-4", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-rafters", "param": "width", "value": 80}
+{"id": "o-test-5", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-rafters", "param": "height", "value": 200}
+{"id": "o-test-6", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-rafters", "param": "spacing", "value": 800}
+{"id": "o-test-7", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-rafters", "param": "start", "value": 400}
+{"id": "o-test-8", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-a", "value": [0, 0, 5000]}
+{"id": "o-test-9", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-b", "value": [0, 3000, 9000]}
+{"id": "o-test-10", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-c", "value": [6000, 0]}

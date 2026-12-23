@@ -1,0 +1,55 @@
+system:
+  id: "sys-gas"
+  type: "plumb:gas"
+  name: "Gas"
+  names: {de: "Gas"}
+  medium: "natural gas"
+  source: "n-gas-entry"
+points:
+  - id: "p-gas-2-1"
+    kind: "route"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-2"}
+  - id: "p-gas-2-2"
+    kind: "route"
+    placement: {host: {room: "r-washroom", edge: ["p-washroom-2", "p-washroom-3"]}, anchor: "p-washroom-2"}
+  - id: "p-gas-2-3"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+nodes:
+  - id: "n-gas-entry"
+    name: "Gas service entry and meter"
+    names: {de: "Gas-Hausanschluss mit Zähler"}
+    type: "plumb:gas_entry"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-2"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-main-gas-valve"
+    name: "Main gas valve"
+    names: {de: "Gas-Hauptabsperrhahn"}
+    type: "plumb:gas_valve"
+    placement: {host: {room: "r-corridor", edge: ["p-corridor-2", "p-corridor-3"]}, anchor: "p-corridor-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-boiler-gas-valve"
+    name: "Gas valve, boiler"
+    names: {de: "Gashahn, Therme"}
+    type: "plumb:gas_valve"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+segments:
+  - id: "g-gas-1"
+    type: "plumb:pipe"
+    from: "n-gas-entry/out"
+    to: "n-main-gas-valve/in"
+    route: []
+    props: {core.size: [22], core.material: "copper"}
+  - id: "g-gas-2"
+    type: "plumb:pipe"
+    from: "n-main-gas-valve/out"
+    to: "n-boiler-gas-valve/in"
+    route: [{via: "p-gas-2-1"}, {via: "p-gas-2-2"}, {via: "p-gas-2-3"}]
+    props: {core.size: [22], core.material: "copper"}
+  - id: "g-gas-3"
+    type: "plumb:pipe"
+    from: "n-boiler-gas-valve/out"
+    to: "n-boiler/in"
+    route: []
+    props: {core.size: [22], core.material: "copper"}

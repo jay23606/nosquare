@@ -1,0 +1,208 @@
+name: ci
+
+# Everything, for every pull request and for main. release.yml runs the same before it builds.
+# By hand: a longer search with the fuzz targets.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * 1" # new advisories against unchanged code
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      fuzztime:
+        description: Time for each fuzz target
+        default: 10m
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+env:
+  CGO_ENABLED: 0
+  GOFLAGS: -mod=readonly
+
+jobs:
+  lint:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: test -z "$(gofmt -l $(git ls-files '*.go'))"
+      - run: go mod tidy -diff
+      - run: go vet ./...
+      - run: go run honnef.co/go/tools/cmd/staticcheck@v0.8.2 ./...
+      - run: go run golang.org/x/vuln/cmd/govulncheck@v1.10.0 ./...
+      - run: go run ./internal/cmd/licenses -check
+      - run: go run ./internal/cmd/privacy
+      - run: helm lint --strict deploy/helm/nosquare --set baseURL=https://nosquare.example.org
+
+  # The same input has to give the same bytes on every processor. The server runs on Linux only, see below.
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04-arm, macos-15, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go build ./...
+      - run: go test -timeout 15m $(go list ./... | grep -v /internal/server)
+
+  race:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go test -race -timeout 25m $(go list ./... | grep -v /internal/server)
+        env:
+          CGO_ENABLED: 1
+
+  server:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+        env:
+          POSTGRES_PASSWORD: test
+        ports: ["127.0.0.1:55432:5432"]
+        options: --health-cmd "pg_isready -h 127.0.0.1" --health-interval 2s --health-retries 30
+    env:
+      NOSQUARE_TEST_DATABASE_URL: postgres://postgres:test@127.0.0.1:55432/postgres?sslmode=disable
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go test -race -timeout 20m ./internal/server/...
+        env:
+          CGO_ENABLED: 1
+
+  fuzz:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {package: ./canon, target: FuzzYAML}
+          - {package: ./building, target: FuzzLoad}
+          - {package: ./internal/pdf, target: FuzzRead}
+          - {package: ./survey, target: FuzzParse}
+          - {package: ./draft, target: FuzzApply}
+          - {package: ./solve, target: FuzzSolve}
+          - {package: ./internal/plane, target: FuzzShapes}
+          - {package: ./geometry, target: FuzzDerive}
+          - {package: ./object, target: FuzzObject}
+          - {package: ./internal/server/survey, target: FuzzUpload}
+    name: fuzz (${{ matrix.target }})
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      FUZZTIME: ${{ inputs.fuzztime || '60s' }}
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - run: go test -run '^$' -fuzz '^${{ matrix.target }}$' -fuzztime "$FUZZTIME" -fuzzminimizetime 5x ${{ matrix.package }}
+      - if: failure()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: fuzz-${{ matrix.target }}
+          path: "**/testdata/fuzz"
+          if-no-files-found: ignore
+          retention-days: 1
+
+  # the whole way of a user: derive, look at it in the browser, hand over one file
+  viewer:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: viewer/package-lock.json
+      - run: npm ci --ignore-scripts && npm run build && npm run size && npm test
+        working-directory: viewer
+      - run: go vet -tags viewer ./viewer ./cmd/nosquare
+      - run: go build -trimpath -tags viewer -ldflags "-s -w" -o nosquare ./cmd/nosquare
+      - name: derive the examples; the office within 3 s and 300 MB
+        run: |
+          for name in detached-house terraced-house office; do
+            /usr/bin/time -f "$name %e s %M KB" -o "$name.time" ./nosquare derive "examples/$name"
+            cat "$name.time"
+          done
+          awk '{ if ($2 > 3 || $4 > 300000) exit 1 }' office.time
+          git diff --exit-code -- examples
+      - run: npx playwright install --with-deps --only-shell chromium
+        working-directory: viewer
+      - run: npm run e2e
+        working-directory: viewer
+        env:
+          NOSQUARE: ${{ github.workspace }}/nosquare
+      - if: failure()
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: viewer-screenshots
+          path: viewer/test-results
+          if-no-files-found: ignore
+          retention-days: 1
+
+  image:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+      - name: build and start
+        working-directory: deploy/compose
+        run: |
+          sed -e "s/^SUPERUSER_PASSWORD=.*/SUPERUSER_PASSWORD=$(openssl rand -hex 24)/" -e "s/^OWNER_PASSWORD=.*/OWNER_PASSWORD=$(openssl rand -hex 24)/" -e "s/^SERVER_PASSWORD=.*/SERVER_PASSWORD=$(openssl rand -hex 24)/" example.env > .env
+          docker compose --profile try up -d --build --quiet-pull
+          for i in $(seq 60); do curl -fsS -o /dev/null http://localhost:8080/sign-in && break; sleep 1; done
+          curl -fsS -o /dev/null http://localhost:8080/sign-in
+      - name: not root, read-only, and how large
+        working-directory: deploy/compose
+        run: |
+          test "$(docker inspect nosquare-nosquare-1 --format '{{.Config.User}} {{.HostConfig.ReadonlyRootfs}}')" = "65532:65532 true"
+          docker compose run --rm -T migrate db verify
+          docker image inspect nosquare:local --format 'image size: {{.Size}} bytes'
+          docker stats --no-stream --format '{{.Name}}: {{.MemUsage}}, {{.CPUPerc}}'
+      - if: failure()
+        working-directory: deploy/compose
+        run: docker compose logs --tail 100

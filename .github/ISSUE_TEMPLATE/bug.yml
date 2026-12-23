@@ -1,0 +1,30 @@
+name: Something is wrong
+description: The program stops, computes something wrong or draws nonsense
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: "**Please do not post data of a real building**: no plans, photos, addresses or measurements. Show the problem with an example from `examples/` or an invented room."
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: how
+    attributes:
+      label: How can we see it?
+      description: Commands and files, as small as possible.
+    validations: {required: true}
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Run the command again with `--verbose`.
+      render: text
+  - type: input
+    id: version
+    attributes:
+      label: Version and system
+      description: "`nosquare --version`, and Linux, macOS or Windows"
+    validations: {required: true}

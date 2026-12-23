@@ -1,0 +1,29 @@
+object:
+  name: "Wardrobe"
+  names: {de: "Kleiderschrank"}
+  type: "core:wardrobe"
+  note: "Closed cupboard with doors to the floor"
+params:
+  - {name: "width", default: 1500, min: 100, max: 8000}
+  - {name: "depth", default: 600, min: 50, max: 5000}
+  - {name: "height", default: 2100, min: 20, max: 4000}
+  - {name: "doors", default: 3, min: 1, max: 20}
+  - {name: "plinth", default: 80, min: 0, max: 300}
+colors: {body: "white", front: "white", handle: "dark_grey"}
+parts:
+  - {name: "plinth", shape: "box", at: [0, 0, 0], size: ["width", "depth - 60", "plinth"], color: "body"}
+  - {name: "body", shape: "box", at: [0, 0, "plinth"], size: ["width", "depth - 20", "height - plinth"], color: "body"}
+  - name: "door"
+    shape: "board"
+    lies: "front"
+    at: [2, "depth - 20", "plinth"]
+    size: ["width / doors - 4", "height - plinth - 2"]
+    thickness: 20
+    color: "front"
+    repeat: [{count: "doors", step: ["width / doors", 0, 0]}]
+  - name: "handle"
+    shape: "box"
+    at: ["width / doors - 50", "depth", "height * 0.45"]
+    size: [12, 25, 160]
+    color: "handle"
+    repeat: [{count: "doors", step: ["width / doors", 0, 0]}]

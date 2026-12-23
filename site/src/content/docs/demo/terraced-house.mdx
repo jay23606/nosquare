@@ -1,0 +1,39 @@
+---
+title: Old terraced house
+description: A narrow, crooked house surveyed by hand, with a sloping floor, a leaning wall and pipes under raw joists.
+tableOfContents: false
+---
+
+import Demo from '../../../components/Demo.astro';
+
+<div class="demo-page">
+
+<p class="lead">Brick below, half-timbering above, and not one right angle. This house was surveyed by hand, with realistic errors in the measurements, and it is being renovated.</p>
+
+<Demo building="terraced-house" auto />
+
+</div>
+
+## The story
+
+The kitchen ceiling is open. The heating pipes hang below the joists and will be moved up before the new ceiling closes. This is the moment to record them: today they can be measured, in a month they are gone from sight.
+
+The model holds both states. The pipes of today are `existing`, the new route and the suspended ceiling are `planned`.
+
+## What is crooked here
+
+| Finding | Value | Confirmed |
+|---|---|---|
+| The kitchen lies higher than the stair hall | about 100 mm | yes, there is an old cellar vault below |
+| The bedroom floor slopes towards the street | about 12 mm per metre | yes, known for decades |
+| The street wall leans outwards upstairs | 14 mm per metre | yes |
+
+The program reports such things as unusual and asks whether the house is really like that. A confirmed finding is stored with its reason and is not asked again.
+
+## What to look for
+
+- **The plan view.** Compare the two long walls. They are not parallel.
+- **The winders.** The upper stair turns with wedge-shaped steps.
+- **The space above the washroom.** Its ceiling was lowered. The gap behind it is part of the model.
+
+The building is invented. Its files are in [`examples/terraced-house`](https://github.com/layer87-labs/nosquare/tree/main/examples/terraced-house).

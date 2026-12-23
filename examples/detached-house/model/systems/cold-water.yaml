@@ -1,0 +1,416 @@
+system:
+  id: "sys-cold-water"
+  type: "plumb:cold_water"
+  name: "Cold water"
+  names: {de: "Kaltwasser"}
+  medium: "water"
+  source: "n-water-entry"
+points:
+  - id: "p-cold-water-2-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-2", "p-utility-3"]}, anchor: "p-utility-2"}
+  - id: "p-cold-water-2-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-1", "p-utility-2"]}, anchor: "p-utility-2"}
+  - id: "p-cold-water-2-3"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-3-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-3-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+  - id: "p-cold-water-3-3"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-1", "p-utility-2"]}, anchor: "p-utility-1"}
+  - id: "p-cold-water-6-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-6-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-6-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-cold-water-7-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-7-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-7-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-cold-water-9-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-9-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-9-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-cold-water-11-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-11-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-11-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}, anchor: "p-shower-3"}
+  - id: "p-cold-water-13-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-13-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-13-3"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, anchor: "p-kitchen-2"}
+  - id: "p-cold-water-15-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-cold-water-15-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+  - id: "p-cold-water-17-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-17-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-17-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-19-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-19-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-19-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+  - id: "p-cold-water-21-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-21-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-5"}
+  - id: "p-cold-water-21-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+  - id: "p-cold-water-23-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-cold-water-23-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-5"}
+  - id: "p-cold-water-23-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-5"]}, anchor: "p-bath-5"}
+nodes:
+  - id: "n-water-entry"
+    name: "Water service entry"
+    names: {de: "Wasser-Hausanschluss"}
+    type: "plumb:water_entry"
+    placement: {host: {room: "r-utility", edge: ["p-utility-2", "p-utility-3"]}, anchor: "p-utility-2"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-cold-manifold"
+    name: "Cold water manifold"
+    names: {de: "Verteiler Kaltwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+  - id: "n-cold-riser"
+    name: "Cold water riser"
+    names: {de: "Steigleitung Kaltwasser"}
+    type: "plumb:junction"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+  - id: "n-main-water-valve"
+    name: "Main water valve"
+    names: {de: "Hauptwasserhahn"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-utility", edge: ["p-utility-2", "p-utility-3"]}, anchor: "p-utility-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-tank-valve"
+    name: "Valve cold water, tank"
+    names: {de: "Absperrventil Kaltwasser, Speicher"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-utility", edge: ["p-utility-1", "p-utility-2"]}, anchor: "p-utility-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-riser-valve"
+    name: "Valve cold water, attic storey"
+    names: {de: "Absperrventil Kaltwasser, Dachgeschoss"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-wc-shower"
+    name: "Toilet"
+    names: {de: "WC"}
+    type: "plumb:wc"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-wc-shower"
+    name: "Valve cold water, toilet"
+    names: {de: "Absperrventil Kaltwasser, WC"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-basin-shower"
+    name: "Washbasin"
+    names: {de: "Waschtisch"}
+    type: "plumb:basin"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-1"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-basin-shower"
+    name: "Valve cold water, washbasin"
+    names: {de: "Absperrventil Kaltwasser, Waschtisch"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-shower-ground"
+    name: "Shower"
+    names: {de: "Dusche"}
+    type: "plumb:shower"
+    placement: {host: {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}, anchor: "p-shower-3"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-shower-ground"
+    name: "Valve cold water, shower"
+    names: {de: "Absperrventil Kaltwasser, Dusche"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}, anchor: "p-shower-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-kitchen-sink"
+    name: "Kitchen sink"
+    names: {de: "Küchenspüle"}
+    type: "plumb:kitchen_sink"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, anchor: "p-kitchen-1"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-kitchen-sink"
+    name: "Valve cold water, kitchen sink"
+    names: {de: "Absperrventil Kaltwasser, Küchenspüle"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, anchor: "p-kitchen-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-washer"
+    name: "Washing machine"
+    names: {de: "Waschmaschine"}
+    type: "plumb:washing_machine"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-washer"
+    name: "Valve cold water, washing machine"
+    names: {de: "Absperrventil Kaltwasser, Waschmaschine"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-wc-bath"
+    name: "Toilet"
+    names: {de: "WC"}
+    type: "plumb:wc"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-wc-bath"
+    name: "Valve cold water, toilet"
+    names: {de: "Absperrventil Kaltwasser, WC"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-basin-bath"
+    name: "Washbasin"
+    names: {de: "Waschtisch"}
+    type: "plumb:basin"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-basin-bath"
+    name: "Valve cold water, washbasin"
+    names: {de: "Absperrventil Kaltwasser, Waschtisch"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-shower-bath"
+    name: "Shower"
+    names: {de: "Dusche"}
+    type: "plumb:shower"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-shower-bath"
+    name: "Valve cold water, shower"
+    names: {de: "Absperrventil Kaltwasser, Dusche"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-tub-bath"
+    name: "Bathtub"
+    names: {de: "Badewanne"}
+    type: "plumb:bathtub"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-5"]}, anchor: "p-bath-5"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-cold-water-valve-tub-bath"
+    name: "Valve cold water, bathtub"
+    names: {de: "Absperrventil Kaltwasser, Badewanne"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-5"]}, anchor: "p-bath-5"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+segments:
+  - id: "g-cold-water-1"
+    type: "plumb:pipe"
+    from: "n-water-entry/out"
+    to: "n-main-water-valve/in"
+    route: []
+    props: {core.size: [32], core.material: "PE-RT"}
+  - id: "g-cold-water-2"
+    type: "plumb:pipe"
+    from: "n-main-water-valve/out"
+    to: "n-cold-manifold/in"
+    route: [{via: "p-cold-water-2-1"}, {via: "p-cold-water-2-2"}, {via: "p-cold-water-2-3"}]
+    props: {core.size: [32], core.material: "PE-RT"}
+  - id: "g-cold-water-3"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out"
+    to: "n-tank-valve/in"
+    route: [{via: "p-cold-water-3-1"}, {via: "p-cold-water-3-2"}, {via: "p-cold-water-3-3"}]
+    props: {core.size: [25], core.material: "PE-RT"}
+  - id: "g-cold-water-4"
+    type: "plumb:pipe"
+    from: "n-tank-valve/out"
+    to: "n-hot-water-tank/in"
+    route: []
+    props: {core.size: [25], core.material: "PE-RT"}
+  - id: "g-cold-water-5"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out-2"
+    to: "n-cold-riser-valve/in"
+    route: []
+    props: {core.size: [25], core.material: "PE-RT"}
+  - id: "g-cold-water-6"
+    type: "plumb:pipe"
+    from: "n-cold-riser-valve/out"
+    to: "n-cold-riser/in"
+    route: [{via: "p-cold-water-6-1"}, {via: "p-cold-water-6-2"}, {via: "p-cold-water-6-3"}]
+    props: {core.size: [25], core.material: "PE-RT"}
+  - id: "g-cold-water-7"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out-3"
+    to: "n-cold-water-valve-wc-shower/in"
+    route: [{via: "p-cold-water-7-1"}, {via: "p-cold-water-7-2"}, {via: "p-cold-water-7-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-8"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-wc-shower/out"
+    to: "n-wc-shower/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-9"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out-4"
+    to: "n-cold-water-valve-basin-shower/in"
+    route: [{via: "p-cold-water-9-1"}, {via: "p-cold-water-9-2"}, {via: "p-cold-water-9-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-10"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-basin-shower/out"
+    to: "n-basin-shower/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-11"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out-5"
+    to: "n-cold-water-valve-shower-ground/in"
+    route: [{via: "p-cold-water-11-1"}, {via: "p-cold-water-11-2"}, {via: "p-cold-water-11-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-12"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-shower-ground/out"
+    to: "n-shower-ground/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-13"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out-6"
+    to: "n-cold-water-valve-kitchen-sink/in"
+    route: [{via: "p-cold-water-13-1"}, {via: "p-cold-water-13-2"}, {via: "p-cold-water-13-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-14"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-kitchen-sink/out"
+    to: "n-kitchen-sink/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-15"
+    type: "plumb:pipe"
+    from: "n-cold-manifold/out-7"
+    to: "n-cold-water-valve-washer/in"
+    route: [{via: "p-cold-water-15-1"}, {via: "p-cold-water-15-2"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-16"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-washer/out"
+    to: "n-washer/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-17"
+    type: "plumb:pipe"
+    from: "n-cold-riser/out"
+    to: "n-cold-water-valve-wc-bath/in"
+    route: [{via: "p-cold-water-17-1"}, {via: "p-cold-water-17-2"}, {via: "p-cold-water-17-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-18"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-wc-bath/out"
+    to: "n-wc-bath/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-19"
+    type: "plumb:pipe"
+    from: "n-cold-riser/out-2"
+    to: "n-cold-water-valve-basin-bath/in"
+    route: [{via: "p-cold-water-19-1"}, {via: "p-cold-water-19-2"}, {via: "p-cold-water-19-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-20"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-basin-bath/out"
+    to: "n-basin-bath/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-21"
+    type: "plumb:pipe"
+    from: "n-cold-riser/out-3"
+    to: "n-cold-water-valve-shower-bath/in"
+    route: [{via: "p-cold-water-21-1"}, {via: "p-cold-water-21-2"}, {via: "p-cold-water-21-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-22"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-shower-bath/out"
+    to: "n-shower-bath/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-23"
+    type: "plumb:pipe"
+    from: "n-cold-riser/out-4"
+    to: "n-cold-water-valve-tub-bath/in"
+    route: [{via: "p-cold-water-23-1"}, {via: "p-cold-water-23-2"}, {via: "p-cold-water-23-3"}]
+    props: {core.size: [16], core.material: "PE-RT"}
+  - id: "g-cold-water-24"
+    type: "plumb:pipe"
+    from: "n-cold-water-valve-tub-bath/out"
+    to: "n-tub-bath/in"
+    route: []
+    props: {core.size: [16], core.material: "PE-RT"}

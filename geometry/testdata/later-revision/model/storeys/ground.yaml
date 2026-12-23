@@ -1,0 +1,137 @@
+storey: {id: "s-ground", outline: ["p-ground-x1", "p-ground-x2", "p-ground-x3", "p-ground-x4"]}
+points:
+  - {id: "p-ground-x1", kind: "outline"}
+  - {id: "p-ground-x2", kind: "outline"}
+  - {id: "p-ground-x3", kind: "outline"}
+  - {id: "p-ground-x4", kind: "outline"}
+  - {id: "p-living-1", kind: "corner"}
+  - {id: "p-living-2", kind: "corner"}
+  - {id: "p-living-3", kind: "corner"}
+  - {id: "p-living-4", kind: "corner"}
+  - {id: "p-hall-1", kind: "corner"}
+  - {id: "p-hall-2", kind: "corner"}
+  - {id: "p-hall-3", kind: "corner"}
+  - {id: "p-hall-4", kind: "corner"}
+  - {id: "p-stairs-1", kind: "corner"}
+  - {id: "p-stairs-2", kind: "corner"}
+  - {id: "p-stairs-3", kind: "corner"}
+  - {id: "p-stairs-4", kind: "corner"}
+  - {id: "p-garden-j2", kind: "opening_edge", on: ["p-living-1", "p-living-2"]}
+  - {id: "p-stair-window-j1", kind: "opening_edge", on: ["p-stairs-3", "p-stairs-4"]}
+  - {id: "p-stair-window-j2", kind: "opening_edge", on: ["p-stairs-3", "p-stairs-4"]}
+rooms:
+  - id: "r-living"
+    name: "Living room"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-living-1", "p-garden-j2", "p-living-2", "p-living-3", "p-living-4"]
+    floor: {surface: "level", layers: [{id: "oak", function: "finish", material: "oak"}]}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101", core.use: "living"}
+  - id: "r-hall"
+    name: "Hall"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-hall-1", "p-hall-2", "p-hall-3", "p-hall-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101"}
+  - id: "r-stairs"
+    name: "Stairs"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-stairs-1", "p-stairs-2", "p-stairs-3", "p-stair-window-j1", "p-stair-window-j2", "p-stairs-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101"}
+walls:
+  - id: "w-living-hall"
+    type: "core:wall"
+    faces: [{room: "r-living", edge: ["p-living-2", "p-living-3"]}, {room: "r-hall", edge: ["p-hall-4", "p-hall-1"]}]
+    build_up: "b-bearing"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-stairs"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-2", "p-living-3"]}
+      - {room: "r-stairs", edge: ["p-stairs-4", "p-stairs-1"]}
+    build_up: "b-bearing"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-stairs"
+    type: "core:wall"
+    faces: [{room: "r-hall", edge: ["p-hall-3", "p-hall-4"]}, {room: "r-stairs", edge: ["p-stairs-1", "p-stairs-2"]}]
+    build_up: "b-partition"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.LoadBearing: false}
+  - id: "w-living-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-1", "p-living-2"]}
+      - {outline: "s-ground", edge: ["p-ground-x1", "p-ground-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-3", "p-living-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-4", "p-living-1"]}
+      - {outline: "s-ground", edge: ["p-ground-x4", "p-ground-x1"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-1", "p-hall-2"]}
+      - {outline: "s-ground", edge: ["p-ground-x1", "p-ground-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}
+      - {outline: "s-ground", edge: ["p-ground-x2", "p-ground-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairs-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairs", edge: ["p-stairs-2", "p-stairs-3"]}
+      - {outline: "s-ground", edge: ["p-ground-x2", "p-ground-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairs-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairs", edge: ["p-stairs-3", "p-stairs-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+openings:
+  - id: "op-garden"
+    type: "core:window"
+    host: "w-living-out-1"
+    jambs: {inside: ["p-living-1", "p-garden-j2"]}
+    reference: "structural"
+    props: {core.drawing: "A-101"}
+  - id: "op-stair-window"
+    type: "core:window"
+    host: "w-stairs-out-2"
+    jambs: {inside: ["p-stair-window-j1", "p-stair-window-j2"]}
+    reference: "structural"
+    props: {core.drawing: "A-101"}
+    continues_in: ["w-landing-out-3"]

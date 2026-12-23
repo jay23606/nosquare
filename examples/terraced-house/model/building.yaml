@@ -1,0 +1,41 @@
+building:
+  id: "bldg-terraced-house"
+  name: "Old terraced house"
+  names: {de: "Altes Reihenhaus"}
+  description: "Invented example: narrow, crooked, brick and half-timbered, surveyed by hand"
+  datum: {point: "p-ground-x1", x_axis_to: "p-ground-x2", storey: "s-ground"}
+storeys:
+  - {id: "s-ground", name: "Ground floor", names: {de: "Erdgeschoss"}}
+  - {id: "s-upper", name: "Upper floor", names: {de: "Obergeschoss"}}
+  - {id: "s-attic", name: "Attic", names: {de: "Dachboden"}}
+build_ups:
+  - id: "b-brick"
+    name: "Brick wall"
+    layers:
+      - {id: "plaster_in", function: "plaster", material: "lime plaster"}
+      - {id: "masonry", function: "structure", material: "brick"}
+      - {id: "render", function: "plaster", material: "lime render"}
+  - id: "b-party"
+    name: "Party wall"
+    layers:
+      - {id: "plaster_in", function: "plaster", material: "lime plaster"}
+      - {id: "masonry", function: "structure", material: "brick"}
+      - {id: "neighbour", function: "plaster", material: "unknown"}
+  - id: "b-frame"
+    name: "Half-timbered outer wall"
+    layers:
+      - {id: "plaster_in", function: "plaster", material: "clay plaster"}
+      - {id: "frame", function: "structure", material: "oak frame with wattle and daub"}
+      - {id: "render", function: "plaster", material: "lime render"}
+  - id: "b-inner-brick"
+    name: "Inner wall, brick"
+    layers:
+      - {id: "plaster_a", function: "plaster", material: "lime plaster"}
+      - {id: "masonry", function: "structure", material: "brick"}
+      - {id: "plaster_b", function: "plaster", material: "lime plaster"}
+  - id: "b-inner-frame"
+    name: "Inner wall, half-timbered"
+    layers:
+      - {id: "plaster_a", function: "plaster", material: "clay plaster"}
+      - {id: "frame", function: "structure", material: "oak frame with clay"}
+      - {id: "plaster_b", function: "plaster", material: "clay plaster"}

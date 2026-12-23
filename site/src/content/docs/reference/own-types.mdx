@@ -1,0 +1,41 @@
+---
+title: Your own types
+description: Teach Nosquare a thing it does not know, for example a water softener.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import own from '../../../../samples/own-type/own.yaml?raw';
+
+Every object has a type such as `plumb:basin` or `elec:socket`. When something is missing, use your own name with the prefix `x-`, for example `x-home:water_softener`.
+
+**An unknown type is not an error.** It is kept, drawn as a neutral box with its name, and `nosquare check` mentions it as `unregistered_type`. You can work like that for as long as you want.
+
+## Register it
+
+A small file in the `types` folder of the building gives it a name, a size and a behaviour:
+
+<Code code={own} lang="yaml" title="types/own.yaml" />
+
+| Key | Meaning |
+|---|---|
+| `type` | the name used in the model files |
+| `category` | `room`, `wall`, `opening`, `element`, `node`, `segment` or `system`. A device on a pipe or a cable is a `node` |
+| `names` | display names, English and German required |
+| `ifc` | the nearest class of the IFC standard, for later exports |
+| `size` | width, depth and height in millimetres, used for drawing |
+| `mount` | `wall`, `floor`, `ceiling` or `inline`: what the position refers to |
+| `shut_off` | `true` for a valve. The program then finds it when it looks for the way to turn something off |
+| `color`, `discipline` | for systems: the colour of the line, and whether it belongs to water, power, control, gas or ventilation |
+
+## Use it
+
+In a file under `model/systems/`, a node takes the new type like any other:
+
+```yaml
+- id: "n-softener"
+  type: "x-home:water_softener"
+```
+
+Run `nosquare derive` and the viewer shows it with its name and size.
+
+The types that come with the program are in [`registry/types`](https://github.com/layer87-labs/nosquare/tree/main/registry/types). How types, properties and networks fit together is part of the [data model](../data-model/#8-elements-types-and-extension).

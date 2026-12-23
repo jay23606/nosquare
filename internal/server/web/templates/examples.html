@@ -1,0 +1,11 @@
+{{define "main"}}<div class="page">
+<div class="head"><h1>{{.T "examples.title"}}</h1><a class="btn" href="/sign-in">{{.T "examples.sign_in"}}</a></div>
+<p class="muted">{{.T "examples.about"}}</p>
+<ul class="cards">{{range .Data}}
+  <li><a class="card tile" href="/examples/{{.ID}}">
+    <span class="drawing">{{.Drawing}}</span>
+    <span class="about"><strong>{{.Name}}</strong>
+      <small>{{.Info.Storeys}} {{$.T "buildings.storeys"}} · {{.Info.Rooms}} {{$.T "buildings.rooms"}} · {{printf "%.0f" .Info.NetArea}} m²</small></span>
+  </a></li>{{end}}
+</ul>
+</div>{{end}}

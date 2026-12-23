@@ -1,0 +1,22 @@
+{
+  "name": "@nosquare/site",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Documentation and demo site of nosquare",
+  "type": "module",
+  "scripts": {
+    "content": "node scripts/content.mjs",
+    "dev": "npm run content && ASTRO_TELEMETRY_DISABLED=1 astro dev",
+    "build": "npm run content && ASTRO_TELEMETRY_DISABLED=1 astro build && node scripts/links.mjs && node scripts/size.mjs",
+    "preview": "node scripts/serve.mjs",
+    "e2e": "playwright test",
+    "shots": "node scripts/shots.mjs"
+  },
+  "dependencies": {
+    "@astrojs/starlight": "0.43.2",
+    "astro": "7.4.14"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.1"
+  }
+}

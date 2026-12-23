@@ -1,0 +1,260 @@
+system: {id: "sys-knx", type: "net:knx", name: "KNX line 1.1", names: {de: "KNX-Linie 1.1"}, source: "n-knx-power"}
+points:
+  - id: "p-knx-2-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-knx-2-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, anchor: "p-kitchen-4"}
+  - id: "p-knx-2-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+  - id: "p-knx-3-1"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+  - id: "p-knx-3-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, anchor: "p-kitchen-3"}
+  - id: "p-knx-4-1"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, anchor: "p-kitchen-3"}
+  - id: "p-knx-4-2"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+  - id: "p-knx-4-3"
+    kind: "route"
+    placement: {host: {room: "r-study", edge: ["p-study-2", "p-study-3"]}, anchor: "p-study-2"}
+  - id: "p-knx-5-1"
+    kind: "route"
+    placement: {host: {room: "r-study", edge: ["p-study-2", "p-study-3"]}, anchor: "p-study-2"}
+  - id: "p-knx-5-2"
+    kind: "route"
+    placement: {host: {room: "r-study", edge: ["p-study-2", "p-study-3"]}, anchor: "p-study-2"}
+  - id: "p-knx-5-3"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-1"}
+  - id: "p-knx-6-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-1"}
+  - id: "p-knx-6-2"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-4", "p-shower-1"]}, anchor: "p-shower-4"}
+  - id: "p-knx-7-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-5"}
+  - id: "p-knx-7-2"
+    kind: "route"
+    placement: {host: {room: "r-child-1", edge: ["p-child-1-4", "p-child-1-5"]}, anchor: "p-child-1-5"}
+  - id: "p-knx-7-3"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-5"]}, anchor: "p-bedroom-4"}
+  - id: "p-knx-8-1"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-5"]}, anchor: "p-bedroom-4"}
+  - id: "p-knx-8-2"
+    kind: "route"
+    placement: {host: {room: "r-child-1", edge: ["p-child-1-4", "p-child-1-5"]}, anchor: "p-child-1-5"}
+  - id: "p-knx-9-1"
+    kind: "route"
+    placement: {host: {room: "r-child-1", edge: ["p-child-1-4", "p-child-1-5"]}, anchor: "p-child-1-5"}
+  - id: "p-knx-9-2"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-5"]}, anchor: "p-bedroom-4"}
+  - id: "p-knx-9-3"
+    kind: "route"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-2", "p-child-2-4"]}, anchor: "p-child-2-2"}
+  - id: "p-knx-10-1"
+    kind: "route"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-2", "p-child-2-4"]}, anchor: "p-child-2-2"}
+  - id: "p-knx-10-2"
+    kind: "route"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-2", "p-child-2-4"]}, anchor: "p-child-2-2"}
+  - id: "p-knx-10-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-knx-11-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-knx-11-2"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-2"}
+  - id: "p-knx-11-3"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-3"}
+  - id: "p-knx-12-1"
+    kind: "route"
+    placement: {host: {room: "r-landing", edge: ["p-landing-2", "p-landing-4"]}, anchor: "p-landing-4"}
+  - id: "p-knx-12-2"
+    kind: "route"
+    placement: {host: {room: "r-landing", edge: ["p-landing-1", "p-landing-2"]}, anchor: "p-landing-2"}
+nodes:
+  - id: "n-knx-power"
+    name: "KNX power supply 640 mA"
+    names: {de: "KNX-Spannungsversorgung 640 mA"}
+    type: "net:knx_power_supply"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-button-living"
+    name: "Push button living room"
+    names: {de: "Taster Wohnzimmer"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-kitchen"
+    name: "Push button kitchen"
+    names: {de: "Taster Küche"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, anchor: "p-kitchen-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-study"
+    name: "Push button study"
+    names: {de: "Taster Arbeitszimmer"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-study", edge: ["p-study-2", "p-study-3"]}, anchor: "p-study-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-utility"
+    name: "Push button utility room"
+    names: {de: "Taster Hauswirtschaftsraum"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-shower"
+    name: "Push button shower room"
+    names: {de: "Taster Duschbad"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-shower", edge: ["p-shower-4", "p-shower-1"]}, anchor: "p-shower-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-bedroom"
+    name: "Push button bedroom"
+    names: {de: "Taster Schlafzimmer"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-5"]}, anchor: "p-bedroom-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-child-1"
+    name: "Push button child 1"
+    names: {de: "Taster Kind 1"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-child-1", edge: ["p-child-1-4", "p-child-1-5"]}, anchor: "p-child-1-5"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-child-2"
+    name: "Push button child 2"
+    names: {de: "Taster Kind 2"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-child-2", edge: ["p-child-2-2", "p-child-2-4"]}, anchor: "p-child-2-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-button-bath"
+    name: "Push button bathroom"
+    names: {de: "Taster Bad"}
+    type: "net:knx_push_button"
+    placement: {host: {room: "r-bath", edge: ["p-bath-5", "p-bath-1"]}, anchor: "p-bath-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-presence-hall"
+    name: "Presence detector hall"
+    names: {de: "Präsenzmelder Diele"}
+    type: "net:knx_presence"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-presence-landing"
+    name: "Presence detector landing"
+    names: {de: "Präsenzmelder Flur"}
+    type: "net:knx_presence"
+    placement: {host: {room: "r-landing", edge: ["p-landing-1", "p-landing-2"]}, anchor: "p-landing-2"}
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-knx-1"
+    type: "net:bus_cable"
+    from: "n-knx-power/out"
+    to: "n-actuator-light/in-2"
+    route: []
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-2"
+    type: "net:bus_cable"
+    from: "n-actuator-light/out-13"
+    to: "n-button-living/in"
+    route: [{via: "p-knx-2-1"}, {via: "p-knx-2-2"}, {via: "p-knx-2-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-3"
+    type: "net:bus_cable"
+    from: "n-button-living/out"
+    to: "n-button-kitchen/in"
+    route: [{via: "p-knx-3-1"}, {via: "p-knx-3-2"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-4"
+    type: "net:bus_cable"
+    from: "n-button-kitchen/out"
+    to: "n-button-study/in"
+    route: [{via: "p-knx-4-1"}, {via: "p-knx-4-2"}, {via: "p-knx-4-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-5"
+    type: "net:bus_cable"
+    from: "n-button-study/out"
+    to: "n-button-utility/in"
+    route: [{via: "p-knx-5-1"}, {via: "p-knx-5-2"}, {via: "p-knx-5-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-6"
+    type: "net:bus_cable"
+    from: "n-button-utility/out"
+    to: "n-button-shower/in"
+    route: [{via: "p-knx-6-1"}, {via: "p-knx-6-2"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-7"
+    type: "net:bus_cable"
+    from: "n-button-shower/out"
+    to: "n-button-bedroom/in"
+    route: [{via: "p-knx-7-1"}, {via: "p-knx-7-2"}, {via: "p-knx-7-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-8"
+    type: "net:bus_cable"
+    from: "n-button-bedroom/out"
+    to: "n-button-child-1/in"
+    route: [{via: "p-knx-8-1"}, {via: "p-knx-8-2"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-9"
+    type: "net:bus_cable"
+    from: "n-button-child-1/out"
+    to: "n-button-child-2/in"
+    route: [{via: "p-knx-9-1"}, {via: "p-knx-9-2"}, {via: "p-knx-9-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-10"
+    type: "net:bus_cable"
+    from: "n-button-child-2/out"
+    to: "n-button-bath/in"
+    route: [{via: "p-knx-10-1"}, {via: "p-knx-10-2"}, {via: "p-knx-10-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-11"
+    type: "net:bus_cable"
+    from: "n-button-bath/out"
+    to: "n-presence-hall/in"
+    route: [{via: "p-knx-11-1"}, {via: "p-knx-11-2"}, {via: "p-knx-11-3"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+  - id: "g-knx-12"
+    type: "net:bus_cable"
+    from: "n-presence-hall/out"
+    to: "n-presence-landing/in"
+    route: [{via: "p-knx-12-1"}, {via: "p-knx-12-2"}]
+    props: {net.cable: "J-Y(St)Y 2x2x0.8", core.size: [7], core.installation: "in_ceiling"}
+controls:
+  - {id: "c-knx-1", from: "n-button-living", to: "n-actuator-light", function: "switch", channel: "A1"}
+  - {id: "c-knx-2", from: "n-button-living", to: "n-actuator-light", function: "switch", channel: "A2"}
+  - {id: "c-knx-3", from: "n-button-kitchen", to: "n-actuator-light", function: "switch", channel: "A3"}
+  - {id: "c-knx-4", from: "n-button-study", to: "n-actuator-light", function: "switch", channel: "A4"}
+  - {id: "c-knx-5", from: "n-button-utility", to: "n-actuator-light", function: "switch", channel: "A6"}
+  - {id: "c-knx-6", from: "n-button-shower", to: "n-actuator-light", function: "switch", channel: "A7"}
+  - {id: "c-knx-7", from: "n-button-bedroom", to: "n-actuator-light", function: "switch", channel: "A8"}
+  - {id: "c-knx-8", from: "n-button-child-1", to: "n-actuator-light", function: "switch", channel: "A9"}
+  - {id: "c-knx-9", from: "n-button-child-2", to: "n-actuator-light", function: "switch", channel: "A10"}
+  - {id: "c-knx-10", from: "n-button-bath", to: "n-actuator-light", function: "switch", channel: "A12"}
+  - {id: "c-knx-11", from: "n-presence-hall", to: "n-actuator-light", function: "switch", channel: "A5"}
+  - {id: "c-knx-12", from: "n-presence-landing", to: "n-actuator-light", function: "switch", channel: "A11"}
+  - {id: "c-knx-13", from: "n-actuator-light", to: "n-light-living-a", function: "switch", channel: "A1"}
+  - {id: "c-knx-14", from: "n-actuator-light", to: "n-light-living-b", function: "switch", channel: "A2"}
+  - {id: "c-knx-15", from: "n-actuator-light", to: "n-light-kitchen", function: "switch", channel: "A3"}
+  - {id: "c-knx-16", from: "n-actuator-light", to: "n-light-study", function: "switch", channel: "A4"}
+  - {id: "c-knx-17", from: "n-actuator-light", to: "n-light-hall", function: "switch", channel: "A5"}
+  - {id: "c-knx-18", from: "n-actuator-light", to: "n-light-utility", function: "switch", channel: "A6"}
+  - {id: "c-knx-19", from: "n-actuator-light", to: "n-light-shower", function: "switch", channel: "A7"}
+  - {id: "c-knx-20", from: "n-actuator-light", to: "n-light-bedroom", function: "switch", channel: "A8"}
+  - {id: "c-knx-21", from: "n-actuator-light", to: "n-light-child-1", function: "switch", channel: "A9"}
+  - {id: "c-knx-22", from: "n-actuator-light", to: "n-light-child-2", function: "switch", channel: "A10"}
+  - {id: "c-knx-23", from: "n-actuator-light", to: "n-light-landing", function: "switch", channel: "A11"}
+  - {id: "c-knx-24", from: "n-actuator-light", to: "n-light-bath", function: "switch", channel: "A12"}

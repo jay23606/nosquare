@@ -1,0 +1,3049 @@
+storey: {id: "s-level-1", outline: ["p-level-1-x1", "p-level-1-x2", "p-level-1-x3", "p-level-1-x4"]}
+points:
+  - {id: "p-level-1-x1", kind: "outline"}
+  - {id: "p-level-1-x2", kind: "outline"}
+  - {id: "p-level-1-x3", kind: "outline"}
+  - {id: "p-level-1-x4", kind: "outline"}
+  - {id: "p-open-w-1-1", kind: "corner"}
+  - {id: "p-open-w-1-2", kind: "corner"}
+  - {id: "p-open-w-1-3", kind: "corner"}
+  - {id: "p-open-w-1-4", kind: "corner"}
+  - {id: "p-open-e-1-1", kind: "corner"}
+  - {id: "p-open-e-1-2", kind: "corner"}
+  - {id: "p-open-e-1-3", kind: "corner"}
+  - {id: "p-open-e-1-4", kind: "corner"}
+  - {id: "p-corridor-s-1-1", kind: "corner"}
+  - {id: "p-corridor-s-1-2", kind: "corner"}
+  - {id: "p-corridor-s-1-3", kind: "corner"}
+  - {id: "p-corridor-s-1-4", kind: "corner"}
+  - {id: "p-corridor-n-1-1", kind: "corner"}
+  - {id: "p-corridor-n-1-2", kind: "corner"}
+  - {id: "p-corridor-n-1-3", kind: "corner"}
+  - {id: "p-corridor-n-1-4", kind: "corner"}
+  - {id: "p-north-1-1-1", kind: "corner"}
+  - {id: "p-north-1-1-2", kind: "corner"}
+  - {id: "p-north-1-1-3", kind: "corner"}
+  - {id: "p-north-1-1-4", kind: "corner"}
+  - {id: "p-south-1-1-1", kind: "corner"}
+  - {id: "p-south-1-1-2", kind: "corner"}
+  - {id: "p-south-1-1-3", kind: "corner"}
+  - {id: "p-south-1-1-4", kind: "corner"}
+  - {id: "p-north-2-1-1", kind: "corner"}
+  - {id: "p-north-2-1-2", kind: "corner"}
+  - {id: "p-north-2-1-3", kind: "corner"}
+  - {id: "p-north-2-1-4", kind: "corner"}
+  - {id: "p-south-2-1-1", kind: "corner"}
+  - {id: "p-south-2-1-2", kind: "corner"}
+  - {id: "p-south-2-1-3", kind: "corner"}
+  - {id: "p-south-2-1-4", kind: "corner"}
+  - {id: "p-north-3-1-1", kind: "corner"}
+  - {id: "p-north-3-1-2", kind: "corner"}
+  - {id: "p-north-3-1-3", kind: "corner"}
+  - {id: "p-north-3-1-4", kind: "corner"}
+  - {id: "p-south-3-1-1", kind: "corner"}
+  - {id: "p-south-3-1-2", kind: "corner"}
+  - {id: "p-south-3-1-3", kind: "corner"}
+  - {id: "p-south-3-1-4", kind: "corner"}
+  - {id: "p-north-4-1-1", kind: "corner"}
+  - {id: "p-north-4-1-2", kind: "corner"}
+  - {id: "p-north-4-1-3", kind: "corner"}
+  - {id: "p-north-4-1-4", kind: "corner"}
+  - {id: "p-void-hall-1-1", kind: "corner"}
+  - {id: "p-void-hall-1-2", kind: "corner"}
+  - {id: "p-void-hall-1-3", kind: "corner"}
+  - {id: "p-void-hall-1-4", kind: "corner"}
+  - {id: "p-north-5-1-1", kind: "corner"}
+  - {id: "p-north-5-1-2", kind: "corner"}
+  - {id: "p-north-5-1-3", kind: "corner"}
+  - {id: "p-north-5-1-4", kind: "corner"}
+  - {id: "p-north-6-1-1", kind: "corner"}
+  - {id: "p-north-6-1-2", kind: "corner"}
+  - {id: "p-north-6-1-3", kind: "corner"}
+  - {id: "p-north-6-1-4", kind: "corner"}
+  - {id: "p-south-6-1-1", kind: "corner"}
+  - {id: "p-south-6-1-2", kind: "corner"}
+  - {id: "p-south-6-1-3", kind: "corner"}
+  - {id: "p-south-6-1-4", kind: "corner"}
+  - {id: "p-north-7-1-1", kind: "corner"}
+  - {id: "p-north-7-1-2", kind: "corner"}
+  - {id: "p-north-7-1-3", kind: "corner"}
+  - {id: "p-north-7-1-4", kind: "corner"}
+  - {id: "p-south-7-1-1", kind: "corner"}
+  - {id: "p-south-7-1-2", kind: "corner"}
+  - {id: "p-south-7-1-3", kind: "corner"}
+  - {id: "p-south-7-1-4", kind: "corner"}
+  - {id: "p-north-8-1-1", kind: "corner"}
+  - {id: "p-north-8-1-2", kind: "corner"}
+  - {id: "p-north-8-1-3", kind: "corner"}
+  - {id: "p-north-8-1-4", kind: "corner"}
+  - {id: "p-south-8-1-1", kind: "corner"}
+  - {id: "p-south-8-1-2", kind: "corner"}
+  - {id: "p-south-8-1-3", kind: "corner"}
+  - {id: "p-south-8-1-4", kind: "corner"}
+  - {id: "p-inner-1-1-1", kind: "corner"}
+  - {id: "p-inner-1-1-2", kind: "corner"}
+  - {id: "p-inner-1-1-3", kind: "corner"}
+  - {id: "p-inner-1-1-4", kind: "corner"}
+  - {id: "p-inner-2-1-1", kind: "corner"}
+  - {id: "p-inner-2-1-2", kind: "corner"}
+  - {id: "p-inner-2-1-3", kind: "corner"}
+  - {id: "p-inner-2-1-4", kind: "corner"}
+  - {id: "p-inner-3-1-1", kind: "corner"}
+  - {id: "p-inner-3-1-2", kind: "corner"}
+  - {id: "p-inner-3-1-3", kind: "corner"}
+  - {id: "p-inner-3-1-4", kind: "corner"}
+  - {id: "p-inner-4-1-1", kind: "corner"}
+  - {id: "p-inner-4-1-2", kind: "corner"}
+  - {id: "p-inner-4-1-3", kind: "corner"}
+  - {id: "p-inner-4-1-4", kind: "corner"}
+  - {id: "p-stairwell-w-1-1", kind: "corner"}
+  - {id: "p-stairwell-w-1-2", kind: "corner"}
+  - {id: "p-stairwell-w-1-3", kind: "corner"}
+  - {id: "p-stairwell-w-1-4", kind: "corner"}
+  - {id: "p-closet-w-1-1", kind: "corner"}
+  - {id: "p-closet-w-1-2", kind: "corner"}
+  - {id: "p-closet-w-1-3", kind: "corner"}
+  - {id: "p-closet-w-1-4", kind: "corner"}
+  - {id: "p-lift-w-1-1", kind: "corner"}
+  - {id: "p-lift-w-1-2", kind: "corner"}
+  - {id: "p-lift-w-1-3", kind: "corner"}
+  - {id: "p-lift-w-1-4", kind: "corner"}
+  - {id: "p-shaft-w-1-1", kind: "corner"}
+  - {id: "p-shaft-w-1-2", kind: "corner"}
+  - {id: "p-shaft-w-1-3", kind: "corner"}
+  - {id: "p-shaft-w-1-4", kind: "corner"}
+  - {id: "p-wc-access-w-1-1", kind: "corner"}
+  - {id: "p-wc-access-w-1-2", kind: "corner"}
+  - {id: "p-wc-access-w-1-3", kind: "corner"}
+  - {id: "p-wc-access-w-1-4", kind: "corner"}
+  - {id: "p-wc-women-w-1-1", kind: "corner"}
+  - {id: "p-wc-women-w-1-2", kind: "corner"}
+  - {id: "p-wc-women-w-1-3", kind: "corner"}
+  - {id: "p-wc-women-w-1-4", kind: "corner"}
+  - {id: "p-wc-men-w-1-1", kind: "corner"}
+  - {id: "p-wc-men-w-1-2", kind: "corner"}
+  - {id: "p-wc-men-w-1-3", kind: "corner"}
+  - {id: "p-wc-men-w-1-4", kind: "corner"}
+  - {id: "p-stairwell-e-1-1", kind: "corner"}
+  - {id: "p-stairwell-e-1-2", kind: "corner"}
+  - {id: "p-stairwell-e-1-3", kind: "corner"}
+  - {id: "p-stairwell-e-1-4", kind: "corner"}
+  - {id: "p-closet-e-1-1", kind: "corner"}
+  - {id: "p-closet-e-1-2", kind: "corner"}
+  - {id: "p-closet-e-1-3", kind: "corner"}
+  - {id: "p-closet-e-1-4", kind: "corner"}
+  - {id: "p-lift-e-1-1", kind: "corner"}
+  - {id: "p-lift-e-1-2", kind: "corner"}
+  - {id: "p-lift-e-1-3", kind: "corner"}
+  - {id: "p-lift-e-1-4", kind: "corner"}
+  - {id: "p-shaft-e-1-1", kind: "corner"}
+  - {id: "p-shaft-e-1-2", kind: "corner"}
+  - {id: "p-shaft-e-1-3", kind: "corner"}
+  - {id: "p-shaft-e-1-4", kind: "corner"}
+  - {id: "p-wc-access-e-1-1", kind: "corner"}
+  - {id: "p-wc-access-e-1-2", kind: "corner"}
+  - {id: "p-wc-access-e-1-3", kind: "corner"}
+  - {id: "p-wc-access-e-1-4", kind: "corner"}
+  - {id: "p-wc-women-e-1-1", kind: "corner"}
+  - {id: "p-wc-women-e-1-2", kind: "corner"}
+  - {id: "p-wc-women-e-1-3", kind: "corner"}
+  - {id: "p-wc-women-e-1-4", kind: "corner"}
+  - {id: "p-wc-men-e-1-1", kind: "corner"}
+  - {id: "p-wc-men-e-1-2", kind: "corner"}
+  - {id: "p-wc-men-e-1-3", kind: "corner"}
+  - {id: "p-wc-men-e-1-4", kind: "corner"}
+  - {id: "p-void-w-1-1", kind: "corner"}
+  - {id: "p-void-w-1-2", kind: "corner"}
+  - {id: "p-void-w-1-3", kind: "corner"}
+  - {id: "p-void-w-1-4", kind: "corner"}
+  - {id: "p-void-e-1-1", kind: "corner"}
+  - {id: "p-void-e-1-2", kind: "corner"}
+  - {id: "p-void-e-1-3", kind: "corner"}
+  - {id: "p-void-e-1-4", kind: "corner"}
+  - {id: "p-bridge-1-1", kind: "corner"}
+  - {id: "p-bridge-1-2", kind: "corner"}
+  - {id: "p-bridge-1-3", kind: "corner"}
+  - {id: "p-bridge-1-4", kind: "corner"}
+  - {id: "p-glazing-1-1-j1", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-1-j2", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-2-j1", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-2-j2", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-3-j1", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-3-j2", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-4-j1", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-4-j2", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-5-j1", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-5-j2", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-6-j1", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-6-j2", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-7-j1", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-7-j2", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-8-j1", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-8-j2", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-9-j1", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-9-j2", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-10-j1", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-10-j2", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-11-j1", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-11-j2", kind: "opening_edge", on: ["p-open-w-1-1", "p-open-w-1-2"]}
+  - {id: "p-glazing-1-12-j1", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-12-j2", kind: "opening_edge", on: ["p-open-w-1-3", "p-open-w-1-4"]}
+  - {id: "p-glazing-1-13-j1", kind: "opening_edge", on: ["p-south-1-1-1", "p-south-1-1-2"]}
+  - {id: "p-glazing-1-13-j2", kind: "opening_edge", on: ["p-south-1-1-1", "p-south-1-1-2"]}
+  - {id: "p-glazing-1-14-j1", kind: "opening_edge", on: ["p-north-1-1-3", "p-north-1-1-4"]}
+  - {id: "p-glazing-1-14-j2", kind: "opening_edge", on: ["p-north-1-1-3", "p-north-1-1-4"]}
+  - {id: "p-glazing-1-15-j1", kind: "opening_edge", on: ["p-south-1-1-1", "p-south-1-1-2"]}
+  - {id: "p-glazing-1-15-j2", kind: "opening_edge", on: ["p-south-1-1-1", "p-south-1-1-2"]}
+  - {id: "p-glazing-1-16-j1", kind: "opening_edge", on: ["p-north-1-1-3", "p-north-1-1-4"]}
+  - {id: "p-glazing-1-16-j2", kind: "opening_edge", on: ["p-north-1-1-3", "p-north-1-1-4"]}
+  - {id: "p-glazing-1-17-j1", kind: "opening_edge", on: ["p-south-1-1-1", "p-south-1-1-2"]}
+  - {id: "p-glazing-1-17-j2", kind: "opening_edge", on: ["p-south-1-1-1", "p-south-1-1-2"]}
+  - {id: "p-glazing-1-18-j1", kind: "opening_edge", on: ["p-north-1-1-3", "p-north-1-1-4"]}
+  - {id: "p-glazing-1-18-j2", kind: "opening_edge", on: ["p-north-1-1-3", "p-north-1-1-4"]}
+  - {id: "p-glazing-1-19-j1", kind: "opening_edge", on: ["p-south-2-1-1", "p-south-2-1-2"]}
+  - {id: "p-glazing-1-19-j2", kind: "opening_edge", on: ["p-south-2-1-1", "p-south-2-1-2"]}
+  - {id: "p-glazing-1-20-j1", kind: "opening_edge", on: ["p-north-2-1-3", "p-north-2-1-4"]}
+  - {id: "p-glazing-1-20-j2", kind: "opening_edge", on: ["p-north-2-1-3", "p-north-2-1-4"]}
+  - {id: "p-glazing-1-21-j1", kind: "opening_edge", on: ["p-south-2-1-1", "p-south-2-1-2"]}
+  - {id: "p-glazing-1-21-j2", kind: "opening_edge", on: ["p-south-2-1-1", "p-south-2-1-2"]}
+  - {id: "p-glazing-1-22-j1", kind: "opening_edge", on: ["p-north-2-1-3", "p-north-2-1-4"]}
+  - {id: "p-glazing-1-22-j2", kind: "opening_edge", on: ["p-north-2-1-3", "p-north-2-1-4"]}
+  - {id: "p-glazing-1-23-j1", kind: "opening_edge", on: ["p-south-2-1-1", "p-south-2-1-2"]}
+  - {id: "p-glazing-1-23-j2", kind: "opening_edge", on: ["p-south-2-1-1", "p-south-2-1-2"]}
+  - {id: "p-glazing-1-24-j1", kind: "opening_edge", on: ["p-north-2-1-3", "p-north-2-1-4"]}
+  - {id: "p-glazing-1-24-j2", kind: "opening_edge", on: ["p-north-2-1-3", "p-north-2-1-4"]}
+  - {id: "p-glazing-1-25-j1", kind: "opening_edge", on: ["p-south-3-1-1", "p-south-3-1-2"]}
+  - {id: "p-glazing-1-25-j2", kind: "opening_edge", on: ["p-south-3-1-1", "p-south-3-1-2"]}
+  - {id: "p-glazing-1-26-j1", kind: "opening_edge", on: ["p-north-3-1-3", "p-north-3-1-4"]}
+  - {id: "p-glazing-1-26-j2", kind: "opening_edge", on: ["p-north-3-1-3", "p-north-3-1-4"]}
+  - {id: "p-glazing-1-27-j1", kind: "opening_edge", on: ["p-south-3-1-1", "p-south-3-1-2"]}
+  - {id: "p-glazing-1-27-j2", kind: "opening_edge", on: ["p-south-3-1-1", "p-south-3-1-2"]}
+  - {id: "p-glazing-1-28-j1", kind: "opening_edge", on: ["p-north-3-1-3", "p-north-3-1-4"]}
+  - {id: "p-glazing-1-28-j2", kind: "opening_edge", on: ["p-north-3-1-3", "p-north-3-1-4"]}
+  - {id: "p-glazing-1-29-j1", kind: "opening_edge", on: ["p-south-3-1-1", "p-south-3-1-2"]}
+  - {id: "p-glazing-1-29-j2", kind: "opening_edge", on: ["p-south-3-1-1", "p-south-3-1-2"]}
+  - {id: "p-glazing-1-30-j1", kind: "opening_edge", on: ["p-north-3-1-3", "p-north-3-1-4"]}
+  - {id: "p-glazing-1-30-j2", kind: "opening_edge", on: ["p-north-3-1-3", "p-north-3-1-4"]}
+  - {id: "p-glazing-1-31-j1", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-31-j2", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-32-j1", kind: "opening_edge", on: ["p-north-4-1-3", "p-north-4-1-4"]}
+  - {id: "p-glazing-1-32-j2", kind: "opening_edge", on: ["p-north-4-1-3", "p-north-4-1-4"]}
+  - {id: "p-glazing-1-33-j1", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-33-j2", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-34-j1", kind: "opening_edge", on: ["p-north-4-1-3", "p-north-4-1-4"]}
+  - {id: "p-glazing-1-34-j2", kind: "opening_edge", on: ["p-north-4-1-3", "p-north-4-1-4"]}
+  - {id: "p-glazing-1-35-j1", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-35-j2", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-36-j1", kind: "opening_edge", on: ["p-north-4-1-3", "p-north-4-1-4"]}
+  - {id: "p-glazing-1-36-j2", kind: "opening_edge", on: ["p-north-4-1-3", "p-north-4-1-4"]}
+  - {id: "p-glazing-1-37-j1", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-37-j2", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-38-j1", kind: "opening_edge", on: ["p-north-5-1-3", "p-north-5-1-4"]}
+  - {id: "p-glazing-1-38-j2", kind: "opening_edge", on: ["p-north-5-1-3", "p-north-5-1-4"]}
+  - {id: "p-glazing-1-39-j1", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-39-j2", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-40-j1", kind: "opening_edge", on: ["p-north-5-1-3", "p-north-5-1-4"]}
+  - {id: "p-glazing-1-40-j2", kind: "opening_edge", on: ["p-north-5-1-3", "p-north-5-1-4"]}
+  - {id: "p-glazing-1-41-j1", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-41-j2", kind: "opening_edge", on: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+  - {id: "p-glazing-1-42-j1", kind: "opening_edge", on: ["p-north-5-1-3", "p-north-5-1-4"]}
+  - {id: "p-glazing-1-42-j2", kind: "opening_edge", on: ["p-north-5-1-3", "p-north-5-1-4"]}
+  - {id: "p-glazing-1-43-j1", kind: "opening_edge", on: ["p-south-6-1-1", "p-south-6-1-2"]}
+  - {id: "p-glazing-1-43-j2", kind: "opening_edge", on: ["p-south-6-1-1", "p-south-6-1-2"]}
+  - {id: "p-glazing-1-44-j1", kind: "opening_edge", on: ["p-north-6-1-3", "p-north-6-1-4"]}
+  - {id: "p-glazing-1-44-j2", kind: "opening_edge", on: ["p-north-6-1-3", "p-north-6-1-4"]}
+  - {id: "p-glazing-1-45-j1", kind: "opening_edge", on: ["p-south-6-1-1", "p-south-6-1-2"]}
+  - {id: "p-glazing-1-45-j2", kind: "opening_edge", on: ["p-south-6-1-1", "p-south-6-1-2"]}
+  - {id: "p-glazing-1-46-j1", kind: "opening_edge", on: ["p-north-6-1-3", "p-north-6-1-4"]}
+  - {id: "p-glazing-1-46-j2", kind: "opening_edge", on: ["p-north-6-1-3", "p-north-6-1-4"]}
+  - {id: "p-glazing-1-47-j1", kind: "opening_edge", on: ["p-south-6-1-1", "p-south-6-1-2"]}
+  - {id: "p-glazing-1-47-j2", kind: "opening_edge", on: ["p-south-6-1-1", "p-south-6-1-2"]}
+  - {id: "p-glazing-1-48-j1", kind: "opening_edge", on: ["p-north-6-1-3", "p-north-6-1-4"]}
+  - {id: "p-glazing-1-48-j2", kind: "opening_edge", on: ["p-north-6-1-3", "p-north-6-1-4"]}
+  - {id: "p-glazing-1-49-j1", kind: "opening_edge", on: ["p-south-7-1-1", "p-south-7-1-2"]}
+  - {id: "p-glazing-1-49-j2", kind: "opening_edge", on: ["p-south-7-1-1", "p-south-7-1-2"]}
+  - {id: "p-glazing-1-50-j1", kind: "opening_edge", on: ["p-north-7-1-3", "p-north-7-1-4"]}
+  - {id: "p-glazing-1-50-j2", kind: "opening_edge", on: ["p-north-7-1-3", "p-north-7-1-4"]}
+  - {id: "p-glazing-1-51-j1", kind: "opening_edge", on: ["p-south-7-1-1", "p-south-7-1-2"]}
+  - {id: "p-glazing-1-51-j2", kind: "opening_edge", on: ["p-south-7-1-1", "p-south-7-1-2"]}
+  - {id: "p-glazing-1-52-j1", kind: "opening_edge", on: ["p-north-7-1-3", "p-north-7-1-4"]}
+  - {id: "p-glazing-1-52-j2", kind: "opening_edge", on: ["p-north-7-1-3", "p-north-7-1-4"]}
+  - {id: "p-glazing-1-53-j1", kind: "opening_edge", on: ["p-south-7-1-1", "p-south-7-1-2"]}
+  - {id: "p-glazing-1-53-j2", kind: "opening_edge", on: ["p-south-7-1-1", "p-south-7-1-2"]}
+  - {id: "p-glazing-1-54-j1", kind: "opening_edge", on: ["p-north-7-1-3", "p-north-7-1-4"]}
+  - {id: "p-glazing-1-54-j2", kind: "opening_edge", on: ["p-north-7-1-3", "p-north-7-1-4"]}
+  - {id: "p-glazing-1-55-j1", kind: "opening_edge", on: ["p-south-8-1-1", "p-south-8-1-2"]}
+  - {id: "p-glazing-1-55-j2", kind: "opening_edge", on: ["p-south-8-1-1", "p-south-8-1-2"]}
+  - {id: "p-glazing-1-56-j1", kind: "opening_edge", on: ["p-north-8-1-3", "p-north-8-1-4"]}
+  - {id: "p-glazing-1-56-j2", kind: "opening_edge", on: ["p-north-8-1-3", "p-north-8-1-4"]}
+  - {id: "p-glazing-1-57-j1", kind: "opening_edge", on: ["p-south-8-1-1", "p-south-8-1-2"]}
+  - {id: "p-glazing-1-57-j2", kind: "opening_edge", on: ["p-south-8-1-1", "p-south-8-1-2"]}
+  - {id: "p-glazing-1-58-j1", kind: "opening_edge", on: ["p-north-8-1-3", "p-north-8-1-4"]}
+  - {id: "p-glazing-1-58-j2", kind: "opening_edge", on: ["p-north-8-1-3", "p-north-8-1-4"]}
+  - {id: "p-glazing-1-59-j1", kind: "opening_edge", on: ["p-south-8-1-1", "p-south-8-1-2"]}
+  - {id: "p-glazing-1-59-j2", kind: "opening_edge", on: ["p-south-8-1-1", "p-south-8-1-2"]}
+  - {id: "p-glazing-1-60-j1", kind: "opening_edge", on: ["p-north-8-1-3", "p-north-8-1-4"]}
+  - {id: "p-glazing-1-60-j2", kind: "opening_edge", on: ["p-north-8-1-3", "p-north-8-1-4"]}
+  - {id: "p-glazing-1-61-j1", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-61-j2", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-62-j1", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-62-j2", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-63-j1", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-63-j2", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-64-j1", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-64-j2", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-65-j1", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-65-j2", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-66-j1", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-66-j2", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-67-j1", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-67-j2", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-68-j1", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-68-j2", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-69-j1", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-69-j2", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-70-j1", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-70-j2", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-71-j1", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-71-j2", kind: "opening_edge", on: ["p-open-e-1-1", "p-open-e-1-2"]}
+  - {id: "p-glazing-1-72-j1", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-72-j2", kind: "opening_edge", on: ["p-open-e-1-3", "p-open-e-1-4"]}
+  - {id: "p-glazing-1-73-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-73-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-74-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-74-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-75-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-75-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-76-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-76-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-77-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-77-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-78-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-78-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-79-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-79-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-80-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-80-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-81-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-81-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-82-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-82-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-83-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-83-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-84-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-84-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-85-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-85-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-86-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-86-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-87-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-87-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-88-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-88-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-89-j1", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-89-j2", kind: "opening_edge", on: ["p-open-w-1-4", "p-open-w-1-1"]}
+  - {id: "p-glazing-1-90-j1", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-glazing-1-90-j2", kind: "opening_edge", on: ["p-open-e-1-2", "p-open-e-1-3"]}
+  - {id: "p-open-w-s-1-j1", kind: "opening_edge", on: ["p-open-w-1-2", "p-open-w-1-3"]}
+  - {id: "p-open-w-s-1-j2", kind: "opening_edge", on: ["p-open-w-1-2", "p-open-w-1-3"]}
+  - {id: "p-open-w-n-1-j1", kind: "opening_edge", on: ["p-open-w-1-2", "p-open-w-1-3"]}
+  - {id: "p-open-w-n-1-j2", kind: "opening_edge", on: ["p-open-w-1-2", "p-open-w-1-3"]}
+  - {id: "p-stairwell-w-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-stairwell-w-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-lift-w-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-lift-w-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-wc-women-w-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-wc-women-w-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-closet-w-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-closet-w-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-access-w-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-access-w-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-men-w-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-men-w-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-open-e-s-1-j1", kind: "opening_edge", on: ["p-open-e-1-4", "p-open-e-1-1"]}
+  - {id: "p-open-e-s-1-j2", kind: "opening_edge", on: ["p-open-e-1-4", "p-open-e-1-1"]}
+  - {id: "p-open-e-n-1-j1", kind: "opening_edge", on: ["p-open-e-1-4", "p-open-e-1-1"]}
+  - {id: "p-open-e-n-1-j2", kind: "opening_edge", on: ["p-open-e-1-4", "p-open-e-1-1"]}
+  - {id: "p-stairwell-e-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-stairwell-e-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-lift-e-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-lift-e-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-wc-women-e-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-wc-women-e-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-closet-e-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-closet-e-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-access-e-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-access-e-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-men-e-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-wc-men-e-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-inner-1-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-1-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-2-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-2-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-3-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-3-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-4-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-inner-4-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-north-1-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-1-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-south-1-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-south-1-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-north-2-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-2-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-south-2-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-south-2-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-north-3-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-3-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-south-3-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-south-3-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-north-4-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-4-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-5-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-5-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-6-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-6-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-south-6-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-south-6-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-north-7-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-7-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-south-7-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-south-7-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-north-8-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-north-8-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+  - {id: "p-south-8-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-south-8-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+  - {id: "p-bridge-s-1-j1", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-bridge-s-1-j2", kind: "opening_edge", on: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+  - {id: "p-bridge-n-1-j1", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-bridge-n-1-j2", kind: "opening_edge", on: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+  - {id: "p-stair-landing-1-j1", kind: "opening_edge", on: ["p-void-w-1-2", "p-void-w-1-3"]}
+  - {id: "p-stair-landing-1-j2", kind: "opening_edge", on: ["p-void-w-1-2", "p-void-w-1-3"]}
+  - {id: "p-stair-start-1-j1", kind: "opening_edge", on: ["p-void-w-1-2", "p-void-w-1-3"]}
+  - {id: "p-stair-start-1-j2", kind: "opening_edge", on: ["p-void-w-1-2", "p-void-w-1-3"]}
+rooms:
+  - id: "r-open-w-1"
+    name: "Open space west"
+    names: {de: "Großraum West"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-open-w-1-1"
+      - "p-glazing-1-1-j1"
+      - "p-glazing-1-1-j2"
+      - "p-glazing-1-3-j1"
+      - "p-glazing-1-3-j2"
+      - "p-glazing-1-5-j1"
+      - "p-glazing-1-5-j2"
+      - "p-glazing-1-7-j1"
+      - "p-glazing-1-7-j2"
+      - "p-glazing-1-9-j1"
+      - "p-glazing-1-9-j2"
+      - "p-glazing-1-11-j1"
+      - "p-glazing-1-11-j2"
+      - "p-open-w-1-2"
+      - "p-open-w-s-1-j1"
+      - "p-open-w-s-1-j2"
+      - "p-open-w-n-1-j1"
+      - "p-open-w-n-1-j2"
+      - "p-open-w-1-3"
+      - "p-glazing-1-12-j1"
+      - "p-glazing-1-12-j2"
+      - "p-glazing-1-10-j1"
+      - "p-glazing-1-10-j2"
+      - "p-glazing-1-8-j1"
+      - "p-glazing-1-8-j2"
+      - "p-glazing-1-6-j1"
+      - "p-glazing-1-6-j2"
+      - "p-glazing-1-4-j1"
+      - "p-glazing-1-4-j2"
+      - "p-glazing-1-2-j1"
+      - "p-glazing-1-2-j2"
+      - "p-open-w-1-4"
+      - "p-glazing-1-89-j1"
+      - "p-glazing-1-89-j2"
+      - "p-glazing-1-87-j1"
+      - "p-glazing-1-87-j2"
+      - "p-glazing-1-85-j1"
+      - "p-glazing-1-85-j2"
+      - "p-glazing-1-83-j1"
+      - "p-glazing-1-83-j2"
+      - "p-glazing-1-81-j1"
+      - "p-glazing-1-81-j2"
+      - "p-glazing-1-79-j1"
+      - "p-glazing-1-79-j2"
+      - "p-glazing-1-77-j1"
+      - "p-glazing-1-77-j2"
+      - "p-glazing-1-75-j1"
+      - "p-glazing-1-75-j2"
+      - "p-glazing-1-73-j1"
+      - "p-glazing-1-73-j2"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-open-e-1"
+    name: "Open space east"
+    names: {de: "Großraum Ost"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-open-e-1-1"
+      - "p-glazing-1-61-j1"
+      - "p-glazing-1-61-j2"
+      - "p-glazing-1-63-j1"
+      - "p-glazing-1-63-j2"
+      - "p-glazing-1-65-j1"
+      - "p-glazing-1-65-j2"
+      - "p-glazing-1-67-j1"
+      - "p-glazing-1-67-j2"
+      - "p-glazing-1-69-j1"
+      - "p-glazing-1-69-j2"
+      - "p-glazing-1-71-j1"
+      - "p-glazing-1-71-j2"
+      - "p-open-e-1-2"
+      - "p-glazing-1-74-j1"
+      - "p-glazing-1-74-j2"
+      - "p-glazing-1-76-j1"
+      - "p-glazing-1-76-j2"
+      - "p-glazing-1-78-j1"
+      - "p-glazing-1-78-j2"
+      - "p-glazing-1-80-j1"
+      - "p-glazing-1-80-j2"
+      - "p-glazing-1-82-j1"
+      - "p-glazing-1-82-j2"
+      - "p-glazing-1-84-j1"
+      - "p-glazing-1-84-j2"
+      - "p-glazing-1-86-j1"
+      - "p-glazing-1-86-j2"
+      - "p-glazing-1-88-j1"
+      - "p-glazing-1-88-j2"
+      - "p-glazing-1-90-j1"
+      - "p-glazing-1-90-j2"
+      - "p-open-e-1-3"
+      - "p-glazing-1-72-j1"
+      - "p-glazing-1-72-j2"
+      - "p-glazing-1-70-j1"
+      - "p-glazing-1-70-j2"
+      - "p-glazing-1-68-j1"
+      - "p-glazing-1-68-j2"
+      - "p-glazing-1-66-j1"
+      - "p-glazing-1-66-j2"
+      - "p-glazing-1-64-j1"
+      - "p-glazing-1-64-j2"
+      - "p-glazing-1-62-j1"
+      - "p-glazing-1-62-j2"
+      - "p-open-e-1-4"
+      - "p-open-e-n-1-j1"
+      - "p-open-e-n-1-j2"
+      - "p-open-e-s-1-j1"
+      - "p-open-e-s-1-j2"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-corridor-s-1"
+    name: "Corridor south"
+    names: {de: "Flur Süd"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-corridor-s-1-1"
+      - "p-south-1-1-j1"
+      - "p-south-1-1-j2"
+      - "p-south-2-1-j1"
+      - "p-south-2-1-j2"
+      - "p-south-3-1-j1"
+      - "p-south-3-1-j2"
+      - "p-south-6-1-j1"
+      - "p-south-6-1-j2"
+      - "p-south-7-1-j1"
+      - "p-south-7-1-j2"
+      - "p-south-8-1-j1"
+      - "p-south-8-1-j2"
+      - "p-corridor-s-1-2"
+      - "p-corridor-s-1-3"
+      - "p-stairwell-e-1-j1"
+      - "p-stairwell-e-1-j2"
+      - "p-lift-e-1-j1"
+      - "p-lift-e-1-j2"
+      - "p-wc-women-e-1-j1"
+      - "p-wc-women-e-1-j2"
+      - "p-inner-4-1-j1"
+      - "p-inner-4-1-j2"
+      - "p-inner-3-1-j1"
+      - "p-inner-3-1-j2"
+      - "p-bridge-s-1-j1"
+      - "p-bridge-s-1-j2"
+      - "p-inner-2-1-j1"
+      - "p-inner-2-1-j2"
+      - "p-inner-1-1-j1"
+      - "p-inner-1-1-j2"
+      - "p-wc-women-w-1-j1"
+      - "p-wc-women-w-1-j2"
+      - "p-lift-w-1-j1"
+      - "p-lift-w-1-j2"
+      - "p-stairwell-w-1-j1"
+      - "p-stairwell-w-1-j2"
+      - "p-corridor-s-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "circulation"}
+  - id: "r-corridor-n-1"
+    name: "Corridor north"
+    names: {de: "Flur Nord"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-corridor-n-1-1"
+      - "p-closet-w-1-j1"
+      - "p-closet-w-1-j2"
+      - "p-wc-access-w-1-j1"
+      - "p-wc-access-w-1-j2"
+      - "p-wc-men-w-1-j1"
+      - "p-wc-men-w-1-j2"
+      - "p-bridge-n-1-j1"
+      - "p-bridge-n-1-j2"
+      - "p-wc-men-e-1-j1"
+      - "p-wc-men-e-1-j2"
+      - "p-wc-access-e-1-j1"
+      - "p-wc-access-e-1-j2"
+      - "p-closet-e-1-j1"
+      - "p-closet-e-1-j2"
+      - "p-corridor-n-1-2"
+      - "p-corridor-n-1-3"
+      - "p-north-8-1-j1"
+      - "p-north-8-1-j2"
+      - "p-north-7-1-j1"
+      - "p-north-7-1-j2"
+      - "p-north-6-1-j1"
+      - "p-north-6-1-j2"
+      - "p-north-5-1-j1"
+      - "p-north-5-1-j2"
+      - "p-north-4-1-j1"
+      - "p-north-4-1-j2"
+      - "p-north-3-1-j1"
+      - "p-north-3-1-j2"
+      - "p-north-2-1-j1"
+      - "p-north-2-1-j2"
+      - "p-north-1-1-j1"
+      - "p-north-1-1-j2"
+      - "p-corridor-n-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "circulation"}
+  - id: "r-north-1-1"
+    name: "Office 1.11"
+    names: {de: "Büro 1.11"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-1-1-1"
+      - "p-north-1-1-2"
+      - "p-north-1-1-3"
+      - "p-glazing-1-18-j1"
+      - "p-glazing-1-18-j2"
+      - "p-glazing-1-16-j1"
+      - "p-glazing-1-16-j2"
+      - "p-glazing-1-14-j1"
+      - "p-glazing-1-14-j2"
+      - "p-north-1-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-south-1-1"
+    name: "Meeting room 1.1"
+    names: {de: "Besprechung 1.1"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-south-1-1-1"
+      - "p-glazing-1-13-j1"
+      - "p-glazing-1-13-j2"
+      - "p-glazing-1-15-j1"
+      - "p-glazing-1-15-j2"
+      - "p-glazing-1-17-j1"
+      - "p-glazing-1-17-j2"
+      - "p-south-1-1-2"
+      - "p-south-1-1-3"
+      - "p-south-1-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "meeting"}
+  - id: "r-north-2-1"
+    name: "Office 1.12"
+    names: {de: "Büro 1.12"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-2-1-1"
+      - "p-north-2-1-2"
+      - "p-north-2-1-3"
+      - "p-glazing-1-24-j1"
+      - "p-glazing-1-24-j2"
+      - "p-glazing-1-22-j1"
+      - "p-glazing-1-22-j2"
+      - "p-glazing-1-20-j1"
+      - "p-glazing-1-20-j2"
+      - "p-north-2-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-south-2-1"
+    name: "Meeting room 1.2"
+    names: {de: "Besprechung 1.2"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-south-2-1-1"
+      - "p-glazing-1-19-j1"
+      - "p-glazing-1-19-j2"
+      - "p-glazing-1-21-j1"
+      - "p-glazing-1-21-j2"
+      - "p-glazing-1-23-j1"
+      - "p-glazing-1-23-j2"
+      - "p-south-2-1-2"
+      - "p-south-2-1-3"
+      - "p-south-2-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "meeting"}
+  - id: "r-north-3-1"
+    name: "Office 1.13"
+    names: {de: "Büro 1.13"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-3-1-1"
+      - "p-north-3-1-2"
+      - "p-north-3-1-3"
+      - "p-glazing-1-30-j1"
+      - "p-glazing-1-30-j2"
+      - "p-glazing-1-28-j1"
+      - "p-glazing-1-28-j2"
+      - "p-glazing-1-26-j1"
+      - "p-glazing-1-26-j2"
+      - "p-north-3-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-south-3-1"
+    name: "Meeting room 1.3"
+    names: {de: "Besprechung 1.3"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-south-3-1-1"
+      - "p-glazing-1-25-j1"
+      - "p-glazing-1-25-j2"
+      - "p-glazing-1-27-j1"
+      - "p-glazing-1-27-j2"
+      - "p-glazing-1-29-j1"
+      - "p-glazing-1-29-j2"
+      - "p-south-3-1-2"
+      - "p-south-3-1-3"
+      - "p-south-3-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "meeting"}
+  - id: "r-north-4-1"
+    name: "Office 1.14"
+    names: {de: "Büro 1.14"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-4-1-1"
+      - "p-north-4-1-2"
+      - "p-north-4-1-3"
+      - "p-glazing-1-36-j1"
+      - "p-glazing-1-36-j2"
+      - "p-glazing-1-34-j1"
+      - "p-glazing-1-34-j2"
+      - "p-glazing-1-32-j1"
+      - "p-glazing-1-32-j2"
+      - "p-north-4-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-void-hall-1"
+    name: "Entrance hall, upper part"
+    names: {de: "Eingangshalle, Luftraum"}
+    type: "core:void"
+    lod: 1
+    boundary:
+      - "p-void-hall-1-1"
+      - "p-glazing-1-31-j1"
+      - "p-glazing-1-31-j2"
+      - "p-glazing-1-33-j1"
+      - "p-glazing-1-33-j2"
+      - "p-glazing-1-35-j1"
+      - "p-glazing-1-35-j2"
+      - "p-glazing-1-37-j1"
+      - "p-glazing-1-37-j2"
+      - "p-glazing-1-39-j1"
+      - "p-glazing-1-39-j2"
+      - "p-glazing-1-41-j1"
+      - "p-glazing-1-41-j2"
+      - "p-void-hall-1-2"
+      - "p-void-hall-1-3"
+      - "p-void-hall-1-4"
+    floor: {surface: "none"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "reception"}
+  - id: "r-north-5-1"
+    name: "Office 1.15"
+    names: {de: "Büro 1.15"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-5-1-1"
+      - "p-north-5-1-2"
+      - "p-north-5-1-3"
+      - "p-glazing-1-42-j1"
+      - "p-glazing-1-42-j2"
+      - "p-glazing-1-40-j1"
+      - "p-glazing-1-40-j2"
+      - "p-glazing-1-38-j1"
+      - "p-glazing-1-38-j2"
+      - "p-north-5-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-north-6-1"
+    name: "Office 1.16"
+    names: {de: "Büro 1.16"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-6-1-1"
+      - "p-north-6-1-2"
+      - "p-north-6-1-3"
+      - "p-glazing-1-48-j1"
+      - "p-glazing-1-48-j2"
+      - "p-glazing-1-46-j1"
+      - "p-glazing-1-46-j2"
+      - "p-glazing-1-44-j1"
+      - "p-glazing-1-44-j2"
+      - "p-north-6-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-south-6-1"
+    name: "Meeting room 1.6"
+    names: {de: "Besprechung 1.6"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-south-6-1-1"
+      - "p-glazing-1-43-j1"
+      - "p-glazing-1-43-j2"
+      - "p-glazing-1-45-j1"
+      - "p-glazing-1-45-j2"
+      - "p-glazing-1-47-j1"
+      - "p-glazing-1-47-j2"
+      - "p-south-6-1-2"
+      - "p-south-6-1-3"
+      - "p-south-6-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "meeting"}
+  - id: "r-north-7-1"
+    name: "Office 1.17"
+    names: {de: "Büro 1.17"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-7-1-1"
+      - "p-north-7-1-2"
+      - "p-north-7-1-3"
+      - "p-glazing-1-54-j1"
+      - "p-glazing-1-54-j2"
+      - "p-glazing-1-52-j1"
+      - "p-glazing-1-52-j2"
+      - "p-glazing-1-50-j1"
+      - "p-glazing-1-50-j2"
+      - "p-north-7-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-south-7-1"
+    name: "Meeting room 1.7"
+    names: {de: "Besprechung 1.7"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-south-7-1-1"
+      - "p-glazing-1-49-j1"
+      - "p-glazing-1-49-j2"
+      - "p-glazing-1-51-j1"
+      - "p-glazing-1-51-j2"
+      - "p-glazing-1-53-j1"
+      - "p-glazing-1-53-j2"
+      - "p-south-7-1-2"
+      - "p-south-7-1-3"
+      - "p-south-7-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "meeting"}
+  - id: "r-north-8-1"
+    name: "Office 1.18"
+    names: {de: "Büro 1.18"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-north-8-1-1"
+      - "p-north-8-1-2"
+      - "p-north-8-1-3"
+      - "p-glazing-1-60-j1"
+      - "p-glazing-1-60-j2"
+      - "p-glazing-1-58-j1"
+      - "p-glazing-1-58-j2"
+      - "p-glazing-1-56-j1"
+      - "p-glazing-1-56-j2"
+      - "p-north-8-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "office"}
+  - id: "r-south-8-1"
+    name: "Meeting room 1.8"
+    names: {de: "Besprechung 1.8"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-south-8-1-1"
+      - "p-glazing-1-55-j1"
+      - "p-glazing-1-55-j2"
+      - "p-glazing-1-57-j1"
+      - "p-glazing-1-57-j2"
+      - "p-glazing-1-59-j1"
+      - "p-glazing-1-59-j2"
+      - "p-south-8-1-2"
+      - "p-south-8-1-3"
+      - "p-south-8-1-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "meeting"}
+  - id: "r-inner-1-1"
+    name: "Tea kitchen west"
+    names: {de: "Teeküche West"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-inner-1-1-1", "p-inner-1-1-2", "p-inner-1-1-3", "p-inner-1-1-4"]
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "service"}
+  - id: "r-inner-2-1"
+    name: "Focus room"
+    names: {de: "Ruheraum"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-inner-2-1-1", "p-inner-2-1-2", "p-inner-2-1-3", "p-inner-2-1-4"]
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "service"}
+  - id: "r-inner-3-1"
+    name: "Project room"
+    names: {de: "Projektraum"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-inner-3-1-1", "p-inner-3-1-2", "p-inner-3-1-3", "p-inner-3-1-4"]
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "service"}
+  - id: "r-inner-4-1"
+    name: "Tea kitchen east"
+    names: {de: "Teeküche Ost"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-inner-4-1-1", "p-inner-4-1-2", "p-inner-4-1-3", "p-inner-4-1-4"]
+    floor:
+      surface: "level"
+      layers:
+        - {id: "carpet", function: "finish", material: "carpet tiles", state: "existing"}
+        - {id: "raised", function: "boards", material: "raised access floor", state: "existing"}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "service"}
+  - id: "r-stairwell-w-1"
+    name: "Escape stair"
+    names: {de: "Fluchttreppe"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-stairwell-w-1-1", "p-stairwell-w-1-2", "p-stairwell-w-1-3", "p-stairwell-w-1-4"]
+    floor: {surface: "level", openings: ["e-stair-w-0"]}
+    ceiling: {surface: "none"}
+    props: {core.use: "stairwell"}
+  - id: "r-closet-w-1"
+    name: "Electrical closet"
+    names: {de: "Elektroraum"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-closet-w-1-1", "p-closet-w-1-2", "p-closet-w-1-3", "p-closet-w-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "technical"}
+  - id: "r-lift-w-1"
+    name: "Lift shaft"
+    names: {de: "Aufzugsschacht"}
+    type: "core:shaft"
+    lod: 1
+    boundary: ["p-lift-w-1-1", "p-lift-w-1-2", "p-lift-w-1-3", "p-lift-w-1-4"]
+    floor: {surface: "none"}
+    ceiling: {surface: "none"}
+    props: {core.use: "lift"}
+  - id: "r-shaft-w-1"
+    name: "Riser shaft"
+    names: {de: "Installationsschacht"}
+    type: "core:shaft"
+    lod: 1
+    boundary: ["p-shaft-w-1-1", "p-shaft-w-1-2", "p-shaft-w-1-3", "p-shaft-w-1-4"]
+    floor: {surface: "none"}
+    ceiling: {surface: "none"}
+    props: {core.use: "shaft"}
+  - id: "r-wc-access-w-1"
+    name: "Accessible toilet"
+    names: {de: "Barrierefreies WC"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-wc-access-w-1-1", "p-wc-access-w-1-2", "p-wc-access-w-1-3", "p-wc-access-w-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "sanitary"}
+  - id: "r-wc-women-w-1"
+    name: "Toilets women"
+    names: {de: "WC Damen"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-wc-women-w-1-1", "p-wc-women-w-1-2", "p-wc-women-w-1-3", "p-wc-women-w-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "sanitary"}
+  - id: "r-wc-men-w-1"
+    name: "Toilets men"
+    names: {de: "WC Herren"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-wc-men-w-1-1", "p-wc-men-w-1-2", "p-wc-men-w-1-3", "p-wc-men-w-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "sanitary"}
+  - id: "r-stairwell-e-1"
+    name: "Escape stair"
+    names: {de: "Fluchttreppe"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-stairwell-e-1-1", "p-stairwell-e-1-2", "p-stairwell-e-1-3", "p-stairwell-e-1-4"]
+    floor: {surface: "level", openings: ["e-stair-e-0"]}
+    ceiling: {surface: "none"}
+    props: {core.use: "stairwell"}
+  - id: "r-closet-e-1"
+    name: "Electrical closet"
+    names: {de: "Elektroraum"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-closet-e-1-1", "p-closet-e-1-2", "p-closet-e-1-3", "p-closet-e-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "technical"}
+  - id: "r-lift-e-1"
+    name: "Lift shaft"
+    names: {de: "Aufzugsschacht"}
+    type: "core:shaft"
+    lod: 1
+    boundary: ["p-lift-e-1-1", "p-lift-e-1-2", "p-lift-e-1-3", "p-lift-e-1-4"]
+    floor: {surface: "none"}
+    ceiling: {surface: "none"}
+    props: {core.use: "lift"}
+  - id: "r-shaft-e-1"
+    name: "Riser shaft"
+    names: {de: "Installationsschacht"}
+    type: "core:shaft"
+    lod: 1
+    boundary: ["p-shaft-e-1-1", "p-shaft-e-1-2", "p-shaft-e-1-3", "p-shaft-e-1-4"]
+    floor: {surface: "none"}
+    ceiling: {surface: "none"}
+    props: {core.use: "shaft"}
+  - id: "r-wc-access-e-1"
+    name: "Accessible toilet"
+    names: {de: "Barrierefreies WC"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-wc-access-e-1-1", "p-wc-access-e-1-2", "p-wc-access-e-1-3", "p-wc-access-e-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "sanitary"}
+  - id: "r-wc-women-e-1"
+    name: "Toilets women"
+    names: {de: "WC Damen"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-wc-women-e-1-1", "p-wc-women-e-1-2", "p-wc-women-e-1-3", "p-wc-women-e-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "sanitary"}
+  - id: "r-wc-men-e-1"
+    name: "Toilets men"
+    names: {de: "WC Herren"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-wc-men-e-1-1", "p-wc-men-e-1-2", "p-wc-men-e-1-3", "p-wc-men-e-1-4"]
+    floor: {surface: "level", layers: [{id: "tiles", function: "finish", material: "tiles", state: "existing"}]}
+    ceiling:
+      surface: "level"
+      layers: [{id: "suspended", function: "suspended", material: "metal ceiling panels", state: "existing"}]
+    props: {core.use: "sanitary"}
+  - id: "r-void-w-1"
+    name: "Atrium, west part"
+    names: {de: "Atrium, Westteil"}
+    type: "core:void"
+    lod: 1
+    boundary:
+      - "p-void-w-1-1"
+      - "p-void-w-1-2"
+      - "p-stair-landing-1-j1"
+      - "p-stair-landing-1-j2"
+      - "p-stair-start-1-j1"
+      - "p-stair-start-1-j2"
+      - "p-void-w-1-3"
+      - "p-void-w-1-4"
+    floor: {surface: "none"}
+    ceiling: {surface: "none"}
+  - id: "r-void-e-1"
+    name: "Atrium, east part"
+    names: {de: "Atrium, Ostteil"}
+    type: "core:void"
+    lod: 1
+    boundary: ["p-void-e-1-1", "p-void-e-1-2", "p-void-e-1-3", "p-void-e-1-4"]
+    floor: {surface: "none"}
+    ceiling: {surface: "none"}
+  - id: "r-bridge-1"
+    name: "Bridge"
+    names: {de: "Brücke"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-bridge-1-1", "p-bridge-1-2", "p-bridge-1-3", "p-bridge-1-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "none"}
+    props: {core.use: "circulation"}
+walls:
+  - id: "w-open-w-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-1", "p-open-w-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-open-w-1-corridor-s-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-4", "p-corridor-s-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-w-1-corridor-n-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-4", "p-corridor-n-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-w-1-north-1-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}
+      - {room: "r-north-1-1", edge: ["p-north-1-1-4", "p-north-1-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-w-1-south-1-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}
+      - {room: "r-south-1-1", edge: ["p-south-1-1-4", "p-south-1-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-w-1-stairwell-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}
+      - {room: "r-stairwell-w-1", edge: ["p-stairwell-w-1-4", "p-stairwell-w-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-w-1-closet-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}
+      - {room: "r-closet-w-1", edge: ["p-closet-w-1-4", "p-closet-w-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-w-1-out-2"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-3", "p-open-w-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-open-w-1-out-3"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x4", "p-level-1-x1"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-open-e-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-open-e-1-out-2"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x2", "p-level-1-x3"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-open-e-1-out-3"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-open-e-1-corridor-s-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-2", "p-corridor-s-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-e-1-corridor-n-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-2", "p-corridor-n-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-e-1-north-8-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}
+      - {room: "r-north-8-1", edge: ["p-north-8-1-2", "p-north-8-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-e-1-south-8-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}
+      - {room: "r-south-8-1", edge: ["p-south-8-1-2", "p-south-8-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-e-1-stairwell-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}
+      - {room: "r-stairwell-e-1", edge: ["p-stairwell-e-1-2", "p-stairwell-e-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-open-e-1-closet-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-open-e-1", edge: ["p-open-e-1-4", "p-open-e-1-1"]}
+      - {room: "r-closet-e-1", edge: ["p-closet-e-1-2", "p-closet-e-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-south-1-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-south-1-1", edge: ["p-south-1-1-3", "p-south-1-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-s-1-south-2-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-s-1-south-3-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-south-3-1", edge: ["p-south-3-1-3", "p-south-3-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-s-1-void-hall-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-void-hall-1", edge: ["p-void-hall-1-3", "p-void-hall-1-4"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+  - id: "w-corridor-s-1-south-6-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-south-6-1", edge: ["p-south-6-1-3", "p-south-6-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-s-1-south-7-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-south-7-1", edge: ["p-south-7-1-3", "p-south-7-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-s-1-south-8-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      - {room: "r-south-8-1", edge: ["p-south-8-1-3", "p-south-8-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-s-1-inner-1-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-inner-2-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-inner-2-1", edge: ["p-inner-2-1-1", "p-inner-2-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-inner-3-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-inner-4-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-stairwell-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-stairwell-w-1", edge: ["p-stairwell-w-1-1", "p-stairwell-w-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-lift-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-lift-w-1", edge: ["p-lift-w-1-1", "p-lift-w-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-wc-women-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-1", "p-wc-women-w-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-stairwell-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-stairwell-e-1", edge: ["p-stairwell-e-1-1", "p-stairwell-e-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-lift-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-lift-e-1", edge: ["p-lift-e-1-1", "p-lift-e-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-wc-women-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-1", "p-wc-women-e-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-s-1-void-w-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-void-w-1", edge: ["p-void-w-1-1", "p-void-w-1-2"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+  - id: "w-corridor-s-1-void-e-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-void-e-1", edge: ["p-void-e-1-1", "p-void-e-1-2"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+  - id: "w-corridor-s-1-bridge-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-s-1", edge: ["p-corridor-s-1-3", "p-corridor-s-1-4"]}
+      - {room: "r-bridge-1", edge: ["p-bridge-1-1", "p-bridge-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-inner-1-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-inner-1-1", edge: ["p-inner-1-1-3", "p-inner-1-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-inner-2-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-inner-2-1", edge: ["p-inner-2-1-3", "p-inner-2-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-inner-3-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-inner-3-1", edge: ["p-inner-3-1-3", "p-inner-3-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-inner-4-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-inner-4-1", edge: ["p-inner-4-1-3", "p-inner-4-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-closet-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-closet-w-1", edge: ["p-closet-w-1-3", "p-closet-w-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-wc-access-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-3", "p-wc-access-w-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-wc-men-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-3", "p-wc-men-w-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-closet-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-closet-e-1", edge: ["p-closet-e-1-3", "p-closet-e-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-wc-access-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-3", "p-wc-access-e-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-wc-men-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-3", "p-wc-men-e-1-4"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-corridor-n-1-void-w-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-void-w-1", edge: ["p-void-w-1-3", "p-void-w-1-4"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+  - id: "w-corridor-n-1-void-e-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-void-e-1", edge: ["p-void-e-1-3", "p-void-e-1-4"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+  - id: "w-corridor-n-1-bridge-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      - {room: "r-bridge-1", edge: ["p-bridge-1-3", "p-bridge-1-4"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-1-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-1-1", edge: ["p-north-1-1-1", "p-north-1-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-2-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-2-1", edge: ["p-north-2-1-1", "p-north-2-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-3-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-3-1", edge: ["p-north-3-1-1", "p-north-3-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-4-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-4-1", edge: ["p-north-4-1-1", "p-north-4-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-5-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-5-1", edge: ["p-north-5-1-1", "p-north-5-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-6-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-6-1", edge: ["p-north-6-1-1", "p-north-6-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-7-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-7-1", edge: ["p-north-7-1-1", "p-north-7-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-corridor-n-1-north-8-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-corridor-n-1", edge: ["p-corridor-n-1-3", "p-corridor-n-1-4"]}
+      - {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-north-1-1-north-2-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-1-1", edge: ["p-north-1-1-2", "p-north-1-1-3"]}
+      - {room: "r-north-2-1", edge: ["p-north-2-1-4", "p-north-2-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-1-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-1-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-1-1-south-2-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-south-1-1", edge: ["p-south-1-1-2", "p-south-1-1-3"]}
+      - {room: "r-south-2-1", edge: ["p-south-2-1-4", "p-south-2-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-2-1-north-3-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-2-1", edge: ["p-north-2-1-2", "p-north-2-1-3"]}
+      - {room: "r-north-3-1", edge: ["p-north-3-1-4", "p-north-3-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-2-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-2-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-2-1-south-3-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-south-2-1", edge: ["p-south-2-1-2", "p-south-2-1-3"]}
+      - {room: "r-south-3-1", edge: ["p-south-3-1-4", "p-south-3-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-3-1-north-4-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-3-1", edge: ["p-north-3-1-2", "p-north-3-1-3"]}
+      - {room: "r-north-4-1", edge: ["p-north-4-1-4", "p-north-4-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-3-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-3-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-3-1-void-hall-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-south-3-1", edge: ["p-south-3-1-2", "p-south-3-1-3"]}
+      - {room: "r-void-hall-1", edge: ["p-void-hall-1-4", "p-void-hall-1-1"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-north-4-1-north-5-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-4-1", edge: ["p-north-4-1-2", "p-north-4-1-3"]}
+      - {room: "r-north-5-1", edge: ["p-north-5-1-4", "p-north-5-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-4-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-void-hall-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-void-hall-1", edge: ["p-void-hall-1-1", "p-void-hall-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-void-hall-1-south-6-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-void-hall-1", edge: ["p-void-hall-1-2", "p-void-hall-1-3"]}
+      - {room: "r-south-6-1", edge: ["p-south-6-1-4", "p-south-6-1-1"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-north-5-1-north-6-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-5-1", edge: ["p-north-5-1-2", "p-north-5-1-3"]}
+      - {room: "r-north-6-1", edge: ["p-north-6-1-4", "p-north-6-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-5-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-5-1", edge: ["p-north-5-1-3", "p-north-5-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-north-6-1-north-7-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-6-1", edge: ["p-north-6-1-2", "p-north-6-1-3"]}
+      - {room: "r-north-7-1", edge: ["p-north-7-1-4", "p-north-7-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-6-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-6-1", edge: ["p-north-6-1-3", "p-north-6-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-6-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-6-1-south-7-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-south-6-1", edge: ["p-south-6-1-2", "p-south-6-1-3"]}
+      - {room: "r-south-7-1", edge: ["p-south-7-1-4", "p-south-7-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-7-1-north-8-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-north-7-1", edge: ["p-north-7-1-2", "p-north-7-1-3"]}
+      - {room: "r-north-8-1", edge: ["p-north-8-1-4", "p-north-8-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-7-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-7-1", edge: ["p-north-7-1-3", "p-north-7-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-7-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-7-1-south-8-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-south-7-1", edge: ["p-south-7-1-2", "p-south-7-1-3"]}
+      - {room: "r-south-8-1", edge: ["p-south-8-1-4", "p-south-8-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-north-8-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x3", "p-level-1-x4"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-south-8-1-out-1"
+    type: "core:curtain_wall"
+    faces:
+      - {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}
+      - {outline: "s-level-1", edge: ["p-level-1-x1", "p-level-1-x2"]}
+    build_up: "b-facade"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true}
+  - id: "w-inner-1-1-inner-2-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-inner-1-1", edge: ["p-inner-1-1-2", "p-inner-1-1-3"]}
+      - {room: "r-inner-2-1", edge: ["p-inner-2-1-4", "p-inner-2-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-inner-1-1-wc-women-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-inner-1-1", edge: ["p-inner-1-1-4", "p-inner-1-1-1"]}
+      - {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-inner-1-1-wc-men-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-inner-1-1", edge: ["p-inner-1-1-4", "p-inner-1-1-1"]}
+      - {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-inner-2-1-void-w-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-inner-2-1", edge: ["p-inner-2-1-2", "p-inner-2-1-3"]}
+      - {room: "r-void-w-1", edge: ["p-void-w-1-4", "p-void-w-1-1"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-inner-3-1-inner-4-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-inner-3-1", edge: ["p-inner-3-1-2", "p-inner-3-1-3"]}
+      - {room: "r-inner-4-1", edge: ["p-inner-4-1-4", "p-inner-4-1-1"]}
+    build_up: "b-light"
+    top: "storey"
+  - id: "w-inner-3-1-void-e-1"
+    type: "core:glass_wall"
+    faces:
+      - {room: "r-inner-3-1", edge: ["p-inner-3-1-4", "p-inner-3-1-1"]}
+      - {room: "r-void-e-1", edge: ["p-void-e-1-2", "p-void-e-1-3"]}
+    top: "storey"
+    props: {core.material: "structural glazing"}
+  - id: "w-inner-4-1-wc-women-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}
+      - {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-4", "p-wc-women-e-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-inner-4-1-wc-men-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}
+      - {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-4", "p-wc-men-e-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairwell-w-1-lift-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-w-1", edge: ["p-stairwell-w-1-2", "p-stairwell-w-1-3"]}
+      - {room: "r-lift-w-1", edge: ["p-lift-w-1-4", "p-lift-w-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairwell-w-1-shaft-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-w-1", edge: ["p-stairwell-w-1-2", "p-stairwell-w-1-3"]}
+      - {room: "r-shaft-w-1", edge: ["p-shaft-w-1-4", "p-shaft-w-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairwell-w-1-wc-access-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-w-1", edge: ["p-stairwell-w-1-2", "p-stairwell-w-1-3"]}
+      - {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-4", "p-wc-access-w-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairwell-w-1-closet-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-w-1", edge: ["p-stairwell-w-1-3", "p-stairwell-w-1-4"]}
+      - {room: "r-closet-w-1", edge: ["p-closet-w-1-1", "p-closet-w-1-2"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-closet-w-1-wc-access-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-closet-w-1", edge: ["p-closet-w-1-2", "p-closet-w-1-3"]}
+      - {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-4", "p-wc-access-w-1-1"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-lift-w-1-wc-women-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-lift-w-1", edge: ["p-lift-w-1-2", "p-lift-w-1-3"]}
+      - {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-lift-w-1-shaft-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-lift-w-1", edge: ["p-lift-w-1-3", "p-lift-w-1-4"]}
+      - {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-shaft-w-1-wc-women-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}
+      - {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-shaft-w-1-wc-access-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-shaft-w-1", edge: ["p-shaft-w-1-3", "p-shaft-w-1-4"]}
+      - {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-1", "p-wc-access-w-1-2"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-wc-access-w-1-wc-men-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      - {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-4", "p-wc-men-w-1-1"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-wc-women-w-1-wc-men-w-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-3", "p-wc-women-w-1-4"]}
+      - {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-1", "p-wc-men-w-1-2"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-stairwell-e-1-closet-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-e-1", edge: ["p-stairwell-e-1-3", "p-stairwell-e-1-4"]}
+      - {room: "r-closet-e-1", edge: ["p-closet-e-1-1", "p-closet-e-1-2"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-stairwell-e-1-lift-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-e-1", edge: ["p-stairwell-e-1-4", "p-stairwell-e-1-1"]}
+      - {room: "r-lift-e-1", edge: ["p-lift-e-1-2", "p-lift-e-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairwell-e-1-shaft-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-e-1", edge: ["p-stairwell-e-1-4", "p-stairwell-e-1-1"]}
+      - {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-stairwell-e-1-wc-access-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-stairwell-e-1", edge: ["p-stairwell-e-1-4", "p-stairwell-e-1-1"]}
+      - {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-closet-e-1-wc-access-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-closet-e-1", edge: ["p-closet-e-1-4", "p-closet-e-1-1"]}
+      - {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-lift-e-1-shaft-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-lift-e-1", edge: ["p-lift-e-1-3", "p-lift-e-1-4"]}
+      - {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}
+    build_up: "b-core"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-lift-e-1-wc-women-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-lift-e-1", edge: ["p-lift-e-1-4", "p-lift-e-1-1"]}
+      - {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-shaft-e-1-wc-access-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}
+      - {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-1", "p-wc-access-e-1-2"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-shaft-e-1-wc-women-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-shaft-e-1", edge: ["p-shaft-e-1-4", "p-shaft-e-1-1"]}
+      - {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-wc-access-e-1-wc-men-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-4", "p-wc-access-e-1-1"]}
+      - {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-2", "p-wc-men-e-1-3"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-wc-women-e-1-wc-men-e-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-3", "p-wc-women-e-1-4"]}
+      - {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-1", "p-wc-men-e-1-2"]}
+    build_up: "b-wet"
+    top: "storey"
+  - id: "w-void-w-1-bridge-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-void-w-1", edge: ["p-void-w-1-2", "p-void-w-1-3"]}
+      - {room: "r-bridge-1", edge: ["p-bridge-1-4", "p-bridge-1-1"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+  - id: "w-void-e-1-bridge-1"
+    type: "core:railing"
+    faces:
+      - {room: "r-void-e-1", edge: ["p-void-e-1-4", "p-void-e-1-1"]}
+      - {room: "r-bridge-1", edge: ["p-bridge-1-2", "p-bridge-1-3"]}
+    top: "height"
+    props: {core.material: "laminated glass"}
+openings:
+  - id: "op-glazing-1-1"
+    type: "core:window"
+    host: "w-open-w-1-out-1"
+    jambs: {inside: ["p-glazing-1-1-j1", "p-glazing-1-1-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-2"
+    type: "core:window"
+    host: "w-open-w-1-out-2"
+    jambs: {inside: ["p-glazing-1-2-j1", "p-glazing-1-2-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-3"
+    type: "core:window"
+    host: "w-open-w-1-out-1"
+    jambs: {inside: ["p-glazing-1-3-j1", "p-glazing-1-3-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-4"
+    type: "core:window"
+    host: "w-open-w-1-out-2"
+    jambs: {inside: ["p-glazing-1-4-j1", "p-glazing-1-4-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-5"
+    type: "core:window"
+    host: "w-open-w-1-out-1"
+    jambs: {inside: ["p-glazing-1-5-j1", "p-glazing-1-5-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-6"
+    type: "core:window"
+    host: "w-open-w-1-out-2"
+    jambs: {inside: ["p-glazing-1-6-j1", "p-glazing-1-6-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-7"
+    type: "core:window"
+    host: "w-open-w-1-out-1"
+    jambs: {inside: ["p-glazing-1-7-j1", "p-glazing-1-7-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-8"
+    type: "core:window"
+    host: "w-open-w-1-out-2"
+    jambs: {inside: ["p-glazing-1-8-j1", "p-glazing-1-8-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-9"
+    type: "core:window"
+    host: "w-open-w-1-out-1"
+    jambs: {inside: ["p-glazing-1-9-j1", "p-glazing-1-9-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-10"
+    type: "core:window"
+    host: "w-open-w-1-out-2"
+    jambs: {inside: ["p-glazing-1-10-j1", "p-glazing-1-10-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-11"
+    type: "core:window"
+    host: "w-open-w-1-out-1"
+    jambs: {inside: ["p-glazing-1-11-j1", "p-glazing-1-11-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-12"
+    type: "core:window"
+    host: "w-open-w-1-out-2"
+    jambs: {inside: ["p-glazing-1-12-j1", "p-glazing-1-12-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-13"
+    type: "core:window"
+    host: "w-south-1-1-out-1"
+    jambs: {inside: ["p-glazing-1-13-j1", "p-glazing-1-13-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-14"
+    type: "core:window"
+    host: "w-north-1-1-out-1"
+    jambs: {inside: ["p-glazing-1-14-j1", "p-glazing-1-14-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-15"
+    type: "core:window"
+    host: "w-south-1-1-out-1"
+    jambs: {inside: ["p-glazing-1-15-j1", "p-glazing-1-15-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-16"
+    type: "core:window"
+    host: "w-north-1-1-out-1"
+    jambs: {inside: ["p-glazing-1-16-j1", "p-glazing-1-16-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-17"
+    type: "core:window"
+    host: "w-south-1-1-out-1"
+    jambs: {inside: ["p-glazing-1-17-j1", "p-glazing-1-17-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-18"
+    type: "core:window"
+    host: "w-north-1-1-out-1"
+    jambs: {inside: ["p-glazing-1-18-j1", "p-glazing-1-18-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-19"
+    type: "core:window"
+    host: "w-south-2-1-out-1"
+    jambs: {inside: ["p-glazing-1-19-j1", "p-glazing-1-19-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-20"
+    type: "core:window"
+    host: "w-north-2-1-out-1"
+    jambs: {inside: ["p-glazing-1-20-j1", "p-glazing-1-20-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-21"
+    type: "core:window"
+    host: "w-south-2-1-out-1"
+    jambs: {inside: ["p-glazing-1-21-j1", "p-glazing-1-21-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-22"
+    type: "core:window"
+    host: "w-north-2-1-out-1"
+    jambs: {inside: ["p-glazing-1-22-j1", "p-glazing-1-22-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-23"
+    type: "core:window"
+    host: "w-south-2-1-out-1"
+    jambs: {inside: ["p-glazing-1-23-j1", "p-glazing-1-23-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-24"
+    type: "core:window"
+    host: "w-north-2-1-out-1"
+    jambs: {inside: ["p-glazing-1-24-j1", "p-glazing-1-24-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-25"
+    type: "core:window"
+    host: "w-south-3-1-out-1"
+    jambs: {inside: ["p-glazing-1-25-j1", "p-glazing-1-25-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-26"
+    type: "core:window"
+    host: "w-north-3-1-out-1"
+    jambs: {inside: ["p-glazing-1-26-j1", "p-glazing-1-26-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-27"
+    type: "core:window"
+    host: "w-south-3-1-out-1"
+    jambs: {inside: ["p-glazing-1-27-j1", "p-glazing-1-27-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-28"
+    type: "core:window"
+    host: "w-north-3-1-out-1"
+    jambs: {inside: ["p-glazing-1-28-j1", "p-glazing-1-28-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-29"
+    type: "core:window"
+    host: "w-south-3-1-out-1"
+    jambs: {inside: ["p-glazing-1-29-j1", "p-glazing-1-29-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-30"
+    type: "core:window"
+    host: "w-north-3-1-out-1"
+    jambs: {inside: ["p-glazing-1-30-j1", "p-glazing-1-30-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-31"
+    type: "core:window"
+    host: "w-void-hall-1-out-1"
+    jambs: {inside: ["p-glazing-1-31-j1", "p-glazing-1-31-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-32"
+    type: "core:window"
+    host: "w-north-4-1-out-1"
+    jambs: {inside: ["p-glazing-1-32-j1", "p-glazing-1-32-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-33"
+    type: "core:window"
+    host: "w-void-hall-1-out-1"
+    jambs: {inside: ["p-glazing-1-33-j1", "p-glazing-1-33-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-34"
+    type: "core:window"
+    host: "w-north-4-1-out-1"
+    jambs: {inside: ["p-glazing-1-34-j1", "p-glazing-1-34-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-35"
+    type: "core:window"
+    host: "w-void-hall-1-out-1"
+    jambs: {inside: ["p-glazing-1-35-j1", "p-glazing-1-35-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-36"
+    type: "core:window"
+    host: "w-north-4-1-out-1"
+    jambs: {inside: ["p-glazing-1-36-j1", "p-glazing-1-36-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-37"
+    type: "core:window"
+    host: "w-void-hall-1-out-1"
+    jambs: {inside: ["p-glazing-1-37-j1", "p-glazing-1-37-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-38"
+    type: "core:window"
+    host: "w-north-5-1-out-1"
+    jambs: {inside: ["p-glazing-1-38-j1", "p-glazing-1-38-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-39"
+    type: "core:window"
+    host: "w-void-hall-1-out-1"
+    jambs: {inside: ["p-glazing-1-39-j1", "p-glazing-1-39-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-40"
+    type: "core:window"
+    host: "w-north-5-1-out-1"
+    jambs: {inside: ["p-glazing-1-40-j1", "p-glazing-1-40-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-41"
+    type: "core:window"
+    host: "w-void-hall-1-out-1"
+    jambs: {inside: ["p-glazing-1-41-j1", "p-glazing-1-41-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-42"
+    type: "core:window"
+    host: "w-north-5-1-out-1"
+    jambs: {inside: ["p-glazing-1-42-j1", "p-glazing-1-42-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-43"
+    type: "core:window"
+    host: "w-south-6-1-out-1"
+    jambs: {inside: ["p-glazing-1-43-j1", "p-glazing-1-43-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-44"
+    type: "core:window"
+    host: "w-north-6-1-out-1"
+    jambs: {inside: ["p-glazing-1-44-j1", "p-glazing-1-44-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-45"
+    type: "core:window"
+    host: "w-south-6-1-out-1"
+    jambs: {inside: ["p-glazing-1-45-j1", "p-glazing-1-45-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-46"
+    type: "core:window"
+    host: "w-north-6-1-out-1"
+    jambs: {inside: ["p-glazing-1-46-j1", "p-glazing-1-46-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-47"
+    type: "core:window"
+    host: "w-south-6-1-out-1"
+    jambs: {inside: ["p-glazing-1-47-j1", "p-glazing-1-47-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-48"
+    type: "core:window"
+    host: "w-north-6-1-out-1"
+    jambs: {inside: ["p-glazing-1-48-j1", "p-glazing-1-48-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-49"
+    type: "core:window"
+    host: "w-south-7-1-out-1"
+    jambs: {inside: ["p-glazing-1-49-j1", "p-glazing-1-49-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-50"
+    type: "core:window"
+    host: "w-north-7-1-out-1"
+    jambs: {inside: ["p-glazing-1-50-j1", "p-glazing-1-50-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-51"
+    type: "core:window"
+    host: "w-south-7-1-out-1"
+    jambs: {inside: ["p-glazing-1-51-j1", "p-glazing-1-51-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-52"
+    type: "core:window"
+    host: "w-north-7-1-out-1"
+    jambs: {inside: ["p-glazing-1-52-j1", "p-glazing-1-52-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-53"
+    type: "core:window"
+    host: "w-south-7-1-out-1"
+    jambs: {inside: ["p-glazing-1-53-j1", "p-glazing-1-53-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-54"
+    type: "core:window"
+    host: "w-north-7-1-out-1"
+    jambs: {inside: ["p-glazing-1-54-j1", "p-glazing-1-54-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-55"
+    type: "core:window"
+    host: "w-south-8-1-out-1"
+    jambs: {inside: ["p-glazing-1-55-j1", "p-glazing-1-55-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-56"
+    type: "core:window"
+    host: "w-north-8-1-out-1"
+    jambs: {inside: ["p-glazing-1-56-j1", "p-glazing-1-56-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-57"
+    type: "core:window"
+    host: "w-south-8-1-out-1"
+    jambs: {inside: ["p-glazing-1-57-j1", "p-glazing-1-57-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-58"
+    type: "core:window"
+    host: "w-north-8-1-out-1"
+    jambs: {inside: ["p-glazing-1-58-j1", "p-glazing-1-58-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-59"
+    type: "core:window"
+    host: "w-south-8-1-out-1"
+    jambs: {inside: ["p-glazing-1-59-j1", "p-glazing-1-59-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-60"
+    type: "core:window"
+    host: "w-north-8-1-out-1"
+    jambs: {inside: ["p-glazing-1-60-j1", "p-glazing-1-60-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-61"
+    type: "core:window"
+    host: "w-open-e-1-out-1"
+    jambs: {inside: ["p-glazing-1-61-j1", "p-glazing-1-61-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-62"
+    type: "core:window"
+    host: "w-open-e-1-out-3"
+    jambs: {inside: ["p-glazing-1-62-j1", "p-glazing-1-62-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-63"
+    type: "core:window"
+    host: "w-open-e-1-out-1"
+    jambs: {inside: ["p-glazing-1-63-j1", "p-glazing-1-63-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-64"
+    type: "core:window"
+    host: "w-open-e-1-out-3"
+    jambs: {inside: ["p-glazing-1-64-j1", "p-glazing-1-64-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-65"
+    type: "core:window"
+    host: "w-open-e-1-out-1"
+    jambs: {inside: ["p-glazing-1-65-j1", "p-glazing-1-65-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-66"
+    type: "core:window"
+    host: "w-open-e-1-out-3"
+    jambs: {inside: ["p-glazing-1-66-j1", "p-glazing-1-66-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-67"
+    type: "core:window"
+    host: "w-open-e-1-out-1"
+    jambs: {inside: ["p-glazing-1-67-j1", "p-glazing-1-67-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-68"
+    type: "core:window"
+    host: "w-open-e-1-out-3"
+    jambs: {inside: ["p-glazing-1-68-j1", "p-glazing-1-68-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-69"
+    type: "core:window"
+    host: "w-open-e-1-out-1"
+    jambs: {inside: ["p-glazing-1-69-j1", "p-glazing-1-69-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-70"
+    type: "core:window"
+    host: "w-open-e-1-out-3"
+    jambs: {inside: ["p-glazing-1-70-j1", "p-glazing-1-70-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-71"
+    type: "core:window"
+    host: "w-open-e-1-out-1"
+    jambs: {inside: ["p-glazing-1-71-j1", "p-glazing-1-71-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-72"
+    type: "core:window"
+    host: "w-open-e-1-out-3"
+    jambs: {inside: ["p-glazing-1-72-j1", "p-glazing-1-72-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-73"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-73-j1", "p-glazing-1-73-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-74"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-74-j1", "p-glazing-1-74-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-75"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-75-j1", "p-glazing-1-75-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-76"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-76-j1", "p-glazing-1-76-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-77"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-77-j1", "p-glazing-1-77-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-78"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-78-j1", "p-glazing-1-78-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-79"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-79-j1", "p-glazing-1-79-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-80"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-80-j1", "p-glazing-1-80-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-81"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-81-j1", "p-glazing-1-81-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-82"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-82-j1", "p-glazing-1-82-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-83"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-83-j1", "p-glazing-1-83-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-84"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-84-j1", "p-glazing-1-84-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "tilt"}, {from: 0.5, to: 1, kind: "tilt"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-85"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-85-j1", "p-glazing-1-85-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-86"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-86-j1", "p-glazing-1-86-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-87"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-87-j1", "p-glazing-1-87-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-88"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-88-j1", "p-glazing-1-88-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-89"
+    type: "core:window"
+    host: "w-open-w-1-out-3"
+    jambs: {inside: ["p-glazing-1-89-j1", "p-glazing-1-89-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-glazing-1-90"
+    type: "core:window"
+    host: "w-open-e-1-out-2"
+    jambs: {inside: ["p-glazing-1-90-j1", "p-glazing-1-90-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-open-w-s-1"
+    type: "core:passage"
+    host: "w-open-w-1-corridor-s-1"
+    jambs: {inside: ["p-open-w-s-1-j1", "p-open-w-s-1-j2"]}
+    reference: "finished"
+  - id: "op-open-w-n-1"
+    type: "core:passage"
+    host: "w-open-w-1-corridor-n-1"
+    jambs: {inside: ["p-open-w-n-1-j1", "p-open-w-n-1-j2"]}
+    reference: "finished"
+  - id: "op-stairwell-w-1"
+    type: "core:door"
+    host: "w-corridor-s-1-stairwell-w-1"
+    jambs: {inside: ["p-stairwell-w-1-j1", "p-stairwell-w-1-j2"]}
+    reference: "structural"
+    hinge: "p-stairwell-w-1-j1"
+    swing: "r-corridor-s-1"
+  - id: "op-lift-w-1"
+    type: "core:door"
+    host: "w-corridor-s-1-lift-w-1"
+    jambs: {inside: ["p-lift-w-1-j1", "p-lift-w-1-j2"]}
+    reference: "structural"
+    hinge: "p-lift-w-1-j1"
+    swing: "r-lift-w-1"
+  - id: "op-wc-women-w-1"
+    type: "core:door"
+    host: "w-corridor-s-1-wc-women-w-1"
+    jambs: {inside: ["p-wc-women-w-1-j1", "p-wc-women-w-1-j2"]}
+    reference: "structural"
+    hinge: "p-wc-women-w-1-j1"
+    swing: "r-wc-women-w-1"
+  - id: "op-closet-w-1"
+    type: "core:door"
+    host: "w-corridor-n-1-closet-w-1"
+    jambs: {inside: ["p-closet-w-1-j1", "p-closet-w-1-j2"]}
+    reference: "structural"
+    hinge: "p-closet-w-1-j1"
+    swing: "r-closet-w-1"
+  - id: "op-wc-access-w-1"
+    type: "core:door"
+    host: "w-corridor-n-1-wc-access-w-1"
+    jambs: {inside: ["p-wc-access-w-1-j1", "p-wc-access-w-1-j2"]}
+    reference: "structural"
+    hinge: "p-wc-access-w-1-j1"
+    swing: "r-wc-access-w-1"
+  - id: "op-wc-men-w-1"
+    type: "core:door"
+    host: "w-corridor-n-1-wc-men-w-1"
+    jambs: {inside: ["p-wc-men-w-1-j1", "p-wc-men-w-1-j2"]}
+    reference: "structural"
+    hinge: "p-wc-men-w-1-j1"
+    swing: "r-wc-men-w-1"
+  - id: "op-open-e-s-1"
+    type: "core:passage"
+    host: "w-open-e-1-corridor-s-1"
+    jambs: {inside: ["p-open-e-s-1-j1", "p-open-e-s-1-j2"]}
+    reference: "finished"
+  - id: "op-open-e-n-1"
+    type: "core:passage"
+    host: "w-open-e-1-corridor-n-1"
+    jambs: {inside: ["p-open-e-n-1-j1", "p-open-e-n-1-j2"]}
+    reference: "finished"
+  - id: "op-stairwell-e-1"
+    type: "core:door"
+    host: "w-corridor-s-1-stairwell-e-1"
+    jambs: {inside: ["p-stairwell-e-1-j1", "p-stairwell-e-1-j2"]}
+    reference: "structural"
+    hinge: "p-stairwell-e-1-j1"
+    swing: "r-corridor-s-1"
+  - id: "op-lift-e-1"
+    type: "core:door"
+    host: "w-corridor-s-1-lift-e-1"
+    jambs: {inside: ["p-lift-e-1-j1", "p-lift-e-1-j2"]}
+    reference: "structural"
+    hinge: "p-lift-e-1-j1"
+    swing: "r-lift-e-1"
+  - id: "op-wc-women-e-1"
+    type: "core:door"
+    host: "w-corridor-s-1-wc-women-e-1"
+    jambs: {inside: ["p-wc-women-e-1-j1", "p-wc-women-e-1-j2"]}
+    reference: "structural"
+    hinge: "p-wc-women-e-1-j1"
+    swing: "r-wc-women-e-1"
+  - id: "op-closet-e-1"
+    type: "core:door"
+    host: "w-corridor-n-1-closet-e-1"
+    jambs: {inside: ["p-closet-e-1-j1", "p-closet-e-1-j2"]}
+    reference: "structural"
+    hinge: "p-closet-e-1-j1"
+    swing: "r-closet-e-1"
+  - id: "op-wc-access-e-1"
+    type: "core:door"
+    host: "w-corridor-n-1-wc-access-e-1"
+    jambs: {inside: ["p-wc-access-e-1-j1", "p-wc-access-e-1-j2"]}
+    reference: "structural"
+    hinge: "p-wc-access-e-1-j1"
+    swing: "r-wc-access-e-1"
+  - id: "op-wc-men-e-1"
+    type: "core:door"
+    host: "w-corridor-n-1-wc-men-e-1"
+    jambs: {inside: ["p-wc-men-e-1-j1", "p-wc-men-e-1-j2"]}
+    reference: "structural"
+    hinge: "p-wc-men-e-1-j1"
+    swing: "r-wc-men-e-1"
+  - id: "op-inner-1-1"
+    type: "core:door"
+    host: "w-corridor-s-1-inner-1-1"
+    jambs: {inside: ["p-inner-1-1-j1", "p-inner-1-1-j2"]}
+    reference: "structural"
+    hinge: "p-inner-1-1-j1"
+    swing: "r-inner-1-1"
+  - id: "op-inner-2-1"
+    type: "core:door"
+    host: "w-corridor-s-1-inner-2-1"
+    jambs: {inside: ["p-inner-2-1-j1", "p-inner-2-1-j2"]}
+    reference: "structural"
+    hinge: "p-inner-2-1-j1"
+    swing: "r-inner-2-1"
+  - id: "op-inner-3-1"
+    type: "core:door"
+    host: "w-corridor-s-1-inner-3-1"
+    jambs: {inside: ["p-inner-3-1-j1", "p-inner-3-1-j2"]}
+    reference: "structural"
+    hinge: "p-inner-3-1-j1"
+    swing: "r-inner-3-1"
+  - id: "op-inner-4-1"
+    type: "core:door"
+    host: "w-corridor-s-1-inner-4-1"
+    jambs: {inside: ["p-inner-4-1-j1", "p-inner-4-1-j2"]}
+    reference: "structural"
+    hinge: "p-inner-4-1-j1"
+    swing: "r-inner-4-1"
+  - id: "op-north-1-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-1-1"
+    jambs: {inside: ["p-north-1-1-j1", "p-north-1-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-1-1-j1"
+    swing: "r-north-1-1"
+  - id: "op-south-1-1"
+    type: "core:door"
+    host: "w-corridor-s-1-south-1-1"
+    jambs: {inside: ["p-south-1-1-j1", "p-south-1-1-j2"]}
+    reference: "structural"
+    hinge: "p-south-1-1-j1"
+    swing: "r-south-1-1"
+  - id: "op-north-2-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-2-1"
+    jambs: {inside: ["p-north-2-1-j1", "p-north-2-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-2-1-j1"
+    swing: "r-north-2-1"
+  - id: "op-south-2-1"
+    type: "core:door"
+    host: "w-corridor-s-1-south-2-1"
+    jambs: {inside: ["p-south-2-1-j1", "p-south-2-1-j2"]}
+    reference: "structural"
+    hinge: "p-south-2-1-j1"
+    swing: "r-south-2-1"
+  - id: "op-north-3-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-3-1"
+    jambs: {inside: ["p-north-3-1-j1", "p-north-3-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-3-1-j1"
+    swing: "r-north-3-1"
+  - id: "op-south-3-1"
+    type: "core:door"
+    host: "w-corridor-s-1-south-3-1"
+    jambs: {inside: ["p-south-3-1-j1", "p-south-3-1-j2"]}
+    reference: "structural"
+    hinge: "p-south-3-1-j1"
+    swing: "r-south-3-1"
+  - id: "op-north-4-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-4-1"
+    jambs: {inside: ["p-north-4-1-j1", "p-north-4-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-4-1-j1"
+    swing: "r-north-4-1"
+  - id: "op-north-5-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-5-1"
+    jambs: {inside: ["p-north-5-1-j1", "p-north-5-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-5-1-j1"
+    swing: "r-north-5-1"
+  - id: "op-north-6-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-6-1"
+    jambs: {inside: ["p-north-6-1-j1", "p-north-6-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-6-1-j1"
+    swing: "r-north-6-1"
+  - id: "op-south-6-1"
+    type: "core:door"
+    host: "w-corridor-s-1-south-6-1"
+    jambs: {inside: ["p-south-6-1-j1", "p-south-6-1-j2"]}
+    reference: "structural"
+    hinge: "p-south-6-1-j1"
+    swing: "r-south-6-1"
+  - id: "op-north-7-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-7-1"
+    jambs: {inside: ["p-north-7-1-j1", "p-north-7-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-7-1-j1"
+    swing: "r-north-7-1"
+  - id: "op-south-7-1"
+    type: "core:door"
+    host: "w-corridor-s-1-south-7-1"
+    jambs: {inside: ["p-south-7-1-j1", "p-south-7-1-j2"]}
+    reference: "structural"
+    hinge: "p-south-7-1-j1"
+    swing: "r-south-7-1"
+  - id: "op-north-8-1"
+    type: "core:door"
+    host: "w-corridor-n-1-north-8-1"
+    jambs: {inside: ["p-north-8-1-j1", "p-north-8-1-j2"]}
+    reference: "structural"
+    hinge: "p-north-8-1-j1"
+    swing: "r-north-8-1"
+  - id: "op-south-8-1"
+    type: "core:door"
+    host: "w-corridor-s-1-south-8-1"
+    jambs: {inside: ["p-south-8-1-j1", "p-south-8-1-j2"]}
+    reference: "structural"
+    hinge: "p-south-8-1-j1"
+    swing: "r-south-8-1"
+  - id: "op-bridge-s-1"
+    type: "core:passage"
+    host: "w-corridor-s-1-bridge-1"
+    jambs: {inside: ["p-bridge-s-1-j1", "p-bridge-s-1-j2"]}
+    reference: "finished"
+  - id: "op-bridge-n-1"
+    type: "core:passage"
+    host: "w-corridor-n-1-bridge-1"
+    jambs: {inside: ["p-bridge-n-1-j1", "p-bridge-n-1-j2"]}
+    reference: "finished"
+  - id: "op-stair-landing-1"
+    type: "core:passage"
+    host: "w-void-w-1-bridge-1"
+    jambs: {inside: ["p-stair-landing-1-j1", "p-stair-landing-1-j2"]}
+    reference: "finished"
+  - id: "op-stair-start-1"
+    type: "core:passage"
+    host: "w-void-w-1-bridge-1"
+    jambs: {inside: ["p-stair-start-1-j1", "p-stair-start-1-j2"]}
+    reference: "finished"

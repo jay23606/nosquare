@@ -1,0 +1,909 @@
+import {
+  BackSide, BufferAttribute, BufferGeometry, Color, DirectionalLight, DoubleSide, Group, HemisphereLight, LineBasicMaterial, LineSegments, type Material, MathUtils,
+  Mesh as ThreeMesh, MeshBasicMaterial, MeshDepthMaterial, MeshLambertMaterial, NoToneMapping, PCFShadowMap, PerspectiveCamera, Plane as ThreePlane, PlaneGeometry,
+  RGBADepthPacking, Raycaster, Scene, ShadowMaterial, Vector2, Vector3, WebGLRenderer,
+} from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import type { P2, P3 } from '../contract.ts';
+import { triangulate } from '../geometry/mesh.ts';
+import { mergedOutline, type Plane, sliceSolid } from '../geometry/slice.ts';
+import { type Entity, inRing, Model } from '../model.ts';
+import type { ViewState } from '../state.ts';
+import { initialState } from '../state.ts';
+import { Batch, type Part } from './batch.ts';
+import { Overlay } from './overlay.ts';
+import { buildParts } from './parts.ts';
+import { accent, linear, makeStyler, type StyleInput, type Theme } from './styles.ts';
+import { Walker } from './walk.ts';
+
+const FOV = { orbit: 32, top: 4, walk: 68 };
+const EYE = 1650;
+
+export interface Hit {
+  entity: Entity;
+  /** Position in mm, storeys not pulled apart. */
+  point: P3;
+  /** Position in the scene, m. */
+  world: Vector3;
+  part: Part;
+}
+export interface Insets {
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+}
+interface Flight {
+  start: number;
+  duration: number;
+  from: { offset: Vector3; target: Vector3; fov: number };
+  to: { offset: Vector3; target: Vector3; fov: number };
+}
+
+/** Draws a building and answers "what is here". Knows nothing about panels or buttons. */
+export class Engine {
+  readonly model: Model;
+  readonly batch: Batch;
+  readonly overlay: Overlay;
+  readonly camera = new PerspectiveCamera(FOV.orbit, 1, 0.1, 1000);
+  readonly walker: Walker;
+  state: ViewState = initialState();
+  theme: Theme = 'light';
+  traced = new Set<string>();
+  hidden = new Set<string>();
+  lit = new Set<string>();
+  overrides: StyleInput['overrides'] = new Map();
+  hover: string | null = null;
+  /** Called when the camera has come to rest after the person moved it. */
+  onCamera: () => void = () => {};
+  /** Called with every picture. */
+  onFrame: () => void = () => {};
+  /** Free part of the canvas, not covered by panels. */
+  insets: Insets = { left: 0, right: 0, top: 0, bottom: 0 };
+  reducedMotion = false;
+  /** Milliseconds of the last frame, CPU side. */
+  frameTime = 0;
+  frames = 0;
+
+  private readonly renderer: WebGLRenderer;
+  private readonly scene = new Scene();
+  private readonly controls: OrbitControls;
+  private readonly explode = { value: 0 };
+  private explodeTarget = 0;
+  private readonly sun = new DirectionalLight('#fffdf9', 1.6);
+  private readonly sky = new HemisphereLight('#dcdee3', '#ecebe9', 2.95);
+  private readonly ground: ThreeMesh<PlaneGeometry, ShadowMaterial>;
+  private readonly caps = new Group();
+  private readonly faceMaterials: MeshLambertMaterial[] = [];
+  private readonly lineMaterials: LineBasicMaterial[] = [];
+  private readonly ghostMaterial: MeshBasicMaterial;
+  private readonly opaque: ThreeMesh;
+  private readonly clear: ThreeMesh;
+  private frame = 0;
+  private flight: Flight | null = null;
+  private cutaway = new Set<string>();
+  private styleDirty = true;
+  private readonly heldKeys = new Set<string>();
+  private lastTick = 0;
+  private readonly size = new Vector2(1, 1);
+  private readonly raycaster = new Raycaster();
+  private readonly observer: ResizeObserver;
+  private disposed = false;
+
+  constructor(private readonly host: HTMLElement, canvas: HTMLCanvasElement, model: Model) {
+    this.model = model;
+    const box = model.geo.building.bbox;
+    const origin: P3 = [(box[0][0] + box[1][0]) / 2, (box[0][1] + box[1][1]) / 2, 0];
+    this.batch = new Batch(buildParts(model), origin);
+    this.walker = new Walker(model);
+
+    this.renderer = new WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
+    this.renderer.toneMapping = NoToneMapping;
+    this.renderer.localClippingEnabled = true;
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = PCFShadowMap;
+    this.renderer.shadowMap.autoUpdate = false;
+
+    const opaque = this.faceMaterial({ polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    const clear = this.faceMaterial({ transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
+    this.ghostMaterial = this.patch(new MeshBasicMaterial({ color: accent('light'), transparent: true, opacity: 0.28, depthTest: false, depthWrite: false }));
+    const lines = this.lineMaterial({});
+    const ghostLines = this.lineMaterial({ depthTest: false, opacity: 0.45 });
+
+    this.opaque = new ThreeMesh(this.batch.opaque, opaque);
+    this.opaque.castShadow = true;
+    this.opaque.receiveShadow = true;
+    this.opaque.customDepthMaterial = this.patch(new MeshDepthMaterial({ depthPacking: RGBADepthPacking, side: BackSide }));
+    this.clear = new ThreeMesh(this.batch.clear, clear);
+    this.clear.renderOrder = 2;
+    const ghost = new ThreeMesh(this.batch.ghost, this.ghostMaterial);
+    ghost.renderOrder = 4;
+    const edgeLines = new LineSegments(this.batch.lines, lines);
+    edgeLines.renderOrder = 3;
+    const ghostEdges = new LineSegments(this.batch.ghostLines, ghostLines);
+    ghostEdges.renderOrder = 5;
+    for (const o of [this.opaque, this.clear, ghost, edgeLines, ghostEdges]) {
+      o.frustumCulled = false;
+      this.scene.add(o);
+    }
+
+    const span = Math.max(box[1][0] - box[0][0], box[1][1] - box[0][1], box[1][2] - box[0][2]) / 1000;
+    this.ground = new ThreeMesh(new PlaneGeometry(span * 5, span * 5), new ShadowMaterial({ opacity: 0.13, depthWrite: false }));
+    this.ground.receiveShadow = true;
+    this.ground.renderOrder = -1;
+    const lowest = model.storey(model.storeyIds[0] ?? null)?.elevation.value ?? 0;
+    this.ground.position.z = (model.geo.building.ground?.value ?? lowest - 15) / 1000;
+    this.scene.add(this.ground, this.caps, this.sky, this.sun, this.sun.target);
+    this.sun.castShadow = true;
+    const coarse = matchMedia('(pointer: coarse)').matches;
+    this.sun.shadow.mapSize.setScalar(coarse ? 1024 : 2048);
+    this.sun.shadow.normalBias = 0.03;
+    this.sun.shadow.bias = -0.0004;
+    this.sun.shadow.radius = 3;
+
+    this.camera.up.set(0, 0, 1);
+    this.controls = new OrbitControls(this.camera, canvas);
+    this.controls.enableDamping = false;
+    this.controls.zoomToCursor = true;
+    this.controls.screenSpacePanning = true;
+    this.controls.maxPolarAngle = Math.PI * 0.95;
+    this.controls.addEventListener('change', () => this.invalidate());
+    this.controls.addEventListener('start', () => (this.flight = null));
+    this.controls.addEventListener('end', () => this.onCamera());
+
+    this.renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.5 : 2));
+    this.overlay = new Overlay(this);
+    this.scene.add(this.overlay.group);
+    this.observer = new ResizeObserver(() => this.resize());
+    this.observer.observe(host);
+    this.resize();
+    canvas.addEventListener('webglcontextrestored', () => this.restyle());
+  }
+
+  get canvas() {
+    return this.renderer.domElement;
+  }
+  get viewport() {
+    return this.size;
+  }
+  /** Storey shown alone: the chosen one, or that of the focused room; none while walking. */
+  get level(): number | null {
+    if (this.state.view === 'walk') return null;
+    const room = this.state.room ? this.model.entities.get(this.state.room) : undefined;
+    const storey = room?.storey ?? this.state.storey;
+    return storey ? (this.model.order.get(storey) ?? null) : null;
+  }
+
+  // Materials --------------------------------------------------------------------------------------------------------
+
+  /** Lets a material pull storeys apart in the vertex shader. */
+  private patch<T extends Material>(material: T, dashed = false): T {
+    material.onBeforeCompile = (shader) => {
+      shader.uniforms.uExplode = this.explode;
+      shader.vertexShader = shader.vertexShader
+        .replace('#include <common>', `#include <common>\nattribute float level;\nuniform float uExplode;${dashed ? '\nattribute float dash;\nvarying float vDash;' : ''}`)
+        .replace('#include <begin_vertex>', `#include <begin_vertex>\ntransformed.z += level * uExplode;${dashed ? '\nvDash = dash;' : ''}`);
+      if (dashed) {
+        shader.fragmentShader = shader.fragmentShader
+          .replace('#include <common>', '#include <common>\nvarying float vDash;')
+          .replace('#include <clipping_planes_fragment>', '#include <clipping_planes_fragment>\nif (vDash >= 0.0 && fract(vDash * 6.0) > 0.55) discard;');
+      }
+    };
+    material.customProgramCacheKey = () => `nosquare-${dashed}`;
+    return material;
+  }
+  private faceMaterial(options: ConstructorParameters<typeof MeshLambertMaterial>[0]) {
+    const m = this.patch(new MeshLambertMaterial({ vertexColors: true, ...options }));
+    this.faceMaterials.push(m);
+    return m;
+  }
+  private lineMaterial(options: ConstructorParameters<typeof LineBasicMaterial>[0]) {
+    const m = this.patch(new LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, ...options }), true);
+    this.lineMaterials.push(m);
+    return m;
+  }
+
+  // Drawing ----------------------------------------------------------------------------------------------------------
+
+  invalidate() {
+    if (!this.frame && !this.disposed) this.frame = requestAnimationFrame((t) => this.render(t));
+  }
+  restyle() {
+    this.styleDirty = true;
+    this.invalidate();
+  }
+
+  private resize() {
+    const w = Math.max(1, this.host.clientWidth);
+    const h = Math.max(1, this.host.clientHeight);
+    this.size.set(w, h);
+    this.renderer.setSize(w, h, false);
+    this.applyInsets();
+    // Resizing clears the canvas; draw at once so it does not flash.
+    this.render(performance.now());
+  }
+  private applyInsets() {
+    const { left, right, top, bottom } = this.insets;
+    const { x: w, y: h } = this.size;
+    this.camera.aspect = w / h;
+    this.camera.setViewOffset(w, h, (right - left) / 2, (bottom - top) / 2, w, h);
+    this.camera.updateProjectionMatrix();
+  }
+  setInsets(insets: Insets) {
+    this.insets = insets;
+    this.applyInsets();
+    this.invalidate();
+  }
+
+  /** Clockwise turn (radians) of an upward arrow on the screen that shall point to a direction in plan, degrees from +x. */
+  bearing(degrees: number): number {
+    const m = this.camera.matrixWorld.elements;
+    const [x, y] = [Math.cos((degrees * Math.PI) / 180), Math.sin((degrees * Math.PI) / 180)];
+    // Ahead in plan: the upward and the viewing direction together, one of them is never vertical.
+    const [ax, ay] = [m[4] - m[8], m[5] - m[9]];
+    return Math.atan2(m[0] * x + m[1] * y, (ax * x + ay * y) / (Math.hypot(ax, ay) || 1));
+  }
+
+  private render(now: number) {
+    this.frame = 0;
+    if (this.disposed) return;
+    const begin = performance.now();
+    const dt = Math.min(0.1, (now - this.lastTick) / 1000 || 0.016);
+    this.lastTick = now;
+    let moving = false;
+
+    if (this.explode.value !== this.explodeTarget) {
+      const step = this.reducedMotion ? 1 : 1 - Math.exp(-dt * 9);
+      this.explode.value += (this.explodeTarget - this.explode.value) * step;
+      if (Math.abs(this.explode.value - this.explodeTarget) < 0.005) this.explode.value = this.explodeTarget;
+      else moving = true;
+      this.renderer.shadowMap.needsUpdate = true;
+    }
+    if (this.flight) moving = this.fly(now) || moving;
+    if (this.heldKeys.size) moving = this.steer(dt) || moving;
+    if (this.state.view !== 'walk') this.updateCutaway();
+    if (this.styleDirty) this.applyStyles();
+    this.updateRange();
+    this.updateLines();
+    this.camera.updateMatrixWorld();
+    this.renderer.render(this.scene, this.camera);
+    this.overlay.place();
+    this.onFrame();
+    this.frameTime = performance.now() - begin;
+    this.frames++;
+    if (moving) this.invalidate();
+    else this.lastTick = 0;
+  }
+
+  private applyStyles() {
+    this.styleDirty = false;
+    const styler = makeStyler({
+      state: this.state, model: this.model, theme: this.theme, level: this.level, traced: this.traced, hover: this.hover, cutaway: this.cutaway,
+      hidden: this.hidden, lit: this.lit, overrides: this.overrides,
+    });
+    this.batch.apply(styler);
+    const solid = this.state.mode === 'solid';
+    this.opaque.castShadow = solid && this.state.view !== 'top';
+    this.ground.visible = solid && this.level === null && this.state.view === 'orbit';
+    this.ground.material.opacity = this.theme === 'dark' ? 0.35 : 0.13;
+    const indoors = this.state.view === 'walk' ? 1.14 : 1;
+    this.sky.intensity = (this.theme === 'dark' ? 2.2 : 2.95) * indoors;
+    this.sun.intensity = this.theme === 'dark' ? 1.8 : 1.6;
+    this.ghostMaterial.color.set(accent(this.theme));
+    this.placeSun();
+    this.updateSection();
+    this.renderer.shadowMap.needsUpdate = true;
+  }
+
+  private placeSun() {
+    const b = this.visibleBox();
+    const centre = new Vector3((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2);
+    const r = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2 + 0.5;
+    this.sun.target.position.copy(centre);
+    this.sun.position.copy(centre).add(new Vector3(0.8, -0.62, 1.25).normalize().multiplyScalar(r * 2));
+    const cam = this.sun.shadow.camera;
+    const reach = this.ground.visible ? r * 1.45 : r;
+    cam.left = cam.bottom = -reach;
+    cam.right = cam.top = reach;
+    cam.near = 0.1;
+    cam.far = r * 4;
+    cam.updateProjectionMatrix();
+  }
+
+  /** Near and far plane around the building; keeps depth precise for the long lens of the top view too. */
+  private updateRange() {
+    const b = this.visibleBox();
+    const centre = new Vector3((b[0] + b[3]) / 2, (b[1] + b[4]) / 2, (b[2] + b[5]) / 2);
+    const r = Math.hypot(b[3] - b[0], b[4] - b[1], b[5] - b[2]) / 2 + 3;
+    const d = this.camera.position.distanceTo(centre);
+    this.camera.near = this.state.view === 'walk' ? 0.05 : Math.max(0.08, d - r);
+    this.camera.far = Math.max(d + r * 3, 10);
+    this.camera.updateProjectionMatrix();
+  }
+
+  /** Far away, one-pixel lines would swallow small shapes: let them fade with the scale of the picture. */
+  private updateLines() {
+    const distance = this.camera.position.distanceTo(this.controls.target);
+    const scale = this.size.y / (2 * distance * Math.tan(MathUtils.degToRad(this.camera.fov / 2)));
+    const walk = this.state.view === 'walk';
+    this.lineMaterials[0].opacity = walk ? 1 : MathUtils.clamp(scale / 40, 0.28, 1);
+  }
+
+  /** Bounds of all visible parts that carry shape, in scene metres. */
+  visibleBox(filter: (p: Part) => boolean = () => true): number[] {
+    const b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity];
+    for (const p of this.batch.parts) {
+      if (!p.style.visible || !p.vCount || !filter(p)) continue;
+      const lift = p.levels[0] * this.explodeTarget;
+      for (let k = 0; k < 3; k++) {
+        b[k] = Math.min(b[k], p.box[k] + (k === 2 ? lift : 0));
+        b[k + 3] = Math.max(b[k + 3], p.box[k + 3] + (k === 2 ? lift : 0));
+      }
+    }
+    return b[0] === Infinity ? [-5, -5, 0, 5, 5, 3] : b;
+  }
+
+  // Coordinates ------------------------------------------------------------------------------------------------------
+
+  toWorld(p: P3, level = 0): Vector3 {
+    const o = this.batch.origin;
+    return new Vector3((p[0] - o[0]) / 1000, (p[1] - o[1]) / 1000, (p[2] - o[2]) / 1000 + level * this.explode.value);
+  }
+  toModel(v: Vector3, level = 0): P3 {
+    const o = this.batch.origin;
+    return [v.x * 1000 + o[0], v.y * 1000 + o[1], (v.z - level * this.explode.value) * 1000 + o[2]];
+  }
+  toScreen(v: Vector3): { x: number; y: number; front: boolean } {
+    const p = v.clone().project(this.camera);
+    return { x: ((p.x + 1) / 2) * this.size.x, y: ((1 - p.y) / 2) * this.size.y, front: p.z < 1 && p.z > -1 };
+  }
+
+  // Section ----------------------------------------------------------------------------------------------------------
+
+  get sectionPlanes(): Plane[] {
+    const { cutZ, cutV } = this.state;
+    const planes: Plane[] = [];
+    if (cutZ !== null) {
+      const base = this.level === null ? 0 : (this.model.geo.storeys.find((s) => this.model.order.get(s.id) === this.level)?.elevation.value ?? 0);
+      planes.push({ normal: [0, 0, 1], d: base + cutZ });
+    }
+    if (cutV) {
+      const s = cutV.flip ? -1 : 1;
+      planes.push({ normal: cutV.axis === 'x' ? [-s, 0, 0] : [0, -s, 0], d: -s * cutV.at });
+    }
+    return planes;
+  }
+
+  /** Pipes run on through floors: a storey shown alone ends at its own floor and the next one. */
+  private get storeyPlanes(): Plane[] {
+    if (this.level === null) return [];
+    const ids = this.model.storeyIds;
+    const planes: Plane[] = [];
+    const floor = (i: number) => this.model.storey(ids[i])?.elevation.value ?? 0;
+    if (this.level < ids.length - 1) planes.push({ normal: [0, 0, 1], d: floor(this.level + 1) + 4 });
+    if (this.level > 0) planes.push({ normal: [0, 0, -1], d: 400 - floor(this.level) });
+    return planes;
+  }
+
+  private updateSection() {
+    const planes = this.sectionPlanes;
+    const o = this.batch.origin;
+    const clip = [...planes, ...this.storeyPlanes].map((p) => {
+      const d = p.normal[0] * o[0] + p.normal[1] * o[1] + p.normal[2] * o[2];
+      return new ThreePlane(new Vector3(-p.normal[0], -p.normal[1], -p.normal[2]), (p.d - d) / 1000);
+    });
+    const materials: Material[] = [...this.faceMaterials, ...this.lineMaterials, this.ghostMaterial, this.opaque.customDepthMaterial!];
+    for (const m of materials) {
+      if ((m.clippingPlanes?.length ?? 0) !== clip.length) m.needsUpdate = true;
+      m.clippingPlanes = clip;
+      m.clipShadows = true;
+    }
+    for (const c of this.caps.children as ThreeMesh[]) {
+      c.geometry.dispose();
+      (c.material as Material).dispose();
+    }
+    this.caps.clear();
+
+    planes.forEach((plane, index) => {
+      const tris: number[] = [];
+      const colors: number[] = [];
+      const outline: number[] = [];
+      const shapes = new Map<string, P3[][]>();
+      for (const part of this.batch.parts) {
+        if (!part.style.visible || !part.solids.length || part.role === 'glass') continue;
+        if (part.style.alpha < 0.3 && part.role !== 'void' && this.state.mode === 'solid') continue;
+        const lift = part.levels[0] * this.explode.value * 1000;
+        const own: Plane = { normal: plane.normal, d: plane.d - lift * plane.normal[2] };
+        const c = this.capColor(part);
+        for (const solid of part.solids) {
+          for (const ring of sliceSolid(solid, own)) {
+            const at = ring.map((p) => {
+              const v = this.toWorld([p[0], p[1], p[2] + lift]);
+              // Just in front of the cut, so that it wins against faces lying in the plane.
+              return [v.x + plane.normal[0] * 0.0015, v.y + plane.normal[1] * 0.0015, v.z + plane.normal[2] * 0.0015];
+            });
+            for (const t of triangulate(ring)) {
+              for (const i of t) {
+                tris.push(...at[i]);
+                colors.push(...c);
+              }
+            }
+            const key = `${part.role === 'element' || part.role === 'node' ? part.entity.id : c.join()}`;
+            shapes.set(key, [...(shapes.get(key) ?? []), ring.map((p): P3 => [p[0], p[1], p[2] + lift])]);
+          }
+        }
+      }
+      for (const rings of shapes.values()) {
+        for (const line of mergedOutline(rings, plane.normal)) {
+          for (const p of line) {
+            const v = this.toWorld(p);
+            outline.push(v.x + plane.normal[0] * 0.0015, v.y + plane.normal[1] * 0.0015, v.z + plane.normal[2] * 0.0015);
+          }
+        }
+      }
+      const others = clip.filter((_, i) => i !== index && i < planes.length);
+      const cap = new BufferGeometry();
+      cap.setAttribute('position', new BufferAttribute(new Float32Array(tris), 3));
+      cap.setAttribute('color', new BufferAttribute(new Float32Array(colors), 3));
+      const xray = this.state.mode !== 'solid';
+      this.caps.add(new ThreeMesh(cap, new MeshBasicMaterial({ vertexColors: true, side: DoubleSide, clippingPlanes: others, transparent: xray, opacity: xray ? 0.45 : 1 })));
+      const edge = new BufferGeometry();
+      edge.setAttribute('position', new BufferAttribute(new Float32Array(outline), 3));
+      const line = new LineSegments(edge, new LineBasicMaterial({ color: this.theme === 'dark' ? '#fafafa' : '#18181b', clippingPlanes: others, transparent: true, opacity: 0.55 }));
+      line.renderOrder = 3;
+      this.caps.add(line);
+    });
+  }
+  private capColor(part: Part): [number, number, number] {
+    if (this.state.color !== 'natural' || part.entity.id === this.state.sel) return part.style.color;
+    const dark = this.theme === 'dark';
+    if (part.role === 'void') return linear(dark ? '#5c4d22' : '#f0e2b6');
+    if (part.role === 'node') return part.style.color;
+    if (part.role === 'wall' || part.role === 'slab') return linear(dark ? '#e4e4e7' : '#3f3f46');
+    if (part.role === 'roof') return linear(dark ? '#a1a1aa' : '#71717a');
+    return linear(dark ? '#8b8b94' : '#a1a1aa');
+  }
+
+  // Focus: walls in the way ------------------------------------------------------------------------------------------
+
+  private updateCutaway() {
+    const next = new Set<string>();
+    const room = this.state.room ? this.model.entities.get(this.state.room) : undefined;
+    if (room?.kind === 'room' && this.state.view === 'orbit') {
+      const dir = this.camera.position.clone().sub(this.controls.target).normalize();
+      for (const w of this.model.geo.walls) {
+        const face = w.faces.find((f) => f.room === room.id);
+        if (!face || face.line.length < 2) continue;
+        const [a, b] = [face.line[0], face.line[face.line.length - 1]];
+        const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+        let n: P2 = [(b[1] - a[1]) / len, -(b[0] - a[0]) / len];
+        const mid: P2 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+        if (inRing(room.data.polygon, mid[0] + n[0] * 60, mid[1] + n[1] * 60)) n = [-n[0], -n[1]];
+        if (n[0] * dir.x + n[1] * dir.y > 0.12) next.add(w.id);
+      }
+    }
+    if (next.size !== this.cutaway.size || [...next].some((id) => !this.cutaway.has(id))) {
+      this.cutaway = next;
+      this.styleDirty = true;
+    }
+  }
+
+  // Camera -----------------------------------------------------------------------------------------------------------
+
+  /** Moves the camera so that points (x, y, z, …) fill the free part of the canvas, seen from `direction`. */
+  private framePoints(points: ArrayLike<number>, direction: Vector3 | null, animate = true, margin = 1.05) {
+    const view = this.state.view;
+    const fov = view === 'top' ? FOV.top : FOV.orbit;
+    let dir = direction?.clone();
+    if (!dir) dir = this.camera.position.clone().sub(this.controls.target);
+    if (view === 'top') dir = new Vector3(0, -0.0001, 1);
+    if (dir.lengthSq() < 1e-9) dir.set(-0.6, -1, 0.7);
+    dir.normalize();
+    const right = view === 'top' ? new Vector3(1, 0, 0) : new Vector3(0, 0, 1).cross(dir).normalize();
+    const up = dir.clone().cross(right).normalize();
+    const { x: w, y: h } = this.size;
+    const { left, right: r, top, bottom } = this.insets;
+    const tanY = Math.tan(MathUtils.degToRad(fov / 2));
+    const freeX = (tanY * (w / h) * Math.max(0.25, (w - left - r) / w)) / margin;
+    const freeY = (tanY * Math.max(0.25, (h - top - bottom) / h)) / margin;
+    // A point is in the picture when |x - cx| ≤ (distance - depth) · free. The outermost point on each side gives the
+    // middle and the smallest distance directly.
+    const most = [-Infinity, -Infinity, -Infinity, -Infinity];
+    let [near, far] = [-Infinity, Infinity];
+    for (let i = 0; i < points.length; i += 3) {
+      const [x, y, z] = [points[i], points[i + 1], points[i + 2]];
+      const px = x * right.x + y * right.y + z * right.z;
+      const py = x * up.x + y * up.y + z * up.z;
+      const depth = x * dir.x + y * dir.y + z * dir.z;
+      most[0] = Math.max(most[0], px + depth * freeX);
+      most[1] = Math.max(most[1], -px + depth * freeX);
+      most[2] = Math.max(most[2], py + depth * freeY);
+      most[3] = Math.max(most[3], -py + depth * freeY);
+      near = Math.max(near, depth);
+      far = Math.min(far, depth);
+    }
+    if (near === -Infinity) return;
+    const distance = Math.max((most[0] + most[1]) / (2 * freeX), (most[2] + most[3]) / (2 * freeY), near + 0.3);
+    const middle = (near + far) / 2;
+    const target = right.clone().multiplyScalar((most[0] - most[1]) / 2).addScaledVector(up, (most[2] - most[3]) / 2).addScaledVector(dir, middle);
+    this.flyTo(target, dir.multiplyScalar(distance - middle), fov, animate);
+  }
+  private frameBox(b: number[], direction: Vector3 | null, animate: boolean, margin: number) {
+    this.framePoints(Array.from({ length: 8 }, (_, i) => [b[i & 1 ? 3 : 0], b[i & 2 ? 4 : 1], b[i & 4 ? 5 : 2]]).flat(), direction, animate, margin);
+  }
+  /** What is left of the visible parts after the section, as points in the scene with the storeys pulled apart. */
+  private visiblePoints(filter: (p: Part) => boolean): number[] {
+    const out: number[] = [];
+    const position = this.batch.faces.attributes.position.array;
+    const planes = this.sectionPlanes.map((p) => ({ n: p.normal, d: (p.d - p.normal.reduce((s, k, i) => s + k * this.batch.origin[i], 0)) / 1000 }));
+    for (const p of this.batch.parts) {
+      if (!p.style.visible || !p.vCount || !filter(p)) continue;
+      const lift = p.levels[0] * this.explodeTarget;
+      for (let i = p.vStart * 3; i < (p.vStart + p.vCount) * 3; i += 3) {
+        const [x, y, z] = [position[i], position[i + 1], position[i + 2] + lift];
+        if (planes.some(({ n, d }) => n[0] * x + n[1] * y + n[2] * z > d + 0.01)) continue;
+        out.push(x, y, z);
+      }
+    }
+    if (this.explode.value === this.explodeTarget) for (const c of this.caps.children as ThreeMesh[]) for (const v of c.geometry.attributes.position.array) out.push(v);
+    return out;
+  }
+
+  flyTo(target: Vector3, offset: Vector3, fov: number, animate = true) {
+    const from = { offset: this.camera.position.clone().sub(this.controls.target), target: this.controls.target.clone(), fov: this.camera.fov };
+    const to = { offset, target, fov };
+    if (!animate || this.reducedMotion || from.offset.lengthSq() < 1e-6) {
+      this.flight = null;
+      this.setCamera(to.target, to.offset, fov);
+      this.invalidate();
+      return;
+    }
+    this.flight = { start: performance.now(), duration: 650, from, to };
+    this.invalidate();
+  }
+  private setCamera(target: Vector3, offset: Vector3, fov: number) {
+    this.camera.fov = fov;
+    this.controls.target.copy(target);
+    this.camera.position.copy(target).add(offset);
+    this.camera.lookAt(target);
+    this.camera.updateProjectionMatrix();
+  }
+  private fly(now: number): boolean {
+    const f = this.flight!;
+    const t = MathUtils.clamp((now - f.start) / f.duration, 0, 1);
+    const k = 1 - (1 - t) ** 3;
+    const tan = (fov: number) => Math.tan(MathUtils.degToRad(fov / 2));
+    const fov = MathUtils.lerp(f.from.fov, f.to.fov, k);
+    // Interpolate direction and visible size, so a change of lens does not lurch.
+    const height = MathUtils.lerp(f.from.offset.length() * tan(f.from.fov), f.to.offset.length() * tan(f.to.fov), k);
+    const dir = f.from.offset.clone().normalize().lerp(f.to.offset.clone().normalize(), k);
+    if (dir.lengthSq() < 1e-6) dir.set(0.01, 0, 1);
+    this.setCamera(f.from.target.clone().lerp(f.to.target, k), dir.normalize().multiplyScalar(height / tan(fov)), fov);
+    if (t < 1) return true;
+    this.flight = null;
+    this.setCamera(f.to.target, f.to.offset, f.to.fov);
+    this.onCamera();
+    return false;
+  }
+
+  /** Automatic view of what the state shows: building, storey or room. */
+  home(animate = true) {
+    if (this.styleDirty) this.applyStyles();
+    const room = this.state.room;
+    if (this.state.view === 'walk') return;
+    if (room) {
+      const box = this.visibleBox((p) => p.entity.id === room && p.role === 'floor');
+      const e = this.model.entities.get(room);
+      if (e?.kind === 'room') box[5] = box[2] + (e.data.clear_height.max / 1000) * 0.9;
+      this.frameBox(box, new Vector3(-0.42, -0.72, 1.0), animate, 1.12);
+      return;
+    }
+    const shape = (p: Part) => p.role !== 'tube' && p.role !== 'node' && p.role !== 'frame' && p.role !== 'glass';
+    let direction = this.level === null ? new Vector3(-0.62, -1, 0.52) : new Vector3(-0.35, -0.8, 1.05);
+    const { cutV } = this.state;
+    if (cutV) {
+      // Look at the cut face, a little from the side and from above.
+      const [nx, ny] = this.sectionPlanes.at(-1)!.normal;
+      direction = new Vector3(nx + ny * 0.32, ny - nx * 0.32, 0.3);
+    }
+    this.framePoints(this.visiblePoints(shape), direction, animate);
+  }
+  zoomTo(id: string) {
+    const box = this.visibleBox((p) => p.entity.id === id);
+    for (let k = 0; k < 3; k++) {
+      // Leave surroundings around small things.
+      const grow = Math.max(0, 1.6 - (box[k + 3] - box[k])) / 2;
+      box[k] -= grow;
+      box[k + 3] += grow;
+    }
+    if (this.state.view === 'walk') return;
+    this.frameBox(box, null, true, 1.3);
+  }
+  get cameraMm(): number[] {
+    return [...this.toModel(this.camera.position), ...this.toModel(this.controls.target)];
+  }
+  setCameraMm(cam: number[]) {
+    const p = this.toWorld(cam.slice(0, 3) as P3);
+    const t = this.toWorld(cam.slice(3) as P3);
+    this.flight = null;
+    this.setCamera(t, p.sub(t), this.state.view === 'top' ? FOV.top : this.state.view === 'walk' ? FOV.walk : FOV.orbit);
+    this.invalidate();
+  }
+
+  applyState(state: ViewState) {
+    const before = this.state;
+    this.state = state;
+    const heights = this.model.geo.storeys.map((s) => s.height?.value ?? 2800);
+    this.explodeTarget = state.explode && state.view !== 'walk' && this.level === null ? (Math.max(...heights, 2000) * 1.1) / 1000 : 0;
+    if (state.view !== before.view) {
+      const walk = state.view === 'walk';
+      this.controls.enabled = !walk;
+      this.controls.enableRotate = state.view === 'orbit';
+      this.controls.mouseButtons.LEFT = state.view === 'top' ? 2 : 0;
+      this.controls.touches.ONE = state.view === 'top' ? 1 : 0;
+      if (walk) this.startWalk();
+      else if (before.view === 'walk') this.controls.target.copy(this.camera.position).add(this.camera.getWorldDirection(new Vector3()).multiplyScalar(6));
+    }
+    this.restyle();
+  }
+
+  // Walking ----------------------------------------------------------------------------------------------------------
+
+  private yaw = 0;
+  private pitch = 0;
+  private startWalk() {
+    const { room, storey } = this.state;
+    const first = this.model.storey(storey ?? this.model.storeyIds.find((id) => (this.model.storey(id)?.elevation.value ?? 0) >= -100) ?? null);
+    const rooms = this.model.geo.rooms.filter((r) => (room ? r.id === room : r.storey === first?.id));
+    const start = [...rooms].sort((a, b) => (b.area.value ?? 0) - (a.area.value ?? 0))[0];
+    if (!start) return;
+    this.flight = null;
+    const { feet, yaw } = this.walker.placeIn(start);
+    this.yaw = yaw;
+    this.pitch = -0.06;
+    this.walkCamera(feet);
+  }
+  private walkCamera(feet: P3) {
+    const dir = new Vector3(Math.cos(this.yaw) * Math.cos(this.pitch), Math.sin(this.yaw) * Math.cos(this.pitch), Math.sin(this.pitch));
+    this.setCamera(this.toWorld([feet[0], feet[1], feet[2] + EYE]).add(dir), dir.clone().multiplyScalar(-1), FOV.walk);
+  }
+  look(dx: number, dy: number) {
+    this.yaw += dx * 0.0032;
+    this.pitch = MathUtils.clamp(this.pitch + dy * 0.0032, -1.3, 1.3);
+    this.walkCamera(this.walker.feet);
+    this.invalidate();
+  }
+  /** Walks to a point on a floor; used by tapping. */
+  walkTo(p: P3) {
+    const from = this.walker.feet;
+    this.walker.feet = p;
+    if (this.reducedMotion) this.walkCamera(p);
+    else {
+      const eye = this.toWorld([p[0], p[1], p[2] + EYE]);
+      const dir = this.camera.getWorldDirection(new Vector3());
+      this.walkCamera(from);
+      this.flight = {
+        start: performance.now(), duration: 600,
+        from: { offset: dir.clone().negate(), target: this.controls.target.clone(), fov: FOV.walk },
+        to: { offset: dir.clone().negate(), target: eye.add(dir), fov: FOV.walk },
+      };
+    }
+    this.invalidate();
+  }
+
+  // Keyboard ---------------------------------------------------------------------------------------------------------
+
+  /** Returns true when the key moves the camera. */
+  keyDown(e: KeyboardEvent): boolean {
+    if (e.ctrlKey || e.metaKey || e.altKey) return false;
+    const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+    const walk = this.state.view === 'walk';
+    const keys = ['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', '+', '-', '=', ...(walk ? ['w', 'a', 's', 'd', 'q', 'e'] : [])];
+    if (!keys.includes(key)) return false;
+    this.heldKeys.add(e.shiftKey && key.startsWith('Arrow') ? `Shift${key}` : key);
+    this.flight = null;
+    this.invalidate();
+    return true;
+  }
+  keyUp(e: KeyboardEvent | null) {
+    if (!this.heldKeys.size) return;
+    if (!e || e.key === 'Shift') this.heldKeys.clear();
+    else {
+      const key = e.key.length === 1 ? e.key.toLowerCase() : e.key;
+      this.heldKeys.delete(key);
+      this.heldKeys.delete(`Shift${key}`);
+    }
+    this.onCamera();
+  }
+  private steer(dt: number): boolean {
+    const held = (k: string) => (this.heldKeys.has(k) ? 1 : 0);
+    if (this.state.view === 'walk') {
+      const turn = held('ArrowLeft') + held('q') - held('ArrowRight') - held('e');
+      const ahead = held('w') + held('ArrowUp') - held('s') - held('ArrowDown');
+      const aside = held('d') - held('a');
+      this.yaw += turn * dt * 1.6;
+      const speed = 2000 * dt;
+      const [c, s] = [Math.cos(this.yaw), Math.sin(this.yaw)];
+      this.walker.move((c * ahead + s * aside) * speed, (s * ahead - c * aside) * speed);
+      this.walkCamera(this.walker.feet);
+      return true;
+    }
+    const offset = this.camera.position.clone().sub(this.controls.target);
+    const right = new Vector3(0, 0, 1).cross(offset).normalize();
+    if (this.state.view === 'top') right.set(1, 0, 0);
+    const up = offset.clone().cross(right).normalize();
+    const reach = offset.length() * Math.tan(MathUtils.degToRad(this.camera.fov / 2));
+    const plain = this.state.view === 'top' ? '' : 'Shift';
+    const px = held(`${plain}ArrowRight`) - held(`${plain}ArrowLeft`);
+    const py = held(`${plain}ArrowUp`) - held(`${plain}ArrowDown`);
+    this.controls.target.addScaledVector(right, px * reach * dt * 1.2).addScaledVector(up, py * reach * dt * 1.2);
+    if (this.state.view !== 'top') {
+      const az = Math.atan2(offset.y, offset.x) + (held('ArrowRight') - held('ArrowLeft')) * dt * 1.4;
+      const polar = MathUtils.clamp(Math.acos(offset.z / offset.length()) + (held('ArrowDown') - held('ArrowUp')) * dt, 0.02, Math.PI * 0.95);
+      const l = offset.length();
+      offset.set(l * Math.sin(polar) * Math.cos(az), l * Math.sin(polar) * Math.sin(az), l * Math.cos(polar));
+    }
+    offset.multiplyScalar(Math.exp((held('-') - held('+') - held('=')) * dt * 1.5));
+    this.setCamera(this.controls.target.clone(), offset, this.camera.fov);
+    return true;
+  }
+  zoomBy(factor: number) {
+    const offset = this.camera.position.clone().sub(this.controls.target).multiplyScalar(factor);
+    this.setCamera(this.controls.target.clone(), offset, this.camera.fov);
+    this.invalidate();
+    this.onCamera();
+  }
+
+  // Picking ----------------------------------------------------------------------------------------------------------
+
+  /**
+   * What lies under a canvas position. Thin pipes and small devices get a tolerance in pixels; faded and transparent
+   * things are only hit when nothing solid lies behind them.
+   */
+  pick(x: number, y: number, tolerance = 7, accept: (p: Part) => boolean = () => true): Hit | null {
+    this.camera.updateMatrixWorld();
+    this.raycaster.setFromCamera(new Vector2((x / this.size.x) * 2 - 1, 1 - (y / this.size.y) * 2), this.camera);
+    const { origin, direction } = this.raycaster.ray;
+    const planes = [...this.sectionPlanes, ...this.storeyPlanes];
+    const o = this.batch.origin;
+    const cut = planes.map((p) => ({ n: new Vector3(...p.normal), d: (p.d - (p.normal[0] * o[0] + p.normal[1] * o[1] + p.normal[2] * o[2])) / 1000 }));
+    const near: { t: number; part: Part | null }[] = [{ t: Infinity, part: null }, { t: Infinity, part: null }];
+    const visibleAt = (t: number) => cut.every((c) => c.n.dot(direction) * t + c.n.dot(origin) <= c.d + 1e-4);
+
+    for (const part of this.batch.parts) {
+      if (!part.style.visible || !part.vCount || !accept(part)) continue;
+      const slot = near[part.style.seeThrough ? 1 : 0];
+      const lift = part.levels[0] * this.explode.value;
+      const top = part.levels[part.levels.length - 1] * this.explode.value;
+      if (!hitsBox(origin, direction, part.box, lift, top, slot.t)) continue;
+      const t = this.hitTriangles(part, origin, direction, slot.t, visibleAt);
+      if (t < slot.t) {
+        slot.t = t;
+        slot.part = part;
+      }
+    }
+    // Forgive a near miss on thin runs and small devices, but not through solid walls.
+    const limit = near[0].t;
+    let best: { d: number; t: number; part: Part } | null = null;
+    if (tolerance > 0 && !(near[0].part && ['tube', 'node'].includes(near[0].part.role))) {
+      for (const part of this.batch.parts) {
+        if (!part.style.visible || part.style.alpha < 0.2 || !accept(part) || (part.role !== 'tube' && part.role !== 'node')) continue;
+        const level = part.levels[0];
+        const line: P3[] = part.line ?? [[((part.box[0] + part.box[3]) / 2) * 1000 + o[0], ((part.box[1] + part.box[4]) / 2) * 1000 + o[1], ((part.box[2] + part.box[5]) / 2) * 1000 + o[2]]];
+        for (let i = 0; i < Math.max(1, line.length - 1); i++) {
+          const wa = this.toWorld(line[i], part.line ? this.model.levelAt(line[i][2]) : level);
+          const wb = line[i + 1] ? this.toWorld(line[i + 1], this.model.levelAt(line[i + 1][2])) : wa;
+          const a = this.toScreen(wa);
+          const b = this.toScreen(wb);
+          if (!a.front || !b.front) continue;
+          const len = (b.x - a.x) ** 2 + (b.y - a.y) ** 2;
+          const k = len ? MathUtils.clamp(((x - a.x) * (b.x - a.x) + (y - a.y) * (b.y - a.y)) / len, 0, 1) : 0;
+          const d = Math.hypot(a.x + (b.x - a.x) * k - x, a.y + (b.y - a.y) * k - y);
+          if (d > tolerance || (best && d >= best.d)) continue;
+          const t = wa.lerp(wb, k).sub(origin).dot(direction);
+          if (t < limit + 0.12 && visibleAt(t)) best = { d, t, part };
+        }
+      }
+    }
+    const found = best ?? (near[0].part ? { t: near[0].t, part: near[0].part } : near[1].part ? { t: near[1].t, part: near[1].part } : null);
+    if (!found) return null;
+    const world = origin.clone().addScaledVector(direction, found.t);
+    return { entity: found.part.entity, part: found.part, world, point: this.toModel(world, found.part.levels[0]) };
+  }
+
+  private hitTriangles(part: Part, o: Vector3, d: Vector3, limit: number, visibleAt: (t: number) => boolean): number {
+    const { position: p, level } = this.batch;
+    const ex = this.explode.value;
+    let best = limit;
+    for (let v = part.vStart; v < part.vStart + part.vCount; v += 3) {
+      const i = v * 3;
+      const [ax, ay, az] = [p[i], p[i + 1], p[i + 2] + level[v] * ex];
+      const [e1x, e1y, e1z] = [p[i + 3] - ax, p[i + 4] - ay, p[i + 5] + level[v + 1] * ex - az];
+      const [e2x, e2y, e2z] = [p[i + 6] - ax, p[i + 7] - ay, p[i + 8] + level[v + 2] * ex - az];
+      const px = d.y * e2z - d.z * e2y;
+      const py = d.z * e2x - d.x * e2z;
+      const pz = d.x * e2y - d.y * e2x;
+      const det = e1x * px + e1y * py + e1z * pz;
+      if (det < 1e-10) continue; // back face or parallel
+      const [tx, ty, tz] = [o.x - ax, o.y - ay, o.z - az];
+      const u = (tx * px + ty * py + tz * pz) / det;
+      if (u < 0 || u > 1) continue;
+      const qx = ty * e1z - tz * e1y;
+      const qy = tz * e1x - tx * e1z;
+      const qz = tx * e1y - ty * e1x;
+      const w = (d.x * qx + d.y * qy + d.z * qz) / det;
+      if (w < 0 || u + w > 1) continue;
+      const t = (e2x * qx + e2y * qy + e2z * qz) / det;
+      if (t > 1e-3 && t < best && visibleAt(t)) best = t;
+    }
+    return best;
+  }
+
+  /** Nearest corner of the hit part within `radius` pixels, for measuring. */
+  snap(hit: Hit, x: number, y: number, radius = 14): Vector3 | null {
+    const { edges } = this.batch;
+    const p = edges.attributes.position.array as Float32Array;
+    const level = edges.attributes.level.array as Float32Array;
+    let best: Vector3 | null = null;
+    let least = radius;
+    for (const part of this.batch.parts) {
+      if (!part.style.visible || !part.eCount || part.style.edgeAlpha < 0.15) continue;
+      if (part.entity.id !== hit.entity.id && !part.entity.rooms.some((r) => hit.entity.rooms.includes(r))) continue;
+      for (let i = part.eStart; i < part.eStart + part.eCount; i++) {
+        const v = new Vector3(p[i * 3], p[i * 3 + 1], p[i * 3 + 2] + level[i] * this.explode.value);
+        if (v.distanceTo(hit.world) > 1.2) continue;
+        const s = this.toScreen(v);
+        const d = Math.hypot(s.x - x, s.y - y);
+        if (s.front && d < least) {
+          least = d;
+          best = v;
+        }
+      }
+    }
+    return best;
+  }
+
+  /** PNG of the current view. */
+  snapshot(): string {
+    this.render(performance.now());
+    return this.canvas.toDataURL('image/png');
+  }
+  get info() {
+    const { calls, triangles } = this.renderer.info.render;
+    return { calls, triangles, frameTime: this.frameTime, frames: this.frames, parts: this.batch.parts.length };
+  }
+  setBackground(color: string | null) {
+    this.scene.background = color ? new Color(color) : null;
+  }
+
+  dispose() {
+    this.disposed = true;
+    cancelAnimationFrame(this.frame);
+    this.observer.disconnect();
+    this.controls.dispose();
+    this.batch.dispose();
+    this.overlay.dispose();
+    this.renderer.dispose();
+  }
+}
+
+function hitsBox(o: Vector3, d: Vector3, box: number[], low: number, high: number, limit: number): boolean {
+  let t0 = 0;
+  let t1 = limit;
+  const from = [o.x, o.y, o.z];
+  const dir = [d.x, d.y, d.z];
+  for (let k = 0; k < 3; k++) {
+    const lo = box[k] + (k === 2 ? low : 0) - 0.002;
+    const hi = box[k + 3] + (k === 2 ? high : 0) + 0.002;
+    if (Math.abs(dir[k]) < 1e-12) {
+      if (from[k] < lo || from[k] > hi) return false;
+      continue;
+    }
+    const a = (lo - from[k]) / dir[k];
+    const b = (hi - from[k]) / dir[k];
+    t0 = Math.max(t0, Math.min(a, b));
+    t1 = Math.min(t1, Math.max(a, b));
+    if (t0 > t1) return false;
+  }
+  return true;
+}

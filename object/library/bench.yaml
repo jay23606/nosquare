@@ -1,0 +1,34 @@
+object:
+  name: "Bench"
+  names: {de: "Bank"}
+  type: "core:bench"
+  note: "Straight bench, with a back when it is higher than its seat"
+params:
+  - {name: "width", default: 1400, min: 100, max: 8000}
+  - {name: "depth", default: 400, min: 50, max: 5000}
+  - {name: "height", default: 460, min: 20, max: 4000}
+  - {name: "seat_height", default: 460, min: 200, max: 700}
+  - {name: "board", default: 30, min: 10, max: 100}
+colors: {body: "light_wood"}
+parts:
+  - name: "seat"
+    shape: "board"
+    at: [0, 0, "seat_height - board"]
+    size: ["width", "depth"]
+    thickness: "board"
+    color: "body"
+  - name: "side"
+    shape: "board"
+    lies: "side"
+    at: [60, 20, 0]
+    size: ["depth - 40", "seat_height - board"]
+    thickness: "board"
+    color: "body"
+    repeat: [{count: 2, step: ["width - 120 - board", 0, 0]}]
+  - name: "back"
+    shape: "board"
+    lies: "front"
+    at: [0, 0, "seat_height"]
+    size: ["width", "height - seat_height"]
+    thickness: "board"
+    color: "body"

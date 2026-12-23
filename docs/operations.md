@@ -1,0 +1,238 @@
+# Running the server
+
+Everything needed to run an instance on Kubernetes or with Docker Compose. The reasons behind it are in [server.md](server.md).
+
+An instance is one container and one PostgreSQL database. Nothing else is stored anywhere: no volume, no cache, no queue.
+
+## Image
+
+Every release publishes `ghcr.io/layer87-labs/nosquare` for amd64 and arm64, with a list of its parts, its provenance and a signature. Pin the digest, and check it before you use it:
+
+```sh
+cosign verify ghcr.io/layer87-labs/nosquare@sha256:... \
+  --certificate-oidc-issuer https://token.actions.githubusercontent.com \
+  --certificate-identity-regexp '^https://github.com/layer87-labs/nosquare/\.github/workflows/release\.yml@refs/tags/v'
+```
+
+Until the first release, and for your own changes, build it: `docker build -t nosquare .` in the root of the repository. The licences of everything inside are in `/licenses` of the image.
+
+| | |
+|---|---|
+| Size | 39 MB unpacked |
+| Commands | `serve` (default), `db migrate`, `db verify`, `admin login-link <e-mail>` |
+| User | 65532, no root, read-only file system, no capabilities, no writable directory |
+| Port 8080 | pages and API; the only one to route to the outside |
+| Port 9090 | `/healthz`, `/readyz`, `/metrics`; never route it to the outside |
+| Processor | the image is tested on amd64; for arm64 only the program is |
+
+The server starts its own program again for every computation and limits that process. It needs Linux and the usual system calls; the `RuntimeDefault` seccomp profile is enough.
+
+## Database
+
+PostgreSQL 18 is tested on every change, 17 works as well. No extensions. No superuser at any time, and neither role needs `CREATEROLE` or `CREATEDB`: whoever runs the database creates both roles and the database beforehand. Two roles, because the server must not be able to switch off its own access rules:
+
+| Role | Use | Needs |
+|---|---|---|
+| owner, e.g. `nosquare` | `db migrate`, `db verify`, dumps | owns the database |
+| server, e.g. `nosquare_server` | `serve`, `admin` | `LOGIN` only. No superuser, no `BYPASSRLS`, not a member of the owner. The server refuses to start otherwise |
+
+```sql
+create role nosquare login password '...';
+create role nosquare_server login password '...';
+create database nosquare owner nosquare;
+```
+
+`db migrate` creates the tables and gives the server role its rights. The names are free: it takes them from the two URLs. An operator such as CloudNativePG can create all of this; the second role is a managed role with `login: true` and nothing else.
+
+The server opens up to 10 connections per replica. Through a pooler it needs session mode or a transaction mode that keeps settings within a transaction; a direct connection is what has been tested. Use `sslmode=verify-full` when the database is reached over a network you do not control.
+
+### Space
+
+A building with 847 measurements takes about 60 kB per state that changes everything, and only changed files are stored again. The limit is 20 MB per building and ten times that per account. 2 GB last a small instance for a long time.
+
+## Secrets
+
+The chart creates none. It expects:
+
+| Secret (name can be changed) | Key | Content |
+|---|---|---|
+| `nosquare-database` | `server-url` | `postgres://nosquare_server:PASSWORD@HOST:5432/nosquare?sslmode=verify-full` |
+| `nosquare-database` | `owner-url` | `postgres://nosquare:PASSWORD@HOST:5432/nosquare?sslmode=verify-full`; only the migration gets it |
+| the one in `smtp.secret`, optional | `username`, `password` | login at the mail relay |
+
+Special characters in a password have to be percent-encoded in a URL. There is no signing key and no other secret: sessions and links are random and stored as hashes, so a changed password of the database is all there is to rotate. Pods read secrets at the start; restart them after a change.
+
+## Helm chart
+
+```sh
+helm install nosquare oci://ghcr.io/layer87-labs/charts/nosquare --version <version> --namespace nosquare --values values.yaml
+```
+
+The chart is signed like the image. From a checkout, use `deploy/helm/nosquare` instead of the address.
+
+```yaml
+baseURL: https://nosquare.example.org
+image: {digest: "sha256:..."}
+settings:
+  NOSQUARE_ADMIN_EMAILS: you@example.org
+  NOSQUARE_TRUSTED_PROXIES: 10.0.0.0/8       # where the ingress controller comes from
+  NOSQUARE_PRIVACY_URL: https://example.org/privacy
+  NOSQUARE_IMPRINT_URL: https://example.org/imprint
+  NOSQUARE_CONTACT: nosquare@example.org
+smtp: {host: smtp.example.org, port: 587, tls: starttls, from: "nosquare <nosquare@example.org>", secret: nosquare-smtp}
+ingress: {enabled: true, className: nginx, tlsSecret: nosquare-tls}
+networkPolicy:
+  ingressFrom: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: ingress-nginx}}}]
+  metricsFrom: [{namespaceSelector: {matchLabels: {kubernetes.io/metadata.name: monitoring}}}]
+  database: {to: [{podSelector: {matchLabels: {app: database}}}], port: 5432}
+```
+
+| Object | When |
+|---|---|
+| Deployment, two Services (`<name>`, `<name>-ops`) | always |
+| Job `<name>-migrate` | before every install and upgrade, as a hook. Argo CD runs it as PreSync. Database and secrets have to exist before that, so with Argo CD they belong into an earlier application or an earlier sync wave of PreSync hooks |
+| NetworkPolicy | unless switched off |
+| Ingress or HTTPRoute, ServiceMonitor | when enabled |
+| PodDisruptionBudget | with more than one replica |
+
+The policy lets out DNS, the database, the mail relay and HTTPS to public addresses. HTTPS is only needed to fetch the metadata documents of AI clients; switch `networkPolicy.https` off when nobody connects one. The migration job has no policy of its own: in a namespace that denies everything it needs DNS and the database.
+
+**Proxy in front:** it has to end TLS, pass on `Host` or not (both work), set `X-Forwarded-For` and accept bodies of 2.1 MB. The server needs `Content-Length`; a proxy that turns uploads into chunked requests gets `411`. Set `NOSQUARE_TRUSTED_PROXIES`, otherwise all visitors share one rate limit; the log then says `W_UNTRUSTED_PROXY`. Time-outs of the proxy should be at least 120 seconds.
+
+**Subdomain of a larger domain:** works without precautions elsewhere. Cookies have the `__Host-` prefix and no domain, every request that changes something needs the exact origin of `baseURL`, and `Strict-Transport-Security` is sent without `includeSubDomains`.
+
+**More than one replica** works; rate limits and the places for uploads and computations then count per replica. One replica is enough for a small instance and is updated without interruption.
+
+## Settings
+
+Only `NOSQUARE_BASE_URL` and `NOSQUARE_DATABASE_URL` are required. A wrong value stops the start with a message that names the variable.
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `NOSQUARE_BASE_URL` | | address people type, `https://` and without a path |
+| `NOSQUARE_INSECURE_HTTP` | `false` | allows `http://` for other hosts than localhost, for a trusted home network |
+| `NOSQUARE_DATABASE_URL` | | URL of the server role |
+| `NOSQUARE_DATABASE_OWNER_URL` | | URL of the owner, for `db migrate` and `db verify` |
+| `NOSQUARE_AUTO_MIGRATE` | `false` | migrate at the start; for one container at home, needs the owner URL |
+| `NOSQUARE_LISTEN`, `NOSQUARE_OPS_LISTEN` | `:8080`, `:9090` in the image | |
+| `NOSQUARE_INSTANCE_NAME` | `nosquare` | name in pages and mails |
+| `NOSQUARE_REGISTRATION` | `request` | `closed`: invited people only; `request`: people ask, an administrator approves; `open` |
+| `NOSQUARE_ADMIN_EMAILS` | | comma separated; they may sign in from the start and approve others |
+| `NOSQUARE_CONTACT` | | shown in the footer and on error pages |
+| `NOSQUARE_PRIVACY_URL`, `NOSQUARE_IMPRINT_URL` | | links in the footer and beside the forms; the log warns with `W_LEGAL_LINKS` while they are missing |
+| `NOSQUARE_BACKUP_DAYS` | `30` | how long you keep backups; people are told so before they delete something. Set it to what is true |
+| `NOSQUARE_EXAMPLES` | `true` | three invented buildings under `/examples`, visible without an account |
+| `NOSQUARE_MCP` | `true` | AI clients can be connected at `/mcp`; `false` removes the endpoints |
+| `NOSQUARE_MCP_REGISTRATION` | `false` | clients that publish no document about themselves may register; for older programs, rate limited. The name such a client shows is not proven |
+| `NOSQUARE_TRUSTED_PROXIES` | | networks whose `X-Forwarded-For` is believed |
+| `NOSQUARE_SMTP_HOST`, `NOSQUARE_SMTP_PORT`, `NOSQUARE_SMTP_TLS` | , `587`, `starttls` | `_TLS`: `starttls`, `tls` or `none` (only without a login) |
+| `NOSQUARE_SMTP_USERNAME`, `NOSQUARE_SMTP_PASSWORD` | | |
+| `NOSQUARE_MAIL_FROM` | | required with a relay |
+| `GOMEMLIMIT` | none | memory the server itself aims for; the chart sets 130 MiB |
+
+Limits of one instance. All of them are whole numbers above 0; `NOSQUARE_LIMIT_BUILDINGS_INVITED` may be 0.
+
+| Variable | Default | Of what |
+|---|---|---|
+| `NOSQUARE_LIMIT_BUILDINGS` | 10 | buildings an account may own; administrators can change it per account |
+| `NOSQUARE_LIMIT_BUILDINGS_INVITED` | 0 | the same for people who were only invited |
+| `NOSQUARE_LIMIT_STORED_BYTES` | 20 MB | one building with all versions |
+| `NOSQUARE_LIMIT_UPLOAD_BYTES`, `NOSQUARE_LIMIT_UNPACKED_BYTES`, `NOSQUARE_LIMIT_FILES` | 2 MB, 10 MB, 500 | one upload |
+| `NOSQUARE_LIMIT_VERSIONS`, `NOSQUARE_LIMIT_VERSIONS_PER_DAY` | 500, 200 | one building; the oldest versions that are not pinned go first |
+| `NOSQUARE_LIMIT_MEMBERS` | 20 | one building, open invitations included |
+| `NOSQUARE_LIMIT_INVITATIONS_PER_DAY` | 20 | one account |
+| `NOSQUARE_LIMIT_MAILS_PER_DAY` | 500 | the whole instance |
+| `NOSQUARE_LIMIT_REQUESTS_PER_MINUTE` | 300 | one network (/24 or /56) |
+| `NOSQUARE_LIMIT_TRANSFERS`, `NOSQUARE_LIMIT_TRANSFERS_PER_ACCOUNT` | 16, 3 | uploads and downloads at a time. Without a value: `GOMEMLIMIT / (4 x upload size)` |
+| `NOSQUARE_LIMIT_BYTES_PER_SECOND`, `NOSQUARE_LIMIT_STALL_SECONDS` | 16384, 10 | the least a transfer has to reach |
+| `NOSQUARE_LIMIT_ANSWERS`, `NOSQUARE_LIMIT_ANSWER_BYTES` | 200, 1 MB | answers kept for repeated requests, one account |
+| `NOSQUARE_LIMIT_OBJECTS`, `NOSQUARE_LIMIT_OBSERVATIONS`, `NOSQUARE_LIMIT_VALUES`, `NOSQUARE_LIMIT_ROOMS`, `NOSQUARE_LIMIT_CORNERS`, `NOSQUARE_LIMIT_KEYS`, `NOSQUARE_LIMIT_NUMBER`, `NOSQUARE_LIMIT_PROBLEMS` | 60000, 200000, 1000000, 500, 1000, 1000, 10^15, 100 | the content of one building |
+| `NOSQUARE_DERIVE_WORKERS`, `NOSQUARE_DERIVE_QUEUE` | 2, 16 | computations at a time and waiting |
+| `NOSQUARE_DERIVE_TIMEOUT_SECONDS`, `NOSQUARE_DERIVE_WAIT_SECONDS` | 20, 15 | one computation, and the wait before it |
+| `NOSQUARE_DERIVE_MEMORY_BYTES`, `NOSQUARE_DERIVE_RESULT_BYTES` | 224 MB, 32 MB | one computation; about 60 MB of the memory are reserved and never used |
+
+## Probes and resources
+
+| | |
+|---|---|
+| Liveness | `GET :9090/healthz`, does not ask the database |
+| Readiness | `GET :9090/readyz`, needs the database and the schema of this version |
+| Stop | `SIGTERM`; running requests get 20 seconds, so allow the pod 30 |
+
+Measured on 2026-12-23 with a limit of 512 MB without swap and one CPU:
+
+| Situation | Memory of the container |
+|---|---|
+| Idle | 27 MB |
+| Two computations of the largest example | 239 MB |
+| Attack with the worst buildings we know | 273 MB |
+| 240 uploads held open by one account | 43 MB |
+
+So request 50m CPU and 192 MB, limit memory to 512 MB and set no CPU limit. For more workers add 170 MB each. A small house takes under a second, an office with 118 rooms 2 seconds alone and up to 10 with several at once on one CPU. PostgreSQL ran with 512 MB and used 35 MB.
+
+**Known and accepted:** six accounts working together can keep all 16 places for uploads and downloads busy. Others then get `503` and have to try again (10 seconds in the test); the server itself stays up. Disable such accounts under "Administration".
+
+## Mail
+
+Sign-in depends on mail, so test it first. Without a relay the server runs, and `admin login-link` prints links.
+
+- Mails are plain text and few: one per sign-in, invitation, request and approval.
+- **SPF, DKIM, DMARC:** the relay has to be allowed to send for the domain of `NOSQUARE_MAIL_FROM`, and has to sign with DKIM for it. The server signs nothing itself. A missing record usually shows as sign-in links in the spam folder.
+- Certificates of the relay are checked. Switch link rewriting and click tracking off for these mails; the links are secrets. A scanner that opens links does no harm, because a link only works after a click on the button behind it.
+- `nosquare_mails_total{result}` counts failures. The log names the domain of the recipient, never the address.
+
+## First start
+
+1. Create the database, the two roles and the secrets.
+2. Install the chart. The job migrates, the server becomes ready.
+3. Open `baseURL`, sign in with an address from `NOSQUARE_ADMIN_EMAILS`. Without mail: `kubectl exec deploy/<name> -- /nosquare admin login-link you@example.org`.
+4. Upload buildings as a zip of their directory. The server computes the geometry from the measurements itself; files under `derived/` in the archive are ignored.
+5. Hand them over: "Settings", "Hand the building over to", e-mail address. The person accepts after signing in and becomes the owner, you stay and can go on making changes. An offer from an administrator also approves the account of the recipient. To work together without handing over, invite people instead.
+
+## Backup and restore
+
+Back up the database, nothing else. Restored sessions and sign-in links would work again, so remove them. Backups hold personal data and floor plans: encrypt them, and delete them after a time you can name in the privacy notice.
+
+```sh
+pg_dump --format=custom "$OWNER_URL" > nosquare.dump
+```
+
+Restore into an empty database, with the server stopped (`kubectl scale deploy/<name> --replicas=0`):
+
+```sh
+# as superuser: drop database nosquare with (force); create database nosquare owner nosquare;
+pg_restore --no-privileges --exit-on-error --dbname "$OWNER_URL" nosquare.dump
+psql "$OWNER_URL" -c 'delete from sessions' -c 'delete from login_tokens'
+nosquare db migrate   # gives the server role its rights again
+nosquare db verify    # reads every file and compares it with its hash
+```
+
+Physical backups with write-ahead logs (CloudNativePG, pgBackRest) work as well; after a restore run the last three steps. The drill of 2026-12-23 with 8 buildings: dump 0.4 seconds, contents identical after the restore, `db verify` without a finding. **Repeat it with your own backup before people rely on the instance.**
+
+## Upgrade and rollback
+
+1. Read the release notes and make sure there is a recent backup.
+2. Change the digest. The job migrates first, then pods are replaced one by one. When the job fails, nothing is replaced and the old version keeps running.
+3. Check `/readyz` and the log.
+
+**Rollback:** set the old digest again. One release back always works, because migrations of a release keep what the one before needs. There are no migrations backwards; further back means restoring a backup. Results of the computation belong to a version of the core and are computed again on demand.
+
+A migration that has been released never changes. `db migrate` refuses a database whose migrations differ from its own, for example one created by a build before the first release: export the buildings and start with a new database.
+
+## Watching it
+
+JSON lines on standard output. Every error page shows a trace id; search for it in `trace_id`. Neither addresses nor names nor contents are logged.
+
+| Worth an alert | Sign |
+|---|---|
+| Not ready | `/readyz` for more than 2 minutes |
+| Errors | `nosquare_http_requests_total{status=~"5..",status!="503"}` rises |
+| Full | `status="503"` or `nosquare_derive_total{result="busy"}` keeps rising |
+| Mail does not go out | `nosquare_mails_total` with a result other than `sent` |
+| Restarts | a container that restarts has met something this page does not know; please report it |
+
+## Emergencies
+
+- **Lock one person out:** "Administration", disable the account. It works with the next request.
+- **Lock everybody out:** `delete from sessions` as the owner role.
+- **Nobody can sign in:** look at the mails first, then use `admin login-link`.

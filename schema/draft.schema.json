@@ -1,0 +1,431 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nosquare.invalid/schema/draft-1.json",
+  "title": "Drawing sheet for nosquare draft",
+  "$defs": {
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "place": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.]*([+-][0-9]+(\\.[0-9]+)?)?$"
+        }
+      ],
+      "description": "a mark of a chain, a mark with an offset in mm (A+1200), or a number"
+    }
+  },
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "draft",
+    "drawing",
+    "chains",
+    "walls",
+    "storeys"
+  ],
+  "properties": {
+    "draft": {
+      "const": 1
+    },
+    "drawing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "number",
+        "issued"
+      ],
+      "properties": {
+        "number": {
+          "type": "string"
+        },
+        "revision": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "issued": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        }
+      }
+    },
+    "sizes": {
+      "enum": [
+        "finished",
+        "raw"
+      ],
+      "description": "raw: chains go from masonry to masonry; plaster is taken off the rooms. Default finished"
+    },
+    "heights": {
+      "enum": [
+        "finished",
+        "raw"
+      ],
+      "description": "what elevations, clear heights and sills count from; default as sizes"
+    },
+    "plaster": {
+      "type": "number",
+      "minimum": 0,
+      "description": "raw sizes: plaster on every room side, mm"
+    },
+    "sigma": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "mm, default 10"
+    },
+    "tolerance": {
+      "type": "number",
+      "minimum": 0,
+      "description": "how far a gap between rooms may be from a wall thickness, default 5 mm"
+    },
+    "chains": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "axis",
+          "marks",
+          "values"
+        ],
+        "properties": {
+          "axis": {
+            "enum": [
+              "x",
+              "y"
+            ]
+          },
+          "marks": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_.]*$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "description": "one more than values; null for a place that nothing refers to"
+          },
+          "values": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "number",
+              "exclusiveMinimum": 0
+            }
+          },
+          "total": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "from": {
+            "type": "number",
+            "description": "coordinate of the first mark; only for the first chain of an axis, default 0"
+          }
+        }
+      }
+    },
+    "walls": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "thickness"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/slug"
+          },
+          "name": {
+            "type": "string"
+          },
+          "thickness": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "type": {
+            "type": "string"
+          },
+          "load_bearing": {
+            "type": "boolean"
+          },
+          "material": {
+            "type": "string"
+          },
+          "plaster": {
+            "type": "number",
+            "minimum": 0
+          },
+          "outside": {
+            "type": "number",
+            "minimum": 0,
+            "description": "raw sizes: insulation and render outside the drawn outline"
+          },
+          "top": {
+            "type": "string",
+            "description": "as in the model: storey, ceiling or roof; default storey"
+          },
+          "layers": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "function",
+                "material",
+                "thickness"
+              ],
+              "properties": {
+                "function": {
+                  "type": "string"
+                },
+                "material": {
+                  "type": "string"
+                },
+                "thickness": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "storeys": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "elevation"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/slug"
+          },
+          "name": {
+            "type": "string"
+          },
+          "elevation": {
+            "type": "number"
+          },
+          "floor_build_up": {
+            "type": "number",
+            "minimum": 0
+          },
+          "ceiling_build_up": {
+            "type": "number",
+            "minimum": 0
+          },
+          "slab_thickness": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "clear_height": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "outline": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [],
+            "properties": {
+              "box": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/place"
+                },
+                "minItems": 4,
+                "maxItems": 4,
+                "description": "left, bottom, right, top"
+              },
+              "corners": {
+                "type": "array",
+                "minItems": 3,
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/place"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            "oneOf": [
+              {
+                "required": [
+                  "box"
+                ]
+              },
+              {
+                "required": [
+                  "corners"
+                ]
+              }
+            ]
+          },
+          "rooms": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "name"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/slug"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "use": {
+                  "type": "string"
+                },
+                "box": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/place"
+                  },
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "description": "left, bottom, right, top"
+                },
+                "corners": {
+                  "type": "array",
+                  "minItems": 3,
+                  "items": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/place"
+                    },
+                    "minItems": 2,
+                    "maxItems": 2
+                  }
+                },
+                "clear_height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "ceiling": {
+                  "enum": [
+                    "level",
+                    "roof",
+                    "none"
+                  ]
+                }
+              },
+              "oneOf": [
+                {
+                  "required": [
+                    "box"
+                  ]
+                },
+                {
+                  "required": [
+                    "corners"
+                  ]
+                }
+              ]
+            }
+          },
+          "openings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "type",
+                "room",
+                "span",
+                "height"
+              ],
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/slug"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "room": {
+                  "$ref": "#/$defs/slug"
+                },
+                "to": {
+                  "$ref": "#/$defs/slug",
+                  "description": "other room; default outside"
+                },
+                "side": {
+                  "enum": [
+                    "south",
+                    "east",
+                    "north",
+                    "west"
+                  ],
+                  "description": "side of the room; only needed when two walls fit. North is +y"
+                },
+                "span": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/place"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "height": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "sill": {
+                  "type": "number"
+                },
+                "through": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/slug"
+                  },
+                  "description": "rooms above that the same opening lights"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "what the drawing leaves open; check shows it until it is answered"
+    }
+  }
+}

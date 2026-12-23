@@ -1,0 +1,10 @@
+points:
+  - {id: "p-a", kind: "structure"}
+  - {id: "p-b", kind: "structure"}
+elements:
+  - id: "e-stair"
+    type: "core:stair"
+    from: "s-ground"
+    to: "s-upper"
+    flights: [{line: ["p-a", "p-b"], risers: 16}]
+    reference: "raw"

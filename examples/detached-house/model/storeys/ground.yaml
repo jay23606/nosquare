@@ -1,0 +1,442 @@
+storey: {id: "s-ground", outline: ["p-ground-x1", "p-ground-x2", "p-ground-x3", "p-ground-x4"]}
+points:
+  - {id: "p-ground-x1", kind: "outline"}
+  - {id: "p-ground-x2", kind: "outline"}
+  - {id: "p-ground-x3", kind: "outline"}
+  - {id: "p-ground-x4", kind: "outline"}
+  - {id: "p-living-1", kind: "corner"}
+  - {id: "p-living-2", kind: "corner"}
+  - {id: "p-living-3", kind: "corner"}
+  - {id: "p-living-4", kind: "corner"}
+  - {id: "p-kitchen-1", kind: "corner"}
+  - {id: "p-kitchen-2", kind: "corner"}
+  - {id: "p-kitchen-3", kind: "corner"}
+  - {id: "p-kitchen-4", kind: "corner"}
+  - {id: "p-study-1", kind: "corner"}
+  - {id: "p-study-2", kind: "corner"}
+  - {id: "p-study-3", kind: "corner"}
+  - {id: "p-study-4", kind: "corner"}
+  - {id: "p-hall-1", kind: "corner"}
+  - {id: "p-hall-2", kind: "corner"}
+  - {id: "p-hall-3", kind: "corner"}
+  - {id: "p-hall-4", kind: "corner"}
+  - {id: "p-utility-1", kind: "corner"}
+  - {id: "p-utility-2", kind: "corner"}
+  - {id: "p-utility-3", kind: "corner"}
+  - {id: "p-utility-4", kind: "corner"}
+  - {id: "p-shower-1", kind: "corner"}
+  - {id: "p-shower-2", kind: "corner"}
+  - {id: "p-shower-3", kind: "corner"}
+  - {id: "p-shower-4", kind: "corner"}
+  - {id: "p-front-door-j1", kind: "opening_edge", on: ["p-hall-3", "p-hall-4"]}
+  - {id: "p-front-door-j2", kind: "opening_edge", on: ["p-hall-3", "p-hall-4"]}
+  - {id: "p-study-door-j1", kind: "opening_edge", on: ["p-study-2", "p-study-3"]}
+  - {id: "p-study-door-j2", kind: "opening_edge", on: ["p-study-2", "p-study-3"]}
+  - {id: "p-living-door-j1", kind: "opening_edge", on: ["p-living-3", "p-living-4"]}
+  - {id: "p-living-door-j2", kind: "opening_edge", on: ["p-living-3", "p-living-4"]}
+  - {id: "p-utility-door-j1", kind: "opening_edge", on: ["p-hall-2", "p-hall-3"]}
+  - {id: "p-utility-door-j2", kind: "opening_edge", on: ["p-hall-2", "p-hall-3"]}
+  - {id: "p-shower-door-j1", kind: "opening_edge", on: ["p-hall-2", "p-hall-3"]}
+  - {id: "p-shower-door-j2", kind: "opening_edge", on: ["p-hall-2", "p-hall-3"]}
+  - {id: "p-kitchen-utility-j1", kind: "opening_edge", on: ["p-kitchen-3", "p-kitchen-4"]}
+  - {id: "p-kitchen-utility-j2", kind: "opening_edge", on: ["p-kitchen-3", "p-kitchen-4"]}
+  - {id: "p-living-kitchen-j1", kind: "opening_edge", on: ["p-living-2", "p-living-3"]}
+  - {id: "p-living-kitchen-j2", kind: "opening_edge", on: ["p-living-2", "p-living-3"]}
+  - {id: "p-terrace-j1", kind: "opening_edge", on: ["p-living-1", "p-living-2"]}
+  - {id: "p-terrace-j2", kind: "opening_edge", on: ["p-living-1", "p-living-2"]}
+  - {id: "p-living-south-j1", kind: "opening_edge", on: ["p-living-1", "p-living-2"]}
+  - {id: "p-living-south-j2", kind: "opening_edge", on: ["p-living-1", "p-living-2"]}
+  - {id: "p-living-west-j1", kind: "opening_edge", on: ["p-living-4", "p-living-1"]}
+  - {id: "p-living-west-j2", kind: "opening_edge", on: ["p-living-4", "p-living-1"]}
+  - {id: "p-kitchen-south-j1", kind: "opening_edge", on: ["p-kitchen-1", "p-kitchen-2"]}
+  - {id: "p-kitchen-south-j2", kind: "opening_edge", on: ["p-kitchen-1", "p-kitchen-2"]}
+  - {id: "p-kitchen-east-j1", kind: "opening_edge", on: ["p-kitchen-2", "p-kitchen-3"]}
+  - {id: "p-kitchen-east-j2", kind: "opening_edge", on: ["p-kitchen-2", "p-kitchen-3"]}
+  - {id: "p-utility-east-j1", kind: "opening_edge", on: ["p-utility-2", "p-utility-3"]}
+  - {id: "p-utility-east-j2", kind: "opening_edge", on: ["p-utility-2", "p-utility-3"]}
+  - {id: "p-shower-north-j1", kind: "opening_edge", on: ["p-shower-3", "p-shower-4"]}
+  - {id: "p-shower-north-j2", kind: "opening_edge", on: ["p-shower-3", "p-shower-4"]}
+  - {id: "p-study-north-j1", kind: "opening_edge", on: ["p-study-3", "p-study-4"]}
+  - {id: "p-study-north-j2", kind: "opening_edge", on: ["p-study-3", "p-study-4"]}
+  - {id: "p-stair-window-j1", kind: "opening_edge", on: ["p-hall-3", "p-hall-4"]}
+  - {id: "p-stair-window-j2", kind: "opening_edge", on: ["p-hall-3", "p-hall-4"]}
+rooms:
+  - id: "r-living"
+    name: "Living room"
+    names: {de: "Wohnzimmer"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-living-1"
+      - "p-terrace-j1"
+      - "p-terrace-j2"
+      - "p-living-south-j1"
+      - "p-living-south-j2"
+      - "p-living-2"
+      - "p-living-kitchen-j1"
+      - "p-living-kitchen-j2"
+      - "p-living-3"
+      - "p-living-door-j1"
+      - "p-living-door-j2"
+      - "p-living-4"
+      - "p-living-west-j1"
+      - "p-living-west-j2"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "finish", function: "finish", material: "oak", state: "existing"}
+        - {id: "screed", function: "screed", material: "cement screed", state: "existing"}
+        - {id: "insulation", function: "insulation", material: "EPS", state: "existing"}
+    ceiling: {surface: "level"}
+    props: {core.use: "living"}
+  - id: "r-kitchen"
+    name: "Kitchen"
+    names: {de: "Küche"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-kitchen-1"
+      - "p-kitchen-south-j1"
+      - "p-kitchen-south-j2"
+      - "p-kitchen-2"
+      - "p-kitchen-east-j1"
+      - "p-kitchen-east-j2"
+      - "p-kitchen-3"
+      - "p-kitchen-utility-j1"
+      - "p-kitchen-utility-j2"
+      - "p-kitchen-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "finish", function: "finish", material: "oak", state: "existing"}
+        - {id: "screed", function: "screed", material: "cement screed", state: "existing"}
+        - {id: "insulation", function: "insulation", material: "EPS", state: "existing"}
+    ceiling: {surface: "level"}
+    props: {core.use: "kitchen"}
+  - id: "r-study"
+    name: "Study"
+    names: {de: "Arbeitszimmer"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-study-1"
+      - "p-study-2"
+      - "p-study-door-j1"
+      - "p-study-door-j2"
+      - "p-study-3"
+      - "p-study-north-j1"
+      - "p-study-north-j2"
+      - "p-study-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "finish", function: "finish", material: "oak", state: "existing"}
+        - {id: "screed", function: "screed", material: "cement screed", state: "existing"}
+        - {id: "insulation", function: "insulation", material: "EPS", state: "existing"}
+    ceiling: {surface: "level"}
+    props: {core.use: "study"}
+  - id: "r-hall"
+    name: "Hall"
+    names: {de: "Diele"}
+    type: "core:room"
+    lod: 1
+    boundary:
+      - "p-hall-1"
+      - "p-hall-2"
+      - "p-utility-door-j1"
+      - "p-utility-door-j2"
+      - "p-shower-door-j1"
+      - "p-shower-door-j2"
+      - "p-hall-3"
+      - "p-front-door-j1"
+      - "p-front-door-j2"
+      - "p-stair-window-j1"
+      - "p-stair-window-j2"
+      - "p-hall-4"
+    floor:
+      surface: "level"
+      layers:
+        - {id: "finish", function: "finish", material: "oak", state: "existing"}
+        - {id: "screed", function: "screed", material: "cement screed", state: "existing"}
+        - {id: "insulation", function: "insulation", material: "EPS", state: "existing"}
+    ceiling: {surface: "level"}
+    props: {core.use: "circulation"}
+  - id: "r-utility"
+    name: "Utility room"
+    names: {de: "Hauswirtschaftsraum"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-utility-1", "p-utility-2", "p-utility-east-j1", "p-utility-east-j2", "p-utility-3", "p-utility-4"]
+    floor:
+      surface: "level"
+      layers:
+        - {id: "finish", function: "finish", material: "oak", state: "existing"}
+        - {id: "screed", function: "screed", material: "cement screed", state: "existing"}
+        - {id: "insulation", function: "insulation", material: "EPS", state: "existing"}
+    ceiling: {surface: "level"}
+    props: {core.use: "technical"}
+  - id: "r-shower"
+    name: "Shower room"
+    names: {de: "Duschbad"}
+    type: "core:room"
+    lod: 1
+    boundary: ["p-shower-1", "p-shower-2", "p-shower-3", "p-shower-north-j1", "p-shower-north-j2", "p-shower-4"]
+    floor:
+      surface: "level"
+      layers:
+        - {id: "finish", function: "finish", material: "oak", state: "existing"}
+        - {id: "screed", function: "screed", material: "cement screed", state: "existing"}
+        - {id: "insulation", function: "insulation", material: "EPS", state: "existing"}
+    ceiling: {surface: "level"}
+    props: {core.use: "bathroom"}
+walls:
+  - id: "w-living-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-1", "p-living-2"]}
+      - {outline: "s-ground", edge: ["p-ground-x1", "p-ground-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-kitchen"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-2", "p-living-3"]}
+      - {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}
+    build_up: "b-bearing"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-study"
+    type: "core:wall"
+    faces: [{room: "r-living", edge: ["p-living-3", "p-living-4"]}, {room: "r-study", edge: ["p-study-1", "p-study-2"]}]
+    build_up: "b-bearing"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-hall"
+    type: "core:wall"
+    faces: [{room: "r-living", edge: ["p-living-3", "p-living-4"]}, {room: "r-hall", edge: ["p-hall-1", "p-hall-2"]}]
+    build_up: "b-bearing"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-living-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-living", edge: ["p-living-4", "p-living-1"]}
+      - {outline: "s-ground", edge: ["p-ground-x4", "p-ground-x1"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-kitchen-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}
+      - {outline: "s-ground", edge: ["p-ground-x1", "p-ground-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-kitchen-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-kitchen", edge: ["p-kitchen-2", "p-kitchen-3"]}
+      - {outline: "s-ground", edge: ["p-ground-x2", "p-ground-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-kitchen-utility"
+    type: "core:wall"
+    faces:
+      - {room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}
+      - {room: "r-utility", edge: ["p-utility-1", "p-utility-2"]}
+    build_up: "b-bearing"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-study-hall"
+    type: "core:wall"
+    faces: [{room: "r-study", edge: ["p-study-2", "p-study-3"]}, {room: "r-hall", edge: ["p-hall-4", "p-hall-1"]}]
+    build_up: "b-partition"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: false}
+  - id: "w-study-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-study", edge: ["p-study-3", "p-study-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-study-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-study", edge: ["p-study-4", "p-study-1"]}
+      - {outline: "s-ground", edge: ["p-ground-x4", "p-ground-x1"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-utility"
+    type: "core:wall"
+    faces: [{room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}]
+    build_up: "b-bearing"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-shower"
+    type: "core:wall"
+    faces: [{room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, {room: "r-shower", edge: ["p-shower-4", "p-shower-1"]}]
+    build_up: "b-bearing"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-3", "p-hall-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-utility-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-utility", edge: ["p-utility-2", "p-utility-3"]}
+      - {outline: "s-ground", edge: ["p-ground-x2", "p-ground-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-utility-shower"
+    type: "core:wall"
+    faces:
+      - {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}
+      - {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}
+    build_up: "b-partition"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: false}
+  - id: "w-shower-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-shower", edge: ["p-shower-2", "p-shower-3"]}
+      - {outline: "s-ground", edge: ["p-ground-x2", "p-ground-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-shower-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+openings:
+  - id: "op-front-door"
+    name: "Front door"
+    names: {de: "Haustür"}
+    type: "core:door"
+    host: "w-hall-out-1"
+    jambs: {inside: ["p-front-door-j1", "p-front-door-j2"]}
+    reference: "structural"
+    hinge: "p-front-door-j1"
+    swing: "r-hall"
+  - id: "op-study-door"
+    type: "core:door"
+    host: "w-study-hall"
+    jambs: {inside: ["p-study-door-j1", "p-study-door-j2"]}
+    reference: "structural"
+    hinge: "p-study-door-j1"
+    swing: "r-study"
+  - id: "op-living-door"
+    type: "core:door"
+    host: "w-living-hall"
+    jambs: {inside: ["p-living-door-j1", "p-living-door-j2"]}
+    reference: "structural"
+    hinge: "p-living-door-j1"
+    swing: "r-living"
+  - id: "op-utility-door"
+    type: "core:door"
+    host: "w-hall-utility"
+    jambs: {inside: ["p-utility-door-j1", "p-utility-door-j2"]}
+    reference: "structural"
+    hinge: "p-utility-door-j1"
+    swing: "r-utility"
+  - id: "op-shower-door"
+    type: "core:door"
+    host: "w-hall-shower"
+    jambs: {inside: ["p-shower-door-j1", "p-shower-door-j2"]}
+    reference: "structural"
+    hinge: "p-shower-door-j1"
+    swing: "r-shower"
+  - id: "op-kitchen-utility"
+    type: "core:door"
+    host: "w-kitchen-utility"
+    jambs: {inside: ["p-kitchen-utility-j1", "p-kitchen-utility-j2"]}
+    reference: "structural"
+    hinge: "p-kitchen-utility-j1"
+    swing: "r-utility"
+  - id: "op-living-kitchen"
+    type: "core:passage"
+    host: "w-living-kitchen"
+    jambs: {inside: ["p-living-kitchen-j1", "p-living-kitchen-j2"]}
+    reference: "finished"
+  - id: "op-terrace"
+    type: "core:window"
+    host: "w-living-out-1"
+    jambs: {inside: ["p-terrace-j1", "p-terrace-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "fixed"}, {from: 0.5, to: 1, kind: "slide"}]
+    props: {core.glazing: "triple"}
+  - id: "op-living-south"
+    type: "core:window"
+    host: "w-living-out-1"
+    jambs: {inside: ["p-living-south-j1", "p-living-south-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "tilt_turn", hinge: 1}]
+    props: {core.glazing: "triple"}
+  - id: "op-living-west"
+    type: "core:window"
+    host: "w-living-out-2"
+    jambs: {inside: ["p-living-west-j1", "p-living-west-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-kitchen-south"
+    type: "core:window"
+    host: "w-kitchen-out-1"
+    jambs: {inside: ["p-kitchen-south-j1", "p-kitchen-south-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "tilt_turn", hinge: 1}]
+    props: {core.glazing: "triple"}
+  - id: "op-kitchen-east"
+    type: "core:window"
+    host: "w-kitchen-out-2"
+    jambs: {inside: ["p-kitchen-east-j1", "p-kitchen-east-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-utility-east"
+    type: "core:window"
+    host: "w-utility-out-1"
+    jambs: {inside: ["p-utility-east-j1", "p-utility-east-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-shower-north"
+    type: "core:window"
+    host: "w-shower-out-2"
+    jambs: {inside: ["p-shower-north-j1", "p-shower-north-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "tilt_turn", hinge: 0}]
+    props: {core.glazing: "triple"}
+  - id: "op-study-north"
+    type: "core:window"
+    host: "w-study-out-1"
+    jambs: {inside: ["p-study-north-j1", "p-study-north-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "tilt_turn", hinge: 1}]
+    props: {core.glazing: "triple"}
+  - id: "op-stair-window"
+    name: "Stair window"
+    names: {de: "Treppenhausfenster"}
+    type: "core:window"
+    host: "w-hall-out-1"
+    jambs: {inside: ["p-stair-window-j1", "p-stair-window-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 1, kind: "fixed"}]
+    props: {core.glazing: "triple"}
+    continues_in: ["w-landing-out-1"]

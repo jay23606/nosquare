@@ -1,0 +1,18 @@
+node_modules/
+dist/
+.astro/
+test-results/
+# Written by scripts/content.mjs from their source in the repository
+public/viewer/
+public/measuring-sheet.pdf
+public/sheets/
+src/content/docs/reference/operations.md
+src/generated/
+src/content/docs/reference/images/
+src/content/docs/reference/accuracy-study.md
+src/content/docs/reference/cli.md
+src/content/docs/reference/data-model.md
+src/content/docs/reference/from-drawings.md
+src/content/docs/reference/geometry-format.md
+src/content/docs/reference/survey-method.md
+src/content/docs/reference/viewer.md

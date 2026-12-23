@@ -1,0 +1,6 @@
+{"id": "o-test-1", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-a", "value": [0, 0, 0]}
+{"id": "o-test-2", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-b", "value": [0, 0, 2500]}
+{"id": "o-test-3", "source": "plan", "sigma": 5, "kind": "coordinate", "at": "p-c", "value": [6000, 0]}
+{"id": "o-test-4", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-posts", "param": "width", "value": 120}
+{"id": "o-test-5", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-posts", "param": "height", "value": 120}
+{"id": "o-test-6", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-posts", "param": "count", "value": 4}

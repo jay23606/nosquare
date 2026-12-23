@@ -1,0 +1,20 @@
+points:
+  - {id: "p-parlour-beam-1", kind: "beam", on: ["p-parlour-4", "p-parlour-1"]}
+  - {id: "p-parlour-beam-2", kind: "beam", on: ["p-parlour-2", "p-parlour-3"]}
+  - {id: "p-kitchen-joists-1", kind: "beam", on: ["p-kitchen-4", "p-kitchen-1"]}
+  - {id: "p-kitchen-joists-2", kind: "beam", on: ["p-kitchen-2", "p-kitchen-3"]}
+elements:
+  - id: "e-parlour-beam"
+    name: "Boxed-in beam"
+    names: {de: "Verkleideter Balken"}
+    type: "core:boxed_beam"
+    room: "r-parlour"
+    run: ["p-parlour-beam-1", "p-parlour-beam-2"]
+    props: {core.cladding: "gypsum board 12.5 mm", core.material: "oak", core.section: "200 x 180"}
+  - id: "e-kitchen-joists"
+    name: "Exposed joists"
+    names: {de: "Sichtbare Balkenlage"}
+    type: "core:joists"
+    room: "r-kitchen"
+    run: ["p-kitchen-joists-1", "p-kitchen-joists-2"]
+    props: {core.material: "spruce"}

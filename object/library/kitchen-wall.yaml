@@ -1,0 +1,27 @@
+object:
+  name: "Kitchen wall units"
+  names: {de: "Küchen-Oberschränke"}
+  type: "core:kitchen_unit"
+  note: "Row of wall units; mount it with a height above the floor, often 1400"
+params:
+  - {name: "width", default: 1800, min: 100, max: 8000}
+  - {name: "depth", default: 350, min: 50, max: 5000}
+  - {name: "height", default: 700, min: 20, max: 4000}
+  - {name: "columns", default: 3, min: 1, max: 20}
+colors: {body: "white", front: "white", handle: "metal"}
+parts:
+  - {name: "body", shape: "box", size: ["width", "depth - 20", "height"], color: "body"}
+  - name: "front"
+    shape: "board"
+    lies: "front"
+    at: [2, "depth - 20", 2]
+    size: ["width / columns - 4", "height - 4"]
+    thickness: 20
+    color: "front"
+    repeat: [{count: "columns", step: ["width / columns", 0, 0]}]
+  - name: "handle"
+    shape: "box"
+    at: ["width / columns * 0.3", "depth", 30]
+    size: ["width / columns * 0.4", 18, 12]
+    color: "handle"
+    repeat: [{count: "columns", step: ["width / columns", 0, 0]}]

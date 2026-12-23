@@ -1,0 +1,511 @@
+package survey
+
+import (
+	"cmp"
+	"context"
+	"encoding/json"
+	"math"
+	"slices"
+	"strings"
+	"unicode"
+	"unicode/utf8"
+
+	"github.com/layer87-labs/nosquare/advice"
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/canon"
+	"github.com/layer87-labs/nosquare/check"
+	"github.com/layer87-labs/nosquare/fault"
+	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/storage"
+	"github.com/layer87-labs/nosquare/survey"
+)
+
+// What AI clients ask about a building or change in it. All of it reads files of strangers, so it runs in the process of
+// its own like every other computation.
+
+// Names of the tools that need the core.
+const (
+	ToolStatus  = "status"
+	ToolCheck   = "check"
+	ToolNext    = "next"
+	ToolRead    = "read"
+	ToolCompare = "compare"
+	ToolAdd     = "add"
+	ToolImport  = "import"
+	ToolEdit    = "edit"
+)
+
+// Tool is one question or change.
+type Tool struct {
+	Name     string
+	Args     []byte // JSON, one of the types below
+	Language string
+	By, Time string
+	// Confirmed takes values far from what was expected.
+	Confirmed bool
+	Newer     map[string][]byte // ToolCompare: the state to compare with
+}
+
+const (
+	answerBytes = 120 << 10 // of one answer; hosted clients cut off at about 150 000 characters
+	pageBytes   = 40 << 10  // of the objects in one answer
+	noteLength  = 2000      // of one text
+)
+
+// state is a building with its result.
+type state struct {
+	files  map[string][]byte
+	b      *building.Building
+	result *geometry.Result
+	found  []check.Finding
+}
+
+func (j *job) open(ctx context.Context, files map[string][]byte) (*state, error) {
+	b, result, err := j.derive(ctx, files)
+	if err != nil {
+		return nil, err
+	}
+	found, err := check.Run(ctx, b, result, result.Geometry.InputHash)
+	for i := range found {
+		found[i] = found[i].In(j.Input.Tool.Language)
+	}
+	return &state{files, b, result, found}, err
+}
+
+func (j *job) tool(ctx context.Context, files map[string][]byte) (*Result, error) {
+	t := j.Input.Tool
+	if t.Name == ToolCompare {
+		return j.compare(ctx, files)
+	}
+	now, err := j.open(ctx, files)
+	if err != nil {
+		return nil, err
+	}
+	switch t.Name {
+	case ToolStatus:
+		return j.status(ctx, now)
+	case ToolCheck:
+		return j.check(now)
+	case ToolNext:
+		return j.next(ctx, now)
+	case ToolRead:
+		return j.read(ctx, now)
+	case ToolAdd:
+		return j.addRows(ctx, now)
+	case ToolImport:
+		return j.importSheet(ctx, now)
+	case ToolEdit:
+		return j.edit(ctx, now)
+	}
+	return nil, fault.New(fault.Usage, "", "unknown tool")
+}
+
+// arguments reads what the client has sent. The interface of the tools has checked its form already.
+func (t *Tool) arguments(target any) error {
+	if err := json.Unmarshal(t.Args, target); err != nil {
+		return fault.New(fault.Usage, "", "the arguments are not readable")
+	}
+	return nil
+}
+
+// answered turns an answer into JSON, with all texts of the building cut to a length and free of control characters.
+func answered(answer any) (*Result, error) {
+	data, err := canon.JSON(answer)
+	if err != nil {
+		return nil, err
+	}
+	var value any
+	if err := json.Unmarshal(data, &value); err != nil {
+		return nil, err
+	}
+	if data, err = json.Marshal(harmless(value)); err != nil {
+		return nil, err
+	}
+	if len(data) > answerBytes {
+		return nil, fault.New(fault.Limit, "", "the answer is larger than %d bytes; ask for a smaller part", answerBytes)
+	}
+	return &Result{Answer: data}, nil
+}
+
+func harmless(value any) any {
+	switch v := value.(type) {
+	case string:
+		return harmlessText(v)
+	case []any:
+		for i := range v {
+			v[i] = harmless(v[i])
+		}
+	case map[string]any:
+		for key, item := range v {
+			if clean := harmlessText(key); clean != key {
+				delete(v, key)
+				key = clean
+			}
+			v[key] = harmless(item)
+		}
+	}
+	return value
+}
+
+func harmlessText(text string) string {
+	text = strings.Map(func(r rune) rune {
+		if r != '\n' && (unicode.IsControl(r) || unicode.Is(unicode.Cf, r)) {
+			return -1
+		}
+		return r
+	}, text)
+	if len(text) <= noteLength {
+		return text
+	}
+	n := noteLength
+	for n > 0 && !utf8.RuneStart(text[n]) {
+		n--
+	}
+	return text[:n] + "…"
+}
+
+// Reading ------------------------------------------------------------------------------------------------------------------
+
+const shownRooms = 40
+
+func (j *job) status(ctx context.Context, now *state) (*Result, error) {
+	measures, err := advice.Next(ctx, now.b, now.result, 3)
+	if err != nil {
+		return nil, err
+	}
+	p := check.Survey(now.b, now.result, now.found, measures)
+	rooms := len(p.Rooms)
+	p.Rooms = p.Rooms[:min(rooms, shownRooms)]
+	p.OpenFindings = p.OpenFindings[:min(len(p.OpenFindings), 100)]
+	return answered(struct {
+		Summary   Summary        `json:"summary"`
+		RoomCount int            `json:"room_count"` // Progress names the least certain ones only
+		Progress  check.Progress `json:"progress"`
+		Findings  findingCounts  `json:"findings"`
+		Next      string         `json:"next"`
+	}{summaryOf(now.b, now.result), rooms, p, count(now.found), j.nextStep(now)})
+}
+
+// nextStep is the advice of the core, which speaks of the command line.
+func (j *job) nextStep(now *state) string {
+	c := count(now.found)
+	switch {
+	case c.Contradictions > 0:
+		return "check: something contradicts; measure again what the findings name"
+	case len(now.result.Report.UndeterminedPoints) > 0 || c.Open > 0:
+		return "next_measurements: what helps most"
+	}
+	return "nothing is open; view_link shows the building"
+}
+
+type findingCounts struct {
+	Contradictions int `json:"contradictions"`
+	Open           int `json:"other_open"`
+	Confirmed      int `json:"confirmed"`
+	Notices        int `json:"notices"`
+}
+
+func count(found []check.Finding) (c findingCounts) {
+	for _, f := range found {
+		switch {
+		case f.Severity == check.Error:
+			c.Contradictions++
+		case f.Status == check.Confirmed:
+			c.Confirmed++
+		case f.Severity == check.Notice:
+			c.Notices++
+		default:
+			c.Open++
+		}
+	}
+	return c
+}
+
+// CheckArgs and the other types are the arguments of the tools.
+type CheckArgs struct {
+	All    bool `json:"all,omitempty" jsonschema:"also findings that a person has confirmed as real, and notices"`
+	Offset int  `json:"offset,omitempty" jsonschema:"continue at next_offset of the last answer"`
+}
+
+const shownFindings = 60
+
+func (j *job) check(now *state) (*Result, error) {
+	var args CheckArgs
+	if err := j.Input.Tool.arguments(&args); err != nil {
+		return nil, err
+	}
+	found := now.found
+	if !args.All {
+		found = slices.DeleteFunc(slices.Clone(found), func(f check.Finding) bool { return !isOpen(f) })
+	}
+	shown, next := page(found, args.Offset, shownFindings, pageBytes)
+	return answered(struct {
+		Counts   findingCounts   `json:"counts"`
+		Findings []check.Finding `json:"findings"`
+		Offset   int             `json:"next_offset,omitempty"`
+		Next     string          `json:"next"`
+	}{count(now.found), shown, next, j.nextStep(now)})
+}
+
+func isOpen(f check.Finding) bool {
+	return f.Severity == check.Error || f.Status == check.Open && f.Severity != check.Notice
+}
+
+// page returns the items from an offset on that fit into one answer, and the offset of the rest.
+func page[T any](items []T, offset, limit, bytes int) (shown []T, next int) {
+	shown = []T{}
+	for i := max(offset, 0); i < len(items); i++ {
+		data, err := canon.JSON(items[i])
+		if err != nil {
+			continue
+		}
+		if bytes -= len(data); len(shown) > 0 && bytes < 0 || len(shown) == limit {
+			return shown, i
+		}
+		shown = append(shown, items[i])
+	}
+	return shown, 0
+}
+
+// NextArgs says how many measurements to name.
+type NextArgs struct {
+	Count int `json:"count,omitempty" jsonschema:"how many, 1 to 20; default 5"`
+}
+
+func (j *job) next(ctx context.Context, now *state) (*Result, error) {
+	var args NextArgs
+	if err := j.Input.Tool.arguments(&args); err != nil {
+		return nil, err
+	}
+	measures, err := advice.Next(ctx, now.b, now.result, min(max(cmp.Or(args.Count, 5), 1), 20))
+	if err != nil {
+		return nil, err
+	}
+	return answered(struct {
+		Measures []advice.Measure `json:"measurements"`
+		Next     string           `json:"next"`
+	}{measures, "measure, then import_sheet with the key as field"})
+}
+
+// Changing -----------------------------------------------------------------------------------------------------------------
+
+// Change is the answer to every tool that changes something, before and after it is stored.
+type Change struct {
+	Applied      bool            `json:"applied"`
+	NeedsConfirm bool            `json:"needs_confirmation"`
+	Doubtful     []string        `json:"doubtful,omitempty"` // why a confirmation is needed
+	Import       any             `json:"import,omitempty"`
+	Added        []*canon.Node   `json:"observations,omitempty"` // as they were understood
+	Difference   Difference      `json:"difference"`
+	Findings     FindingsChanged `json:"findings"`
+	Before       Summary         `json:"before"`
+	After        Summary         `json:"after"`
+	Remarks      []string        `json:"remarks,omitempty"`
+}
+
+// FindingsChanged says what a change did to the findings.
+type FindingsChanged struct {
+	Opened []check.Finding `json:"opened"`
+	Closed []string        `json:"closed"`
+	Counts findingCounts   `json:"counts"`
+}
+
+func compareFindings(before, after []check.Finding) FindingsChanged {
+	open := func(found []check.Finding) map[string]bool {
+		ids := map[string]bool{}
+		for _, f := range found {
+			if isOpen(f) {
+				ids[f.ID] = true
+			}
+		}
+		return ids
+	}
+	was, is := open(before), open(after)
+	changed := FindingsChanged{Opened: []check.Finding{}, Closed: []string{}, Counts: count(after)}
+	for _, f := range after {
+		if isOpen(f) && !was[f.ID] && len(changed.Opened) < shownFindings {
+			changed.Opened = append(changed.Opened, f)
+		}
+	}
+	for _, f := range before {
+		if was[f.ID] && !is[f.ID] && len(changed.Closed) < shownFindings {
+			changed.Closed = append(changed.Closed, f.ID)
+		}
+	}
+	return changed
+}
+
+// changed computes the new state and compares it with the present one.
+func (j *job) changed(ctx context.Context, now *state, files map[string][]byte, c Change) (*Result, error) {
+	if err := j.Limits.weigh(files); err != nil {
+		return nil, err
+	}
+	after, err := j.open(ctx, files)
+	if err != nil {
+		return nil, err
+	}
+	c.Difference = difference(now.b, after.b)
+	c.Findings = compareFindings(now.found, after.found)
+	c.Before, c.After = summaryOf(now.b, now.result), summaryOf(after.b, after.result)
+	answer, err := answered(c)
+	if err != nil {
+		return nil, err
+	}
+	result, err := j.result(after.b, after.result)
+	if err != nil {
+		return nil, err
+	}
+	result.Files, result.Answer = files, answer.Answer
+	return result, nil
+}
+
+// distance lets the core compare new measurements with the present geometry.
+func (s *state) distance(from, to string) (float64, bool) {
+	var a, b *geometry.Point
+	for _, p := range s.result.Geometry.Points {
+		switch p.ID {
+		case from:
+			a = p
+		case to:
+			b = p
+		}
+	}
+	if a == nil || b == nil || a.X == nil || a.Y == nil || b.X == nil || b.Y == nil {
+		return 0, false
+	}
+	return math.Hypot(*a.X-*b.X, *a.Y-*b.Y), true
+}
+
+// AddArgs are measurements in the format of the core.
+type AddArgs struct {
+	Session      string           `json:"session,omitempty" jsonschema:"name of the measuring session: lowercase letters, digits and dashes; default: today's"`
+	Observations []map[string]any `json:"observations" jsonschema:"observations as read_model part=schema id=observation describes them, lengths in mm; id, by and time are filled in"`
+}
+
+func (j *job) addRows(ctx context.Context, now *state) (*Result, error) {
+	var args struct {
+		Session      string          `json:"session"`
+		Observations json.RawMessage `json:"observations"`
+	}
+	if err := j.Input.Tool.arguments(&args); err != nil {
+		return nil, err
+	}
+	files, added, doubtful, err := j.observe(ctx, now, args.Session, args.Observations)
+	if err != nil {
+		return nil, err
+	}
+	return j.changed(ctx, now, files, Change{Added: added, NeedsConfirm: len(doubtful) > 0, Doubtful: doubtful})
+}
+
+// observe appends rows. Values far from the present geometry are taken too, but named.
+func (j *job) observe(ctx context.Context, now *state, session string, raw []byte) (files map[string][]byte, added []*canon.Node, doubtful []string, err error) {
+	rows, err := canon.ParseJSON(raw, "observations")
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	if rows.Kind != canon.List || len(rows.Items) == 0 {
+		return nil, nil, nil, fault.New(fault.Usage, "observations", "give a list with at least one observation")
+	}
+	t := j.Input.Tool
+	options := building.AddOptions{By: t.By, Time: t.Time, Confirmed: t.Confirmed, Expect: now.distance}
+	session = cmp.Or(session, t.Time[:10]+"-ai")
+	store := storage.NewMemory(now.files)
+	added, err = now.b.Add(ctx, store, session, rows.Items, options)
+	if fault.CodeOf(err) == fault.Expectation {
+		for _, problem := range fault.All(err) {
+			if problem.Code != fault.Expectation {
+				return nil, nil, nil, err
+			}
+			doubtful = append(doubtful, problem.Message)
+		}
+		options.Confirmed = true
+		added, err = now.b.Add(ctx, store, session, rows.Items, options)
+	}
+	if err != nil {
+		return nil, nil, nil, err
+	}
+	files, err = j.readBack(ctx, store)
+	return files, added, doubtful, err
+}
+
+// ImportArgs are the values of a measuring sheet as somebody has read them.
+type ImportArgs struct {
+	Date    string        `json:"date" jsonschema:"day of the measurements, YYYY-MM-DD"`
+	By      string        `json:"by,omitempty" jsonschema:"who has measured; default: the person of this connection"`
+	Sheet   string        `json:"sheet,omitempty" jsonschema:"id in the footer of the sheet; default: the latest one"`
+	Entries []ImportEntry `json:"entries" jsonschema:"one per value"`
+}
+
+// ImportEntry is one value.
+type ImportEntry struct {
+	Field     string `json:"field" jsonschema:"number on the sheet, or the key that next_measurements names"`
+	Value     string `json:"value" jsonschema:"exactly as written, e.g. 370 or 3,70 m; x for not possible"`
+	From      string `json:"from,omitempty" jsonschema:"point or mark, when the value was taken from somewhere else"`
+	To        string `json:"to,omitempty"`
+	Qualifier string `json:"qualifier,omitempty" jsonschema:"approx: roughly; bound: at least; blocked: could not be measured"`
+	Assumed   bool   `json:"assumed,omitempty" jsonschema:"estimated from a photo or plan, not measured"`
+	Replaces  string `json:"replaces,omitempty" jsonschema:"id of the observation that this value corrects"`
+}
+
+func (j *job) importSheet(ctx context.Context, now *state) (*Result, error) {
+	t := j.Input.Tool
+	var args ImportArgs
+	if err := t.arguments(&args); err != nil {
+		return nil, err
+	}
+	entries := make([]survey.Named, 0, len(args.Entries))
+	for _, e := range args.Entries {
+		entries = append(entries, survey.Named{Name: e.Field, Entry: survey.Entry{Value: e.Value, From: e.From, To: e.To,
+			Qualifier: e.Qualifier, Assumed: e.Assumed, Replaces: e.Replaces}})
+	}
+	store := storage.NewMemory(now.files)
+	record, err := survey.LoadSheet(ctx, store, args.Sheet)
+	if err != nil {
+		return nil, err
+	}
+	catalogue, err := survey.NewCatalogue(ctx, now.b, survey.FactsFrom(now.b, now.result))
+	if err != nil {
+		return nil, err
+	}
+	options := survey.ImportOptions{Evidence: survey.Evidence(t.Args), Date: args.Date, By: cmp.Or(args.By, t.By), Record: record, DryRun: true}
+	careful, err := catalogue.Import(ctx, store, entries, options)
+	if err != nil {
+		return nil, err
+	}
+	c := Change{Import: careful}
+	for _, held := range careful.Held {
+		c.Doubtful = append(c.Doubtful, held.Key+": "+held.Text+" ("+held.Reason+")")
+	}
+	c.NeedsConfirm = len(careful.Held) > 0 && !t.Confirmed
+	options.Confirmed, options.DryRun = len(careful.Held) > 0, false // the preview shows what a confirmation would lead to
+	taken, err := catalogue.Import(ctx, store, entries, options)
+	if err != nil {
+		return nil, err
+	}
+	c.Added = taken.Added
+	if t.Confirmed {
+		c.Import = taken
+	}
+	files, err := j.readBack(ctx, store)
+	if err != nil {
+		return nil, err
+	}
+	return j.changed(ctx, now, files, c)
+}
+
+// compare says what has changed between two states, for somebody whose change comes too late.
+func (j *job) compare(ctx context.Context, files map[string][]byte) (*Result, error) {
+	newer := j.Input.Tool.Newer
+	if err := j.Limits.weigh(newer); err != nil {
+		return nil, err
+	}
+	before, err := building.Load(ctx, storage.NewMemory(files), j.Limits.building())
+	if err != nil {
+		return nil, err
+	}
+	after, err := building.Load(ctx, storage.NewMemory(newer), j.Limits.building())
+	if err != nil {
+		return nil, err
+	}
+	return answered(difference(before, after))
+}

@@ -1,0 +1,9 @@
+object: {name: "Crate shelf", names: {de: "Kistenregal"}, type: "core:shelf"}
+params: # width, depth and height are required: the box around the object
+  - {name: "width", default: 900}
+  - {name: "depth", default: 300}
+  - {name: "height", default: 1200}
+  - {name: "shelves", default: 4, min: 2, max: 12}
+parts: # x to the right seen from the front, y into the room, z up
+  - {name: "side", shape: "board", lies: "side", size: ["depth", "height"], thickness: 20, repeat: [{count: 2, span: ["width - 20", 0, 0]}]}
+  - {name: "shelf", shape: "board", size: ["width", "depth"], thickness: 20, repeat: [{count: "shelves", span: [0, 0, "height - 20"]}]}

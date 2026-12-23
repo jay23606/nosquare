@@ -1,0 +1,53 @@
+// Runs before the page is drawn, so that a chosen theme does not flicker. Everything works without this file too.
+(() => {
+  const root = document.documentElement;
+  const read = () => { try { return localStorage.getItem('nosquare.theme'); } catch { return null; } };
+  const dark = matchMedia('(prefers-color-scheme: dark)');
+  const apply = () => { const t = read(); root.dataset.theme = t === 'light' || t === 'dark' ? t : dark.matches ? 'dark' : 'light';
+    for (const viewer of document.querySelectorAll('nosquare-viewer')) viewer.setAttribute('theme', root.dataset.theme);
+  };
+  apply();
+  dark.addEventListener('change', apply);
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const toggle = document.querySelector('[data-theme-toggle]');
+    toggle.hidden = false;
+    toggle.addEventListener('click', () => {
+      try { localStorage.setItem('nosquare.theme', root.dataset.theme === 'dark' ? 'light' : 'dark'); } catch { return; }
+      apply();
+    });
+    apply();
+    // the viewer has its own switch for the theme; the page follows it
+    addEventListener('nosquare-settings', (event) => {
+      if (event.detail.theme === root.dataset.theme) return;
+      try { localStorage.setItem('nosquare.theme', event.detail.theme); } catch { return; }
+      apply();
+    });
+    document.addEventListener('click', (event) => {
+      for (const menu of document.querySelectorAll('details.menu[open]')) if (!menu.contains(event.target)) menu.open = false;
+    });
+    for (const input of document.querySelectorAll('[data-here]')) input.value = location.pathname + location.search;
+    for (const button of navigator.clipboard ? document.querySelectorAll('[data-copy]') : []) {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        await navigator.clipboard.writeText(button.parentElement.querySelector('input').value);
+        button.textContent = button.dataset.copy;
+      });
+    }
+    const format = new Intl.DateTimeFormat(root.lang, { dateStyle: 'medium', timeStyle: 'short' });
+    for (const time of document.querySelectorAll('time[datetime]')) time.textContent = format.format(new Date(time.dateTime));
+  });
+
+  document.addEventListener('submit', (event) => {
+    const question = event.submitter?.dataset.confirm;
+    if (question && !confirm(question)) return event.preventDefault();
+    const busy = event.target.dataset.busy;
+    if (busy) {
+      const button = event.submitter;
+      button.disabled = true;
+      button.textContent = busy;
+    }
+  });
+  // coming back with the back button must not show a disabled button
+  addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
+})();

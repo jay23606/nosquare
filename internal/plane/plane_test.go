@@ -1,0 +1,181 @@
+package plane
+
+import (
+	"encoding/binary"
+	"errors"
+	"math"
+	"math/rand/v2"
+	"slices"
+	"testing"
+
+	"github.com/layer87-labs/nosquare/fault"
+)
+
+func rect(x0, y0, x1, y1 float64) Ring { return Ring{{x0, y0}, {x1, y0}, {x1, y1}, {x0, y1}} }
+
+func TestRoundLikePrintedDecimals(t *testing.T) {
+	for _, test := range []struct {
+		value  float64
+		digits int
+		want   float64
+	}{{0.25, 1, 0.2}, {0.35, 1, 0.3}, {2.675, 2, 2.67}, {-1.25, 1, -1.2}, {1e15 + 0.3, 1, 1e15 + 0.3}, {-0.04, 1, 0}} {
+		if got := Round(test.value, test.digits); math.Abs(got-test.want) > 0.05 {
+			t.Errorf("Round(%v, %d) = %v, want %v", test.value, test.digits, got, test.want)
+		}
+	}
+}
+
+func TestCleanRemovesASpikeButKeepsAnAcuteCorner(t *testing.T) {
+	cut := Ring{{0, 0}, {3000, 0}, {3000, 200}, {5000, 200.3}, {0, 200}}
+	if got := cut.Clean(); !slices.Equal(got, rect(0, 0, 3000, 200)) {
+		t.Errorf("%v", got)
+	}
+	wedge := Ring{{0, 0}, {3000, 0}, {3000, 40}, {0, 20}}
+	if got := wedge.Clean(); !slices.Equal(got, wedge) {
+		t.Errorf("%v", got)
+	}
+}
+
+func TestOffsetKeepsCornersSharp(t *testing.T) {
+	k := NewKit(t.Context())
+	if got := k.Offset(Polygon(rect(0, 0, 1000, 500)), 10).Outline(); !slices.Equal(got, rect(-10, -10, 1010, 510)) {
+		t.Errorf("%v", got)
+	}
+}
+
+func TestWithoutHolesCoversTheSameArea(t *testing.T) {
+	k := NewKit(t.Context())
+	plate := k.Difference(Polygon(rect(0, 0, 1000, 1000)), Polygon(rect(200, 200, 400, 400)))
+	plate = k.Difference(plate, Polygon(rect(600, 600, 900, 700)))
+	sum := 0.0
+	for _, p := range k.WithoutHoles(plate) {
+		if len(p.Rings()) != 1 {
+			t.Error("a piece has a hole")
+		}
+		sum += p.Area()
+	}
+	if want := 1e6 - 4e4 - 3e4; math.Abs(sum-want) > 1 {
+		t.Errorf("%v, want %v", sum, want)
+	}
+}
+
+func TestSoundKeepsTheLargerSideOfACrossing(t *testing.T) {
+	k := NewKit(t.Context())
+	got := k.Sound(Ring{{0, 0}, {4000, 0}, {0, 3000}, {2000, 3000}}).Area() // crosses at (1333.3, 2000)
+	if math.Abs(got-4e6) > 1 || k.Err() != nil {
+		t.Errorf("%v %v", got, k.Err())
+	}
+}
+
+func TestSurfaceBetweenThreePointsIsAPlane(t *testing.T) {
+	k := NewKit(t.Context())
+	pts := []P3{{0, 0, 0}, {4000, 0, 40}, {4000, 3000, 40}, {0, 3000, 0}}
+	s := NewSurface(k.Facets(pts, nil, nil))
+	if got := s.Z(P2{1000, 1500}); math.Abs(got-10) > 1e-6 {
+		t.Errorf("%v, want 10", got)
+	}
+}
+
+func TestFarPointsAreRefused(t *testing.T) {
+	k := NewKit(t.Context())
+	k.At("w-far")
+	k.Offset(Polygon(rect(0, 0, 1e12, 10)), 1)
+	if !errors.Is(k.Err(), &fault.Error{Code: fault.Geometry}) {
+		t.Errorf("%v", k.Err())
+	}
+}
+
+// combine checks that the areas of two outlines add up, however they cross themselves and each other.
+func combine(t *testing.T, k *Kit, a, b Ring) (s, o, either Shape) {
+	t.Helper()
+	s, o = k.Union(Polygon(a)), k.Union(Polygon(b))
+	both, either, rest := k.Intersection(Polygon(a), Polygon(b)), k.Union(Polygon(a), Polygon(b)), k.Difference(Polygon(a), Polygon(b))
+	if k.Err() != nil {
+		return s, o, either
+	}
+	// corners move by up to one step of the grid
+	moved := 0.0
+	for _, r := range []Ring{a, b} {
+		for i, p := range r {
+			moved += 1e-6 * Dist(p, r[(i+1)%len(r)])
+		}
+	}
+	if d := both.Area() + either.Area() - s.Area() - o.Area(); math.Abs(d) > 1e-3*(1+either.Area())+moved {
+		t.Errorf("%v and %v: areas are off by %v", a, b, d)
+	}
+	if d := both.Area() + rest.Area() - s.Area(); math.Abs(d) > 1e-3*(1+s.Area())+moved {
+		t.Errorf("%v and %v: difference is off by %v", a, b, d)
+	}
+	return s, o, either
+}
+
+// On a grid this small most outlines touch, retrace or cross themselves, and sides lie on each other.
+func TestAreasOfTangledOutlinesAddUp(t *testing.T) {
+	random := rand.New(rand.NewPCG(1, 2))
+	ring := func() (r Ring) {
+		for range 3 + random.IntN(8) {
+			r = append(r, P2{float64(random.IntN(5)) * 100, float64(random.IntN(5)) * 100})
+		}
+		return r
+	}
+	for range 1000 {
+		k := NewKit(t.Context())
+		combine(t, k, ring(), ring())
+		if k.Err() != nil {
+			t.Fatal(k.Err())
+		}
+	}
+}
+
+func TestOutlineOfNothingButCrossingsIsRefused(t *testing.T) {
+	random := rand.New(rand.NewPCG(3, 4))
+	var r Ring
+	for range 5000 {
+		r = append(r, P2{random.Float64() * 1e5, random.Float64() * 1e5})
+	}
+	k := NewKit(t.Context())
+	k.Offset(Polygon(r), 10)
+	if !errors.Is(k.Err(), &fault.Error{Code: fault.Limit}) {
+		t.Errorf("%v", k.Err())
+	}
+}
+
+// FuzzShapes combines two rings of any form: crossing themselves, without area, with points on top of each other.
+func FuzzShapes(f *testing.F) {
+	seed := func(numbers ...int16) (data []byte) {
+		for _, n := range numbers {
+			data = binary.LittleEndian.AppendUint16(data, uint16(n))
+		}
+		return data
+	}
+	f.Add(seed(0, 0, 100, 0, 100, 100, 0, 100), seed(50, 50, 150, 50, 150, 150, 50, 150), int16(20))
+	f.Add(seed(0, 0, 100, 100, 100, 0, 0, 100), seed(0, 0, 100, 0, 50, 0), int16(-5))
+	f.Add(seed(0, 0, 10, 0, 10, 10, 0, 0, 0, 10), seed(0, 0, 0, 0, 0, 0), int16(1))
+	f.Fuzz(func(t *testing.T, first, second []byte, distance int16) {
+		if len(first) > 256 || len(second) > 256 {
+			return
+		}
+		ring := func(data []byte) (r Ring) {
+			for ; len(data) >= 4; data = data[4:] {
+				x, y := int16(binary.LittleEndian.Uint16(data)), int16(binary.LittleEndian.Uint16(data[2:]))
+				r = append(r, P2{float64(x) / 10, float64(y) / 10})
+			}
+			return r.Clean()
+		}
+		a, b := ring(first), ring(second)
+		if len(a) < 3 || len(b) < 3 {
+			return
+		}
+		k := NewKit(t.Context())
+		s, o, either := combine(t, k, a, b)
+		k.Offset(either, float64(distance)/10)
+		k.WithoutHoles(either)
+		var pts []P3
+		for i, p := range a {
+			pts = append(pts, p.At(float64(i%3)))
+		}
+		k.Facets(pts, nil, []Shape{o})
+		s.Inside()
+		s.Deviation(o)
+	})
+}

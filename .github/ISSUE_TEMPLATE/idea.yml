@@ -1,0 +1,18 @@
+name: Something is missing
+description: A kind of wall, a drawing, a type, a step that is too hard
+labels: [enhancement]
+body:
+  - type: textarea
+    id: situation
+    attributes:
+      label: What are you trying to do?
+      description: The situation, not the solution. Please no data of a real building.
+    validations: {required: true}
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea, if you have one

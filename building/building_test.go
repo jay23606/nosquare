@@ -1,0 +1,235 @@
+package building_test
+
+import (
+	"bytes"
+	"context"
+	"os"
+	"path/filepath"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/canon"
+	"github.com/layer87-labs/nosquare/fault"
+	"github.com/layer87-labs/nosquare/storage"
+)
+
+func example(t testing.TB, name string) *storage.Memory {
+	t.Helper()
+	root := filepath.Join("..", "examples", name)
+	files := map[string][]byte{}
+	err := filepath.WalkDir(root, func(path string, entry os.DirEntry, err error) error {
+		if err != nil || entry.IsDir() {
+			return err
+		}
+		relative, err := filepath.Rel(root, path)
+		if err != nil {
+			return err
+		}
+		files[filepath.ToSlash(relative)], err = os.ReadFile(path)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return storage.NewMemory(files)
+}
+
+func read(t testing.TB, store building.Store, name string) string {
+	t.Helper()
+	data, err := building.ReadFile(t.Context(), store, name, 1<<30)
+	if err != nil {
+		t.Fatal(err)
+	}
+	return string(data)
+}
+
+func edit(t testing.TB, store building.Store, name, old, changed string) {
+	t.Helper()
+	text := read(t, store, name)
+	if !strings.Contains(text, old) {
+		t.Fatalf("%s does not contain %q", name, old)
+	}
+	if err := store.Write(t.Context(), name, []byte(strings.Replace(text, old, changed, 1))); err != nil {
+		t.Fatal(err)
+	}
+}
+
+func load(t testing.TB, store building.Reader) *building.Building {
+	t.Helper()
+	b, err := building.Load(t.Context(), store, building.Limits{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	return b
+}
+
+func TestLoadExamples(t *testing.T) {
+	for _, name := range []string{"detached-house", "terraced-house", "office"} {
+		b := load(t, example(t, name))
+		var stored struct {
+			InputHash string `json:"input_hash"`
+		}
+		node, err := canon.ParseJSON([]byte(read(t, example(t, name), "derived/geometry.json")), name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if err := node.Decode(&stored); err != nil {
+			t.Fatal(err)
+		}
+		if got := b.InputHash(); got != stored.InputHash {
+			t.Errorf("%s: input hash %s, stored is %s", name, got, stored.InputHash)
+		}
+	}
+}
+
+func TestRefused(t *testing.T) {
+	const ground, water, row = "model/storeys/ground.yaml", "model/systems/cold-water.yaml", "observations/test.jsonl"
+	for _, test := range []struct{ name, file, old, changed, want string }{
+		{"schema error names file, path and object", ground, `name: "Kitchen"`, "name: 7",
+			"E_SCHEMA model/storeys/ground.yaml: /rooms/1/name (r-kitchen)"},
+		{"unknown key", ground, `name: "Kitchen"`, "name: \"Kitchen\"\n    heigth: 2500",
+			"E_SCHEMA model/storeys/ground.yaml: /rooms/1 (r-kitchen)"},
+		{"broken reference", water, `to: "n-kitchen-sink/in"`, `to: "n-kitchen-zink/in"`,
+			"E_REF model/systems/cold-water.yaml (g-cold-water-14) to: n-kitchen-zink does not exist"},
+		{"missing port", water, `to: "n-kitchen-sink/in"`, `to: "n-kitchen-sink/inlet"`,
+			"n-kitchen-sink has no port inlet"},
+		{"duplicate id", "model/storeys/upper.yaml", `id: "r-bath"`, `id: "r-kitchen"`,
+			"E_DUPLICATE_ID model/storeys/upper.yaml: r-kitchen is already used in model/storeys/ground.yaml"},
+		{"other schema version", "nosquare.yaml", "schema: 1", "schema: 2", "E_VERSION"},
+		{"repeated key", ground, `name: "Kitchen"`, "name: \"Kitchen\"\n    name: \"Kitchen\"", "E_PARSE model/storeys/ground.yaml:"},
+		{"not a number", "nosquare.yaml", "sigma: 3", "sigma: .nan", "E_SCHEMA nosquare.yaml:"},
+		{"thickness without reference surface", row, "", `{"id":"o-test-1","kind":"thickness","wall":"w-study-hall","at":"op-study-door","value":145,"source":"survey","sigma":3}`,
+			"E_SCHEMA observations/test.jsonl:1: / (o-test-1)"},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			store := example(t, "detached-house")
+			if test.old == "" {
+				if err := store.Write(t.Context(), test.file, []byte(test.changed+"\n")); err != nil {
+					t.Fatal(err)
+				}
+			} else {
+				edit(t, store, test.file, test.old, test.changed)
+			}
+			_, err := building.Load(t.Context(), store, building.Limits{})
+			if err == nil || !strings.Contains(err.Error(), test.want) {
+				t.Errorf("got  %v\nwant %s", err, test.want)
+			}
+		})
+	}
+}
+
+func rows(t *testing.T, text string) []*canon.Node {
+	t.Helper()
+	nodes, _, err := canon.ParseJSONL([]byte(text), "test")
+	if err != nil {
+		t.Fatal(err)
+	}
+	return nodes
+}
+
+func TestAdd(t *testing.T) {
+	store := example(t, "detached-house")
+	b := load(t, store)
+	added, err := b.Add(t.Context(), store, "2026-12-23-a", rows(t,
+		`{"kind":"distance","from":"p-ground-x1","to":"p-ground-x2","value":10000,"instrument":"laser"}`+"\n"+
+			`{"kind":"note","note":"rain"}`), building.AddOptions{By: "tester", Time: "2026-12-23T10:00:00+00:00"})
+	if err == nil && len(added) == 2 {
+		got := read(t, store, "observations/2026-12-23-a.jsonl")
+		for _, want := range []string{`{"id": "o-2026-12-23-a-001", "kind": "distance"`, `"by": "tester"`, `"sigma": 3`, `"o-2026-12-23-a-002"`} {
+			if !strings.Contains(got, want) {
+				t.Errorf("missing %s in\n%s", want, got)
+			}
+		}
+	} else {
+		t.Fatalf("%d rows, %v", len(added), err)
+	}
+	b = load(t, store)
+	if added, err = b.Add(t.Context(), store, "2026-12-23-a", rows(t, `{"kind":"note","note":"sun"}`), building.AddOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if got := added[0].Get("id").Text; got != "o-2026-12-23-a-003" {
+		t.Errorf("numbering does not continue: %s", got)
+	}
+}
+
+func TestAddIsAllOrNothing(t *testing.T) {
+	expect := func(string, string) (float64, bool) { return 4000, true }
+	good := `{"kind":"distance","from":"p-ground-x1","to":"p-ground-x2","value":4010,"sigma":3}` + "\n"
+	for name, test := range map[string]struct {
+		session, row string
+		confirmed    bool
+		want         fault.Code
+	}{
+		"unknown point":        {"a", good + `{"kind":"distance","from":"p-ground-x1","to":"p-nowhere","value":4010,"sigma":3}`, false, fault.Ref},
+		"wrong digit":          {"a", good + `{"kind":"distance","from":"p-ground-x1","to":"p-ground-x2","value":1400,"sigma":3}`, false, fault.Expectation},
+		"confirmed":            {"a", good + `{"kind":"distance","from":"p-ground-x1","to":"p-ground-x2","value":1400,"sigma":3}`, true, ""},
+		"session leaves tree":  {"../a", good, false, fault.Schema},
+		"supersedes something": {"a", good + `{"kind":"note","note":"x","supersedes":"o-none-1"}`, false, fault.Ref},
+	} {
+		t.Run(name, func(t *testing.T) {
+			store := example(t, "detached-house")
+			before, _ := store.List(t.Context(), ".")
+			_, err := load(t, store).Add(t.Context(), store, test.session, rows(t, test.row),
+				building.AddOptions{Expect: expect, Confirmed: test.confirmed})
+			if got := fault.CodeOf(err); got != test.want {
+				t.Fatalf("got %q (%v), want %q", got, err, test.want)
+			}
+			after, _ := store.List(t.Context(), ".")
+			if test.want != "" && !slices.Equal(before, after) {
+				t.Error("something was written")
+			}
+		})
+	}
+}
+
+func TestCreate(t *testing.T) {
+	store := storage.NewMemory(nil)
+	if _, err := building.Create(t.Context(), store, `A "quoted" name`, "de"); err != nil {
+		t.Fatal(err)
+	}
+	if b := load(t, store); b.Info.Name == nil || *b.Info.Name != `A "quoted" name` {
+		t.Errorf("name is %v", b.Info.Name)
+	}
+	if _, err := building.Create(t.Context(), store, "again", "de"); fault.CodeOf(err) != fault.Exists {
+		t.Errorf("a second init: %v", err)
+	}
+}
+
+func TestLoadStopsWithContext(t *testing.T) {
+	ctx, cancel := context.WithCancel(t.Context())
+	cancel()
+	if _, err := building.Load(ctx, example(t, "office"), building.Limits{}); err == nil {
+		t.Error("loaded with a cancelled context")
+	}
+}
+
+func FuzzLoad(f *testing.F) {
+	store := example(f, "detached-house")
+	names, err := store.List(f.Context(), ".")
+	if err != nil {
+		f.Fatal(err)
+	}
+	files := map[string][]byte{}
+	for _, name := range names {
+		if !strings.HasPrefix(name, "derived/") {
+			files[name] = []byte(read(f, store, name))
+		}
+	}
+	for _, name := range []string{"model/storeys/ground.yaml", "model/systems/cold-water.yaml", "findings.yaml", "nosquare.yaml"} {
+		f.Add(name, files[name])
+	}
+	f.Add("observations/x.jsonl", files["observations/plan.jsonl"][:2000])
+	f.Fuzz(func(t *testing.T, name string, data []byte) {
+		changed := map[string][]byte{}
+		for k, v := range files {
+			changed[k] = v
+		}
+		changed[name] = bytes.Clone(data)
+		b, err := building.Load(t.Context(), storage.NewMemory(changed), building.Limits{})
+		if err == nil {
+			b.InputHash()
+		}
+	})
+}

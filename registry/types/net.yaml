@@ -1,0 +1,14 @@
+types:
+  - {type: "net:ethernet", category: "system", names: {en: "Data network", de: "Datennetz"}, ifc: "IfcDistributionSystem", color: "#2fa88f", discipline: "control"}
+  - {type: "net:knx", category: "system", names: {en: "KNX bus", de: "KNX-Bus"}, ifc: "IfcDistributionSystem", color: "#2e8b3d", discipline: "control"}
+  - {type: "net:cable", category: "segment", names: {en: "Data cable", de: "Datenleitung"}, ifc: "IfcCableSegment"}
+  - {type: "net:bus_cable", category: "segment", names: {en: "Bus cable", de: "Busleitung"}, ifc: "IfcCableSegment"}
+  - {type: "net:entry", category: "node", names: {en: "Telecom entry", de: "Telekommunikationsanschluss"}, ifc: "IfcCommunicationsAppliance", size: [150, 60, 150]}
+  - {type: "net:rack", category: "node", names: {en: "Network cabinet", de: "Netzwerkschrank"}, ifc: "IfcCommunicationsAppliance", size: [600, 500, 800]}
+  - {type: "net:outlet", category: "node", names: {en: "Data outlet", de: "Datendose"}, ifc: "IfcOutlet", size: [80, 30, 80]}
+  - {type: "net:access_point", category: "node", names: {en: "Access point", de: "Access Point"}, ifc: "IfcCommunicationsAppliance", size: [200, 200, 40], mount: "ceiling"}
+  - {type: "net:knx_power_supply", category: "node", names: {en: "KNX power supply", de: "KNX-Spannungsversorgung"}, ifc: "IfcTransformer", size: [72, 60, 90]}
+  - {type: "net:knx_actuator", category: "node", names: {en: "KNX actuator", de: "KNX-Aktor"}, ifc: "IfcActuator", size: [144, 60, 90]}
+  - {type: "net:knx_push_button", category: "node", names: {en: "KNX push button", de: "KNX-Taster"}, ifc: "IfcSwitchingDevice", size: [80, 20, 80]}
+  - {type: "net:knx_presence", category: "node", names: {en: "KNX presence detector", de: "KNX-Präsenzmelder"}, ifc: "IfcSensor", size: [100, 100, 40], mount: "ceiling"}
+  - {type: "net:knx_thermostat", category: "node", names: {en: "KNX room controller", de: "KNX-Raumtemperaturregler"}, ifc: "IfcController", size: [80, 20, 80]}

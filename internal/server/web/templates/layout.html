@@ -1,0 +1,44 @@
+{{define "layout"}}<!doctype html>
+<html lang="{{.Language}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>{{.Title}} · {{.Instance}}</title>
+<link rel="icon" href="{{.Asset "icon.svg"}}">
+<link rel="stylesheet" href="{{.Asset "app.css"}}">
+<script src="{{.Asset "app.js"}}"></script>
+{{block "head" .}}{{end}}
+</head>
+<body class="page-{{.Page}}">
+<a class="skip" href="#main">{{.T "nav.skip"}}</a>
+<header class="bar">
+  <a class="brand" href="{{.Home}}"><img src="{{.Asset "icon.svg"}}" alt="" width="22" height="22"><span>{{.Instance}}</span></a>
+  {{if .Person}}<nav aria-label="{{.T "nav.label"}}">
+    <a href="/buildings"{{if eq .Page "buildings"}} aria-current="page"{{end}}>{{.T "nav.buildings"}}</a>
+    {{if .Person.IsAdmin}}<a href="/admin"{{if eq .Page "admin"}} aria-current="page"{{end}}>{{.T "nav.admin"}}{{if .OpenRequests}} <span class="count">{{.OpenRequests}}</span>{{end}}</a>{{end}}
+    <a href="/account"{{if eq .Page "account"}} aria-current="page"{{end}}>{{.T "nav.account"}}</a>
+    <form method="post" action="/sign-out"><button class="link">{{.T "nav.sign_out"}}</button></form>
+  </nav>{{end}}
+</header>
+<main id="main">{{template "main" .}}</main>
+<footer class="foot">
+  <form method="post" action="/language">
+    <input type="hidden" name="back" value="{{.Home}}" data-here>
+    <button name="language" value="de" lang="de"{{if eq .Language "de"}} aria-current="true"{{end}}>Deutsch</button>
+    <button name="language" value="en" lang="en"{{if eq .Language "en"}} aria-current="true"{{end}}>English</button>
+  </form>
+  <button type="button" data-theme-toggle hidden>{{.T "foot.theme"}}</button>
+  {{if .Contact}}<span>{{.T "foot.contact"}}: {{.Contact}}</span>{{end}}
+  {{if .Examples}}<a href="/examples">{{.T "examples.title"}}</a>{{end}}
+  {{with .Privacy}}<a href="{{.}}" rel="noopener">{{$.T "foot.privacy"}}</a>{{end}}
+  {{with .Imprint}}<a href="{{.}}" rel="noopener">{{$.T "foot.imprint"}}</a>{{end}}
+  <span class="muted">Nosquare {{.Version}}</span>
+</footer>
+</body>
+</html>{{end}}
+
+{{define "privacy"}}{{with .Privacy}}<p class="small muted">{{$.T "privacy.note"}} <a href="{{.}}" rel="noopener">{{$.T "foot.privacy"}}</a></p>{{end}}{{end}}
+
+{{define "problem"}}<div class="notice bad" role="alert"><p>{{.ProblemText .Data.Problem}}</p>{{with .ProblemNext .Data.Problem}}<p>{{.}}</p>{{end}}</div>{{end}}
+{{define "address"}}<div class="copy"><label>{{.T "connections.address"}} <input readonly value="{{.Data.MCP}}"></label><button type="button" class="btn" data-copy="{{.T "connections.copied"}}" hidden>{{.T "connections.copy"}}</button></div>{{end}}

@@ -1,0 +1,151 @@
+package check
+
+import (
+	"math"
+	"slices"
+	"strings"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/internal/i18n"
+	"github.com/layer87-labs/nosquare/internal/plane"
+	"github.com/layer87-labs/nosquare/network"
+)
+
+func (c *checker) networks() {
+	outside := map[string]bool{}
+	for _, s := range c.g.Systems {
+		for _, n := range s.Nodes {
+			outside[n.ID] = c.b.Registry.Outdoor(n.Type)
+		}
+	}
+	var outlines []plane.Ring
+	for _, s := range c.g.Storeys {
+		if len(s.Outline) > 0 {
+			outlines = append(append(outlines, s.Outline), s.OutlineParts...)
+		}
+	}
+	inBuilding := func(p geometry.Point3) bool {
+		return slices.ContainsFunc(outlines, func(r plane.Ring) bool {
+			if r.Contains(p.Plan()) {
+				return true
+			}
+			_, distance := r.Nearest(p.Plan())
+			return distance < 1
+		})
+	}
+	for _, s := range c.g.Systems {
+		if lost := network.Unconnected(s); len(lost) > 0 {
+			c.measured("network_disconnected", float64(len(lost)), "", s.ID)
+		}
+		for _, x := range s.Segments {
+			from, _, _ := strings.Cut(x.From, "/")
+			to, _, _ := strings.Cut(x.To, "/")
+			if outside[from] || outside[to] {
+				continue
+			}
+			if slices.ContainsFunc(x.Polyline, func(p geometry.Point3) bool { return !inBuilding(p) }) {
+				c.add(newFinding("outside_building", []string{x.ID}))
+			}
+		}
+	}
+}
+
+// box is the space something takes up.
+type box struct {
+	id, room  string
+	plan      plane.Ring
+	low, high float64
+	parts     []plane.Ring // of a free object; plan is their hull
+}
+
+// fixtures have to stay between floor, ceiling and walls of their room.
+func (c *checker) fixtures() {
+	for _, f := range append(c.devices(), c.furniture()...) {
+		r := c.rooms[f.room]
+		shape := plane.Polygon(f.plan)
+		middle, ok := shape.Centroid()
+		if r == nil || !ok {
+			continue
+		}
+		through := func(surface string, value, tolerance float64) {
+			if value > tolerance {
+				value = math.RoundToEven(value)
+				c.add(newFinding("fixture_through_surface", []string{f.id, surface}, number(value), i18n.M(surface)).with(value, ""))
+			}
+		}
+		if len(r.Ceiling.Facets) > 0 {
+			top := plane.NewSurface(r.Ceiling.Facets).Z(middle)
+			if f.low > top-20 { // stands on the roof above
+				continue
+			}
+			through("ceiling", f.high-top, 20)
+		}
+		if len(r.Floor.Facets) > 0 {
+			through("floor", plane.NewSurface(r.Floor.Facets).Z(middle)-f.low, 20)
+		}
+		c.At(f.id)
+		outside := shape.Deviation(c.Intersection(shape, plane.Polygon(r.Polygon)))
+		if len(f.parts) > 0 && outside > 60 { // the hull may reach around a corner of the room, its parts do not
+			outside = 0
+			for _, p := range f.parts {
+				part := plane.Polygon(p)
+				outside = max(outside, part.Deviation(c.Intersection(part, plane.Polygon(r.Polygon))))
+			}
+		}
+		through("walls", outside, 60)
+	}
+}
+
+func (c *checker) devices() []box {
+	var result []box
+	for _, s := range c.g.Systems {
+		for _, n := range s.Nodes {
+			width, depth, height := n.Size[0], n.Size[1], n.Size[2]
+			if n.Hidden || n.Mount == "inline" || n.Surface != nil || n.Element != nil || max(width, depth, height) < 300 ||
+				c.b.Registry.Outdoor(n.Type) {
+				continue
+			}
+			back := -depth / 2
+			if n.Mount == "wall" {
+				back = 0
+			}
+			plan := plane.Rectangle(n.Position.Plan(), n.Direction, plane.Left(n.Direction),
+				[2]float64{-width / 2, width / 2}, [2]float64{back, back + depth})
+			result = append(result, box{id: n.ID, room: n.Room, plan: plan, low: n.Position[2] - height/2, high: n.Position[2] + height/2})
+		}
+	}
+	return result
+}
+
+func (c *checker) furniture() []box {
+	var result []box
+	for _, e := range c.g.Elements {
+		t, _ := c.b.Registry.Type(e.Type)
+		if t.IFC == "IfcColumn" || t.IFC == "IfcBeam" || t.IFC == "IfcChimney" {
+			continue // structure stands in walls and runs through ceilings on purpose
+		}
+		source := c.b.Element(e.ID)
+		solids := slices.Concat(e.Solids, c.g.ObjectSolids(e))
+		if source == nil || source.Placement == nil || e.Room == nil || len(solids) == 0 || len(e.Storeys) > 1 ||
+			c.b.Registry.Outdoor(e.Type) || e.State == building.Removed {
+			continue
+		}
+		f := box{id: e.ID, room: *e.Room, low: math.Inf(1), high: math.Inf(-1)}
+		var corners []plane.P2
+		for _, s := range solids {
+			for _, p := range slices.Concat(s.Bottom, s.Top) {
+				f.low, f.high = min(f.low, p[2]), max(f.high, p[2])
+				corners = append(corners, p.Plan())
+			}
+		}
+		if f.plan = plane.PlanRing(solids[0].Bottom); e.Object != "" {
+			f.plan = plane.Hull(corners...).Outline()
+			for _, s := range solids {
+				f.parts = append(f.parts, solidPlan(s))
+			}
+		}
+		result = append(result, f)
+	}
+	return result
+}

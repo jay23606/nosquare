@@ -1,0 +1,584 @@
+package geometry
+
+import (
+	"cmp"
+	"fmt"
+	"math"
+	"slices"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/internal/plane"
+	"github.com/layer87-labs/nosquare/observation"
+)
+
+// leaningFace is a face that is out of plumb.
+type leaningFace struct {
+	a, b   Point2
+	normal Point2 // away from the room
+	lean   float64
+}
+
+func (w *work) leansAt(storey string, ring plane.Ring) bool {
+	return slices.ContainsFunc(w.leaning[storey], func(f leaningFace) bool {
+		return slices.ContainsFunc(ring, func(p Point2) bool { return plane.SegmentDistance(p, f.a, f.b) < 1 })
+	})
+}
+
+// shift moves a point with the faces it lies on when they lean.
+func (w *work) shift(storey string, p Point2, height float64) Point2 {
+	moved := p
+	for _, f := range w.leaning[storey] {
+		if plane.SegmentDistance(p, f.a, f.b) < 1 {
+			moved = moved.Add(f.lean*height/1000, f.normal)
+		}
+	}
+	return moved
+}
+
+// wallShape is a wall in the plan. Places along it are measured in direction u from the origin.
+type wallShape struct {
+	wall     *building.Wall
+	lines    [2]plane.Ring // the bends of both faces, both running along u
+	u        Point2
+	origin   Point2
+	from, to float64   // the part where both faces lie opposite each other
+	marks    []float64 // from, bends, to
+	pieces   []plane.Shape
+}
+
+func (s *wallShape) along(p Point2) float64 { return p.Sub(s.origin).Dot(s.u) }
+
+// at is the point of a face at a distance along the wall.
+func (s *wallShape) at(side int, t float64) Point2 {
+	line := s.lines[side]
+	for i := 1; ; i++ {
+		p, q := line[i-1], line[i]
+		a, b := s.along(p), s.along(q)
+		if t > b && i < len(line)-1 {
+			continue
+		}
+		if a == b {
+			return p
+		}
+		return p.Add((t-a)/(b-a), q.Sub(p)).Round()
+	}
+}
+
+func (s *wallShape) thickness(t float64) float64 { return plane.Dist(s.at(0, t), s.at(1, t)) }
+
+func (s *wallShape) cell(from, to float64) plane.Ring {
+	ring := plane.Ring{s.at(0, from), s.at(0, to), s.at(1, to), s.at(1, from)}
+	if ring.DoubleArea() <= 0 {
+		slices.Reverse(ring)
+	}
+	return ring
+}
+
+// wallShape is nil when the two faces lie past each other.
+func (w *work) wallShape(wall *building.Wall) *wallShape {
+	s := &wallShape{wall: wall}
+	for i, f := range wall.Faces[:2] {
+		s.lines[i] = w.at(w.straight(w.face(f)))
+	}
+	direction := func(line plane.Ring) Point2 { return plane.Unit(line[0], line[len(line)-1]) }
+	s.u, s.origin = direction(s.lines[0]), s.lines[0][0]
+	if s.u.Dot(direction(s.lines[1])) < 0 {
+		slices.Reverse(s.lines[1])
+	}
+	s.from, s.to = math.Inf(-1), math.Inf(1)
+	for _, line := range s.lines {
+		s.from, s.to = max(s.from, s.along(line[0])), min(s.to, s.along(line[len(line)-1]))
+	}
+	if s.to-s.from < 1 {
+		return nil
+	}
+	s.marks = []float64{s.from}
+	var bends []float64
+	for _, line := range s.lines {
+		for _, p := range line[1 : len(line)-1] {
+			if t := r1(s.along(p)); s.from+1 < t && t < s.to-1 {
+				bends = append(bends, t)
+			}
+		}
+	}
+	slices.Sort(bends)
+	s.marks = append(append(s.marks, slices.Compact(bends)...), s.to)
+	for i, t := range s.marks[1:] {
+		s.pieces = append(s.pieces, w.Sound(s.cell(s.marks[i], t)))
+	}
+	return s
+}
+
+func external(wall *building.Wall) bool { return slices.ContainsFunc(wall.Faces, outward) }
+
+type faceLean struct {
+	lean        Quantity
+	assumptions []string
+}
+
+func (w *work) walls(s *building.Storey) {
+	var shapes []*wallShape
+	leans := map[string][2]faceLean{}
+	for _, wall := range s.Walls {
+		w.At(wall.ID)
+		if !w.known(slices.Concat(w.face(wall.Faces[0]), w.face(wall.Faces[1]))...) {
+			w.skip(wall.ID, "undetermined", wall.ID)
+			continue
+		}
+		shape := w.wallShape(wall)
+		if shape == nil {
+			w.skip(wall.ID, "wall_impossible", wall.ID)
+			continue
+		}
+		shapes = append(shapes, shape)
+		var found [2]faceLean
+		for side, face := range wall.Faces {
+			q, assumptions := w.lean(wall, face)
+			found[side] = faceLean{q, assumptions}
+			if q.number() == 0 {
+				continue
+			}
+			middle := (shape.from + shape.to) / 2
+			normal := plane.Left(shape.u)
+			// positive leans away from the room, on the outside away from the building
+			if (shape.at(1-side, middle).Sub(shape.at(side, middle)).Dot(normal) > 0) == outward(face) {
+				normal = Point2{-normal[0], -normal[1]}
+			}
+			line := shape.lines[side]
+			w.leaning[s.ID] = append(w.leaning[s.ID], leaningFace{line[0], line[len(line)-1], normal, q.number()})
+		}
+		leans[wall.ID] = found
+	}
+	junctions := w.junctions(s, shapes)
+	for _, shape := range shapes {
+		w.At(shape.wall.ID)
+		if w.Err() != nil {
+			return
+		}
+		w.wall(s, shape, junctions[shape.wall.ID], leans[shape.wall.ID])
+	}
+}
+
+// junctions gives what is left of the storey after rooms and walls to the wall it touches most.
+func (w *work) junctions(s *building.Storey, shapes []*wallShape) map[string][]plane.Shape {
+	result := map[string][]plane.Shape{}
+	outlines := w.outlines[s.ID]
+	if len(outlines) == 0 {
+		return result
+	}
+	w.At(s.ID)
+	var rooms []plane.Ring
+	for _, r := range s.Rooms {
+		if ring, ok := w.rings[r.ID]; ok {
+			rooms = append(rooms, ring)
+		}
+	}
+	solid := w.Difference(union(w, outlines), union(w, rooms))
+	type core struct {
+		shape    plane.Shape
+		id       string
+		external bool
+	}
+	var cores []core
+	var all []plane.Shape
+	for _, shape := range shapes {
+		c := core{w.Union(shape.pieces...), shape.wall.ID, external(shape.wall)}
+		cores = append(cores, c)
+		all = append(all, c.shape)
+	}
+	slices.SortFunc(cores, func(a, b core) int { return cmp.Compare(a.id, b.id) })
+	rest := w.Difference(solid, w.Offset(w.Union(all...), 0.2))
+	for _, piece := range w.WithoutHoles(rest) {
+		// grow back what the offset removed, but stay outside the rooms
+		grown := w.Intersection(w.Offset(piece, 0.2), solid)
+		best, bestArea, bestOutside := "", -1.0, false
+		around, visible := w.Offset(piece, 0.5), 0.0
+		for _, ring := range outlines {
+			visible += around.Covers(ring)
+		}
+		for _, c := range cores {
+			if !c.shape.Near(piece, 2) || c.shape.Gap(piece) >= 2 {
+				continue
+			}
+			area := math.Round(w.Intersection(w.Offset(c.shape, 2), piece).Area())
+			// what shows outside belongs to an outer wall, not to the inner wall that ends there
+			facade := visible > 50 && c.external
+			if best == "" || facade && !bestOutside || facade == bestOutside && area > bestArea {
+				best, bestArea, bestOutside = c.id, area, facade
+			}
+		}
+		if best == "" {
+			at := piece.Outline()[0]
+			w.skip(s.ID+":"+formatPoint(at), "wall_gap", s.ID)
+			continue
+		}
+		result[best] = append(result[best], w.Parts(grown)...)
+	}
+	return result
+}
+
+// piece is a part of the plan with the height that ends it.
+type piece struct {
+	shape plane.Shape
+	z     func(Point2) float64
+}
+
+// underside of a roof plane.
+type underside struct {
+	shape plane.Shape
+	plane plane.Plane
+}
+
+func constant(z float64) func(Point2) float64 { return func(Point2) float64 { return z } }
+
+// belowRoof cuts a shape into pieces that end at the underside of the roof or, if lower, at the limit.
+func (w *work) belowRoof(shape plane.Shape, limit *float64) []piece {
+	var pieces []piece
+	add := func(s plane.Shape, z func(Point2) float64) {
+		for _, part := range w.Parts(s) {
+			pieces = append(pieces, piece{part, z})
+		}
+	}
+	open := shape
+	low, high := shape.Bounds()
+	for _, u := range w.undersides {
+		if !u.shape.Near(shape, 1) {
+			continue
+		}
+		under := w.Intersection(shape, u.shape)
+		if limit != nil {
+			below := w.Intersection(under, u.plane.Below(*limit, low, high))
+			add(w.Difference(under, below), constant(*limit))
+			under = below
+			open = w.Difference(open, u.shape)
+		}
+		add(under, u.plane.Z)
+	}
+	if limit != nil {
+		add(open, constant(*limit))
+	}
+	return pieces
+}
+
+// extent knows where a wall begins and ends in height.
+type extent struct {
+	*work
+	storey   string
+	top      string
+	external bool
+	bottom   float64
+	upper    *float64 // the storey above
+	ceilings []*plane.Surface
+	fixed    float64
+	above    plane.Shape // plan of the storey above
+}
+
+func (w *work) extent(storey string, wall *building.Wall) *extent {
+	e := &extent{work: w, storey: storey, top: wall.Top, external: external(wall), bottom: w.elevation(storey)}
+	if e.top == "" {
+		e.top = "storey"
+	}
+	base := e.bottom
+	for _, f := range wall.Faces {
+		if f.Room == "" {
+			continue
+		}
+		if s := w.floors[f.Room]; !s.Empty() {
+			for _, facet := range s.Facets {
+				for _, p := range facet {
+					e.bottom = min(e.bottom, p[2])
+				}
+			}
+		}
+		if s := w.ceilings[f.Room]; !s.Empty() {
+			e.ceilings = append(e.ceilings, s)
+		}
+	}
+	if next := w.nextStorey(storey); next != "" {
+		e.upper = pointer(w.elevation(next))
+		if e.top == "roof" && e.external {
+			e.above = union(w, w.outlines[next])
+		}
+	}
+	if e.top == "storey" && e.upper == nil {
+		e.top = "ceiling"
+	}
+	if e.top == "height" {
+		e.fixed = base + 1000
+		if q := w.aboveFloor(wall.ID, "height", referenceRoom(wall)); q != nil {
+			e.fixed = base + q.number()
+		}
+	}
+	return e
+}
+
+func (e *extent) ceiling(p Point2) float64 {
+	best, height := math.Inf(1), e.bottom+usualClearance
+	for _, s := range e.ceilings {
+		d, z := s.Nearest(p)
+		if d = r1(d); d < best || d == best && z > height {
+			best, height = d, z
+		}
+	}
+	return height
+}
+
+func (e *extent) end(p Point2) float64 {
+	switch e.top {
+	case "storey":
+		return *e.upper
+	case "height":
+		return e.fixed
+	default:
+		return e.ceiling(p)
+	}
+}
+
+type capped struct {
+	shape plane.Shape
+	limit *float64
+}
+
+// underRoof splits a wall where the storey above does not stand on it: there it goes on up to the roof.
+func (e *extent) underRoof(shape plane.Shape) []capped {
+	whole := []capped{{shape, e.upper}}
+	if e.upper == nil || e.above.Empty() || !e.external {
+		return whole
+	}
+	// a storey above that is a few mm off must not leave a thin fin beside it
+	free := e.Intersection(e.open(e.Difference(shape, e.above), 10), shape)
+	if free.Area() <= 1e3 {
+		return whole
+	}
+	var result []capped
+	for _, p := range e.WithoutHoles(free) {
+		result = append(result, capped{p, nil})
+	}
+	if len(result) == 0 {
+		return whole
+	}
+	for _, p := range e.WithoutHoles(e.Difference(shape, free)) {
+		result = append(result, capped{p, e.upper})
+	}
+	return result
+}
+
+// open removes strips that are thinner than twice the width.
+func (w *work) open(s plane.Shape, width float64) plane.Shape {
+	return w.Offset(w.Offset(s, -width), width)
+}
+
+// solids fills a part of the wall; low and high replace its bottom and top.
+func (e *extent) solids(role string, shape plane.Shape, low, high func(Point2) float64) []Solid {
+	parts := []piece{{shape, e.end}}
+	if high != nil {
+		parts[0].z = high
+	} else if e.top == "roof" {
+		parts = nil
+		for _, c := range e.underRoof(shape) {
+			parts = append(parts, e.belowRoof(c.shape, c.limit)...)
+		}
+		slices.SortStableFunc(parts, func(a, b piece) int { return a.shape.Outline().Compare(b.shape.Outline()) })
+	}
+	if low == nil {
+		low = constant(e.bottom)
+	}
+	var result []Solid
+	for _, part := range parts {
+		ring := part.shape.Outline()
+		bottom, top := make([]Point3, len(ring)), make([]Point3, len(ring))
+		tallest := 0.0
+		for i, p := range ring {
+			from := low(p)
+			to := max(part.z(p), from)
+			tallest = max(tallest, to-from)
+			bottom[i] = e.shift(e.storey, p, from-e.bottom).At(from)
+			top[i] = e.shift(e.storey, p, to-e.bottom).At(to)
+		}
+		if tallest >= 1 {
+			result = append(result, e.prism(role, bottom, top))
+		}
+	}
+	return result
+}
+
+// hole is an opening along a wall.
+type hole struct {
+	opening   string
+	jambs     [2]Point2
+	from, to  float64
+	low, high func(Point2) float64
+}
+
+func (w *work) wall(s *building.Storey, shape *wallShape, junctions []plane.Shape, leans [2]faceLean) {
+	wall := shape.wall
+	e := w.extent(s.ID, wall)
+	var holes []hole
+	result := &Wall{
+		ID: wall.ID, Named: wall.Named, Type: wall.Type, Storey: s.ID, External: e.external, BuildUp: wall.BuildUp,
+		Props: wall.Props, State: wall.State.Or(),
+	}
+	cut := func(h hole) bool {
+		t := [2]float64{shape.along(h.jambs[0]), shape.along(h.jambs[1])}
+		h.from, h.to = min(t[0], t[1]), max(t[0], t[1])
+		inside := h.from >= shape.from-1 && h.to <= shape.to+1
+		h.from, h.to = max(h.from, shape.from), min(h.to, shape.to)
+		if h.to-h.from > 1 {
+			holes = append(holes, h)
+		}
+		return inside
+	}
+	for _, o := range s.Openings {
+		if o.Host != wall.ID {
+			continue
+		}
+		w.At(o.ID)
+		// before the wall is measured both jambs sit on the same spot: there is no opening to draw yet
+		if !w.known(o.Jambs.Inside...) || plane.Dist(w.xy[o.Jambs.Inside[0]], w.xy[o.Jambs.Inside[1]]) < 1 {
+			w.skip(o.ID, "undetermined", o.ID)
+			continue
+		}
+		opening, h := w.opening(s, shape, o)
+		if !cut(h) && w.determined(o.Jambs.Inside...) { // nobody measured where it sits: nothing contradicts
+			w.skip(o.ID, "opening_outside_wall", o.ID, wall.ID)
+		}
+		w.out.Openings = append(w.out.Openings, opening)
+		result.Openings = append(result.Openings, o.ID)
+		for _, upper := range o.Continues {
+			w.spans[upper] = append(w.spans[upper], h)
+		}
+	}
+	for _, h := range w.spans[wall.ID] {
+		if !cut(h) {
+			w.skip(h.opening, "opening_outside_wall", h.opening, wall.ID)
+		}
+		result.Openings = append(result.Openings, h.opening)
+	}
+	niches := w.niches(shape)
+	w.overlaps(niches, holes)
+	w.At(wall.ID)
+	edges := slices.Clone(shape.marks)
+	for _, h := range holes {
+		edges = append(edges, h.from, h.to)
+	}
+	for _, n := range niches {
+		w.recesses[n.e.ID] = n
+		if n.to-n.from > 1 { // one that lies past the end of its wall is reported and takes nothing out
+			edges = append(edges, n.from, n.to)
+		}
+	}
+	slices.Sort(edges)
+	for i, to := range edges[1:] {
+		from := edges[i]
+		if to-from < 1 {
+			continue
+		}
+		middle := (from + to) / 2
+		cell := w.Sound(shape.cell(from, to))
+		at := slices.IndexFunc(holes, func(h hole) bool { return h.from <= middle && middle <= h.to })
+		here := slices.DeleteFunc(slices.Clone(niches), func(n *niche) bool { return middle < n.from || middle > n.to })
+		add := func(role string, low, high func(Point2) float64) {
+			result.Solids = append(result.Solids, w.recessed(e, role, cell, low, high, here)...)
+		}
+		switch {
+		case at >= 0:
+			add("below_opening", nil, holes[at].low)
+			add("above_opening", holes[at].high, nil)
+		case len(holes) > 0:
+			add("pier", nil, nil)
+		default:
+			add("body", nil, nil)
+		}
+	}
+	for _, p := range junctions {
+		result.Solids = append(result.Solids, e.solids("junction", p, nil, nil)...)
+	}
+	// a seam between two pieces must not split the footprint
+	var parts []plane.Shape
+	for _, p := range slices.Concat(shape.pieces, junctions) {
+		parts = append(parts, w.Offset(p, 0.3))
+	}
+	// the footprint stays whole: what is under and over a wall rests on it, and a niche is above or below that
+	for _, p := range w.WithoutHoles(w.Offset(w.Union(parts...), -0.3).Simplify(0.3)) {
+		result.Footprint = append(result.Footprint, p.Outline())
+	}
+	result.Thickness = w.wallThickness(shape)
+	result.Provenance, result.Determined = result.Thickness.Provenance, result.Thickness.Determined
+	result.Layers = w.wallLayers(wall, result.Thickness)
+	if carries, ok := wall.Props["Pset_WallCommon.LoadBearing"].(bool); ok {
+		result.LoadBearing = &carries
+	}
+	for side, f := range wall.Faces {
+		face := WallFace{Points: w.face(f), Lean: leans[side].lean, Assumptions: leans[side].assumptions}
+		if f.Room != "" {
+			face.Room = pointer(f.Room)
+		}
+		for _, t := range shape.marks {
+			face.Line = append(face.Line, shape.at(side, t))
+		}
+		result.Faces = append(result.Faces, face)
+	}
+	w.out.Walls = append(w.out.Walls, result)
+}
+
+func (w *work) wallThickness(shape *wallShape) WallThickness {
+	var values []float64
+	mean := 0.0
+	for _, t := range shape.marks {
+		values = append(values, shape.thickness(t))
+		mean += values[len(values)-1] / float64(len(shape.marks))
+	}
+	var measured []*observation.Observation
+	for _, o := range w.b.WallObservations(shape.wall.ID) {
+		if o.Kind == observation.Thickness {
+			measured = append(measured, o)
+		}
+	}
+	ends := slices.Concat(shape.wall.Faces[0].Edge, shape.wall.Faces[1].Edge)
+	provenance := w.weakest(ends...)
+	if len(measured) > 0 {
+		provenance = observation.Dominant(measured)
+	}
+	// propagated from the four ends of the faces to the middle of the wall
+	normal := plane.Left(shape.u)
+	middle := (shape.from + shape.to) / 2
+	var gradient [][2]float64
+	for side, face := range shape.wall.Faces {
+		a, b := shape.along(w.xy[face.Edge[0]]), shape.along(w.xy[face.Edge[1]])
+		if a == b {
+			b++
+		}
+		k, sign := (middle-a)/(b-a), float64(2*side-1)
+		gradient = append(gradient,
+			Point2{}.Add((1-k)*sign, normal), Point2{}.Add(k*sign, normal))
+	}
+	return WallThickness{
+		Min: r1(slices.Min(values)), Max: r1(slices.Max(values)), Mean: r1(mean),
+		Sigma: r1(w.plan.Propagate(ends, gradient)), Provenance: provenance, Determined: w.determined(ends...),
+	}
+}
+
+func (w *work) wallLayers(wall *building.Wall, thickness WallThickness) []WallLayer {
+	buildUp := w.b.BuildUp(wall)
+	if buildUp == nil {
+		return nil
+	}
+	var layers []WallLayer
+	missing, count := 0, 0
+	rest, sigma := thickness.Mean, thickness.Sigma
+	for i, l := range buildUp.Layers {
+		q := orUnknown(w.layer(wall.ID, buildUp.ID, l.ID))
+		if !q.known() {
+			missing, count = i, count+1
+		}
+		rest, sigma = rest-q.number(), math.Hypot(sigma, q.uncertainty())
+		layers = append(layers, WallLayer{l.ID, l.Function, l.Material, q, false})
+	}
+	if count == 1 && rest > 0 {
+		layers[missing].Thickness, layers[missing].Remainder = quantity(rest, sigma, thickness.Provenance), true
+	}
+	return layers
+}
+
+// formatPoint names a gap that has no id of its own by its first corner.
+func formatPoint(p Point2) string { return fmt.Sprintf("(%.1f, %.1f)", p[0], p[1]) }

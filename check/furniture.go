@@ -1,0 +1,182 @@
+package check
+
+import (
+	"math"
+	"slices"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/internal/plane"
+)
+
+const (
+	doorway   = 300.0     // mm that stay free in front of an opening
+	tight     = 20.0      // mm that furniture may share, for measures that are not exact
+	maxPairs  = 5_000_000 // solids that are compared; a stranger could otherwise keep a server busy
+	underDoor = 30.0      // mm; what is lower does not stop a door
+)
+
+// part is a solid with its box, which is quicker to compare.
+type part struct {
+	plan      plane.Ring
+	from, to  plane.P2
+	low, high float64
+}
+
+type standing struct {
+	id       string
+	free     bool
+	parts    []part
+	from, to plane.P2
+}
+
+// solidPlan is the plan of a solid; its rings can lie beside each other.
+func solidPlan(s geometry.Solid) plane.Ring {
+	return plane.Hull(append(plane.PlanRing(s.Bottom), plane.PlanRing(s.Top)...)...).Outline()
+}
+
+func apart(a0, a1, b0, b1 plane.P2) bool {
+	return a1[0] <= b0[0] || b1[0] <= a0[0] || a1[1] <= b0[1] || b1[1] <= a0[1]
+}
+
+// freeObjects looks for free objects that block a door or stand in something else.
+func (c *checker) freeObjects() {
+	rooms := map[string][]standing{}
+	for _, e := range c.g.Elements {
+		if e.Room == nil || e.State == building.Removed || e.Type == "core:ceiling_void" || e.Type == geometry.NicheType {
+			continue
+		}
+		x := standing{id: e.ID, free: e.Object != "", from: plane.P2{math.Inf(1), math.Inf(1)}, to: plane.P2{math.Inf(-1), math.Inf(-1)}}
+		for _, s := range slices.Concat(e.Solids, c.g.ObjectSolids(e)) {
+			p := part{plan: solidPlan(s), low: math.Inf(1), high: math.Inf(-1)}
+			if len(p.plan) < 3 {
+				continue
+			}
+			for _, q := range slices.Concat(s.Bottom, s.Top) {
+				p.low, p.high = min(p.low, q[2]), max(p.high, q[2])
+			}
+			p.from, p.to = p.plan.Bounds()
+			for i := range 2 {
+				x.from[i], x.to[i] = min(x.from[i], p.from[i]), max(x.to[i], p.to[i])
+			}
+			x.parts = append(x.parts, p)
+		}
+		rooms[*e.Room] = append(rooms[*e.Room], x)
+	}
+	for _, o := range c.g.Openings {
+		if o.Type == "core:window" || o.State == building.Removed {
+			continue
+		}
+		for side, room := range o.Rooms {
+			if room == nil {
+				continue
+			}
+			for _, x := range rooms[*room] {
+				if x.free {
+					c.At(x.id)
+					c.blocked(o, side, *room, x)
+				}
+			}
+		}
+	}
+	pairs := 0
+	for _, r := range c.g.Rooms {
+		list := rooms[r.ID]
+		for i, a := range list {
+			c.At(a.id)
+			for _, b := range list[i+1:] {
+				if c.Err() != nil {
+					return
+				}
+				if !a.free && !b.free || apart(a.from, a.to, b.from, b.to) {
+					continue
+				}
+				if pairs += len(a.parts) * len(b.parts); pairs > maxPairs {
+					return
+				}
+				if inside := c.overlap(a, b); inside > tight {
+					value := math.RoundToEven(inside)
+					c.add(newFinding("objects_overlap", []string{a.id, b.id}, number(value), b.id).with(value, "mm"))
+				}
+			}
+		}
+	}
+}
+
+// overlap is how deep two objects are inside each other, 0 when they only touch.
+func (c *checker) overlap(a, b standing) float64 {
+	deepest := 0.0
+	for _, p := range a.parts {
+		for _, q := range b.parts {
+			height := min(p.high, q.high) - max(p.low, q.low)
+			if height <= deepest || apart(p.from, p.to, q.from, q.to) {
+				continue
+			}
+			shared := c.Intersection(plane.Polygon(p.plan), plane.Polygon(q.plan))
+			for _, piece := range c.Parts(shared) {
+				outline := piece.Outline()
+				if around := outline.Perimeter(); around > 0 {
+					// of a square this is its side; of a long strip twice its width, so its box counts too
+					width := min(4*piece.Area()/around, narrow(outline))
+					deepest = max(deepest, min(height, width))
+				}
+			}
+		}
+	}
+	return deepest
+}
+
+// narrow is the shorter side of the box around a ring.
+func narrow(r plane.Ring) float64 {
+	low, high := r.Bounds()
+	return min(high[0]-low[0], high[1]-low[1])
+}
+
+// blocked reports an object in front of an opening or in the way of its leaf.
+func (c *checker) blocked(o *geometry.Opening, side int, room string, x standing) {
+	quad := o.QuadInside
+	if side == 1 {
+		quad = o.QuadOutside
+	}
+	a, b := quad[0].Plan(), quad[1].Plan()
+	width := plane.Dist(a, b)
+	if width < 1 || c.rooms[room] == nil {
+		return
+	}
+	u := plane.Unit(a, b)
+	n := plane.Left(u)
+	if !c.rooms[room].Polygon.Contains(plane.Mid(a, b).Add(50, n)) {
+		n = plane.P2{-n[0], -n[1]}
+	}
+	free := c.Sound(plane.Ring{a, b, b.Add(doorway, n), a.Add(doorway, n)})
+	if o.Swing != nil && *o.Swing == side && o.Hinge != nil && len(o.Sashes) == 0 {
+		hinge, along := a, u
+		if *o.Hinge == 1 {
+			hinge, along = b, plane.P2{-u[0], -u[1]}
+		}
+		leaf := plane.Ring{hinge}
+		for k := range 9 {
+			sin, cos := math.Sincos(float64(k) * math.Pi / 16)
+			leaf = append(leaf, hinge.Add(width*cos, along).Add(width*sin, n))
+		}
+		free = c.Union(free, c.Sound(leaf))
+	}
+	blockedFrom, blockedTo := math.Inf(1), math.Inf(-1)
+	for _, p := range x.parts {
+		if p.high < quad[0][2]+underDoor || p.low > quad[3][2] {
+			continue
+		}
+		for _, piece := range c.Parts(c.Intersection(free, plane.Polygon(p.plan))) {
+			if piece.Area() < 1000 {
+				continue
+			}
+			for _, q := range piece.Outline() {
+				d := q.Sub(a).Dot(u)
+				blockedFrom, blockedTo = min(blockedFrom, d), max(blockedTo, d)
+			}
+		}
+	}
+	if value := math.RoundToEven(blockedTo - blockedFrom); value > tight {
+		c.add(newFinding("object_blocks_door", []string{x.id, o.ID}, o.ID, number(value)).with(value, "mm"))
+	}
+}

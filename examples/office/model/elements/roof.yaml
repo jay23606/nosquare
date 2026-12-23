@@ -1,0 +1,48 @@
+points:
+  - {id: "p-roof-1", kind: "roof"}
+  - {id: "p-roof-2", kind: "roof"}
+  - {id: "p-roof-3", kind: "roof"}
+  - {id: "p-roof-4", kind: "roof"}
+  - {id: "p-roof-5", kind: "roof"}
+  - {id: "p-roof-6", kind: "roof"}
+  - {id: "p-roof-7", kind: "roof"}
+  - {id: "p-roof-8", kind: "roof"}
+  - {id: "p-roof-9", kind: "roof"}
+  - {id: "p-roof-10", kind: "roof"}
+  - {id: "p-roof-11", kind: "roof"}
+  - {id: "p-roof-12", kind: "roof"}
+  - {id: "p-skylight-1", kind: "roof"}
+  - {id: "p-skylight-2", kind: "roof"}
+  - {id: "p-skylight-3", kind: "roof"}
+  - {id: "p-skylight-4", kind: "roof"}
+  - {id: "p-skylight-5", kind: "roof"}
+  - {id: "p-skylight-6", kind: "roof"}
+  - {id: "p-terrace-1", kind: "roof"}
+  - {id: "p-terrace-2", kind: "roof"}
+  - {id: "p-terrace-3", kind: "roof"}
+  - {id: "p-terrace-4", kind: "roof"}
+elements:
+  - id: "e-roof"
+    name: "Flat roof"
+    names: {de: "Flachdach"}
+    type: "core:roof"
+    planes:
+      - {id: "south", points: ["p-roof-1", "p-roof-2", "p-roof-3", "p-roof-4"], material: "gravel"}
+      - {id: "north", points: ["p-roof-5", "p-roof-6", "p-roof-7", "p-roof-8"], material: "green roof"}
+      - {id: "west", points: ["p-roof-4", "p-roof-9", "p-roof-10", "p-roof-5"], material: "photovoltaics"}
+      - {id: "east", points: ["p-roof-11", "p-roof-3", "p-roof-6", "p-roof-12"], material: "photovoltaics"}
+  - id: "e-skylight"
+    name: "Glass roof over the atrium"
+    names: {de: "Glasdach über dem Atrium"}
+    type: "core:skylight"
+    planes:
+      - {id: "south", points: ["p-skylight-1", "p-skylight-2", "p-skylight-3", "p-skylight-4"], material: "glass"}
+      - {id: "north", points: ["p-skylight-4", "p-skylight-3", "p-skylight-5", "p-skylight-6"], material: "glass"}
+      - {id: "west", points: ["p-skylight-1", "p-skylight-4", "p-skylight-6"], material: "glass"}
+      - {id: "east", points: ["p-skylight-5", "p-skylight-3", "p-skylight-2"], material: "glass"}
+  - id: "e-terrace"
+    name: "Roof terrace"
+    names: {de: "Dachterrasse"}
+    type: "core:roof"
+    planes:
+      - {id: "deck", points: ["p-terrace-1", "p-terrace-2", "p-terrace-3", "p-terrace-4"], material: "timber decking"}

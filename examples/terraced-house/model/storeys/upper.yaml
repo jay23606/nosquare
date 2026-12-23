@@ -1,0 +1,275 @@
+storey: {id: "s-upper", outline: ["p-upper-x1", "p-upper-x2", "p-upper-x3", "p-upper-x4"]}
+points:
+  - {id: "p-upper-x1", kind: "outline"}
+  - {id: "p-upper-x2", kind: "outline"}
+  - {id: "p-upper-x3", kind: "outline"}
+  - {id: "p-upper-x4", kind: "outline"}
+  - {id: "p-bedroom-1", kind: "corner"}
+  - {id: "p-bedroom-2", kind: "corner"}
+  - {id: "p-bedroom-3", kind: "corner"}
+  - {id: "p-bedroom-4", kind: "corner"}
+  - {id: "p-landing-upper-1", kind: "corner"}
+  - {id: "p-landing-upper-2", kind: "corner"}
+  - {id: "p-landing-upper-3", kind: "corner"}
+  - {id: "p-landing-upper-4", kind: "corner"}
+  - {id: "p-child-1", kind: "corner"}
+  - {id: "p-child-2", kind: "corner"}
+  - {id: "p-child-3", kind: "corner"}
+  - {id: "p-child-4", kind: "corner"}
+  - {id: "p-bath-1", kind: "corner"}
+  - {id: "p-bath-2", kind: "corner"}
+  - {id: "p-bath-3", kind: "corner"}
+  - {id: "p-bath-4", kind: "corner"}
+  - {id: "p-bedroom-door-j1", kind: "opening_edge", on: ["p-bedroom-3", "p-bedroom-4"]}
+  - {id: "p-bedroom-door-j2", kind: "opening_edge", on: ["p-bedroom-3", "p-bedroom-4"]}
+  - {id: "p-bedroom-door-j3", kind: "opening_edge", on: ["p-landing-upper-1", "p-landing-upper-2"]}
+  - {id: "p-bedroom-door-j4", kind: "opening_edge", on: ["p-landing-upper-1", "p-landing-upper-2"]}
+  - {id: "p-child-door-j1", kind: "opening_edge", on: ["p-landing-upper-3", "p-landing-upper-4"]}
+  - {id: "p-child-door-j2", kind: "opening_edge", on: ["p-landing-upper-3", "p-landing-upper-4"]}
+  - {id: "p-child-door-j3", kind: "opening_edge", on: ["p-child-1", "p-child-2"]}
+  - {id: "p-child-door-j4", kind: "opening_edge", on: ["p-child-1", "p-child-2"]}
+  - {id: "p-bath-door-j1", kind: "opening_edge", on: ["p-landing-upper-3", "p-landing-upper-4"]}
+  - {id: "p-bath-door-j2", kind: "opening_edge", on: ["p-landing-upper-3", "p-landing-upper-4"]}
+  - {id: "p-bath-door-j3", kind: "opening_edge", on: ["p-bath-1", "p-bath-2"]}
+  - {id: "p-bath-door-j4", kind: "opening_edge", on: ["p-bath-1", "p-bath-2"]}
+  - {id: "p-bedroom-1-j1", kind: "opening_edge", on: ["p-bedroom-1", "p-bedroom-2"]}
+  - {id: "p-bedroom-1-j2", kind: "opening_edge", on: ["p-bedroom-1", "p-bedroom-2"]}
+  - {id: "p-bedroom-2-j1", kind: "opening_edge", on: ["p-bedroom-1", "p-bedroom-2"]}
+  - {id: "p-bedroom-2-j2", kind: "opening_edge", on: ["p-bedroom-1", "p-bedroom-2"]}
+  - {id: "p-bedroom-3-j1", kind: "opening_edge", on: ["p-bedroom-1", "p-bedroom-2"]}
+  - {id: "p-bedroom-3-j2", kind: "opening_edge", on: ["p-bedroom-1", "p-bedroom-2"]}
+  - {id: "p-child-j1", kind: "opening_edge", on: ["p-child-3", "p-child-4"]}
+  - {id: "p-child-j2", kind: "opening_edge", on: ["p-child-3", "p-child-4"]}
+  - {id: "p-bath-j1", kind: "opening_edge", on: ["p-bath-3", "p-bath-4"]}
+  - {id: "p-bath-j2", kind: "opening_edge", on: ["p-bath-3", "p-bath-4"]}
+rooms:
+  - id: "r-bedroom"
+    name: "Bedroom"
+    names: {de: "Schlafzimmer"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-bedroom-1"
+      - "p-bedroom-1-j1"
+      - "p-bedroom-1-j2"
+      - "p-bedroom-2-j1"
+      - "p-bedroom-2-j2"
+      - "p-bedroom-3-j1"
+      - "p-bedroom-3-j2"
+      - "p-bedroom-2"
+      - "p-bedroom-3"
+      - "p-bedroom-door-j1"
+      - "p-bedroom-door-j2"
+      - "p-bedroom-4"
+    floor: {surface: "points"}
+    ceiling: {surface: "level"}
+    props: {core.use: "bedroom"}
+  - id: "r-landing-upper"
+    name: "Landing"
+    names: {de: "Flur"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-landing-upper-1"
+      - "p-bedroom-door-j4"
+      - "p-bedroom-door-j3"
+      - "p-landing-upper-2"
+      - "p-landing-upper-3"
+      - "p-bath-door-j1"
+      - "p-bath-door-j2"
+      - "p-child-door-j1"
+      - "p-child-door-j2"
+      - "p-landing-upper-4"
+    floor: {surface: "points", openings: ["e-stair-lower"]}
+    ceiling: {surface: "level"}
+    props: {core.use: "circulation"}
+  - id: "r-child"
+    name: "Child's room"
+    names: {de: "Kinderzimmer"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-child-1"
+      - "p-child-door-j4"
+      - "p-child-door-j3"
+      - "p-child-2"
+      - "p-child-3"
+      - "p-child-j1"
+      - "p-child-j2"
+      - "p-child-4"
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.use: "bedroom"}
+  - id: "r-bath"
+    name: "Bathroom"
+    names: {de: "Bad"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-bath-1"
+      - "p-bath-door-j4"
+      - "p-bath-door-j3"
+      - "p-bath-2"
+      - "p-bath-3"
+      - "p-bath-j1"
+      - "p-bath-j2"
+      - "p-bath-4"
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.use: "bathroom"}
+walls:
+  - id: "w-bedroom-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-bedroom", edge: ["p-bedroom-1", "p-bedroom-2"]}
+      - {outline: "s-upper", edge: ["p-upper-x1", "p-upper-x2"]}
+    build_up: "b-frame"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-bedroom-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-bedroom", edge: ["p-bedroom-2", "p-bedroom-3"]}
+      - {outline: "s-upper", edge: ["p-upper-x2", "p-upper-x3"]}
+    build_up: "b-party"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-bedroom-landing-upper"
+    type: "core:wall"
+    faces:
+      - {room: "r-bedroom", edge: ["p-bedroom-3", "p-bedroom-4"]}
+      - {room: "r-landing-upper", edge: ["p-landing-upper-1", "p-landing-upper-2"]}
+    build_up: "b-inner-frame"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-bedroom-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}
+      - {outline: "s-upper", edge: ["p-upper-x4", "p-upper-x1"]}
+    build_up: "b-party"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-upper-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      - {outline: "s-upper", edge: ["p-upper-x2", "p-upper-x3"]}
+    build_up: "b-party"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-upper-child"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      - {room: "r-child", edge: ["p-child-1", "p-child-2"]}
+    build_up: "b-inner-frame"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-upper-bath"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      - {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}
+    build_up: "b-inner-frame"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-upper-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-upper", edge: ["p-landing-upper-4", "p-landing-upper-1"]}
+      - {outline: "s-upper", edge: ["p-upper-x4", "p-upper-x1"]}
+    build_up: "b-party"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-child-bath"
+    type: "core:wall"
+    faces: [{room: "r-child", edge: ["p-child-2", "p-child-3"]}, {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}]
+    build_up: "b-inner-frame"
+    top: "storey"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-child-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-child", edge: ["p-child-3", "p-child-4"]}
+      - {outline: "s-upper", edge: ["p-upper-x3", "p-upper-x4"]}
+    build_up: "b-frame"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-child-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-child", edge: ["p-child-4", "p-child-1"]}
+      - {outline: "s-upper", edge: ["p-upper-x4", "p-upper-x1"]}
+    build_up: "b-party"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-bath-out-1"
+    type: "core:wall"
+    faces: [{room: "r-bath", edge: ["p-bath-2", "p-bath-3"]}, {outline: "s-upper", edge: ["p-upper-x2", "p-upper-x3"]}]
+    build_up: "b-party"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-bath-out-2"
+    type: "core:wall"
+    faces: [{room: "r-bath", edge: ["p-bath-3", "p-bath-4"]}, {outline: "s-upper", edge: ["p-upper-x3", "p-upper-x4"]}]
+    build_up: "b-frame"
+    top: "storey"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+openings:
+  - id: "op-bedroom-door"
+    type: "core:door"
+    host: "w-bedroom-landing-upper"
+    jambs: {inside: ["p-bedroom-door-j1", "p-bedroom-door-j2"], outside: ["p-bedroom-door-j3", "p-bedroom-door-j4"]}
+    reference: "structural"
+    hinge: "p-bedroom-door-j1"
+    swing: "r-bedroom"
+  - id: "op-child-door"
+    type: "core:door"
+    host: "w-landing-upper-child"
+    jambs: {inside: ["p-child-door-j1", "p-child-door-j2"], outside: ["p-child-door-j3", "p-child-door-j4"]}
+    reference: "structural"
+    hinge: "p-child-door-j1"
+    swing: "r-child"
+  - id: "op-bath-door"
+    type: "core:door"
+    host: "w-landing-upper-bath"
+    jambs: {inside: ["p-bath-door-j1", "p-bath-door-j2"], outside: ["p-bath-door-j3", "p-bath-door-j4"]}
+    reference: "structural"
+    hinge: "p-bath-door-j1"
+    swing: "r-bath"
+  - id: "op-bedroom-1"
+    type: "core:window"
+    host: "w-bedroom-out-1"
+    jambs: {inside: ["p-bedroom-1-j1", "p-bedroom-1-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "turn", hinge: 1}]
+    props: {core.glazing: "single", core.construction: "box window"}
+  - id: "op-bedroom-2"
+    type: "core:window"
+    host: "w-bedroom-out-1"
+    jambs: {inside: ["p-bedroom-2-j1", "p-bedroom-2-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "turn", hinge: 1}]
+    props: {core.glazing: "single", core.construction: "box window"}
+  - id: "op-bedroom-3"
+    type: "core:window"
+    host: "w-bedroom-out-1"
+    jambs: {inside: ["p-bedroom-3-j1", "p-bedroom-3-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "turn", hinge: 1}]
+    props: {core.glazing: "single", core.construction: "box window"}
+  - id: "op-child"
+    type: "core:window"
+    host: "w-child-out-1"
+    jambs: {inside: ["p-child-j1", "p-child-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "turn", hinge: 1}]
+    props: {core.glazing: "single", core.construction: "box window"}
+  - id: "op-bath"
+    type: "core:window"
+    host: "w-bath-out-2"
+    jambs: {inside: ["p-bath-j1", "p-bath-j2"]}
+    reference: "finished"
+    sashes: [{from: 0, to: 0.5, kind: "turn", hinge: 0}, {from: 0.5, to: 1, kind: "turn", hinge: 1}]
+    props: {core.glazing: "single", core.construction: "box window"}

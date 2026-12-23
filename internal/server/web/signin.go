@@ -1,0 +1,404 @@
+package web
+
+import (
+	"errors"
+	"net/http"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+	"unicode"
+
+	"github.com/layer87-labs/nosquare/internal/server/auth"
+	"github.com/layer87-labs/nosquare/internal/server/config"
+	"github.com/layer87-labs/nosquare/internal/server/i18n"
+	"github.com/layer87-labs/nosquare/internal/server/store"
+)
+
+func redirect(w http.ResponseWriter, r *http.Request, path string) error {
+	http.Redirect(w, r, path, http.StatusSeeOther)
+	return nil
+}
+
+func (s *Server) home(w http.ResponseWriter, r *http.Request, c *call) error {
+	if c.person == nil {
+		return redirect(w, r, "/sign-in")
+	}
+	return redirect(w, r, startPage)
+}
+
+const startPage = "/buildings"
+
+type signInData struct {
+	Email, Next string
+	Problem     *Problem
+}
+
+func (s *Server) signInPage(w http.ResponseWriter, r *http.Request, c *call) error {
+	next := auth.LocalPath(r.URL.Query().Get("next"))
+	if c.person != nil {
+		if next == "" {
+			next = startPage
+		}
+		return redirect(w, r, next)
+	}
+	s.render(w, c, http.StatusOK, "signin", "signin.title", signInData{Next: next})
+	return nil
+}
+
+func (s *Server) requestLink(w http.ResponseWriter, r *http.Request, c *call) error {
+	data := signInData{Email: strings.TrimSpace(r.PostFormValue("email")), Next: auth.LocalPath(r.PostFormValue("next"))}
+	refuse := func(p *Problem) error {
+		note(r, func(i *info) { i.code = p.Code })
+		data.Problem = p
+		s.render(w, c, p.Status, "signin", "signin.title", data)
+		return nil
+	}
+	email, err := config.NormalizeEmail(data.Email)
+	if err != nil {
+		return refuse(&Problem{Status: http.StatusBadRequest, Code: "E_EMAIL"})
+	}
+	browser, err := s.Auth.RequestLink(r.Context(), c.origin, email, c.language, data.Next)
+	if errors.Is(err, auth.ErrTooMany) {
+		return refuse(problemOf(err))
+	} else if err != nil {
+		return err
+	}
+	s.setCookie(w, browserCookie, browser, 20*time.Minute)
+	return redirect(w, r, "/sign-in/code")
+}
+
+type codeData struct{ Problem *Problem }
+
+func (s *Server) codePage(w http.ResponseWriter, r *http.Request, c *call) error {
+	if s.cookie(r, browserCookie) == "" {
+		return redirect(w, r, "/sign-in")
+	}
+	s.render(w, c, http.StatusOK, "code", "code.title", codeData{})
+	return nil
+}
+
+func (s *Server) confirmCode(w http.ResponseWriter, r *http.Request, c *call) error {
+	result, err := s.Auth.ByCode(r.Context(), c.origin, r.PostFormValue("code"), s.cookie(r, browserCookie), clientHint(r), c.language)
+	if errors.Is(err, auth.ErrInvalid) {
+		s.signIns.Inc("code", "refused")
+		p := &Problem{Status: http.StatusForbidden, Code: "E_CODE"}
+		note(r, func(i *info) { i.code = p.Code })
+		s.render(w, c, p.Status, "code", "code.title", codeData{p})
+		return nil
+	} else if err != nil {
+		return err
+	}
+	return s.welcome(w, r, "code", result)
+}
+
+func (s *Server) welcome(w http.ResponseWriter, r *http.Request, way string, result auth.SignedIn) error {
+	s.signIns.Inc(way, "ok")
+	if old := s.cookie(r, sessionCookie); old != "" { // the browser forgets it, so nobody else may use it either
+		if err := s.Auth.End(r.Context(), old); err != nil {
+			return err
+		}
+	}
+	s.setCookie(w, browserCookie, "", 0)
+	s.setCookie(w, sessionCookie, result.Secret, auth.SessionAbsolute)
+	if result.Next == "" {
+		result.Next = startPage
+	}
+	return redirect(w, r, result.Next)
+}
+
+type linkData struct {
+	Token string
+	State store.LinkState
+}
+
+// linkPage only looks. Mail scanners and previews open links too; what they fetch must not use a link up.
+func (s *Server) linkPage(w http.ResponseWriter, r *http.Request, c *call) error {
+	token := r.URL.Query().Get("token")
+	state, err := s.Auth.Inspect(r.Context(), token, s.cookie(r, browserCookie))
+	if err != nil {
+		return err
+	}
+	s.render(w, c, http.StatusOK, "link", "link.title", linkData{token, state})
+	return nil
+}
+
+func (s *Server) confirmLink(w http.ResponseWriter, r *http.Request, c *call) error {
+	token, browser := r.PostFormValue("token"), s.cookie(r, browserCookie)
+	result, err := s.Auth.ByLink(r.Context(), c.origin, token, browser, clientHint(r), c.language)
+	if errors.Is(err, auth.ErrInvalid) {
+		s.signIns.Inc("link", "refused")
+		note(r, func(i *info) { i.code = "E_SIGN_IN_INVALID" })
+		state, err := s.Auth.Inspect(r.Context(), token, browser)
+		if err != nil {
+			return err
+		}
+		s.render(w, c, http.StatusForbidden, "link", "link.title", linkData{token, state})
+		return nil
+	} else if err != nil {
+		return err
+	}
+	return s.welcome(w, r, "link", result)
+}
+
+func (s *Server) signOut(w http.ResponseWriter, r *http.Request, c *call) error {
+	if c.person != nil {
+		if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) error {
+			return tx.RevokeSession(r.Context(), c.person.ID, c.session.ID)
+		}); err != nil && !errors.Is(err, store.ErrNotFound) {
+			return err
+		}
+	}
+	s.setCookie(w, sessionCookie, "", 0)
+	return redirect(w, r, "/sign-in")
+}
+
+type requestData struct {
+	Form    store.AccessRequest
+	Done    bool
+	Problem *Problem
+}
+
+func (s *Server) mayAsk() error {
+	if s.Config.Registration != config.Request {
+		return store.ErrNotFound
+	}
+	return nil
+}
+
+func (s *Server) requestPage(w http.ResponseWriter, r *http.Request, c *call) error {
+	if err := s.mayAsk(); err != nil {
+		return err
+	}
+	s.render(w, c, http.StatusOK, "request", "request.title", requestData{Done: r.URL.Query().Has("done")})
+	return nil
+}
+
+func (s *Server) requestAccess(w http.ResponseWriter, r *http.Request, c *call) error {
+	if err := s.mayAsk(); err != nil {
+		return err
+	}
+	form := store.AccessRequest{Email: strings.TrimSpace(r.PostFormValue("email")), Name: line(r.PostFormValue("name"), 100),
+		Company: line(r.PostFormValue("company"), 100), Message: clean(r.PostFormValue("message"), 1000), Locale: c.language}
+	refuse := func(p *Problem) error {
+		note(r, func(i *info) { i.code = p.Code })
+		s.render(w, c, p.Status, "request", "request.title", requestData{Form: form, Problem: p})
+		return nil
+	}
+	email, err := config.NormalizeEmail(form.Email)
+	if err != nil {
+		return refuse(&Problem{Status: http.StatusBadRequest, Code: "E_EMAIL"})
+	}
+	if form.Name == "" {
+		return refuse(&Problem{Status: http.StatusBadRequest, Code: "E_NAME"})
+	}
+	stored := form
+	stored.Email = email
+	if err := s.Auth.AskForAccess(r.Context(), c.origin, stored); errors.Is(err, auth.ErrTooMany) {
+		return refuse(&Problem{Status: http.StatusTooManyRequests, Code: "E_TOO_MANY_REQUESTS"})
+	} else if err != nil {
+		return err
+	}
+	return redirect(w, r, "/request-access?done")
+}
+
+func (s *Server) setLanguage(w http.ResponseWriter, r *http.Request, c *call) error {
+	language := i18n.Known(r.PostFormValue("language"))
+	http.SetCookie(w, &http.Cookie{Name: languageCookie, Value: language, Path: "/", MaxAge: 365 * 24 * 3600,
+		Secure: s.Config.Secure(), HttpOnly: true, SameSite: http.SameSiteLaxMode})
+	if c.person != nil {
+		if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) error {
+			return tx.UpdateAccount(r.Context(), c.person.ID, c.person.Name, c.person.Company, language)
+		}); err != nil {
+			return err
+		}
+	}
+	target := auth.LocalPath(r.PostFormValue("back"))
+	if target == "" {
+		target = "/sign-in"
+	}
+	return redirect(w, r, target)
+}
+
+// clean removes control characters except line breaks and cuts at a number of characters.
+func clean(text string, limit int) string {
+	text = strings.Map(func(c rune) rune {
+		if c == '\n' || c == '\t' || !unicode.IsControl(c) && !unicode.Is(unicode.Bidi_Control, c) && c != unicode.ReplacementChar {
+			return c
+		}
+		return -1
+	}, text)
+	if runes := []rune(text); len(runes) > limit {
+		text = string(runes[:limit])
+	}
+	return strings.TrimSpace(text)
+}
+
+// line is a text without line breaks.
+func line(text string, limit int) string {
+	return clean(strings.Join(strings.Fields(text), " "), limit)
+}
+
+// clientHint names browser and system roughly, so that people recognise their own sessions. Nothing else of the
+// header is kept.
+func clientHint(r *http.Request) string {
+	agent := r.UserAgent()
+	find := func(names ...string) string {
+		for i := 0; i < len(names); i += 2 {
+			if strings.Contains(agent, names[i]) {
+				return names[i+1]
+			}
+		}
+		return ""
+	}
+	browser := find("Firefox/", "Firefox", "Edg/", "Edge", "OPR/", "Opera", "Chrome/", "Chrome", "Safari/", "Safari")
+	system := find("Android", "Android", "iPhone", "iPhone", "iPad", "iPad", "Windows", "Windows", "Mac OS X", "macOS", "Linux", "Linux")
+	return strings.Trim(browser+", "+system, ", ")
+}
+
+// Account ----------------------------------------------------------------------------------------------------------------
+
+type accountData struct {
+	Sessions []store.Session
+	Current  string
+	Saved    bool
+
+	MCP         string // address for AI clients, empty when they are switched off
+	Connections []connection
+	Buildings   []store.Card
+}
+
+// connection is an AI client that a person has allowed something.
+type connection struct {
+	store.Grant
+	Names []string // of its buildings
+	One   bool     // it can only ever reach one
+}
+
+// Has tells whether a building is ticked.
+func (c connection) Has(id string) bool { return slices.Contains(c.Grant.Buildings, id) }
+
+func (s *Server) accountPage(w http.ResponseWriter, r *http.Request, c *call) error {
+	data := accountData{Current: c.session.ID, Saved: r.URL.Query().Has("saved")}
+	if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) (err error) {
+		if data.Sessions, err = tx.Sessions(r.Context(), c.person.ID, auth.SessionIdle); err != nil || !s.Config.MCP {
+			return err
+		}
+		data.MCP = s.resource("")
+		if data.Buildings, err = tx.Buildings(r.Context()); err != nil {
+			return err
+		}
+		grants, err := tx.Grants(r.Context())
+		for _, g := range grants {
+			connected := connection{Grant: g, One: g.Resource != data.MCP}
+			for _, b := range data.Buildings {
+				if connected.Has(b.ID) {
+					connected.Names = append(connected.Names, b.Name)
+				}
+			}
+			data.Connections = append(data.Connections, connected)
+		}
+		return err
+	}); err != nil {
+		return err
+	}
+	s.render(w, c, http.StatusOK, "account", "account.title", data)
+	return nil
+}
+
+func (s *Server) updateAccount(w http.ResponseWriter, r *http.Request, c *call) error {
+	if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) error {
+		return tx.UpdateAccount(r.Context(), c.person.ID, line(r.PostFormValue("name"), 100), line(r.PostFormValue("company"), 100),
+			i18n.Known(r.PostFormValue("language")))
+	}); err != nil {
+		return err
+	}
+	return redirect(w, r, "/account?saved")
+}
+
+func (s *Server) revokeSession(w http.ResponseWriter, r *http.Request, c *call) error {
+	id := r.PathValue("id")
+	if !store.IsID(id) {
+		return store.ErrNotFound
+	}
+	if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) error {
+		if err := tx.RevokeSession(r.Context(), c.person.ID, id); err != nil {
+			return err
+		}
+		return tx.Audit(r.Context(), c.origin, "", "session.revoke", id, nil)
+	}); err != nil {
+		return err
+	}
+	return redirect(w, r, "/account")
+}
+
+func (s *Server) revokeOthers(w http.ResponseWriter, r *http.Request, c *call) error {
+	if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) error {
+		if err := tx.RevokeOtherSessions(r.Context(), c.person.ID, c.session.ID); err != nil {
+			return err
+		}
+		return tx.Audit(r.Context(), c.origin, "", "session.revoke", "others", nil)
+	}); err != nil {
+		return err
+	}
+	return redirect(w, r, "/account")
+}
+
+// Administration ---------------------------------------------------------------------------------------------------------
+
+type adminData struct {
+	Proxied      bool // see noticeProxy
+	Requests     []store.AccessRequest
+	Accounts     []store.Person
+	DefaultLimit int
+}
+
+func (s *Server) adminPage(w http.ResponseWriter, r *http.Request, c *call) error {
+	data := adminData{Proxied: s.proxied.Load(), DefaultLimit: s.Config.Limits.Buildings}
+	if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) (err error) {
+		if data.Requests, err = tx.AccessRequests(r.Context()); err != nil {
+			return err
+		}
+		data.Accounts, err = tx.Accounts(r.Context())
+		return err
+	}); err != nil {
+		return err
+	}
+	s.render(w, c, http.StatusOK, "admin", "admin.title", data)
+	return nil
+}
+
+func (s *Server) decideRequest(w http.ResponseWriter, r *http.Request, c *call) error {
+	id, decision := r.PathValue("id"), r.PostFormValue("decision")
+	if !store.IsID(id) || decision != "approve" && decision != "reject" {
+		return store.ErrNotFound
+	}
+	if err := s.Auth.Decide(r.Context(), c.actor, c.origin, id, decision == "approve"); err != nil {
+		return err
+	}
+	return redirect(w, r, "/admin")
+}
+
+func (s *Server) administerAccount(w http.ResponseWriter, r *http.Request, c *call) error {
+	id, status := r.PathValue("id"), r.PostFormValue("status")
+	if !store.IsID(id) || status != "active" && status != "closed" && status != "disabled" {
+		return store.ErrNotFound
+	}
+	var limit *int
+	if text := strings.TrimSpace(r.PostFormValue("limit")); text != "" {
+		n, err := strconv.Atoi(text)
+		if err != nil || n < 0 || n > 10_000 {
+			return &Problem{Status: http.StatusBadRequest, Code: "E_NUMBER"}
+		}
+		limit = &n
+	}
+	if err := s.Store.As(r.Context(), c.actor, func(tx *store.Tx) error {
+		if err := tx.Administer(r.Context(), id, status, limit); err != nil {
+			return err
+		}
+		return tx.Audit(r.Context(), c.origin, "", "account.administer", id, map[string]string{"status": status})
+	}); err != nil {
+		return err
+	}
+	return redirect(w, r, "/admin")
+}

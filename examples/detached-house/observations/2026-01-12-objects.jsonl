@@ -1,0 +1,15 @@
+{"id": "o-2026-01-12-objects-001", "kind": "position", "target": "e-corner-bench-1", "along": 0, "height": 0, "depth": 0, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-002", "kind": "dimension", "target": "e-corner-bench-1", "param": "depth", "value": 1000, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-003", "kind": "dimension", "target": "e-corner-bench-1", "param": "width", "value": 1800, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-004", "kind": "position", "target": "e-table-1", "along": 560, "height": 0, "depth": 560, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-005", "kind": "dimension", "target": "e-table-1", "param": "depth", "value": 750, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-006", "kind": "dimension", "target": "e-table-1", "param": "width", "value": 1200, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-007", "kind": "position", "target": "e-chair-1", "along": 640, "height": 0, "depth": 1650, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-008", "kind": "position", "target": "e-chair-2", "along": 1180, "height": 0, "depth": 1650, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-009", "kind": "position", "target": "e-kitchen-base-1", "along": 0, "height": 0, "depth": 0, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-010", "kind": "dimension", "target": "e-kitchen-base-1", "param": "columns", "value": 4, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-011", "kind": "dimension", "target": "e-kitchen-base-1", "param": "width", "value": 2200, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-012", "kind": "position", "target": "e-shelf-1", "along": 100, "height": 0, "depth": 0, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-013", "kind": "dimension", "target": "e-shelf-1", "param": "width", "value": 400, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-014", "kind": "position", "target": "e-sofa-1", "along": 1900, "height": 0, "depth": 0, "sigma": 10, "source": "plan", "time": "2026-01-12"}
+{"id": "o-2026-01-12-objects-015", "kind": "position", "target": "e-bed-1", "along": 2450, "height": 0, "depth": 0, "sigma": 10, "source": "plan", "time": "2026-01-12"}

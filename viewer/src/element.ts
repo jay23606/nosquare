@@ -1,0 +1,925 @@
+import type { Geometry, P3 } from './contract.ts';
+import { parseGeometry } from './contract.ts';
+import { dict, type Lang } from './i18n.ts';
+import { Model, type Trace } from './model.ts';
+import { PropertyColors, propertyKeys, propertyName, propertyText, REST } from './properties.ts';
+import { Engine } from './scene/engine.ts';
+import type { Theme } from './scene/styles.ts';
+import { type ColorBy, decodeState, encodeState, initialState, type Mode, type View, type ViewState } from './state.ts';
+import css from './styles.css?inline';
+import { disciplineGroups } from './disciplines.ts';
+import { DISCIPLINE_COLORS, disciplineName, disciplineShort, linesPanel } from './ui/lines.ts';
+import { detailPanel } from './ui/detail.ts';
+import { h, icon, type IconName } from './ui/dom.ts';
+import { type Command, Palette } from './ui/palette.ts';
+import { colorKey, type LayersPanel, layersPanel, treePanel } from './ui/side.ts';
+import { Format, type Unit } from './units.ts';
+
+/** Runtime state of one element, set from outside, e.g. by a Home Assistant card. */
+export interface ElementState {
+  /** Luminaire lit or not. */
+  on?: boolean;
+  /** Door or window open or closed. */
+  open?: boolean;
+  /** Any CSS hex colour, e.g. a temperature; null returns to the material. */
+  color?: string | null;
+}
+
+/** Small memory of this browser; storage can be blocked in an iframe. */
+const remembered = (key: string): string | null => {
+  try {
+    return localStorage.getItem(`nosquare.${key}`);
+  } catch {
+    return null;
+  }
+};
+const remember = (key: string, value: string) => {
+  try {
+    localStorage.setItem(`nosquare.${key}`, value);
+  } catch {
+    // then the words simply stay
+  }
+};
+type Tool = 'measure' | 'demo' | null;
+
+/** A constructed style sheet works under a content policy without 'unsafe-inline'; a <style> element does not. */
+let sheet: CSSStyleSheet | null = null;
+const styled = (root: ShadowRoot): ShadowRoot => {
+  if (!sheet) {
+    sheet = new CSSStyleSheet();
+    sheet.replaceSync(css);
+  }
+  root.adoptedStyleSheets = [sheet];
+  return root;
+};
+
+/**
+ * <nosquare-viewer src="geometry.json">: read-only 3D view of a building.
+ *
+ * Attributes: src, lang (en|de), theme (light|dark|auto), units (m|cm), embed, view (URL parameters of a view), full-href.
+ * Slot `building`: an own control for choosing the building.
+ * Events (bubbling, composed): nosquare-ready, nosquare-select {id, kind}, nosquare-view {view}, nosquare-toggle {id, on},
+ * nosquare-settings {lang, theme, units}, nosquare-error {message}.
+ */
+export class NosquareViewer extends HTMLElement {
+  static observedAttributes = ['src', 'lang', 'theme', 'units', 'embed', 'view', 'full-href'];
+
+  private readonly root = styled(this.attachShadow({ mode: 'open' }));
+  private engine: Engine | null = null;
+  private model: Model | null = null;
+  private state: ViewState = initialState();
+  private tool: Tool = null;
+  private scope: 'run' | 'path' = 'run';
+  private trace: Trace | null = null;
+  private side: 'tree' | 'lines' | 'layers' = 'tree';
+  private sideOpen = false;
+  private sectionOpen = false;
+  private language: Lang = 'en';
+  private unit: Unit = 'm';
+  private load = 0;
+  private ui: Ui | null = null;
+  private toastTimer = 0;
+  private readonly dark = matchMedia('(prefers-color-scheme: dark)');
+  private readonly calm = matchMedia('(prefers-reduced-motion: reduce)');
+  private readonly onScheme = () => this.applyTheme();
+  private readonly onCalm = () => this.engine && (this.engine.reducedMotion = this.calm.matches);
+
+  connectedCallback() {
+    this.dark.addEventListener('change', this.onScheme);
+    this.calm.addEventListener('change', this.onCalm);
+    if (this.model && !this.engine) this.build();
+    else if (!this.model) this.fetchSource();
+  }
+  disconnectedCallback() {
+    this.dark.removeEventListener('change', this.onScheme);
+    this.calm.removeEventListener('change', this.onCalm);
+    this.teardown();
+  }
+  attributeChangedCallback(name: string, before: string | null, now: string | null) {
+    if (before === now) return;
+    if (name === 'lang') this.language = now?.startsWith('de') ? 'de' : 'en';
+    if (name === 'units') this.unit = now === 'cm' ? 'cm' : 'm';
+    if (!this.isConnected) return;
+    if (name === 'src') this.fetchSource();
+    else if (name === 'theme') this.applyTheme();
+    else if (name === 'view') this.view = now ?? '';
+    else if (this.model) this.build();
+  }
+
+  // Public API -------------------------------------------------------------------------------------------------------
+
+  /** Shows a building that is already in memory. */
+  set data(data: unknown) {
+    this.load++;
+    this.show(parseGeometry(data));
+  }
+  /** Current view as URL parameters, the same text a deep link carries. */
+  get view(): string {
+    return this.model ? encodeState(this.state, this.model) : (this.getAttribute('view') ?? '');
+  }
+  set view(text: string) {
+    if (!this.model) return;
+    if (/(^|[#&])group=/.test(text)) this.openLines();
+    this.setState(decodeState(text, this.model), { camera: true });
+  }
+  select(id: string | null) {
+    this.patch({ sel: id });
+  }
+  focusRoom(id: string | null) {
+    this.patch({ room: id, storey: id ? (this.model?.entities.get(id)?.storey ?? null) : this.state.storey, sel: id, cam: null }, true);
+  }
+  setElementState(id: string, s: ElementState) {
+    const e = this.engine;
+    if (!e || !this.model?.entities.has(id)) return false;
+    if (s.on !== undefined) s.on ? e.lit.add(id) : e.lit.delete(id);
+    const { color, open } = { ...e.overrides.get(id), ...s };
+    if (color || open !== undefined) e.overrides.set(id, { color: color ?? undefined, open });
+    else e.overrides.delete(id);
+    e.restyle();
+    if (this.state.sel) this.renderDetail();
+    return true;
+  }
+  /** Ids and names, for wiring up states. */
+  listElements(kind?: string): { id: string; kind: string; type: string; name: string }[] {
+    const { model } = this;
+    return model ? [...model.entities.values()].filter((e) => !kind || e.kind === kind).map((e) => ({ id: e.id, kind: e.kind, type: e.type, name: model.label(e.id, this.language) })) : [];
+  }
+  snapshot(): string | null {
+    return this.engine?.snapshot() ?? null;
+  }
+  get stats() {
+    return this.engine?.info ?? null;
+  }
+
+  // Loading ----------------------------------------------------------------------------------------------------------
+
+  private async fetchSource() {
+    const src = this.getAttribute('src');
+    if (!src) return;
+    const run = ++this.load;
+    this.message(dict[this.language].loading);
+    try {
+      const response = await fetch(src);
+      if (!response.ok) throw new Error(`${response.status} ${response.statusText}`);
+      const data = parseGeometry(await response.json());
+      if (run === this.load) this.show(data);
+    } catch (error) {
+      if (run !== this.load) return;
+      const detail = error instanceof Error ? error.message : String(error);
+      this.message(dict[this.language].loadError, detail);
+      this.emit('nosquare-error', { message: detail });
+    }
+  }
+  private show(geo: Geometry) {
+    this.model = new Model(geo);
+    this.state = decodeState(this.getAttribute('view') ?? '', this.model);
+    this.tool = null;
+    this.trace = null;
+    if (this.isConnected) this.build();
+  }
+  private message(text: string, detail = '') {
+    this.teardown();
+    this.root.replaceChildren(h('div', { class: `root ${this.themeName}`, role: 'status' }, h('div', { class: 'message' }, h('p', {}, text), detail ? h('p', { class: 'muted' }, detail) : null)));
+  }
+  private teardown() {
+    this.engine?.dispose();
+    this.engine = null;
+    this.ui = null;
+  }
+  private emit(name: string, detail: unknown) {
+    this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
+  }
+
+  private get themeName(): Theme {
+    const t = this.getAttribute('theme');
+    return t === 'dark' || t === 'light' ? t : this.dark.matches ? 'dark' : 'light';
+  }
+  private applyTheme() {
+    const root = this.root.querySelector('.root');
+    root?.classList.toggle('dark', this.themeName === 'dark');
+    root?.classList.toggle('light', this.themeName === 'light');
+    if (!this.engine) return;
+    this.engine.theme = this.themeName;
+    this.engine.restyle();
+    this.refreshOverlay();
+  }
+
+  // Building the interface -------------------------------------------------------------------------------------------
+
+  private build() {
+    const model = this.model!;
+    const keep = this.engine ? { lit: this.engine.lit, overrides: this.engine.overrides, hidden: this.engine.hidden } : null;
+    this.teardown();
+    const ui = (this.ui = this.createUi(model));
+    this.root.replaceChildren(ui.root);
+    try {
+      this.engine = new Engine(ui.stage, ui.canvas, model);
+    } catch (error) {
+      this.message(dict[this.language].noWebgl, error instanceof Error ? error.message : '');
+      this.emit('nosquare-error', { message: 'webgl' });
+      return;
+    }
+    const e = this.engine;
+    if (keep) Object.assign(e, keep);
+    e.theme = this.themeName;
+    e.reducedMotion = this.calm.matches;
+    ui.stage.append(e.overlay.root);
+    const { north } = ui;
+    const degrees = model.geo.building.north_deg;
+    if (north && degrees !== null) e.onFrame = () => (north.style.rotate = `${e.bearing(degrees).toFixed(3)}rad`);
+    e.onCamera = () => {
+      if (this.state.view === 'walk') return;
+      this.state = { ...this.state, cam: e.cameraMm };
+      this.announceView();
+    };
+    this.bindCanvas(ui.canvas);
+    if (/(^|[#&])group=/.test(this.getAttribute('view') ?? '') && !this.hasAttribute('embed')) this.openLines();
+    this.setState(this.state, { camera: true, animate: false });
+    this.emit('nosquare-ready', { building: model.geo.building.id, name: model.geo.building.name });
+  }
+
+  private createUi(model: Model): Ui {
+    const t = dict[this.language];
+    const embed = this.hasAttribute('embed');
+    const format = new Format(this.unit, this.language);
+    const button = (name: IconName, label: string, run: () => void, keys = '') => h('button', { class: 'icon-btn', 'aria-label': label, 'aria-keyshortcuts': keys || null, 'data-tip': label, 'data-keys': keys || null, onclick: run }, icon(name, 18));
+    /** Button of the toolbar: with a word below the icon where there is room or while the toolbar is new. */
+    const tool = (name: IconName, short: keyof typeof t.short, label: string, run: () => void, keys: string) => {
+      const b = button(name, label, () => { this.learned(); run(); }, keys);
+      b.append(h('span', { class: 'word' }, t.short[short]));
+      return b;
+    };
+    const canvas = h('canvas', { tabindex: '0', role: 'application', 'aria-label': t.canvas });
+    const stage = h('div', { class: 'stage' }, canvas);
+
+    const storeys = h('div', { class: 'segmented storeys', role: 'radiogroup', 'aria-label': t.storeys });
+    const storeyButtons = new Map<string | null, HTMLButtonElement>();
+    for (const id of [null, ...model.storeyIds]) {
+      const b = h('button', { role: 'radio', 'data-tip': id === null ? t.whole : null, title: id === null ? null : model.storeyName(id, this.language), onclick: () => this.showStorey(id) }, id === null ? t.all : model.storeyName(id, this.language));
+      storeyButtons.set(id, b);
+      storeys.append(b);
+    }
+    const explode = button('explode', t.explodeHint, () => this.patch({ explode: !this.state.explode, storey: null, room: null, cam: null, view: 'orbit' }, true), 'X');
+    const crumb = h('button', { class: 'crumb', hidden: true, onclick: () => this.leaveRoom() });
+
+    const menu = button('menu', t.menu, () => this.toggleSide(), 'B');
+    const search = h('button', { class: 'search-btn', onclick: () => this.openPalette(), 'aria-label': t.search, 'data-tip': t.search, 'data-keys': 'Ctrl K' }, icon('search'), h('span', {}, t.search), h('kbd', {}, 'Ctrl K'));
+    const settings = h('div', { class: 'group card' },
+      h('button', { class: 'icon-btn text', 'data-tip': t.units, 'aria-label': `${t.units}: ${this.unit}`, onclick: () => this.setting('units', this.unit === 'm' ? 'cm' : 'm') }, this.unit),
+      h('button', { class: 'icon-btn text', 'data-tip': t.language, 'aria-label': t.language, lang: this.language === 'de' ? 'en' : 'de', onclick: () => this.setting('lang', this.language === 'de' ? 'en' : 'de') }, this.language === 'de' ? 'EN' : 'DE'),
+      button('sun', t.theme, () => this.setting('theme', this.themeName === 'dark' ? 'light' : 'dark')),
+      button('link', t.copyLink, () => this.copyLink()));
+
+    const views: Record<View, HTMLButtonElement> = {
+      orbit: tool('orbit', 'orbit', t.orbit, () => this.setView('orbit'), '1'),
+      top: tool('top', 'top', t.top, () => this.setView('top'), '2'),
+      walk: tool('walk', 'walk', t.walk, () => this.setView('walk'), '3'),
+    };
+    const modes: Record<Mode, HTMLButtonElement> = {
+      solid: tool('solid', 'solid', t.solid, () => this.patch({ mode: 'solid' }), '4'),
+      xray: tool('xray', 'xray', t.xray, () => this.patch({ mode: 'xray' }), '5'),
+      wire: tool('wire', 'wire', t.wire, () => this.patch({ mode: 'wire' }), '6'),
+    };
+    for (const b of [...Object.values(views), ...Object.values(modes)]) b.setAttribute('role', 'radio');
+    const toggles = {
+      cover: tool('cover', 'cover', t.cover, () => this.patch({ cover: !this.state.cover }), 'C'),
+      section: tool('section', 'section', t.section, () => this.toggleSection(), 'V'),
+      dims: tool('dims', 'dims', t.dimsHint, () => this.toggleDims(), 'M'),
+      labels: tool('tag', 'labels', t.labels, () => this.patch({ labels: !this.state.labels }), 'N'),
+      measure: tool('ruler', 'measure', t.measure, () => this.setTool('measure'), 'L'),
+      controls: tool('relation', 'controls', t.controlsHint, () => this.patch({ controls: !this.state.controls }), 'R'),
+      demo: tool('lamp', 'demo', t.demo, () => this.setTool('demo'), 'O'),
+    };
+    const hasLamps = [...model.entities.keys()].some((id) => model.isLamp(id));
+    const sep = () => h('span', { class: 'sep' });
+    const dock = h('div', { class: 'dock card', role: 'toolbar', 'aria-label': t.view },
+      h('div', { class: 'group', role: 'radiogroup', 'aria-label': t.view }, views.orbit, views.top, embed ? null : views.walk), sep(),
+      h('div', { class: 'group', role: 'radiogroup', 'aria-label': t.display }, modes.solid, modes.xray, embed ? null : modes.wire), sep(),
+      h('div', { class: 'group' }, toggles.cover, ...(embed ? [] : [toggles.section, toggles.dims, toggles.labels, toggles.measure, model.controls.length ? toggles.controls : null, hasLamps ? toggles.demo : null]), tool('home', 'home', t.home, () => this.goHome(), 'H')));
+
+    const tree = treePanel(model, this.language, {
+      select: (id) => this.reveal(id), focus: (id) => this.focusRoom(id), storey: (id) => this.showStorey(id), patch: (p) => this.patch(p), only: (ids) => this.onlySystems(ids),
+    });
+    const layers = layersPanel(model, this.language, format, {
+      select: (id) => this.reveal(id), focus: (id) => this.focusRoom(id), storey: (id) => this.showStorey(id), patch: (p) => this.patch(p), only: (ids) => this.onlySystems(ids),
+    });
+    const lines = linesPanel(model, this.language, format, { select: (id) => this.reveal(id), systems: (ids) => this.chooseSystems(ids) });
+    const groups = disciplineGroups(model);
+    const chips = new Map([...groups].map(([d, ids]) => [d, h('button', {
+      class: 'chip', 'aria-pressed': 'false', 'data-tip': disciplineName(d, this.language), onclick: () => this.toggleDiscipline(ids),
+    }, h('span', { class: 'swatch', style: `background:${DISCIPLINE_COLORS[d] ?? '#71717a'}` }), disciplineShort(d, this.language))]));
+    const tab = (key: 'tree' | 'lines' | 'layers', label: string) => h('button', { role: 'tab', 'aria-selected': String(this.side === key), onclick: () => { this.side = key; this.renderSide(); } }, label);
+    const tabs = { tree: tab('tree', t.structure), lines: tab('lines', t.lines), layers: tab('layers', t.layers) };
+    const side = h('aside', { class: 'side card', 'aria-label': t.menu, hidden: true },
+      h('header', {}, h('div', { class: 'grow' }, h('p', { class: 'eyebrow' }, t.structure), h('h2', {}, model.name(model.geo.building, this.language))), button('close', t.close, () => this.toggleSide())),
+      h('div', { class: 'segmented tabs', role: 'tablist' }, tabs.tree, groups.size ? tabs.lines : null, tabs.layers), h('div', { class: 'scroll' }, tree, lines.el, layers.el));
+    const detail = h('aside', { class: 'detail card', 'aria-label': t.details, hidden: true });
+    const section = this.createSection(model, format);
+    const hint = h('div', { class: 'hint card', hidden: true, role: 'status' });
+    const toast = h('div', { class: 'toast card', hidden: true, role: 'status' });
+    const palette = new Palette(this.language);
+    // For the page around it, e.g. a list of buildings; moves into the panel when there is no room at the top.
+    const slot = h('slot', { name: 'building' });
+    const north = model.geo.building.north_deg === null ? null : h('div', { class: 'north', title: t.north, 'aria-label': t.north }, 'N');
+    const full = this.getAttribute('full-href');
+    const colors = h('div', { class: 'colors card', role: 'status', hidden: true }, h('b'), h('div', { class: 'legend' }),
+      h('button', { class: 'reset', onclick: () => this.patch({ color: 'natural' }) }, t.naturalAgain, h('kbd', {}, 'Esc')));
+    const centre = h('div', { class: 'centre' }, model.storeyIds.length > 1 ? h('div', { class: 'group card' }, storeys, explode) : null,
+      chips.size && !embed ? h('div', { class: 'chips', role: 'group', 'aria-label': t.disciplinesTitle }, ...chips.values()) : null, crumb, colors);
+    const tip = h('div', { class: 'tip', hidden: true, 'aria-hidden': 'true' });
+    const root = h('div', { class: `root ${this.themeName}${embed ? ' embed' : ''}${Number(remembered('tools')) < 3 ? ' new' : ''}`, onkeydown: (e: KeyboardEvent) => this.shortcut(e) },
+      stage,
+      h('div', { class: 'top' },
+        embed ? h('span') : h('div', { class: 'group start' }, h('div', { class: 'group card' }, menu), search, slot),
+        centre,
+        embed ? (full ? h('a', { class: 'card open-full', href: full, target: '_blank', rel: 'noopener', 'data-tip': t.openFull, 'aria-label': t.openFull }, icon('full', 18)) : h('span')) : settings),
+      side, detail, h('div', { class: 'bottom' }, hint, section.el, dock), toast, north, palette.dialog, tip);
+    this.bindTips(root, tip);
+    return { root, stage, canvas, storeyButtons, explode, crumb, menu, views, modes, toggles, tree, layers, lines, chips, groups, tabs, side, detail, section, hint, toast, palette, slot, dock, centre, colors, north, format };
+  }
+
+  /** After three uses the words below the icons go where space is short. */
+  private learned() {
+    const n = Number(remembered('tools')) + 1;
+    if (n > 3) return;
+    remember('tools', String(n));
+    if (n === 3) this.ui?.root.classList.remove('new');
+    this.updateInsets();
+  }
+  /** Tooltips with the shortcut, for the mouse and for keyboard focus. Touch screens have the words instead. */
+  private bindTips(root: HTMLElement, tip: HTMLElement) {
+    let timer = 0;
+    const hide = () => {
+      clearTimeout(timer);
+      tip.hidden = true;
+    };
+    const show = (el: HTMLElement) => {
+      tip.replaceChildren(el.dataset.tip!, ...(el.dataset.keys ? [h('kbd', {}, el.dataset.keys)] : []));
+      tip.hidden = false;
+      const [r, a] = [root.getBoundingClientRect(), el.getBoundingClientRect()];
+      const above = a.top - r.top > r.height / 2;
+      const x = a.left - r.left + a.width / 2 - tip.offsetWidth / 2;
+      tip.style.left = `${Math.max(6, Math.min(r.width - tip.offsetWidth - 6, x))}px`;
+      tip.style.top = `${above ? a.top - r.top - tip.offsetHeight - 8 : a.bottom - r.top + 8}px`;
+    };
+    const target = (e: Event) => (e.target as Element).closest<HTMLElement>('[data-tip]');
+    root.addEventListener('pointerover', (e) => {
+      if (e.pointerType === 'touch') return;
+      const el = target(e);
+      const open = !tip.hidden;
+      hide();
+      if (el) timer = window.setTimeout(() => show(el), open ? 0 : 350);
+    });
+    root.addEventListener('pointerleave', hide);
+    root.addEventListener('pointerdown', hide);
+    root.addEventListener('focusin', (e) => {
+      const el = target(e);
+      hide();
+      if (el?.matches(':focus-visible')) show(el);
+    });
+    root.addEventListener('focusout', hide);
+    root.addEventListener('keydown', hide);
+  }
+
+  private createSection(model: Model, format: Format) {
+    const t = dict[this.language];
+    const [lo, hi] = model.geo.building.bbox;
+    const slider = (label: string, oninput: (v: number) => void) => h('input', { type: 'range', step: '10', 'aria-label': label, oninput: (e: Event) => oninput(Number((e.target as HTMLInputElement).value)) });
+    const z = slider(t.sectionZ, (v) => this.patch({ cutZ: v }));
+    const v = slider(t.sectionV, (at) => this.patch({ cutV: { ...(this.state.cutV ?? { axis: 'y', flip: false }), at } }));
+    const zOn = h('input', { type: 'checkbox', onchange: () => this.patch({ cutZ: zOn.checked ? this.defaultCut() : null }, this.state.cam === null) });
+    const vOn = h('input', { type: 'checkbox', onchange: () => this.patch({ cutV: vOn.checked ? { axis: 'y', at: (lo[1] + hi[1]) / 2 - 150, flip: false } : null }, this.state.cam === null) });
+    const zOut = h('output', {});
+    const vOut = h('output', {});
+    const axis = h('button', { class: 'text-btn', onclick: () => {
+      const next = this.state.cutV?.axis === 'x' ? 'y' : 'x';
+      const k = next === 'x' ? 0 : 1;
+      this.patch({ cutV: { axis: next, at: (lo[k] + hi[k]) / 2 - 150, flip: this.state.cutV?.flip ?? false } }, this.state.cam === null);
+    } });
+    const flip = h('button', { class: 'icon-btn small', 'data-tip': t.flip, 'aria-label': t.flip, onclick: () => this.state.cutV && this.patch({ cutV: { ...this.state.cutV, flip: !this.state.cutV.flip } }, this.state.cam === null) }, icon('flip'));
+    const el = h('div', { class: 'section-bar card', hidden: true },
+      h('div', { class: 'section-row' }, h('label', { class: 'check' }, zOn, h('span', {}, t.sectionZ)), z, zOut),
+      h('div', { class: 'section-row' }, h('label', { class: 'check' }, vOn, h('span', {}, t.sectionV)), v, vOut, axis, flip));
+    const update = (s: ViewState) => {
+      el.hidden = !this.sectionOpen;
+      zOn.checked = s.cutZ !== null;
+      vOn.checked = s.cutV !== null;
+      z.disabled = s.cutZ === null;
+      v.disabled = axis.disabled = flip.disabled = s.cutV === null;
+      const storey = this.shownStorey();
+      z.min = String(storey ? 50 : lo[2]);
+      z.max = String(storey ? (storey.height?.value ?? hi[2] - (storey.elevation.value ?? 0)) : hi[2]);
+      z.value = String(s.cutZ ?? this.defaultCut());
+      const k = s.cutV?.axis === 'x' ? 0 : 1;
+      v.min = String(lo[k]);
+      v.max = String(hi[k]);
+      v.value = String(s.cutV?.at ?? (lo[k] + hi[k]) / 2);
+      zOut.textContent = s.cutZ === null ? '' : format.length(s.cutZ);
+      vOut.textContent = s.cutV === null ? '' : format.length(s.cutV.at - lo[k]);
+      axis.textContent = s.cutV?.axis === 'x' ? t.axisX : t.axisY;
+    };
+    return { el, update };
+  }
+  private shownStorey() {
+    const level = this.engine?.level ?? null;
+    return level === null ? undefined : this.model!.storey(this.model!.storeyIds[level]);
+  }
+  /** One metre above the floor, the usual height of a plan cut; the whole building is cut in its lowest full storey. */
+  private defaultCut() {
+    return 1100;
+  }
+
+  // State ------------------------------------------------------------------------------------------------------------
+
+  /** Changes part of the view. `home` also moves the camera to the automatic view of the new state. */
+  private patch(p: Partial<ViewState>, home = false) {
+    // A value belongs to one property.
+    this.setState({ ...this.state, ...(p.color ? { value: null } : {}), ...p }, { home });
+  }
+  private setState(next: ViewState, opts: { camera?: boolean; animate?: boolean; home?: boolean } = {}) {
+    const { engine, model, ui } = this;
+    this.state = next;
+    if (!engine || !model || !ui) return;
+    const before = engine.state;
+    if (next.room) next.storey = model.entities.get(next.room)?.storey ?? next.storey;
+    if (before.sel !== next.sel) {
+      this.scope = 'run';
+      if (next.sel) engine.hidden.delete(next.sel);
+      this.emit('nosquare-select', { id: next.sel, kind: next.sel ? model.entities.get(next.sel)?.kind : null });
+    }
+    this.trace = next.sel ? model.trace(next.sel) : null;
+    engine.traced = new Set(this.trace ? (this.scope === 'run' ? this.trace.run : this.trace.path) : []);
+    engine.applyState(next);
+    const cut = next.cutZ !== null || !!next.cutV;
+    if (cut) this.sectionOpen = true;
+    else if (opts.camera) this.sectionOpen = false; // a view from outside without a cut
+    this.render(before.sel !== next.sel || before.room !== next.room || !!opts.camera);
+    if (next.view !== 'walk') {
+      if (opts.camera && next.cam) engine.setCameraMm(next.cam);
+      else if (opts.home || opts.camera || before.view !== next.view) engine.home(opts.animate !== false);
+    }
+    this.announceView();
+  }
+  private announceView() {
+    if (this.model) this.emit('nosquare-view', { view: this.view });
+  }
+
+  private showStorey(id: string | null) {
+    this.patch({ storey: id, room: null, explode: false, cam: null, view: this.state.view === 'walk' ? 'orbit' : this.state.view }, true);
+  }
+  private leaveRoom() {
+    const { room, sel } = this.state;
+    this.patch({ room: null, sel: sel === room ? null : sel, cam: null }, true);
+  }
+  private setView(view: View) {
+    this.patch({ view, cam: null, explode: view === 'orbit' && this.state.explode });
+  }
+  private goHome() {
+    this.engine?.hidden.clear();
+    this.engine?.restyle();
+    this.patch({ cam: null, view: this.state.view === 'walk' ? 'orbit' : this.state.view }, true);
+  }
+  /** One click on a discipline: walls turn see-through, its lines stay, the list opens. Another one adds to it. */
+  private toggleDiscipline(ids: string[]) {
+    const on = !ids.every((id) => this.state.systems.includes(id));
+    if (on) this.openLines();
+    this.chooseSystems(on ? [...this.state.systems, ...ids] : this.state.systems.filter((id) => !ids.includes(id)));
+  }
+  private openLines() {
+    this.side = 'lines';
+    this.sideOpen = this.sideOpen || this.ui!.root.clientWidth >= 760;
+  }
+  private chooseSystems(ids: string[]) {
+    const { systems, mode, view } = this.state;
+    const next = ids.length && !systems.length && mode === 'solid' ? 'xray' : !ids.length && mode === 'xray' ? 'solid' : mode;
+    this.patch({ systems: this.model!.geo.systems.map((s) => s.id).filter((id) => ids.includes(id)), mode: next, view: view === 'walk' ? 'orbit' : view, sel: null }, this.state.cam === null);
+  }
+  private onlySystems(ids: string[]) {
+    this.patch({ systems: ids, mode: 'xray', room: null, sel: null, view: this.state.view === 'walk' ? 'orbit' : this.state.view });
+  }
+  /** Selects an object from a list and makes sure it can be seen. */
+  private reveal(id: string) {
+    const e = this.model?.entities.get(id);
+    if (!e) return;
+    if (e.kind === 'room') return this.focusRoom(id);
+    const p: Partial<ViewState> = { sel: id, cam: null };
+    const { storey, room } = this.state;
+    if (room && !e.rooms.includes(room)) p.room = null;
+    if (storey && e.storey && e.storey !== storey) p.storey = e.storey;
+    if (!storey && e.storey && this.state.mode === 'solid' && e.kind !== 'roof' && !this.state.explode) p.storey = e.storey;
+    this.patch(p);
+    this.engine?.zoomTo(id);
+  }
+  private toggleDims() {
+    const on = !this.state.dims;
+    const { model, state } = this;
+    // Without a room there is nothing to dimension: take the selected one or the largest of the storey.
+    let room = state.room;
+    if (on && !room && model) {
+      const e = state.sel ? model.entities.get(state.sel) : undefined;
+      const storey = state.storey ?? model.storeyIds.find((id) => (model.storey(id)!.elevation.value ?? 0) >= -100) ?? model.storeyIds[0];
+      room = e?.rooms[0] ?? [...model.geo.rooms].filter((r) => r.storey === storey).sort((a, b) => (b.area.value ?? 0) - (a.area.value ?? 0))[0]?.id ?? null;
+    }
+    this.patch({ dims: on, room, ...(room !== state.room ? { cam: null } : {}) }, room !== state.room);
+  }
+  private toggleSection() {
+    this.sectionOpen = !this.sectionOpen;
+    this.patch(this.sectionOpen ? { cutZ: this.state.cutZ ?? (this.state.cutV ? null : this.defaultCut()) } : { cutZ: null, cutV: null }, this.state.cam === null);
+  }
+  private setTool(tool: Exclude<Tool, null>) {
+    this.tool = this.tool === tool ? null : tool;
+    const o = this.engine!.overlay;
+    o.pending = o.cursor = null;
+    if (this.tool !== 'measure') o.measurements.length = 0;
+    this.render(false);
+  }
+  private toggleSide() {
+    this.sideOpen = !this.sideOpen;
+    this.renderSide();
+    if (this.sideOpen) this.ui?.side.querySelector<HTMLElement>('[role=tab][aria-selected=true]')?.focus({ preventScroll: true });
+    else this.ui?.menu.focus({ preventScroll: true });
+  }
+  private setting(name: 'lang' | 'theme' | 'units', value: string) {
+    this.setAttribute(name, value);
+    this.emit('nosquare-settings', { lang: this.language, theme: this.themeName, units: this.unit });
+  }
+  private toggleLamps(id: string) {
+    const lamps = this.model!.lampsOf(id);
+    const on = !lamps.some((l) => this.engine!.lit.has(l));
+    for (const lamp of lamps) {
+      this.setElementState(lamp, { on });
+      this.emit('nosquare-toggle', { id: lamp, on });
+    }
+  }
+  private toggleAllLamps() {
+    const e = this.engine!;
+    const lamps = [...this.model!.entities.keys()].filter((id) => this.model!.isLamp(id));
+    const on = e.lit.size === 0;
+    for (const id of lamps) {
+      on ? e.lit.add(id) : e.lit.delete(id);
+      this.emit('nosquare-toggle', { id, on });
+    }
+    e.restyle();
+    this.renderDetail();
+  }
+  private async copyLink() {
+    const url = new URL(location.href);
+    url.hash = this.view;
+    try {
+      await navigator.clipboard.writeText(url.href);
+      this.toast(dict[this.language].copied);
+    } catch {
+      this.toast(url.href);
+    }
+  }
+  private toast(text: string) {
+    const el = this.ui!.toast;
+    el.textContent = text;
+    el.hidden = false;
+    clearTimeout(this.toastTimer);
+    this.toastTimer = window.setTimeout(() => (el.hidden = true), 2500);
+  }
+
+  // Rendering of the interface ---------------------------------------------------------------------------------------
+
+  private render(detail: boolean) {
+    const { ui, state, model } = this;
+    if (!ui || !model) return;
+    const t = dict[this.language];
+    for (const [id, b] of ui.storeyButtons) b.setAttribute('aria-checked', String(id === state.storey));
+    ui.explode.setAttribute('aria-pressed', String(state.explode));
+    for (const [k, b] of Object.entries(ui.views)) b.setAttribute('aria-checked', String(k === state.view));
+    for (const [k, b] of Object.entries(ui.modes)) b.setAttribute('aria-checked', String(k === state.mode));
+    const pressed = { cover: state.cover, section: this.sectionOpen, dims: state.dims, labels: state.labels, measure: this.tool === 'measure', controls: state.controls, demo: this.tool === 'demo' };
+    for (const [k, b] of Object.entries(ui.toggles)) b.setAttribute('aria-pressed', String(pressed[k as keyof typeof pressed]));
+    ui.crumb.hidden = !state.room;
+    if (state.room) ui.crumb.replaceChildren(h('span', {}, model.roomName(state.room, this.language)), icon('close', 14));
+    ui.crumb.setAttribute('aria-label', `${t.unfocus}: ${state.room ? model.roomName(state.room, this.language) : ''}`);
+    ui.section.update(state);
+    ui.canvas.style.cursor = this.tool === 'measure' ? 'crosshair' : '';
+
+    const hint = this.tool === 'measure' ? t.measureHint : this.tool === 'demo' ? t.demoHint : state.view === 'walk' ? t.walkHint : '';
+    ui.hint.hidden = !hint;
+    if (hint) ui.hint.replaceChildren(h('span', {}, hint), this.tool === 'demo' ? h('button', { class: 'btn', onclick: () => this.toggleAllLamps() }, icon('lamp'), t.demoAll) : '');
+    if (detail) this.renderDetail();
+    this.renderSide();
+    this.refreshOverlay();
+  }
+  private colorName(color: ColorBy): string {
+    const t = dict[this.language];
+    const fixed: Record<string, string> = { natural: t.natural, provenance: t.provenance, uncertainty: t.uncertainty };
+    return fixed[color] ?? propertyName(this.model!, color, this.language);
+  }
+  private renderSide() {
+    const { ui, state } = this;
+    if (!ui) return;
+    ui.side.hidden = !this.sideOpen;
+    ui.menu.setAttribute('aria-expanded', String(this.sideOpen));
+    ui.root.classList.toggle('side-open', this.sideOpen);
+    for (const [k, b] of Object.entries(ui.tabs)) b.setAttribute('aria-selected', String(k === this.side));
+    ui.tree.hidden = this.side !== 'tree';
+    ui.layers.el.hidden = this.side !== 'layers';
+    ui.lines.el.hidden = this.side !== 'lines';
+    if (this.sideOpen && this.side === 'lines') ui.lines.update(state);
+    ui.layers.update(state);
+    ui.colors.hidden = state.color === 'natural';
+    ui.colors.querySelector('b')!.textContent = `${dict[this.language].colorBy}: ${this.colorName(state.color)}`;
+    ui.colors.querySelector('.legend')!.replaceChildren(...colorKey(this.model!, state, ui.format, (value) => this.patch({ value })));
+    for (const [d, chip] of ui.chips) {
+      const n = ui.groups.get(d)!.filter((id) => state.systems.includes(id)).length;
+      chip.setAttribute('aria-pressed', !n ? 'false' : n === ui.groups.get(d)!.length ? 'true' : 'mixed');
+    }
+    for (const el of ui.tree.querySelectorAll('[data-id]')) {
+      const id = el.getAttribute('data-id');
+      el.setAttribute('aria-selected', String(id === state.sel || id === state.room || (id === state.storey && !state.room)));
+    }
+    this.updateInsets();
+  }
+  private renderDetail() {
+    const { ui, state, model } = this;
+    if (!ui || !model) return;
+    const e = state.sel ? model.entities.get(state.sel) : undefined;
+    ui.detail.hidden = !e;
+    ui.root.classList.toggle('detail-open', !!e);
+    if (!e) return ui.detail.replaceChildren();
+    const scroll = ui.detail.firstElementChild?.scrollTop ?? 0;
+    const same = ui.detail.dataset.for === e.id;
+    ui.detail.dataset.for = e.id;
+    ui.detail.replaceChildren(detailPanel(e, {
+      model, format: ui.format, lang: this.language, room: state.room, storey: state.storey, trace: this.trace, scope: this.scope, lit: this.engine!.lit,
+      actions: {
+        select: (id) => this.reveal(id),
+        focus: (room) => (room ? this.focusRoom(room) : this.leaveRoom()),
+        zoom: (id) => this.engine!.zoomTo(id),
+        hide: (id) => { this.engine!.hidden.add(id); this.patch({ sel: null }); },
+        close: () => { this.patch({ sel: null }); ui.canvas.focus({ preventScroll: true }); },
+        toggle: (id) => this.toggleLamps(id),
+        showRun: () => this.patch({ storey: null, room: null, mode: 'xray', cam: null, view: 'orbit' }, true),
+        show: (ids) => {
+          this.engine!.traced = new Set(ids);
+          this.engine!.restyle();
+        },
+        colorBy: (key) => this.patch({ color: key }),
+        setTrace: (scope) => {
+          this.scope = scope;
+          this.engine!.traced = new Set(this.trace ? this.trace[scope] : []);
+          this.engine!.restyle();
+          this.renderDetail();
+        },
+      },
+    }));
+    if (same && ui.detail.firstElementChild) ui.detail.firstElementChild.scrollTop = scroll;
+  }
+  private refreshOverlay() {
+    if (!this.engine || !this.ui) return;
+    this.engine.overlay.update(this.ui.format, this.language);
+    this.engine.invalidate();
+  }
+  /** Tells the camera which part of the canvas the panels leave free. */
+  private updateInsets() {
+    const { ui, engine } = this;
+    if (!ui || !engine) return;
+    const { clientWidth: w, clientHeight: hgt } = ui.root;
+    const narrow = w < 760;
+    const embed = this.hasAttribute('embed');
+    const home = ui.root.querySelector(narrow ? '.side > header > .grow' : '.start');
+    if (home && ui.slot.parentElement !== home) home.append(ui.slot);
+    const sheet = narrow && (!ui.side.hidden || !ui.detail.hidden);
+    engine.setInsets({
+      left: !narrow && !ui.side.hidden ? ui.side.offsetWidth + 12 : 0,
+      right: !narrow && !ui.detail.hidden ? ui.detail.offsetWidth + 12 : 0,
+      top: embed && hgt < 420 ? 40 : ui.centre.getBoundingClientRect().bottom - ui.root.getBoundingClientRect().top + 8,
+      bottom: sheet ? Math.max(ui.side.offsetHeight, ui.detail.offsetHeight) + 12 : (ui.dock.offsetHeight || 40) + 26 + (ui.section.el.hidden ? 0 : ui.section.el.offsetHeight + 10),
+    });
+  }
+
+  // Input ------------------------------------------------------------------------------------------------------------
+
+  private bindCanvas(canvas: HTMLCanvasElement) {
+    const engine = this.engine!;
+    let down: { x: number; y: number; id: number } | null = null;
+    let last: { x: number; y: number } | null = null;
+    let queued: PointerEvent | null = null;
+    const place = (e: PointerEvent | MouseEvent) => {
+      const r = canvas.getBoundingClientRect();
+      return { x: e.clientX - r.left, y: e.clientY - r.top };
+    };
+    canvas.addEventListener('pointerdown', (e) => {
+      down = { x: e.clientX, y: e.clientY, id: e.pointerId };
+      last = { x: e.clientX, y: e.clientY };
+      canvas.focus({ preventScroll: true });
+      if (this.state.view === 'walk') canvas.setPointerCapture(e.pointerId);
+    });
+    canvas.addEventListener('pointermove', (e) => {
+      if (this.state.view === 'walk' && down?.id === e.pointerId && last) {
+        engine.look(e.clientX - last.x, e.clientY - last.y);
+        last = { x: e.clientX, y: e.clientY };
+        return;
+      }
+      if (down || e.pointerType === 'touch') return;
+      if (!queued) requestAnimationFrame(() => {
+        const at = queued ? place(queued) : null;
+        queued = null;
+        if (at && this.engine === engine) this.hover(at.x, at.y);
+      });
+      queued = e;
+    });
+    canvas.addEventListener('pointerleave', () => {
+      if (engine.hover === null) return;
+      engine.hover = null;
+      engine.restyle();
+    });
+    canvas.addEventListener('pointercancel', () => (down = null));
+    canvas.addEventListener('pointerup', (e) => {
+      const click = down && e.button === 0 && Math.hypot(e.clientX - down.x, e.clientY - down.y) < (e.pointerType === 'touch' ? 10 : 5);
+      down = null;
+      if (click) {
+        const p = place(e);
+        this.activate(p.x, p.y, e.pointerType === 'touch' ? 16 : 7);
+      }
+    });
+    canvas.addEventListener('dblclick', (e) => {
+      const p = place(e);
+      const hit = engine.pick(p.x, p.y);
+      if (hit && hit.entity.kind !== 'room' && !this.tool && this.state.view !== 'walk') engine.zoomTo(hit.entity.id);
+    });
+    canvas.addEventListener('keydown', (e) => {
+      if (engine.keyDown(e)) e.preventDefault();
+    });
+    canvas.addEventListener('keyup', (e) => engine.keyUp(e));
+    canvas.addEventListener('blur', () => engine.keyUp(null));
+    new ResizeObserver(() => this.engine === engine && this.updateInsets()).observe(canvas);
+  }
+
+  private hover(x: number, y: number) {
+    const engine = this.engine!;
+    const hit = engine.pick(x, y);
+    if (this.tool === 'measure') {
+      engine.overlay.cursor = hit ? (engine.snap(hit, x, y) ?? hit.world) : null;
+      this.refreshOverlay();
+      return;
+    }
+    const id = hit?.entity.id ?? null;
+    engine.canvas.style.cursor = id ? 'pointer' : '';
+    if (id === engine.hover) return;
+    engine.hover = id;
+    engine.canvas.title = id ? this.model!.label(id, this.language) : '';
+    engine.restyle();
+  }
+
+  private activate(x: number, y: number, tolerance: number) {
+    const engine = this.engine!;
+    const hit = engine.pick(x, y, tolerance);
+    if (this.tool === 'measure') {
+      if (!hit) return;
+      const p = engine.snap(hit, x, y, tolerance * 2) ?? hit.world;
+      const o = engine.overlay;
+      if (o.pending) {
+        o.measurements.push([o.pending, p]);
+        o.pending = o.cursor = null;
+      } else o.pending = p;
+      this.refreshOverlay();
+      return;
+    }
+    if (!hit) {
+      if (this.state.sel) this.patch({ sel: null });
+      return;
+    }
+    const { entity, part } = hit;
+    if (this.tool === 'demo' && this.model!.lampsOf(entity.id).length) return this.toggleLamps(entity.id);
+    if (this.state.view === 'walk' && (part.role === 'floor' || entity.kind === 'stair')) {
+      const p: P3 = hit.point;
+      const ground = engine.walker.groundAt(p[0], p[1], p[2] + 50);
+      if (ground !== null) engine.walkTo([p[0], p[1], ground]);
+      return;
+    }
+    if (entity.kind === 'room' && this.state.view !== 'walk' && this.state.room !== entity.id && (engine.level !== null || this.state.explode || this.state.view === 'top')) return this.focusRoom(entity.id);
+    this.patch({ sel: entity.id === this.state.sel ? null : entity.id });
+  }
+
+  /** Moves the focus into the 3D view. */
+  override focus(options?: FocusOptions) {
+    this.ui?.canvas.focus(options);
+  }
+  /** Lets a page pass on a key that was pressed while nothing had the focus. */
+  handleKey(e: KeyboardEvent) {
+    if (!this.ui) return;
+    this.focus({ preventScroll: true });
+    if (!this.ui.canvas.dispatchEvent(new KeyboardEvent(e.type, e))) e.preventDefault();
+  }
+
+  private shortcut(e: KeyboardEvent) {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !this.hasAttribute('embed')) {
+      e.preventDefault();
+      this.openPalette();
+      return;
+    }
+    const field = (e.composedPath()[0] as HTMLElement).tagName === 'INPUT' && (e.composedPath()[0] as HTMLInputElement).type === 'text';
+    if (e.ctrlKey || e.metaKey || e.altKey || field) return;
+    if (e.key === 'Escape') {
+      if (this.escape()) e.preventDefault();
+      return;
+    }
+    const key = e.key.toLowerCase();
+    const walk = this.state.view === 'walk';
+    const run: Record<string, () => void> = {
+      '/': () => this.openPalette(), b: () => this.toggleSide(), 1: () => this.setView('orbit'), 2: () => this.setView('top'), 3: () => this.setView('walk'),
+      4: () => this.patch({ mode: 'solid' }), 5: () => this.patch({ mode: 'xray' }), 6: () => this.patch({ mode: 'wire' }), c: () => this.patch({ cover: !this.state.cover }),
+      v: () => this.toggleSection(), m: () => this.toggleDims(), n: () => this.patch({ labels: !this.state.labels }), l: () => this.setTool('measure'), r: () => this.patch({ controls: !this.state.controls }),
+      o: () => this.setTool('demo'), h: () => this.goHome(), x: () => this.patch({ explode: !this.state.explode, storey: null, room: null, cam: null, view: 'orbit' }, true),
+    };
+    if (this.hasAttribute('embed') || !run[key] || (walk && 'wasdqe'.includes(key))) return;
+    e.preventDefault();
+    run[key]();
+  }
+  /** Leaves one step: tool, colour mode, walk, selection, room, storey. */
+  private escape(): boolean {
+    const s = this.state;
+    if (this.tool) this.setTool(this.tool);
+    else if (s.color !== 'natural') this.patch({ color: 'natural' });
+    else if (s.view === 'walk') this.setView('orbit');
+    else if (s.sel && s.sel !== s.room) this.patch({ sel: null });
+    else if (s.room) this.leaveRoom();
+    else if (s.explode) this.patch({ explode: false, cam: null }, true);
+    else if (s.storey) this.showStorey(null);
+    else return false;
+    return true;
+  }
+
+  private openPalette() {
+    const { ui, model } = this;
+    if (!ui || !model || ui.palette.dialog.open) return;
+    const t = dict[this.language];
+    const commands: Command[] = [
+      { label: t.whole, icon: 'building', run: () => this.showStorey(null) },
+      ...model.storeyIds.map((id): Command => ({ label: model.storeyName(id, this.language), icon: 'layers', run: () => this.showStorey(id) })),
+      { label: t.explode, icon: 'explode', keys: 'X', run: () => this.patch({ explode: !this.state.explode, storey: null, room: null, cam: null, view: 'orbit' }, true) },
+      ...[...ui.groups].map(([d, ids]): Command => ({ label: disciplineName(d, this.language), words: t.disciplines[d]?.words, icon: 'layers', run: () => { this.openLines(); this.onlySystems(ids); } })),
+      ...[...new Set(model.geo.systems.map((s) => s.type))].map((type): Command => ({
+        label: `${t.only}: ${model.typeName(type, this.language)}`, icon: 'layers', run: () => this.onlySystems(model.geo.systems.filter((s) => s.type === type).map((s) => s.id)),
+      })),
+      { label: t.orbit, icon: 'orbit', keys: '1', run: () => this.setView('orbit') },
+      { label: t.top, icon: 'top', keys: '2', run: () => this.setView('top') },
+      { label: t.walk, icon: 'walk', keys: '3', run: () => this.setView('walk') },
+      { label: t.solid, icon: 'solid', keys: '4', run: () => this.patch({ mode: 'solid' }) },
+      { label: t.xray, icon: 'xray', keys: '5', run: () => this.patch({ mode: 'xray' }) },
+      { label: t.wire, icon: 'wire', keys: '6', run: () => this.patch({ mode: 'wire' }) },
+      { label: t.section, icon: 'section', keys: 'V', run: () => this.toggleSection() },
+      { label: t.dims, icon: 'dims', keys: 'M', run: () => this.toggleDims() },
+      { label: t.measure, icon: 'ruler', keys: 'L', run: () => this.setTool('measure') },
+      { label: `${t.colorBy}: ${t.provenance}`, icon: 'layers', run: () => this.patch({ color: 'provenance' }) },
+      { label: `${t.colorBy}: ${t.uncertainty}`, icon: 'layers', run: () => this.patch({ color: 'uncertainty' }) },
+      ...propertyKeys(model).flatMap((key): Command[] => [
+        { label: `${t.colorBy}: ${propertyName(model, key, this.language)}`, icon: 'layers', run: () => this.patch({ color: key }) },
+        ...new PropertyColors(model, key).buckets.filter((b) => b.id !== REST).map((b): Command => ({
+          label: `${propertyName(model, key, this.language)}: ${propertyText(model.geo.properties[key], b.value, this.language, ui.format)} (${b.count})`, icon: 'layers', run: () => this.patch({ color: key, value: b.id }),
+        })),
+      ]),
+      ...(model.groups.includes('furniture') ? [{ label: t.groups.furniture, icon: 'layers', run: () => this.patch({ off: this.state.off.includes('furniture') ? this.state.off.filter((g) => g !== 'furniture') : [...this.state.off, 'furniture'] }) } as Command] : []),
+      { label: `${t.colorBy}: ${t.natural}`, icon: 'layers', run: () => this.patch({ color: 'natural' }) },
+      { label: t.controls, icon: 'relation', keys: 'R', run: () => this.patch({ controls: !this.state.controls }) },
+      { label: t.demoAll, icon: 'lamp', run: () => this.toggleAllLamps() },
+      { label: t.copyLink, icon: 'link', run: () => this.copyLink() },
+    ];
+    ui.palette.open(model, this.language, commands, (id) => this.reveal(id));
+  }
+}
+
+interface Ui {
+  root: HTMLElement;
+  stage: HTMLElement;
+  canvas: HTMLCanvasElement;
+  storeyButtons: Map<string | null, HTMLButtonElement>;
+  explode: HTMLButtonElement;
+  crumb: HTMLButtonElement;
+  menu: HTMLButtonElement;
+  views: Record<View, HTMLButtonElement>;
+  modes: Record<Mode, HTMLButtonElement>;
+  toggles: Record<'cover' | 'section' | 'dims' | 'labels' | 'measure' | 'controls' | 'demo', HTMLButtonElement>;
+  tree: HTMLElement;
+  layers: LayersPanel;
+  colors: HTMLElement;
+  lines: { el: HTMLElement; update(s: ViewState): void };
+  chips: Map<string, HTMLButtonElement>;
+  groups: Map<string, string[]>;
+  tabs: Record<'tree' | 'lines' | 'layers', HTMLButtonElement>;
+  side: HTMLElement;
+  detail: HTMLElement;
+  section: { el: HTMLElement; update(s: ViewState): void };
+  hint: HTMLElement;
+  toast: HTMLElement;
+  palette: Palette;
+  slot: HTMLSlotElement;
+  dock: HTMLElement;
+  centre: HTMLElement;
+  north: HTMLElement | null;
+  format: Format;
+}
+
+if (!customElements.get('nosquare-viewer')) customElements.define('nosquare-viewer', NosquareViewer);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'nosquare-viewer': NosquareViewer;
+  }
+}

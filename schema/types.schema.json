@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nosquare.invalid/schema/types-1.json",
+  "title": "type registry file",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "types": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "category",
+          "names",
+          "ifc"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]*(:[a-z0-9_-]+)+$"
+          },
+          "category": {
+            "enum": [
+              "room",
+              "wall",
+              "opening",
+              "element",
+              "node",
+              "segment",
+              "system"
+            ]
+          },
+          "names": {
+            "type": "object",
+            "required": [
+              "en",
+              "de"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "ifc": {
+            "type": "string"
+          },
+          "layer": {
+            "type": "string"
+          },
+          "symbol": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "size": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3,
+            "description": "default proxy box: width, depth, height"
+          },
+          "mount": {
+            "enum": [
+              "wall",
+              "ceiling",
+              "floor",
+              "inline"
+            ],
+            "description": "nodes: how it is usually mounted; default wall"
+          },
+          "discipline": {
+            "type": "string",
+            "description": "systems: group for quick selections, e.g. water, power, control, gas, ventilation, exhaust"
+          },
+          "shut_off": {
+            "type": "boolean",
+            "description": "nodes: closing it shuts the line off"
+          },
+          "appearance": {
+            "enum": [
+              "opaque",
+              "glass",
+              "bars"
+            ]
+          },
+          "outdoor": {
+            "type": "boolean",
+            "description": "outside the building: a device and lines to it may lie outside the outline, an area needs no walls and is not part of the net area"
+          },
+          "ports": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 3,
+              "maxItems": 3
+            },
+            "description": "offset of a port by role: along, height, depth"
+          },
+          "props_schema": {
+            "type": "object"
+          },
+          "group": {
+            "type": "string",
+            "description": "elements: group for switching on and off, e.g. structure, chimney, furniture"
+          },
+          "load_bearing": {
+            "type": "boolean",
+            "description": "elements: carries loads unless the element says otherwise"
+          }
+        }
+      }
+    },
+    "materials": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "material",
+          "names",
+          "category"
+        ],
+        "properties": {
+          "material": {
+            "type": "string",
+            "description": "the text used in layers, roof planes and core.material"
+          },
+          "names": {
+            "type": "object",
+            "required": [
+              "en",
+              "de"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "category": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "properties": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "key",
+          "names",
+          "kind",
+          "for"
+        ],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z][A-Za-z0-9_.]*$"
+          },
+          "names": {
+            "type": "object",
+            "required": [
+              "en",
+              "de"
+            ],
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "kind": {
+            "enum": [
+              "choice",
+              "number",
+              "text",
+              "date",
+              "yes_no"
+            ]
+          },
+          "unit": {
+            "type": "string"
+          },
+          "min": {
+            "type": "number"
+          },
+          "max": {
+            "type": "number"
+          },
+          "for": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "description": "types, or categories such as opening or element"
+          },
+          "choices": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "value",
+                "names"
+              ],
+              "properties": {
+                "value": {
+                  "type": "string"
+                },
+                "names": {
+                  "type": "object",
+                  "required": [
+                    "en",
+                    "de"
+                  ],
+                  "additionalProperties": {
+                    "type": "string"
+                  }
+                },
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  },
+                  "description": "other words for it in dictated text"
+                }
+              }
+            }
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "other words for the property in dictated text"
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "kind": {
+                  "const": "choice"
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "choices"
+              ]
+            }
+          }
+        ]
+      },
+      "description": "known properties; any other key stays allowed"
+    }
+  },
+  "anyOf": [
+    {
+      "required": [
+        "types"
+      ]
+    },
+    {
+      "required": [
+        "materials"
+      ]
+    },
+    {
+      "required": [
+        "properties"
+      ]
+    }
+  ]
+}

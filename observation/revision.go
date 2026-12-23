@@ -1,0 +1,135 @@
+package observation
+
+import (
+	"cmp"
+	"fmt"
+	"strings"
+)
+
+// Active leaves out superseded rows, and drawing values for which a later drawing gives another one.
+func Active(rows []*Observation) []*Observation {
+	rows = NotSuperseded(rows)
+	outdated := map[string]bool{}
+	for _, c := range SameValue(rows) {
+		if c.Decided {
+			outdated[c.Older.ID] = true
+		}
+	}
+	return without(rows, outdated)
+}
+
+// NotSuperseded leaves out rows that a later row replaces.
+func NotSuperseded(rows []*Observation) []*Observation {
+	replaced := map[string]bool{}
+	for _, o := range rows {
+		if o.Supersedes != "" {
+			replaced[o.Supersedes] = true
+		}
+	}
+	return without(rows, replaced)
+}
+
+func without(rows []*Observation, ids map[string]bool) []*Observation {
+	result := make([]*Observation, 0, len(rows))
+	for _, o := range rows {
+		if !ids[o.ID] {
+			result = append(result, o)
+		}
+	}
+	return result
+}
+
+// CompareIssue orders by the date of the drawing, then by its revision.
+func CompareIssue(a, b *Observation) int {
+	return cmp.Or(cmp.Compare(a.Issued, b.Issued), cmp.Compare(a.Revision, b.Revision))
+}
+
+// OlderRevisions returns the rows of drawings that were issued again later.
+func OlderRevisions(rows []*Observation) []*Observation {
+	latest := map[string]*Observation{}
+	for _, o := range rows {
+		if o.Drawing != "" && (latest[o.Drawing] == nil || CompareIssue(o, latest[o.Drawing]) > 0) {
+			latest[o.Drawing] = o
+		}
+	}
+	var result []*Observation
+	for _, o := range rows {
+		if o.Drawing != "" && CompareIssue(o, latest[o.Drawing]) < 0 {
+			result = append(result, o)
+		}
+	}
+	return result
+}
+
+// Competing are two drawing rows about the same thing.
+type Competing struct {
+	Older, Newer *Observation
+	Decided      bool // false when both drawings were issued on the same day
+}
+
+// Compete says whether one of two rows counts: the one of the later drawing, or on the same sheet of the later revision.
+func Compete(older, newer *Observation) Competing {
+	decided := older.Issued < newer.Issued
+	if older.Drawing == newer.Drawing {
+		decided = CompareIssue(older, newer) < 0
+	}
+	return Competing{older, newer, decided}
+}
+
+// SameValue finds drawing rows that compete, each with the newest one.
+func SameValue(rows []*Observation) []Competing {
+	groups := map[string][]*Observation{}
+	var order []string
+	for _, o := range rows {
+		if o.Drawing == "" || o.Kind == Note || o.Kind == Photo || o.Kind == Skip {
+			continue
+		}
+		key := o.subject()
+		if groups[key] == nil {
+			order = append(order, key)
+		}
+		groups[key] = append(groups[key], o)
+	}
+	var result []Competing
+	for _, key := range order {
+		newest := groups[key][0]
+		for _, o := range groups[key] {
+			if CompareIssue(o, newest) > 0 {
+				newest = o
+			}
+		}
+		for _, o := range groups[key] {
+			if o == newest {
+				continue
+			}
+			result = append(result, Compete(o, newest))
+		}
+	}
+	return result
+}
+
+// subject is what a row says something about.
+func (o *Observation) subject() string {
+	label := ""
+	if o.Kind == Chain {
+		label = o.Label
+	}
+	return fmt.Sprintf("%q", []string{
+		string(o.Kind), o.From, o.To, o.At, o.Wall, o.Target.ID, o.Target.Room, o.Target.Wall, o.Target.Surface,
+		o.Param, o.Relation, o.Axis, label, strings.Join(o.Points, " "), strings.Join(o.Chord, " "),
+	})
+}
+
+// Mentioned returns the ids of the objects a row speaks of.
+func (o *Observation) Mentioned() []string {
+	target, _, _ := strings.Cut(o.Target.ID, "/")
+	var result []string
+	for _, list := range [][]string{{o.From, o.To, o.At, o.Wall, target, o.Target.Room, o.Target.Wall}, o.Points, o.Chord} {
+		for _, id := range list {
+			if id != "" {
+				result = append(result, id)
+			}
+		}
+	}
+	return result
+}

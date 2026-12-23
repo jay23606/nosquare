@@ -1,0 +1,157 @@
+{
+ "building": {"bbox": [[0, 0, -250], [6000, 4000, 6500]], "datum": {"point": "p-low-0-0", "storey": "s-low", "x_axis_to": "p-low-6-0"}, "ground": null, "id": "bldg-test", "name": "Test", "north_deg": null},
+ "elements": [],
+ "format": "nosquare-geometry",
+ "generator": {"solver": "robust-3", "tool": "nosquare", "version": "0.1.0"},
+ "grid": [],
+ "input_hash": "6004d2fa0615748358624d704d22c14b5c553462bf18555366a393294d298b81",
+ "locale": "en",
+ "materials": {},
+ "openings": [],
+ "points": [
+  {"determined": true, "id": "p-attic-0d5-0d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-attic", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-attic", "x": 500, "y": 500, "z": null, "z_ceiling": null, "z_floor": 4499.9},
+  {"determined": true, "id": "p-attic-5d5-0d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-attic", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-attic", "x": 5500, "y": 500, "z": null, "z_ceiling": null, "z_floor": 4499.9},
+  {"determined": true, "id": "p-attic-5d5-3d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-attic", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-attic", "x": 5500, "y": 3500, "z": null, "z_ceiling": null, "z_floor": 4499.9},
+  {"determined": true, "id": "p-attic-0d5-3d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-attic", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-attic", "x": 500, "y": 3500, "z": null, "z_ceiling": null, "z_floor": 4499.9},
+  {"determined": true, "id": "p-low-0-0", "kind": "corner", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 0, "storey": "s-low", "x": 0, "y": 0, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-low-6-0", "kind": "corner", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": "s-low", "x": 6000, "y": 0, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-low-6-4", "kind": "corner", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": "s-low", "x": 6000, "y": 4000, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-low-0-4", "kind": "corner", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": "s-low", "x": 0, "y": 4000, "z": null, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-low-0d5-0d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-low", "sigma_ceiling": 1, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-low", "x": 500, "y": 500, "z": null, "z_ceiling": 4200, "z_floor": 0},
+  {"determined": true, "id": "p-low-5d5-0d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-low", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-low", "x": 5500, "y": 500, "z": null, "z_ceiling": null, "z_floor": 0},
+  {"determined": true, "id": "p-low-5d5-3d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-low", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-low", "x": 5500, "y": 3500, "z": null, "z_ceiling": null, "z_floor": 0},
+  {"determined": true, "id": "p-low-0d5-3d5", "kind": "corner", "label": null, "provenance": "survey", "room": "r-low", "sigma_ceiling": null, "sigma_floor": 1, "sigma_xy": 1, "storey": "s-low", "x": 500, "y": 3500, "z": null, "z_ceiling": null, "z_floor": 0},
+  {"determined": true, "id": "p-roof-0-0", "kind": "roof", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": null, "x": 0, "y": 0, "z": 3500, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-roof-3-0", "kind": "roof", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": null, "x": 3000, "y": 0, "z": 6500, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-roof-3-4", "kind": "roof", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": null, "x": 3000, "y": 4000, "z": 6500, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-roof-0-4", "kind": "roof", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": null, "x": 0, "y": 4000, "z": 3500, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-roof-6-0", "kind": "roof", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": null, "x": 6000, "y": 0, "z": 3500, "z_ceiling": null, "z_floor": null},
+  {"determined": true, "id": "p-roof-6-4", "kind": "roof", "label": null, "provenance": "survey", "room": null, "sigma_ceiling": null, "sigma_floor": null, "sigma_xy": 1, "storey": null, "x": 6000, "y": 4000, "z": 3500, "z_ceiling": null, "z_floor": null}
+ ],
+ "roofs": [
+  {
+   "determined": true,
+   "id": "e-roof",
+   "name": null,
+   "planes": [
+    {"area": 16.97, "azimuth_deg": 180, "id": "plane-0", "material": null, "pitch_deg": 45, "ring": [[0, 0, 3500], [3000, 0, 6500], [3000, 4000, 6500], [0, 4000, 3500]], "thickness": {"determined": true, "provenance": "survey", "sigma": 1, "value": 0}, "underside": [[0, 0, 3500], [3000, 0, 6500], [3000, 4000, 6500], [0, 4000, 3500]]},
+    {"area": 16.97, "azimuth_deg": 0, "id": "plane-1", "material": null, "pitch_deg": 45, "ring": [[3000, 0, 6500], [6000, 0, 3500], [6000, 4000, 3500], [3000, 4000, 6500]], "thickness": {"determined": true, "provenance": "survey", "sigma": 1, "value": 0}, "underside": [[3000, 0, 6500], [6000, 0, 3500], [6000, 4000, 3500], [3000, 4000, 6500]]}
+   ],
+   "props": {},
+   "provenance": "survey",
+   "state": "existing",
+   "type": "core:roof"
+  }
+ ],
+ "rooms": [
+  {
+   "area": {"determined": true, "provenance": "survey", "sigma": 0.01, "value": 15},
+   "ceiling": {
+    "assumptions": [],
+    "determined": true,
+    "facets": [[[700, 500, 4200], [3000, 500, 4200], [3000, 3500, 4200], [700, 3500, 4200]], [[500, 500, 4000], [700, 500, 4200], [700, 3500, 4200], [500, 3500, 4000]], [[3000, 500, 4200], [5300, 500, 4200], [5300, 3500, 4200], [3000, 3500, 4200]], [[5300, 500, 4200], [5500, 500, 4000], [5500, 3500, 4000], [5300, 3500, 4200]]],
+    "kind": "roof",
+    "layers": [],
+    "provenance": "survey",
+    "sigma": 1,
+    "slope": null,
+    "state": "existing"
+   },
+   "clear_height": {"determined": true, "max": 4200, "min": 4000, "provenance": "survey", "sigma": 1.4},
+   "determined": true,
+   "floor": {"assumptions": [], "determined": true, "facets": [[[500, 500, 0], [5500, 500, 0], [5500, 3500, 0], [500, 3500, 0]]], "kind": "level", "layers": [], "provenance": "survey", "sigma": 1, "slope": null, "state": "existing"},
+   "id": "r-low",
+   "lod": 1,
+   "name": "r-low",
+   "perimeter": 16000,
+   "points": ["p-low-0d5-0d5", "p-low-5d5-0d5", "p-low-5d5-3d5", "p-low-0d5-3d5"],
+   "polygon": [[500, 500], [5500, 500], [5500, 3500], [500, 3500]],
+   "polygon_top": null,
+   "props": {},
+   "provenance": "survey",
+   "state": "existing",
+   "storey": "s-low",
+   "type": "core:room",
+   "volume": 62.9
+  },
+  {
+   "area": {"determined": true, "provenance": "survey", "sigma": 0.01, "value": 15},
+   "ceiling": {"assumptions": [], "determined": true, "facets": [[[500, 500, 4000], [3000, 500, 6500], [3000, 3500, 6500], [500, 3500, 4000]], [[3000, 500, 6500], [5500, 500, 4000], [5500, 3500, 4000], [3000, 3500, 6500]]], "kind": "roof", "layers": [], "provenance": "assumed", "sigma": null, "slope": null, "state": "existing"},
+   "clear_height": {"determined": true, "max": 2000.1, "min": -499.9, "provenance": "assumed", "sigma": 1},
+   "determined": true,
+   "floor": {"assumptions": [], "determined": true, "facets": [[[500, 500, 4499.9], [5500, 500, 4499.9], [5500, 3500, 4499.9], [500, 3500, 4499.9]]], "kind": "level", "layers": [], "provenance": "survey", "sigma": 1, "slope": null, "state": "existing"},
+   "id": "r-attic",
+   "lod": 1,
+   "name": "r-attic",
+   "perimeter": 16000,
+   "points": ["p-attic-0d5-0d5", "p-attic-5d5-0d5", "p-attic-5d5-3d5", "p-attic-0d5-3d5"],
+   "polygon": [[500, 500], [5500, 500], [5500, 3500], [500, 3500]],
+   "polygon_top": null,
+   "props": {},
+   "provenance": "survey",
+   "raw": {"area": 15, "clear_height": null, "polygon": [[500, 500], [5500, 500], [5500, 3500], [500, 3500]]},
+   "state": "existing",
+   "storey": "s-attic",
+   "type": "core:room",
+   "volume": 11.3
+  }
+ ],
+ "slabs": [
+  {
+   "determined": true,
+   "id": "slab-low",
+   "provenance": "assumed",
+   "room": "r-low",
+   "solids": [
+    {"bottom": [[500, 500, -250], [5500, 500, -250], [5500, 3500, -250], [500, 3500, -250]], "role": "body", "top": [[500, 500, 0], [5500, 500, 0], [5500, 3500, 0], [500, 3500, 0]]},
+    {"bottom": [[0, 0, -250], [3000, 0, -250], [3000, 500, -250], [500, 500, -250], [500, 3500, -250], [3000, 3500, -250], [3000, 4000, -250], [0, 4000, -250]], "role": "under_wall", "top": [[0, 0, 0], [3000, 0, 0], [3000, 500, 0], [500, 500, 0], [500, 3500, 0], [3000, 3500, 0], [3000, 4000, 0], [0, 4000, 0]]},
+    {"bottom": [[3000, 0, -250], [6000, 0, -250], [6000, 4000, -250], [3000, 4000, -250], [3000, 3500, -250], [5500, 3500, -250], [5500, 500, -250], [3000, 500, -250]], "role": "under_wall", "top": [[3000, 0, 0], [6000, 0, 0], [6000, 4000, 0], [3000, 4000, 0], [3000, 3500, 0], [5500, 3500, 0], [5500, 500, 0], [3000, 500, 0]]}
+   ],
+   "state": "existing",
+   "storey": "s-low"
+  },
+  {"determined": true, "id": "slab-attic", "provenance": "survey", "room": "r-attic", "solids": [{"bottom": [[500, 500, 4200], [5500, 500, 4200], [5500, 3500, 4200], [500, 3500, 4200]], "role": "body", "top": [[500, 500, 4499.9], [5500, 500, 4499.9], [5500, 3500, 4499.9], [500, 3500, 4499.9]]}], "state": "existing", "storey": "s-attic"}
+ ],
+ "stairs": [],
+ "storeys": [
+  {"elevation": {"determined": true, "provenance": "survey", "sigma": 0, "value": 0}, "gross_area": {"determined": true, "provenance": "survey", "sigma": 0.01, "value": 24}, "height": {"determined": true, "provenance": "survey", "sigma": 0, "value": 4499.9}, "id": "s-low", "name": "low", "net_area": 15, "order": 0, "outline": [[0, 0], [6000, 0], [6000, 4000], [0, 4000]], "rooms": ["r-low"]},
+  {"elevation": {"determined": true, "provenance": "survey", "sigma": 0, "value": 4499.9}, "gross_area": null, "height": null, "id": "s-attic", "name": "attic", "net_area": 15, "order": 1, "outline": null, "rooms": ["r-attic"]}
+ ],
+ "systems": [],
+ "types": {
+  "core:roof": {"category": "element", "color": null, "group": "roof", "ifc": "IfcRoof", "layer": "core:element", "names": {"de": "Dach", "en": "Roof"}, "registered": true, "symbol": "core:roof"},
+  "core:room": {"category": "room", "color": null, "ifc": "IfcSpace", "layer": "core:room", "names": {"de": "Raum", "en": "Room"}, "registered": true, "symbol": "core:room"},
+  "core:wall": {"category": "wall", "color": null, "ifc": "IfcWall", "layer": "core:wall", "names": {"de": "Wand", "en": "Wall"}, "registered": true, "symbol": "core:wall"}
+ },
+ "units": {"angle": "deg", "area": "m2", "length": "mm", "volume": "m3"},
+ "version": "1.3",
+ "walls": [
+  {
+   "build_up": null,
+   "determined": true,
+   "external": true,
+   "faces": [{"assumptions": [], "lean": {"determined": false, "provenance": "assumed", "sigma": null, "value": null}, "line": [[500, 3500], [500, 500]], "points": ["p-low-0d5-3d5", "p-low-0d5-0d5"], "room": "r-low"}, {"assumptions": [], "lean": {"determined": false, "provenance": "assumed", "sigma": null, "value": null}, "line": [[0, 3500], [0, 500]], "points": ["p-low-0-4", "p-low-0-0"], "room": null}],
+   "footprint": [[[0, 0], [3000, 0], [3000, 500], [500, 500], [500, 3500], [3000, 3500], [3000, 4000], [0, 4000]], [[3000, 0], [6000, 0], [6000, 4000], [3000, 4000], [3000, 3500], [5500, 3500], [5500, 500], [3000, 500]]],
+   "id": "w-low-1",
+   "layers": [],
+   "name": null,
+   "openings": [],
+   "props": {},
+   "provenance": "survey",
+   "solids": [
+    {"bottom": [[0, 500, 0], [500, 500, 0], [500, 3500, 0], [0, 3500, 0]], "role": "body", "top": [[0, 500, 3500], [500, 500, 4000], [500, 3500, 4000], [0, 3500, 3500]]},
+    {"bottom": [[0, 0, 0], [999.9, 0, 0], [999.9, 500, 0], [500, 500, 0], [0, 500, 0]], "role": "junction", "top": [[0, 0, 3500], [999.9, 0, 4499.9], [999.9, 500, 4499.9], [500, 500, 4000], [0, 500, 3500]]},
+    {"bottom": [[0, 3500, 0], [500, 3500, 0], [999.9, 3500, 0], [999.9, 4000, 0], [0, 4000, 0]], "role": "junction", "top": [[0, 3500, 3500], [500, 3500, 4000], [999.9, 3500, 4499.9], [999.9, 4000, 4499.9], [0, 4000, 3500]]},
+    {"bottom": [[999.9, 0, 0], [3000, 0, 0], [3000, 500, 0], [999.9, 500, 0]], "role": "junction", "top": [[999.9, 0, 4499.9], [3000, 0, 4499.9], [3000, 500, 4499.9], [999.9, 500, 4499.9]]},
+    {"bottom": [[999.9, 3500, 0], [3000, 3500, 0], [3000, 4000, 0], [999.9, 4000, 0]], "role": "junction", "top": [[999.9, 3500, 4499.9], [3000, 3500, 4499.9], [3000, 4000, 4499.9], [999.9, 4000, 4499.9]]},
+    {"bottom": [[3000, 0, 0], [5000.1, 0, 0], [5000.1, 500, 0], [3000, 500, 0]], "role": "junction", "top": [[3000, 0, 4499.9], [5000.1, 0, 4499.9], [5000.1, 500, 4499.9], [3000, 500, 4499.9]]},
+    {"bottom": [[3000, 3500, 0], [5000.1, 3500, 0], [5000.1, 4000, 0], [3000, 4000, 0]], "role": "junction", "top": [[3000, 3500, 4499.9], [5000.1, 3500, 4499.9], [5000.1, 4000, 4499.9], [3000, 4000, 4499.9]]},
+    {"bottom": [[5000.1, 0, 0], [6000, 0, 0], [6000, 4000, 0], [5000.1, 4000, 0], [5000.1, 3500, 0], [5500, 3500, 0], [5500, 500, 0], [5000.1, 500, 0]], "role": "junction", "top": [[5000.1, 0, 4499.9], [6000, 0, 3500], [6000, 4000, 3500], [5000.1, 4000, 4499.9], [5000.1, 3500, 4499.9], [5500, 3500, 4000], [5500, 500, 4000], [5000.1, 500, 4499.9]]}
+   ],
+   "state": "existing",
+   "storey": "s-low",
+   "thickness": {"determined": true, "max": 500, "mean": 500, "min": 500, "provenance": "survey", "sigma": 0.9},
+   "type": "core:wall"
+  }
+ ]
+}

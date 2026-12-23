@@ -1,0 +1,6 @@
+points:
+  - {id: "p-a", kind: "structure"}
+  - {id: "p-b", kind: "structure"}
+  - {id: "p-c", kind: "structure"}
+elements:
+  - {id: "e-rafters", type: "core:rafter", line: ["p-a", "p-b"], towards: "p-c", last: true, omit: [2], ends: "plumb"}

@@ -1,0 +1,29 @@
+building:
+  id: "bldg-detached-house"
+  name: "Detached house"
+  names: {de: "Einfamilienhaus"}
+  description: "Invented example: two storeys, pitched roof, heat pump, KNX lighting"
+  datum: {point: "p-ground-x1", x_axis_to: "p-ground-x2", storey: "s-ground"}
+storeys:
+  - {id: "s-ground", name: "Ground floor", names: {de: "Erdgeschoss"}}
+  - {id: "s-upper", name: "Attic storey", names: {de: "Dachgeschoss"}}
+build_ups:
+  - id: "b-outer"
+    name: "Outer wall 360"
+    layers:
+      - {id: "plaster_in", function: "plaster", material: "gypsum plaster"}
+      - {id: "masonry", function: "structure", material: "sand-lime brick"}
+      - {id: "insulation", function: "insulation", material: "mineral wool"}
+      - {id: "render", function: "plaster", material: "mineral render"}
+  - id: "b-bearing"
+    name: "Load-bearing wall 205"
+    layers:
+      - {id: "plaster_a", function: "plaster", material: "gypsum plaster"}
+      - {id: "masonry", function: "structure", material: "sand-lime brick"}
+      - {id: "plaster_b", function: "plaster", material: "gypsum plaster"}
+  - id: "b-partition"
+    name: "Partition 145"
+    layers:
+      - {id: "plaster_a", function: "plaster", material: "gypsum plaster"}
+      - {id: "masonry", function: "infill", material: "sand-lime brick"}
+      - {id: "plaster_b", function: "plaster", material: "gypsum plaster"}

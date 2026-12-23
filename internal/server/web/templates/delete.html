@@ -1,0 +1,13 @@
+{{define "main"}}<section class="narrow wide card">
+  <h1>{{.T "delete.title" "name" .Data.Name}}</h1>
+  <ul class="steps">
+    {{if .Data.Others}}<li>{{.T "delete.others"}} {{range $i, $m := .Data.Others}}{{if $i}}, {{end}}<strong>{{or .Name .Email}}</strong>{{end}}</li>
+    {{else}}<li>{{.T "delete.alone"}}</li>{{end}}
+    <li>{{.T "delete.connections"}}</li>
+    <li>{{.T "delete.until"}} <time datetime="{{.Machine .Data.Until}}">{{.Date .Data.Until}}</time> {{.T "delete.come_back"}}</li>
+    <li>{{.T "delete.erased"}} {{.T "delete.backups" "days" (print .Data.BackupDays)}}</li>
+  </ul>
+  <p class="muted">{{.T "delete.instead"}} <a href="/api/v1/buildings/{{.Data.ID}}/versions/{{.Data.HeadID}}/archive" download>{{.T "delete.download"}}</a> · <a href="/buildings/{{.Data.ID}}">{{.T "delete.hand_over"}}</a></p>
+  <form method="post" action="/buildings/{{.Data.ID}}/delete" class="pair"><button class="btn danger">{{.T "building.delete"}}</button>
+    <a class="btn" href="/buildings/{{.Data.ID}}">{{.T "close.cancel"}}</a></form>
+</section>{{end}}

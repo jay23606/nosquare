@@ -1,0 +1,2640 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nosquare.invalid/schema/geometry-1.json",
+  "title": "nosquare derived geometry 1.x",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "version",
+    "generator",
+    "input_hash",
+    "locale",
+    "units",
+    "building",
+    "grid",
+    "storeys",
+    "points",
+    "rooms",
+    "walls",
+    "openings",
+    "slabs",
+    "roofs",
+    "stairs",
+    "elements",
+    "systems",
+    "types"
+  ],
+  "properties": {
+    "format": {
+      "const": "nosquare-geometry"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^1\\.[0-9]+$",
+      "description": "major.minor; a reader accepts any minor of its major and ignores unknown keys"
+    },
+    "generator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tool",
+        "version",
+        "solver"
+      ],
+      "properties": {
+        "tool": {
+          "type": "string"
+        },
+        "version": {
+          "type": "string"
+        },
+        "solver": {
+          "type": "string"
+        }
+      }
+    },
+    "input_hash": {
+      "type": "string",
+      "description": "sha256 over the canonical input"
+    },
+    "locale": {
+      "type": "string"
+    },
+    "units": {
+      "const": {
+        "length": "mm",
+        "angle": "deg",
+        "area": "m2",
+        "volume": "m3"
+      }
+    },
+    "building": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "north_deg",
+        "datum",
+        "bbox"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "north_deg": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "direction of north, counter-clockwise from +x; null when unknown"
+        },
+        "ground": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "since 1.1; height of the terrain around the building; null when unknown"
+        },
+        "datum": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "point",
+            "x_axis_to",
+            "storey"
+          ],
+          "properties": {
+            "point": {
+              "$ref": "#/$defs/id"
+            },
+            "x_axis_to": {
+              "$ref": "#/$defs/id"
+            },
+            "storey": {
+              "$ref": "#/$defs/id"
+            }
+          }
+        },
+        "bbox": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point3"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "lower and upper corner"
+        }
+      }
+    },
+    "grid": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "name",
+          "line"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "name": {
+            "type": "string"
+          },
+          "line": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/point2"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        }
+      },
+      "description": "axis grid"
+    },
+    "storeys": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/storey"
+      }
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point"
+      }
+    },
+    "rooms": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/room"
+      }
+    },
+    "walls": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/wall"
+      }
+    },
+    "openings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/opening"
+      }
+    },
+    "slabs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slab"
+      }
+    },
+    "roofs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/roof"
+      }
+    },
+    "stairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/stair"
+      }
+    },
+    "elements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/element"
+      }
+    },
+    "systems": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/system"
+      }
+    },
+    "types": {
+      "type": "object",
+      "description": "every type used in this file",
+      "additionalProperties": {
+        "$ref": "#/$defs/type"
+      }
+    },
+    "materials": {
+      "type": "object",
+      "description": "since 1.1; every material used in this file, by the text used in `material` and `core.material`",
+      "additionalProperties": {
+        "$ref": "#/$defs/material"
+      }
+    },
+    "slab_openings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/slab_opening"
+      },
+      "description": "since 1.2; holes in slabs that belong to no stair; floors, ceilings and slabs are already cut"
+    },
+    "objects": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/object_shape"
+      },
+      "description": "since 1.3; shapes of free objects, shared by all elements that look the same"
+    },
+    "properties": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/property"
+      },
+      "description": "since 1.3; registered properties that occur in props, by key"
+    },
+    "property_sources": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": {
+          "enum": [
+            "survey",
+            "plan",
+            "photo",
+            "lidar",
+            "statement",
+            "assumption"
+          ]
+        }
+      },
+      "description": "since 1.3; object id -> key -> where the value comes from; absent: written in the model without a source"
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+    },
+    "state": {
+      "enum": [
+        "existing",
+        "planned",
+        "under_construction",
+        "removed"
+      ],
+      "description": "construction state"
+    },
+    "provenance": {
+      "enum": [
+        "survey",
+        "plan",
+        "assumed"
+      ],
+      "description": "source class that carries the most weight: measured on site, read off a plan, or assumed"
+    },
+    "point2": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2,
+      "description": "[x, y] in mm"
+    },
+    "point3": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 3,
+      "maxItems": 3,
+      "description": "[x, y, z] in mm"
+    },
+    "ring2": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point2"
+      },
+      "minItems": 3,
+      "description": "closed ring without repeated end point, counter-clockwise seen from above, never with holes"
+    },
+    "ring3": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/point3"
+      },
+      "minItems": 3,
+      "description": "ring2 with a height per vertex"
+    },
+    "quantity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "value",
+        "sigma",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "value": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sigma": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      },
+      "description": "a value with its 1-sigma uncertainty in the same unit; value is null when nothing is known"
+    },
+    "solid": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "role",
+        "bottom",
+        "top"
+      ],
+      "properties": {
+        "role": {
+          "enum": [
+            "body",
+            "pier",
+            "below_opening",
+            "above_opening",
+            "junction",
+            "step",
+            "riser",
+            "landing",
+            "under_wall",
+            "build_up",
+            "string"
+          ]
+        },
+        "bottom": {
+          "$ref": "#/$defs/ring3"
+        },
+        "top": {
+          "$ref": "#/$defs/ring3"
+        }
+      },
+      "description": "prism: bottom[i] and top[i] belong together; side faces are bottom[i], bottom[i+1], top[i+1], top[i]"
+    },
+    "surface_layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "function",
+        "material",
+        "state",
+        "thickness",
+        "drop"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "function": {
+          "enum": [
+            "plaster",
+            "structure",
+            "infill",
+            "insulation",
+            "cladding",
+            "air",
+            "membrane",
+            "boards",
+            "joists",
+            "suspended",
+            "screed",
+            "finish"
+          ]
+        },
+        "material": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "thickness": {
+          "$ref": "#/$defs/quantity"
+        },
+        "drop": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "distance of the layer's visible face from the measured surface into the room; null: it is part of the measured surface"
+        }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "facets",
+        "slope",
+        "layers",
+        "sigma",
+        "assumptions",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "level",
+            "plane",
+            "points",
+            "none",
+            "roof"
+          ],
+          "description": "none: open to the storey below or above"
+        },
+        "facets": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ring3"
+          },
+          "description": "planar pieces that together cover the surface, as measured today"
+        },
+        "slope": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "mm_per_m",
+                "direction_deg"
+              ],
+              "properties": {
+                "mm_per_m": {
+                  "type": "number"
+                },
+                "direction_deg": {
+                  "type": "number",
+                  "description": "direction of steepest ascent, counter-clockwise from +x"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "steepest slope of the best-fit plane"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/surface_layer"
+          },
+          "description": "from the room into the structure; a planned suspended ceiling is a layer with state 'planned' and a drop"
+        },
+        "sigma": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "assumptions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "observation ids of assumptions acting on this surface, e.g. 'floor is level'"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "void": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "start",
+            "height"
+          ],
+          "description": "since 1.1; empty space behind the surface, from its layer 'air'; absent when there is none",
+          "properties": {
+            "start": {
+              "type": "number",
+              "description": "mm from the surface into the structure"
+            },
+            "height": {
+              "$ref": "#/$defs/quantity"
+            }
+          }
+        },
+        "build_up": {
+          "$ref": "#/$defs/quantity",
+          "description": "since 1.2; distance from the finished surface to the raw structure; absent when a layer is unknown"
+        }
+      }
+    },
+    "props": {
+      "type": "object",
+      "description": "namespaced properties copied from the model, open"
+    },
+    "storey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "order",
+        "elevation",
+        "height",
+        "outline",
+        "gross_area",
+        "net_area",
+        "rooms"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "order": {
+          "type": "integer",
+          "description": "0 = lowest"
+        },
+        "elevation": {
+          "$ref": "#/$defs/quantity",
+          "description": "finished floor level relative to the datum"
+        },
+        "height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "to the next finished floor; null for the top storey"
+        },
+        "outline": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ring2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "outside face"
+        },
+        "gross_area": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "m2 within the outline"
+        },
+        "net_area": {
+          "type": "number",
+          "description": "m2, sum of the rooms that have a floor"
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "outline_parts": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ring2"
+          },
+          "description": "since 1.1; outside faces of parts that are not connected to the outline; absent when there are none"
+        },
+        "floor_build_up": {
+          "$ref": "#/$defs/quantity",
+          "description": "since 1.2; screed, insulation and covering between raw and finished floor; absent when unknown or different from room to room"
+        },
+        "raw_elevation": {
+          "$ref": "#/$defs/quantity",
+          "description": "since 1.2; top of the raw slab relative to the datum"
+        },
+        "slab_thickness": {
+          "$ref": "#/$defs/quantity",
+          "description": "since 1.2; raw slab this storey stands on"
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "kind",
+        "storey",
+        "room",
+        "x",
+        "y",
+        "z",
+        "z_floor",
+        "z_ceiling",
+        "sigma_xy",
+        "sigma_floor",
+        "sigma_ceiling",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "storey": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "room": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "x": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "y": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "z": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "only for points with their own height, e.g. roof and route points"
+        },
+        "z_floor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "z_ceiling": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sigma_xy": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sigma_floor": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "sigma_ceiling": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "storey",
+        "lod",
+        "points",
+        "polygon",
+        "polygon_top",
+        "floor",
+        "ceiling",
+        "area",
+        "perimeter",
+        "clear_height",
+        "volume",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "storey": {
+          "$ref": "#/$defs/id"
+        },
+        "lod": {
+          "type": "integer"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "point ids, same order as polygon"
+        },
+        "polygon": {
+          "$ref": "#/$defs/ring2",
+          "description": "finished wall surface at reference height"
+        },
+        "polygon_top": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/ring2"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "same vertices at ceiling height; null when no wall leans"
+        },
+        "floor": {
+          "$ref": "#/$defs/surface"
+        },
+        "ceiling": {
+          "$ref": "#/$defs/surface"
+        },
+        "area": {
+          "$ref": "#/$defs/quantity",
+          "description": "m2"
+        },
+        "perimeter": {
+          "type": "number",
+          "description": "mm"
+        },
+        "clear_height": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "sigma",
+            "determined",
+            "provenance"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "sigma": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "determined": {
+              "type": "boolean",
+              "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            }
+          }
+        },
+        "volume": {
+          "type": "number",
+          "description": "m3"
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "measured": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sides", "height", "missing"],
+          "description": "since 1.3; what was measured on site of a room that is not determined, and what it takes to determine it",
+          "properties": {
+            "sides": {"type": "array", "items": {"type": "array", "items": {"$ref": "#/$defs/id"}, "minItems": 2, "maxItems": 2}, "description": "from corner to corner"},
+            "height": {"type": "boolean", "description": "the clear height was measured"},
+            "missing": {"type": "array", "items": {"enum": ["sides", "diagonal", "openings", "height"]}}
+          }
+        },
+        "raw": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "polygon",
+            "area",
+            "clear_height"
+          ],
+          "description": "since 1.2; the room without plaster and floor build-up; absent when a layer is unknown",
+          "properties": {
+            "polygon": {
+              "$ref": "#/$defs/ring2"
+            },
+            "area": {
+              "type": "number",
+              "description": "m2"
+            },
+            "clear_height": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "description": "raw slab to raw slab, smallest value"
+            }
+          }
+        }
+      }
+    },
+    "layer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "function",
+        "material",
+        "thickness",
+        "remainder"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "function": {
+          "enum": [
+            "plaster",
+            "structure",
+            "infill",
+            "insulation",
+            "cladding",
+            "air",
+            "membrane",
+            "boards",
+            "joists",
+            "suspended",
+            "screed",
+            "finish"
+          ]
+        },
+        "material": {
+          "type": "string"
+        },
+        "thickness": {
+          "$ref": "#/$defs/quantity",
+          "description": "value null when unknown"
+        },
+        "remainder": {
+          "type": "boolean",
+          "description": "thickness was computed as wall thickness minus the other layers"
+        }
+      }
+    },
+    "wall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "storey",
+        "external",
+        "faces",
+        "footprint",
+        "solids",
+        "thickness",
+        "build_up",
+        "layers",
+        "openings",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "storey": {
+          "$ref": "#/$defs/id"
+        },
+        "external": {
+          "type": "boolean"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "room",
+              "points",
+              "line",
+              "lean",
+              "assumptions"
+            ],
+            "properties": {
+              "room": {
+                "anyOf": [
+                  {
+                    "$ref": "#/$defs/id"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "null: outside face"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "description": "point ids along the face"
+              },
+              "line": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/point2"
+                },
+                "minItems": 2,
+                "description": "the part of the face this wall covers"
+              },
+              "lean": {
+                "$ref": "#/$defs/quantity",
+                "description": "mm per m of height, positive: the top leans away from the room (outside face: away from the building)"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "minItems": 1,
+          "maxItems": 2,
+          "description": "face 0 is the inside or reference side; layers run from face 0 to face 1"
+        },
+        "footprint": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/ring2"
+          },
+          "description": "plan pieces including junctions, not cut by openings"
+        },
+        "solids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/solid"
+          },
+          "description": "ready to draw: openings are already cut out"
+        },
+        "thickness": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "min",
+            "max",
+            "mean",
+            "sigma",
+            "determined",
+            "provenance"
+          ],
+          "properties": {
+            "min": {
+              "type": "number"
+            },
+            "max": {
+              "type": "number"
+            },
+            "mean": {
+              "type": "number"
+            },
+            "sigma": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "determined": {
+              "type": "boolean",
+              "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+            },
+            "provenance": {
+              "$ref": "#/$defs/provenance"
+            }
+          }
+        },
+        "build_up": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/layer"
+          }
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          }
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "load_bearing": {
+          "type": "boolean",
+          "description": "since 1.2; absent: not recorded"
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "storey",
+        "wall",
+        "rooms",
+        "reference",
+        "quad_inside",
+        "quad_outside",
+        "width",
+        "height",
+        "sill_height",
+        "clear_width",
+        "clear_height",
+        "hinge",
+        "swing",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "storey": {
+          "$ref": "#/$defs/id"
+        },
+        "wall": {
+          "$ref": "#/$defs/id"
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "behind face 0 and face 1 of the wall; null: outside"
+        },
+        "reference": {
+          "enum": [
+            "finished",
+            "structural"
+          ],
+          "description": "what the quads and width/height refer to: finished reveal or raw opening"
+        },
+        "quad_inside": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point3"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "on face 0: bottom at jamb 0, bottom at jamb 1, top at jamb 1, top at jamb 0"
+        },
+        "quad_outside": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point3"
+          },
+          "minItems": 4,
+          "maxItems": 4,
+          "description": "same corners on face 1"
+        },
+        "width": {
+          "$ref": "#/$defs/quantity"
+        },
+        "height": {
+          "$ref": "#/$defs/quantity"
+        },
+        "sill_height": {
+          "$ref": "#/$defs/quantity",
+          "description": "above the finished floor"
+        },
+        "clear_width": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "passage or reveal width when known separately"
+        },
+        "clear_height": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/quantity"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "hinge": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "index of the hinge jamb"
+        },
+        "swing": {
+          "anyOf": [
+            {
+              "enum": [
+                0,
+                1
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "0: the leaf opens to the face 0 side, 1: to the face 1 side"
+        },
+        "sashes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/sash"
+          },
+          "description": "since 1.1; from jamb 0 to jamb 1; absent when nobody recorded them"
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "description": "since 1.2; all walls the opening cuts, from bottom to top; absent when there is only one"
+        },
+        "storeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "description": "since 1.2; all storeys the opening reaches; absent when there is only one"
+        }
+      }
+    },
+    "slab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "storey",
+        "room",
+        "solids",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "storey": {
+          "$ref": "#/$defs/id",
+          "description": "the storey whose floor it carries"
+        },
+        "room": {
+          "$ref": "#/$defs/id"
+        },
+        "solids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/solid"
+          }
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "roof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "planes",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "planes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "ring",
+              "underside",
+              "thickness",
+              "pitch_deg",
+              "azimuth_deg",
+              "area",
+              "material"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "ring": {
+                "$ref": "#/$defs/ring3",
+                "description": "top surface"
+              },
+              "underside": {
+                "$ref": "#/$defs/ring3"
+              },
+              "thickness": {
+                "$ref": "#/$defs/quantity",
+                "description": "perpendicular to the plane"
+              },
+              "pitch_deg": {
+                "type": "number"
+              },
+              "azimuth_deg": {
+                "anyOf": [
+                  {
+                    "type": "number"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "downhill direction, counter-clockwise from +x; null for a flat roof"
+              },
+              "area": {
+                "type": "number",
+                "description": "m2, true area"
+              },
+              "material": {
+                "anyOf": [
+                  {
+                    "type": "string"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "cheeks": {
+          "type": "array",
+          "description": "since 1.1; upright faces between a plane and a lower one beside it: sides of dormers and cross gables, as far as no wall stands there",
+          "items": {
+            "$ref": "#/$defs/solid"
+          }
+        }
+      }
+    },
+    "stair": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "from",
+        "to",
+        "risers",
+        "rise",
+        "going",
+        "width",
+        "walking_line",
+        "footprint",
+        "solids",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "risers": {
+          "type": "integer"
+        },
+        "rise": {
+          "$ref": "#/$defs/quantity"
+        },
+        "going": {
+          "$ref": "#/$defs/quantity"
+        },
+        "width": {
+          "$ref": "#/$defs/quantity"
+        },
+        "walking_line": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point3"
+          },
+          "minItems": 2,
+          "description": "upwards"
+        },
+        "footprint": {
+          "$ref": "#/$defs/ring2"
+        },
+        "solids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/solid"
+          }
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "reference": {
+          "enum": [
+            "finished",
+            "raw"
+          ],
+          "description": "since 1.2; floors that the risers divide; absent: finished"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "storey",
+        "storeys",
+        "room",
+        "position",
+        "direction",
+        "size",
+        "size_provenance",
+        "axis",
+        "spacing",
+        "solids",
+        "sigma",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "storey": {
+          "$ref": "#/$defs/id"
+        },
+        "storeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "all storeys it passes"
+        },
+        "room": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "position": {
+          "$ref": "#/$defs/point3"
+        },
+        "direction": {
+          "$ref": "#/$defs/point2",
+          "description": "unit vector along its width; beams and joists: along the run"
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "width, depth, height; beams: run length, cross-section width, cross-section height"
+        },
+        "size_provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "axis": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/point3"
+              },
+              "minItems": 2,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "beams and members: middle of the underside from end to end, of the first one in an array; null for bent and closed ones"
+        },
+        "spacing": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "joists and arrays of members: centre to centre"
+        },
+        "solids": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/solid"
+          },
+          "description": "joists: one solid per joist"
+        },
+        "sigma": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        },
+        "load_bearing": {
+          "type": "boolean",
+          "description": "since 1.2; absent: not recorded"
+        },
+        "section": {
+          "enum": [
+            "rectangle",
+            "round",
+            "i",
+            "u",
+            "l",
+            "t"
+          ],
+          "description": "since 1.2; structural members: cross-section; size gives its width and height"
+        },
+        "count": {
+          "type": "integer",
+          "description": "since 1.2; structural members: how many the element stands for; one or more solids each"
+        },
+        "pitch_deg": {
+          "type": "number",
+          "description": "since 1.2; structural members: inclination, 0 = level, 90 = post"
+        },
+        "opening": {
+          "$ref": "#/$defs/id",
+          "description": "since 1.2; lintel: the opening below it"
+        },
+        "object": {
+          "type": "string",
+          "description": "since 1.3; free object: key in objects; solids is empty then and size is the box around it"
+        }
+      }
+    },
+    "port": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "role",
+        "position"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "role": {
+          "type": "string"
+        },
+        "position": {
+          "$ref": "#/$defs/point3"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "storey",
+        "room",
+        "element",
+        "position",
+        "direction",
+        "size",
+        "mounting_height",
+        "hidden",
+        "gang",
+        "ports",
+        "surface",
+        "sigma",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "storey": {
+          "$ref": "#/$defs/id"
+        },
+        "room": {
+          "$ref": "#/$defs/id"
+        },
+        "element": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "element it is mounted on, e.g. a boxed beam"
+        },
+        "position": {
+          "$ref": "#/$defs/point3"
+        },
+        "direction": {
+          "$ref": "#/$defs/point2"
+        },
+        "mount": {
+          "type": "string",
+          "enum": [
+            "wall",
+            "ceiling",
+            "floor",
+            "inline"
+          ],
+          "description": "since 1.1; wall: `position` is the middle of the back; ceiling, floor and inline (in a pipe): the middle of the footprint"
+        },
+        "size": {
+          "type": "array",
+          "items": {
+            "type": "number"
+          },
+          "minItems": 3,
+          "maxItems": 3,
+          "description": "proxy box: width, depth, height; position is the middle of its back, at half height"
+        },
+        "mounting_height": {
+          "type": "number",
+          "description": "mm above the finished floor of the room"
+        },
+        "hidden": {
+          "type": "boolean",
+          "description": "true: behind plaster or in a wall, not visible in the room"
+        },
+        "gang": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "index",
+                "count"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "index": {
+                  "type": "integer",
+                  "description": "0-based position in the frame"
+                },
+                "count": {
+                  "type": "integer"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "multi-gang combination"
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "surface": {
+          "anyOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "on",
+                "polygon",
+                "pattern",
+                "area"
+              ],
+              "properties": {
+                "on": {
+                  "enum": [
+                    "floor",
+                    "ceiling"
+                  ]
+                },
+                "polygon": {
+                  "$ref": "#/$defs/ring3"
+                },
+                "pattern": {
+                  "anyOf": [
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/point3"
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ],
+                  "description": "schematic pipe run"
+                },
+                "area": {
+                  "type": "number",
+                  "description": "m2"
+                }
+              }
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "for surface heating and cooling"
+        },
+        "sigma": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "from",
+        "to",
+        "points",
+        "polyline",
+        "length",
+        "size",
+        "sigma",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "from": {
+          "type": "string",
+          "description": "<node>/<port>"
+        },
+        "to": {
+          "type": "string"
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/id"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "description": "route point ids, null at both ends"
+        },
+        "polyline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point3"
+          },
+          "minItems": 2,
+          "description": "from port to port"
+        },
+        "storeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "since 1.1; storeys the run passes, from bottom to top. What lies up to 130 mm below a floor belongs to that floor"
+        },
+        "length": {
+          "type": "number",
+          "description": "mm"
+        },
+        "size": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "minItems": 1,
+              "maxItems": 2
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "[diameter] or [width, height] in mm"
+        },
+        "sigma": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean",
+          "description": "false: a measurement is missing; the values are placeholders and must be drawn as such"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to",
+        "function",
+        "channel"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/id",
+          "description": "switch, sensor or controller"
+        },
+        "to": {
+          "$ref": "#/$defs/id",
+          "description": "actuator, load or room controller"
+        },
+        "function": {
+          "type": "string",
+          "description": "e.g. switch, dim, blind, setpoint"
+        },
+        "channel": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "description": "logical relation, not a cable; a switch that acts on an actuator, an actuator channel that feeds a load"
+    },
+    "system": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "medium",
+        "source",
+        "nodes",
+        "foreign_nodes",
+        "segments",
+        "controls",
+        "length"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string",
+          "description": "also the layer name in views"
+        },
+        "medium": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "node the network starts from"
+        },
+        "fed_by": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/id"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "description": "since 1.1; system that feeds the source: the hot water behind a tank is fed by the cold water"
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          },
+          "description": "nodes owned by this system"
+        },
+        "foreign_nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "nodes of other systems connected here"
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        },
+        "length": {
+          "type": "number",
+          "description": "mm, all segments"
+        }
+      }
+    },
+    "type": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "names",
+        "category",
+        "layer",
+        "symbol",
+        "color",
+        "ifc",
+        "registered"
+      ],
+      "properties": {
+        "names": {
+          "type": "object",
+          "description": "display name per locale",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string"
+        },
+        "layer": {
+          "type": "string"
+        },
+        "symbol": {
+          "type": "string"
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "ifc": {
+          "type": "string"
+        },
+        "registered": {
+          "type": "boolean",
+          "description": "false: unknown type, draw generically"
+        },
+        "outdoor": {
+          "type": "boolean",
+          "description": "since 1.1; true for areas and devices outside the building; such areas do not count as net area; absent otherwise"
+        },
+        "mount": {
+          "type": "string",
+          "description": "since 1.1; usual mounting of a node type"
+        },
+        "discipline": {
+          "type": "string",
+          "description": "since 1.1; on system types: water, power, control, gas, ventilation, exhaust or a name of its own"
+        },
+        "shut_off": {
+          "type": "boolean",
+          "description": "since 1.1; true for valves that shut a line off; absent otherwise"
+        },
+        "appearance": {
+          "enum": [
+            "opaque",
+            "glass",
+            "bars"
+          ],
+          "description": "since 1.1; how a wall or element looks; absent: opaque"
+        },
+        "group": {
+          "type": "string",
+          "description": "since 1.2; elements: structure, chimney, furniture, railing, equipment, outdoor or a name of its own"
+        }
+      }
+    },
+    "names": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "since 1.1; the name in other languages; `name` is the one to fall back to"
+    },
+    "sash": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from",
+        "to",
+        "kind"
+      ],
+      "properties": {
+        "from": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1,
+          "description": "part of the width, counted from jamb 0"
+        },
+        "to": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "fixed",
+            "turn",
+            "tilt",
+            "tilt_turn",
+            "slide"
+          ]
+        },
+        "hinge": {
+          "enum": [
+            0,
+            1
+          ],
+          "description": "side of the sash that carries the hinges: 0 towards jamb 0"
+        }
+      }
+    },
+    "material": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "names",
+        "category",
+        "color",
+        "registered"
+      ],
+      "properties": {
+        "names": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "category": {
+          "type": "string"
+        },
+        "color": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "registered": {
+          "type": "boolean"
+        }
+      }
+    },
+    "slab_opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "storeys",
+        "outline",
+        "props",
+        "state",
+        "determined",
+        "provenance"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "type": "string"
+        },
+        "storeys": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "description": "storeys whose floor slab it cuts"
+        },
+        "around": {
+          "$ref": "#/$defs/id"
+        },
+        "outline": {
+          "$ref": "#/$defs/ring2"
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "determined": {
+          "type": "boolean"
+        },
+        "provenance": {
+          "$ref": "#/$defs/provenance"
+        }
+      }
+    },
+    "object_shape": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "parts"
+      ],
+      "properties": {
+        "parts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "color",
+              "solids"
+            ],
+            "properties": {
+              "color": {
+                "enum": [
+                  "wood",
+                  "light_wood",
+                  "dark_wood",
+                  "white",
+                  "light_grey",
+                  "grey",
+                  "dark_grey",
+                  "black",
+                  "metal",
+                  "fabric",
+                  "dark_fabric",
+                  "stone",
+                  "brick",
+                  "glass",
+                  "green"
+                ]
+              },
+              "solids": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/solid"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "local coordinates: x along the direction of the element, y to its left (into the room), z up; origin at its position"
+    },
+    "property": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "names",
+        "kind",
+        "for"
+      ],
+      "properties": {
+        "for": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "types and categories of the objects that can have it"
+        },
+        "names": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "kind": {
+          "type": "string"
+        },
+        "unit": {
+          "type": "string"
+        },
+        "choices": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "description": "values that occur -> names by language"
+        }
+      }
+    }
+  }
+}

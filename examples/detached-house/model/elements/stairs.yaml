@@ -1,0 +1,13 @@
+points:
+  - {id: "p-stair-1", kind: "stair"}
+  - {id: "p-stair-2", kind: "stair"}
+  - {id: "p-stair-3", kind: "stair"}
+  - {id: "p-stair-4", kind: "stair"}
+elements:
+  - id: "e-stair"
+    name: "Stair"
+    names: {de: "Treppe"}
+    type: "core:stair"
+    from: "s-ground"
+    to: "s-upper"
+    flights: [{line: ["p-stair-1", "p-stair-2"], risers: 8}, {line: ["p-stair-3", "p-stair-4"], risers: 8}]

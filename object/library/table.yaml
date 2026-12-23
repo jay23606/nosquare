@@ -1,0 +1,27 @@
+object: {name: "Table", names: {de: "Tisch"}, type: "core:table", note: "Four legs"}
+params:
+  - {name: "width", default: 1600, min: 100, max: 8000}
+  - {name: "depth", default: 900, min: 50, max: 5000}
+  - {name: "height", default: 750, min: 20, max: 4000}
+  - {name: "top", default: 30, min: 5, max: 120}
+  - {name: "leg", default: 70, min: 15, max: 300}
+  - {name: "overhang", default: 30, min: 0, max: 800}
+colors: {top: "wood", leg: "wood"}
+parts:
+  - {name: "top", shape: "board", at: [0, 0, "height - top"], size: ["width", "depth"], thickness: "top", color: "top"}
+  - name: "leg"
+    shape: "box"
+    at: ["overhang", "overhang", 0]
+    size: ["leg", "leg", "height - top"]
+    color: "leg"
+    repeat:
+      - {count: 2, step: ["width - 2 * overhang - leg", 0, 0]}
+      - {count: 2, step: [0, "depth - 2 * overhang - leg", 0]}
+  - name: "apron"
+    shape: "board"
+    lies: "front"
+    at: ["overhang + leg", "overhang + leg / 2 - 10", "height - top - 80"]
+    size: ["width - 2 * overhang - 2 * leg", 80]
+    thickness: 20
+    color: "leg"
+    repeat: [{count: 2, step: [0, "depth - 2 * overhang - leg", 0]}]

@@ -1,0 +1,52 @@
+{
+ "conflicts": [],
+ "defaults": [],
+ "folded_rooms": [],
+ "input_hash": "c278026d8f8e92472836ca32fafc1ea4ee34707281091902999d3a6b753a43eb",
+ "largest_residuals": [
+  {"id": "o-plan-0053", "residual": -111.1, "sigma": 80, "standardized": -1.4},
+  {"id": "o-plan-0062", "residual": -109, "sigma": 80, "standardized": -1.5},
+  {"id": "o-plan-0035", "residual": -107.1, "sigma": 80, "standardized": -1.4},
+  {"id": "o-plan-0025", "residual": 91.6, "sigma": 80, "standardized": 1.2},
+  {"id": "o-2026-01-10-a-0620", "residual": 3.3, "sigma": 3, "standardized": 1.6},
+  {"id": "o-plan-0073", "residual": -85.8, "sigma": 80, "standardized": -1.1},
+  {"id": "o-plan-0038", "residual": -85.2, "sigma": 80, "standardized": -1.1},
+  {"id": "o-plan-0050", "residual": -82.7, "sigma": 80, "standardized": -1.1},
+  {"id": "o-plan-0097", "residual": -81.9, "sigma": 80, "standardized": -1},
+  {"id": "o-plan-0060", "residual": -79.8, "sigma": 80, "standardized": -1},
+  {"id": "o-plan-0063", "residual": -79, "sigma": 80, "standardized": -1},
+  {"id": "o-plan-0052", "residual": 78.5, "sigma": 80, "standardized": 1},
+  {"id": "o-plan-0065", "residual": 77, "sigma": 80, "standardized": 1},
+  {"id": "o-plan-0043", "residual": 75.3, "sigma": 80, "standardized": 1},
+  {"id": "o-plan-0021", "residual": -74.8, "sigma": 80, "standardized": -1.1},
+  {"id": "o-plan-0100", "residual": 73.2, "sigma": 80, "standardized": 0.9},
+  {"id": "o-plan-0051", "residual": -70.6, "sigma": 80, "standardized": -0.9},
+  {"id": "o-plan-0033", "residual": -65.6, "sigma": 80, "standardized": -0.8},
+  {"id": "o-plan-0048", "residual": -63.8, "sigma": 80, "standardized": -0.8},
+  {"id": "o-plan-0099", "residual": 63, "sigma": 80, "standardized": 0.8}
+ ],
+ "overridden_assumptions": ["o-assumed-0006", "o-assumed-0007", "o-assumed-0010", "o-assumed-0029"],
+ "quality": {
+  "rooms": {
+   "r-bath": {"grade": "drawing", "sigma": 2.6},
+   "r-bedroom": {"grade": "drawing", "sigma": 2.8},
+   "r-child": {"grade": "drawing", "sigma": 2.8},
+   "r-corridor": {"grade": "drawing", "sigma": 2.6},
+   "r-kitchen": {"grade": "drawing", "sigma": 2.8},
+   "r-landing-attic": {"grade": "drawing", "sigma": 2.9},
+   "r-landing-upper": {"grade": "drawing", "sigma": 2.9},
+   "r-parlour": {"grade": "drawing", "sigma": 2.8},
+   "r-stair-hall": {"grade": "drawing", "sigma": 2.9},
+   "r-storage": {"grade": "view", "sigma": 99.8},
+   "r-studio": {"grade": "view", "sigma": 107.7},
+   "r-washroom": {"grade": "drawing", "sigma": 2.6}
+  },
+  "storeys": {"s-attic": {"grade": "view", "sigma": 107.7}, "s-ground": {"grade": "view", "sigma": 31.6}, "s-upper": {"grade": "view", "sigma": 31.1}}
+ },
+ "redundancy": {"checkable": 301, "measurements": 380},
+ "scatter": 1,
+ "skipped": [],
+ "straightness": 3,
+ "suspects": [],
+ "undetermined_points": []
+}

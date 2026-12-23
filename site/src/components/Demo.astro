@@ -1,0 +1,79 @@
+---
+/** The viewer with its links. It stays a picture until somebody opens it, or until it is on screen with `auto`. */
+import { readFileSync } from 'node:fs';
+import { gzipSync } from 'node:zlib';
+import { BASE, demo, fullView } from '../demos';
+import Shot from './Shot.astro';
+
+interface Props {
+  building: string;
+  /** Open without a click when the reader has a mouse and no data saver. */
+  auto?: boolean;
+  /** Ids of the views to offer; default: all. */
+  only?: string[];
+}
+const { building, auto = false, only } = Astro.props;
+const d = demo(building);
+const views = only ? d.views.filter((v) => only.includes(v.id)) : d.views;
+const size = (file: string) => gzipSync(readFileSync(`public/viewer/${file}`)).length;
+const kilobytes = Math.round((size('nosquare-viewer.js') + size(`buildings/${building}.json`)) / 1024 / 10) * 10;
+---
+
+<nosquare-demo
+  class="demo not-content"
+  data-src={`${BASE}viewer/buildings/${building}.json`}
+  data-script={`${BASE}viewer/nosquare-viewer.js`}
+  data-auto={auto ? '' : undefined}
+>
+  <div class="stage">
+    <div class="poster">
+      <Shot name={`${building}-whole`} alt={`${d.name}, 3D view`} sizes="(min-width: 72rem) 56rem, 100vw" eager />
+    </div>
+    <button type="button" class="open"><span class="label">Open the 3D view</span> <small>{kilobytes} KB</small></button>
+  </div>
+  <div class="views">
+    <p class="heading" id={`try-${building}`}>Try this</p>
+    <ul aria-labelledby={`try-${building}`}>
+      {views.map((v, i) => (
+        <li><a href={fullView(building, v.view)} data-view={v.view} data-text={v.text} aria-current={i === 0 ? 'true' : undefined}>{v.title}</a></li>
+      ))}
+    </ul>
+    <p class="text" aria-live="polite">{views[0].text}</p>
+    <a class="full" href={fullView(building, '')} target="_blank" rel="noopener">Open full screen</a>
+  </div>
+</nosquare-demo>
+
+<script>
+  import '../demo-element';
+</script>
+
+<style>
+  .demo { display: grid; border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; background: var(--card); }
+  .stage { position: relative; height: clamp(19rem, 48svh, 40rem); background: radial-gradient(120% 90% at 50% 20%, #f7f7f8, #ececef); min-width: 0; }
+  :global([data-theme='dark']) .stage { background: radial-gradient(120% 90% at 50% 20%, #1d1d21, #111113); }
+  .poster { position: absolute; inset: 0; }
+  .poster :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .stage :global(nosquare-viewer) { position: absolute; inset: 0; min-height: 0; }
+  .open { position: absolute; left: 50%; bottom: 1.5rem; translate: -50% 0; display: inline-flex; align-items: baseline; gap: 0.5rem; padding: 0.6rem 1.1rem; border: 0; border-radius: 0.5rem; background: var(--button); color: var(--on-button); font: inherit; font-size: var(--sl-text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; box-shadow: 0 4px 14px #0003; }
+  .open:hover { opacity: 0.9; }
+  .open small { opacity: 0.7; font-size: 0.75rem; }
+  .open[disabled] { cursor: progress; }
+  .views { padding: 0.9rem 1rem 1rem; border-top: 1px solid var(--border); min-width: 0; }
+  .heading { font-size: var(--sl-text-xs); color: var(--sl-color-gray-3); font-weight: 500; margin: 0 0 0.5rem; }
+  ul { list-style: none; padding: 0; margin: 0 -1rem; padding-inline: 1rem; display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+  li a { display: block; padding: 0.4rem 0.75rem; border: 1px solid var(--border); border-radius: 99px; font-size: var(--sl-text-sm); line-height: 1.35; color: var(--sl-color-gray-2); text-decoration: none; white-space: nowrap; }
+  li a:hover { background: var(--hover); color: var(--sl-color-white); }
+  li a[aria-current] { background: var(--button); border-color: var(--button); color: var(--on-button); }
+  .text { margin: 0.8rem 0 0; font-size: var(--sl-text-sm); line-height: 1.55; color: var(--sl-color-gray-2); min-height: 4.6em; }
+  .full { display: inline-block; margin-top: 0.6rem; font-size: var(--sl-text-sm); color: var(--sl-color-gray-3); }
+  .full:hover { color: var(--sl-color-white); }
+  @media (min-width: 64rem) {
+    .demo { grid-template-columns: minmax(0, 1fr) 17.5rem; }
+    .stage { height: clamp(26rem, 68svh, 44rem); }
+    .views { border-top: 0; border-left: 1px solid var(--border); display: flex; flex-direction: column; overflow-y: auto; }
+    ul { flex-direction: column; gap: 0.15rem; margin: 0 -0.5rem; padding: 0; overflow: visible; }
+    li a { border: 0; border-radius: 0.4rem; padding: 0.4rem 0.5rem; white-space: normal; }
+    .text { padding-top: 0.8rem; border-top: 1px solid var(--border); }
+    .full { margin-top: auto; padding-top: 0.8rem; }
+  }
+</style>

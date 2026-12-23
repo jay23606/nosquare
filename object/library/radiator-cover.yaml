@@ -1,0 +1,42 @@
+object:
+  name: "Radiator cover"
+  names: {de: "Heizkörperverkleidung"}
+  type: "core:radiator_cover"
+  note: "Stands in front of a radiator"
+params:
+  - {name: "width", default: 1200, min: 100, max: 8000}
+  - {name: "depth", default: 220, min: 50, max: 5000}
+  - {name: "height", default: 850, min: 20, max: 4000}
+  - {name: "slats", default: 9, min: 0, max: 60}
+  - {name: "board", default: 20, min: 5, max: 60}
+colors: {body: "white"}
+parts:
+  - name: "side"
+    shape: "board"
+    lies: "side"
+    size: ["depth", "height - board"]
+    thickness: "board"
+    color: "body"
+    repeat: [{count: 2, step: ["width - board", 0, 0]}]
+  - name: "top"
+    shape: "board"
+    at: [0, 0, "height - board"]
+    size: ["width", "depth"]
+    thickness: "board"
+    color: "body"
+  - name: "rail"
+    shape: "board"
+    lies: "front"
+    at: ["board", "depth - board", 60]
+    size: ["width - 2 * board", 60]
+    thickness: "board"
+    color: "body"
+    repeat: [{count: 2, step: [0, 0, "height - board - 120"]}]
+  - name: "slat"
+    shape: "board"
+    lies: "front"
+    at: ["board + 15", "depth - board + 4", 120]
+    size: ["(width - 2 * board) / (slats + 1) * 0.6", "height - board - 180"]
+    thickness: 12
+    color: "body"
+    repeat: [{count: "slats", span: ["width - 2 * board - 30 - (width - 2 * board) / (slats + 1) * 0.6", 0, 0]}]

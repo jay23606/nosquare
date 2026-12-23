@@ -1,0 +1,46 @@
+---
+title: Measure your house once. Look inside its walls any time.
+editUrl: false
+description: Nosquare turns simple measurements into a 3D model of a real, crooked house that knows every pipe, cable and valve.
+template: splash
+hero:
+  title: Measure your house once. <br>Look inside its walls any time.
+  tagline: Nosquare turns tape and laser measurements into a 3D model of your house as it really is, crooked walls included, with every pipe, cable and valve you recorded.
+  actions:
+    - text: Start with one room
+      link: ./guide/first-building/
+      variant: primary
+    - text: How it works
+      link: ./guide/how-it-works/
+      variant: secondary
+---
+
+import Demo from '../../components/Demo.astro';
+import Cards from '../../components/Cards.astro';
+
+<div class="home"></div>
+
+<Demo building="detached-house" only={['whole', 'water', 'valve', 'stairs', 'knx', 'room']} />
+
+## Three buildings to walk around in
+
+All three are invented. Each one shows something else.
+
+<Cards />
+
+## What you get out of it
+
+<div class="grid not-content">
+  <div class="panel"><h3>An answer when a pipe bursts</h3><p>Click the washbasin and see which valve closes it, and which one to try next if that valve is stuck.</p></div>
+  <div class="panel"><h3>A plan before you drill</h3><p>See what runs behind the plaster, as far as it was recorded while the wall was open.</p></div>
+  <div class="panel"><h3>Dimensions with a margin of error</h3><p>Every length says whether it was measured, read off a plan or assumed, and how far off it may be.</p></div>
+  <div class="panel"><h3>A house that may be crooked</h3><p>Right angles are never presupposed. Sloping floors, leaning walls and steps are stored as they are.</p></div>
+  <div class="panel"><h3>Your data on your computer</h3><p>A building is a folder of text files. No account and no server is needed, and the viewer sends nothing anywhere. If several people work on a building, you can run your own server.</p></div>
+  <div class="panel"><h3>Contradictions found on site</h3><p>Two swapped digits show up while you still have the laser in your hand, not weeks later.</p></div>
+</div>
+
+## Where it stands
+
+Nosquare is an early version. Surveying, checking, the 3D view, [drawings to scale](./guide/drawings/), [furniture](./guide/objects-and-properties/) and tracing of pipes work on the example buildings. The [accuracy figures](./guide/accuracy/) come from computed test houses, not yet from a real one.
+
+It is not a permit document and does not replace a surveyor or a structural engineer. The [limits](./guide/limits/) are written down.

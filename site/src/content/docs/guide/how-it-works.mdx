@@ -1,0 +1,39 @@
+---
+title: How it works
+description: From the first sketch to a model you can ask, in five steps.
+---
+
+import Shot from '../../../components/Shot.astro';
+
+You measure. The program computes. An AI may help you with the typing, but it never makes up a number.
+
+1. **Describe the house.** A photo of an old plan, a sketch or a few sentences are enough to list storeys, rooms, corners, doors and windows. Nothing has a size yet.
+2. **Print or open the measuring sheet.** `nosquare plan` writes a PDF with a small plan of each room, numbered corners and one field for every value.
+3. **Measure and enter.** Fill in the PDF on a tablet, dictate the values, or write them on paper and take a photo.
+4. **Let it check.** `nosquare check` compares the measurements with each other. If two of them cannot both be true, it says so and names what to measure again.
+5. **Look and ask.** The result is a 3D model in the browser. Add pipes and cables whenever a wall is open.
+
+You can stop after any room. What has been measured is good to a few millimetres, the rest comes from the plan, and the model shows the difference.
+
+## The idea behind it
+
+**Measurements are the source, geometry is the result.** You never type a coordinate and never drag a wall. If a wall moves, it is because a measurement says so, and you can look up which one.
+
+A room with four corners needs four sides and one diagonal. The second diagonal is one more than necessary, and that is its value: if it does not fit, something is wrong. The more such checks there are, the better the program can say where.
+
+<figure>
+  <Shot name="provenance" alt="Ground floor of the old terraced house, coloured by where the dimensions come from" sizes="46rem" />
+  <figcaption>The ground floor of the old terraced house, coloured by source. The walls here were measured on site.</figcaption>
+</figure>
+
+## What a building looks like on disk
+
+A building is a folder with text files:
+
+| Folder | Content | Who writes it |
+|---|---|---|
+| `observations/` | every measured value with date and instrument | the program, only ever adding |
+| `model/` | rooms, walls, openings, pipes, cables, without any numbers from measuring | you or the AI |
+| `derived/` | the computed geometry | the program |
+
+Put it under version control and you have the history of your house. The [data model](../../reference/data-model/) explains each part.

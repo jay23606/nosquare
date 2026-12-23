@@ -1,0 +1,26 @@
+storey: {id: "s-low", outline: ["p-low-0-0", "p-low-6-0", "p-low-6-4", "p-low-0-4"]}
+rooms:
+  - id: "r-low"
+    name: "r-low"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-low-2d3-0d3", "p-low-5d7-0d3", "p-low-5d7-3d7", "p-low-2d3-3d7"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+walls:
+  - id: "w-low"
+    type: "core:wall"
+    faces:
+      - {room: "r-low", edge: ["p-low-2d3-3d7", "p-low-2d3-0d3"]}
+      - {outline: "s-low", edge: ["p-low-0-4", "p-low-0-0"]}
+    top: "ceiling"
+openings: []
+points:
+  - {id: "p-low-0-0", kind: "corner"}
+  - {id: "p-low-6-0", kind: "corner"}
+  - {id: "p-low-6-4", kind: "corner"}
+  - {id: "p-low-0-4", kind: "corner"}
+  - {id: "p-low-2d3-0d3", kind: "corner"}
+  - {id: "p-low-5d7-0d3", kind: "corner"}
+  - {id: "p-low-5d7-3d7", kind: "corner"}
+  - {id: "p-low-2d3-3d7", kind: "corner"}

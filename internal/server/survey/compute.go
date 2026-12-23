@@ -1,0 +1,295 @@
+package survey
+
+import (
+	"bytes"
+	"compress/gzip"
+	"context"
+	"encoding/gob"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"maps"
+	"math"
+	"os"
+	"runtime/debug"
+	"slices"
+	"strconv"
+	"time"
+	"unicode/utf8"
+
+	"github.com/layer87-labs/nosquare"
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/canon"
+	"github.com/layer87-labs/nosquare/fault"
+	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/storage"
+)
+
+// Everything in this file runs in a process of its own, started by Pool: files of strangers are unpacked, parsed and
+// computed there and nowhere else. The process gets one job on its standard input, writes one answer and ends. It
+// has no environment, no other open files and limits set by the kernel, so the worst building costs one failed
+// upload.
+
+// Command is the hidden command of the program that runs one job.
+const Command = "compute"
+
+// CoreVersion names what computes results. Results of another version are computed again.
+const CoreVersion = nosquare.Version + "/" + nosquare.GeometryVersion
+
+const (
+	// Memory for heights grows with the square of their number: 2000 take about 32 MB, the office example needs 250.
+	maxHeights = 2000
+	maxSolids  = 100_000
+	maxText    = 500 // of one message, which may quote the building
+	// The Go runtime maps this much for itself without ever filling it. It counts for the limit of the kernel.
+	reserved = 60 << 20
+)
+
+// Input is a state of a building: either an archive or files, and what to do with them besides computing the result.
+type Input struct {
+	Archive []byte
+	Files   map[string][]byte
+	Add     *Addition
+	Tool    *Tool
+}
+
+// Addition is a list of measurements for one session.
+type Addition struct {
+	Session   string
+	Rows      []byte // JSON list
+	By, Time  string
+	Confirmed bool
+	Geometry  []byte // gzip; of the present state, to compare new measurements with
+}
+
+// Result is everything the server keeps about one state of a building.
+type Result struct {
+	Files     map[string][]byte // what an archive held or an addition led to; nil for plain files
+	InputHash string
+	Geometry  []byte
+	Report    json.RawMessage
+	Preview   string // SVG
+	Summary   Summary
+	Answer    json.RawMessage // of a Tool; the other fields are empty when it only reads
+}
+
+// Summary is shown in lists.
+type Summary struct {
+	Name         string            `json:"name"`
+	Names        map[string]string `json:"names,omitempty"`
+	Storeys      int               `json:"storeys"`
+	Rooms        int               `json:"rooms"`
+	NetArea      float64           `json:"net_area"` // m²
+	Observations int               `json:"observations"`
+	Undetermined int               `json:"undetermined"` // points
+	Suspects     int               `json:"suspects"`     // measurements that contradict others
+}
+
+type job struct {
+	Limits Limits
+	Input  Input
+}
+
+type answer struct {
+	Result   *Result
+	Problems []fault.Error // what is wrong with the building
+	Failure  string        // what is wrong with the program
+}
+
+// Compute runs one job. args are the memory in bytes and the time in seconds the process may take.
+func Compute(ctx context.Context, args []string, in io.Reader, out, errs io.Writer) int {
+	fail := func(err error) int {
+		fmt.Fprintln(errs, "compute:", err)
+		return 1
+	}
+	if len(args) != 2 {
+		return fail(errors.New("this command is for the server"))
+	}
+	memory, err := strconv.ParseInt(args[0], 10, 64)
+	seconds, err2 := strconv.Atoi(args[1])
+	if err := errors.Join(err, err2); err != nil {
+		return fail(err)
+	}
+	if err := confine(memory, seconds); err != nil {
+		return fail(err)
+	}
+	debug.SetMemoryLimit(max(memory-reserved, memory/4) / 10 * 9)               // collect harder before the hard limit is reached
+	time.AfterFunc(time.Duration(seconds+2)*time.Second, func() { os.Exit(1) }) // should the server have died
+	var j job
+	if err := gob.NewDecoder(in).Decode(&j); err != nil {
+		return fail(err)
+	}
+	if err := gob.NewEncoder(out).Encode(j.run(ctx)); err != nil {
+		return fail(err)
+	}
+	return 0
+}
+
+func (j *job) run(ctx context.Context) answer {
+	result, err := j.compute(ctx)
+	if err == nil {
+		return answer{Result: result}
+	}
+	if code := fault.CodeOf(err); code == "" || code == fault.IO {
+		return answer{Failure: cut(err.Error())}
+	}
+	var a answer
+	for _, p := range fault.All(err) {
+		if j.Limits.Problems > 0 && len(a.Problems) == j.Limits.Problems {
+			break
+		}
+		a.Problems = append(a.Problems, fault.Error{Code: p.Code, Message: cut(p.Message), Place: cut(p.Place)})
+	}
+	return a
+}
+
+func cut(text string) string {
+	if len(text) <= maxText {
+		return text
+	}
+	n := maxText
+	for n > 0 && !utf8.RuneStart(text[n]) {
+		n--
+	}
+	return text[:n] + "…"
+}
+
+func (j *job) compute(ctx context.Context) (*Result, error) {
+	files, limits := j.Input.Files, j.Limits
+	if len(files) == 0 {
+		var err error
+		if files, _, err = Unpack(j.Input.Archive, ArchiveLimits{Bytes: limits.Bytes, Files: limits.Files}); err != nil {
+			return nil, err
+		}
+	}
+	if err := limits.weigh(files); err != nil {
+		return nil, err
+	}
+	if j.Input.Add != nil {
+		var err error
+		if files, err = j.add(ctx, files); err != nil {
+			return nil, err
+		}
+	}
+	if j.Input.Tool != nil {
+		return j.tool(ctx, files)
+	}
+	b, derived, err := j.derive(ctx, files)
+	if err != nil {
+		return nil, err
+	}
+	result, err := j.result(b, derived)
+	if err == nil && (len(j.Input.Files) == 0 || j.Input.Add != nil) {
+		result.Files = files
+	}
+	return result, err
+}
+
+func (j *job) derive(ctx context.Context, files map[string][]byte) (*building.Building, *geometry.Result, error) {
+	b, err := building.Load(ctx, storage.NewMemory(files), j.Limits.building())
+	if err != nil {
+		return nil, nil, err
+	}
+	derived, err := geometry.Derive(ctx, b, geometry.Options{MaxHeights: maxHeights, MaxSolids: maxSolids})
+	return b, derived, err
+}
+
+func summaryOf(b *building.Building, derived *geometry.Result) Summary {
+	s := summarize(derived.Geometry)
+	s.Observations, s.Undetermined, s.Suspects = len(b.Observations), len(derived.Report.UndeterminedPoints), len(derived.Report.Suspects)
+	return s
+}
+
+func (j *job) result(b *building.Building, derived *geometry.Result) (*Result, error) {
+	data, err := canon.JSON(derived.Geometry)
+	if err != nil {
+		return nil, err
+	}
+	report, err := json.Marshal(derived.Report)
+	if err != nil {
+		return nil, err
+	}
+	plan := preview(derived.Geometry)
+	if int64(len(data)+len(report)+len(plan)) > j.Limits.Result {
+		return nil, fault.New(fault.Limit, "", "the geometry is larger than %d bytes", j.Limits.Result)
+	}
+	return &Result{InputHash: b.InputHash(), Geometry: data, Report: report, Preview: plan, Summary: summaryOf(b, derived)}, nil
+}
+
+func (l Limits) building() building.Limits {
+	return building.Limits{FileBytes: l.Bytes, TotalBytes: l.Bytes, Objects: l.Objects, Observations: l.Observations,
+		Number: l.Number, Rooms: l.Rooms, Corners: l.Corners, Keys: l.Keys, Problems: l.Problems}
+}
+
+// add appends measurements to a session and returns all files of the new state.
+func (j *job) add(ctx context.Context, files map[string][]byte) (map[string][]byte, error) {
+	a := j.Input.Add
+	if err := j.Limits.weigh(map[string][]byte{"observations": a.Rows}); err != nil {
+		return nil, err
+	}
+	rows, err := canon.ParseJSON(a.Rows, "observations")
+	if err != nil {
+		return nil, err
+	}
+	expect, err := distances(a.Geometry, j.Limits.Result)
+	if err != nil {
+		return nil, err
+	}
+	memory := storage.NewMemory(files)
+	b, err := building.Load(ctx, memory, j.Limits.building())
+	if err != nil {
+		return nil, err
+	}
+	options := building.AddOptions{By: a.By, Time: a.Time, Confirmed: a.Confirmed, Expect: expect}
+	if _, err := b.Add(ctx, memory, a.Session, rows.Items, options); err != nil {
+		return nil, err
+	}
+	return j.readBack(ctx, memory)
+}
+
+// readBack returns all files after the core has changed some.
+func (j *job) readBack(ctx context.Context, memory *storage.Memory) (map[string][]byte, error) {
+	names, err := memory.List(ctx, ".")
+	if err != nil {
+		return nil, err
+	}
+	result := map[string][]byte{}
+	for _, name := range names {
+		if result[name], err = building.ReadFile(ctx, memory, name, j.Limits.Bytes); err != nil {
+			return nil, fmt.Errorf("read back %s: %w", name, err)
+		}
+	}
+	return result, nil
+}
+
+// distances lets the core compare new measurements with the present geometry.
+func distances(packed []byte, limit int64) (func(from, to string) (float64, bool), error) {
+	var stored struct {
+		Points []struct {
+			ID   string
+			X, Y *float64
+		}
+	}
+	raw, err := gzip.NewReader(bytes.NewReader(packed))
+	if err == nil {
+		err = json.NewDecoder(io.LimitReader(raw, limit)).Decode(&stored)
+	}
+	if err != nil {
+		return nil, errors.New("stored geometry is not readable")
+	}
+	at := map[string][2]float64{}
+	for _, p := range stored.Points {
+		if p.X != nil && p.Y != nil {
+			at[p.ID] = [2]float64{*p.X, *p.Y}
+		}
+	}
+	return func(from, to string) (float64, bool) {
+		p, okFrom := at[from]
+		q, okTo := at[to]
+		return math.Hypot(p[0]-q[0], p[1]-q[1]), okFrom && okTo
+	}, nil
+}
+
+// Names returns the paths of files in order.
+func Names(files map[string][]byte) []string { return slices.Sorted(maps.Keys(files)) }

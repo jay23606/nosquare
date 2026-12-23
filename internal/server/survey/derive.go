@@ -1,0 +1,273 @@
+package survey
+
+import (
+	"bytes"
+	"context"
+	"encoding/gob"
+	"errors"
+	"fmt"
+	"io"
+	"log/slog"
+	"os"
+	"os/exec"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/layer87-labs/nosquare/fault"
+	"github.com/layer87-labs/nosquare/internal/server/config"
+	"github.com/layer87-labs/nosquare/internal/server/obs"
+)
+
+var (
+	// ErrBusy means that the queue is full; trying again later helps.
+	ErrBusy = errors.New("too many computations are waiting")
+	// ErrTimeout means that this building takes longer than a run may take; trying again does not help.
+	ErrTimeout = errors.New("the computation takes too long")
+	// ErrMemory means the same for memory.
+	ErrMemory = errors.New("the computation takes too much memory")
+)
+
+const perAccount = 3 // one running and two waiting
+
+// Limits of the pool and of one building.
+type Limits struct {
+	Program        string // that knows Command; empty for the running one
+	Workers, Queue int
+	Wait           time.Duration // in the queue
+	Timeout        time.Duration // of one run
+	Memory         int64         // of one run
+	Result         int64         // bytes of geometry, not compressed
+
+	Bytes                 int64 // of all files
+	Files                 int
+	Weight                int     // values in the files, see weight
+	Number                float64 // largest absolute value
+	Objects, Observations int
+	Rooms, Corners, Keys  int // see building.Limits
+	Problems              int // reported at once
+}
+
+// LimitsOf returns the limits an instance is configured with.
+func LimitsOf(c config.Limits) Limits {
+	return Limits{
+		Workers: c.DeriveWorkers, Queue: c.DeriveQueue, Wait: c.DeriveWait, Timeout: c.DeriveTimeout,
+		Memory: c.DeriveMemory, Result: c.DeriveResult, Bytes: c.UnpackedBytes, Files: c.Files,
+		Weight: c.Values, Number: float64(c.Number), Objects: c.Objects, Observations: c.Observations,
+		Rooms: c.Rooms, Corners: c.Corners, Keys: c.Keys, Problems: c.Problems,
+	}
+}
+
+// Pool runs the core in processes of its own, a few at a time and one per account.
+type Pool struct {
+	limits  Limits
+	log     *slog.Logger
+	slots   chan struct{}
+	mu      sync.Mutex
+	waiting int
+	account map[string]*turn
+	seconds *obs.Family
+	results *obs.Family
+}
+
+type turn struct {
+	slot  chan struct{} // one run at a time
+	users int
+}
+
+// NewPool prepares the workers.
+func NewPool(limits Limits, log *slog.Logger, metrics *obs.Metrics) *Pool {
+	p := &Pool{limits: limits, log: log, slots: make(chan struct{}, limits.Workers), account: map[string]*turn{},
+		seconds: metrics.Seconds("derive_duration_seconds", "Duration of runs of the core."),
+		results: metrics.Counter("derive_total", "Runs of the core by result.", "result")}
+	metrics.Gauge("derive_waiting", "Runs that wait for a worker.", func() float64 {
+		p.mu.Lock()
+		defer p.mu.Unlock()
+		return float64(p.waiting)
+	})
+	return p
+}
+
+// Derive checks a state of a building and computes its geometry on behalf of an account, in a process of its own.
+// When the caller goes away or the time is over, the process is killed and its slot is free at once.
+func (p *Pool) Derive(ctx context.Context, account string, in Input) (*Result, error) {
+	return p.DeriveFrom(ctx, account, func() (Input, error) { return in, nil })
+}
+
+// DeriveFrom loads the input only when it is its turn, so that nothing large waits in the queue.
+func (p *Pool) DeriveFrom(ctx context.Context, account string, load func() (Input, error)) (*Result, error) {
+	release, err := p.enter(ctx, account)
+	if err != nil {
+		if errors.Is(err, ErrBusy) {
+			p.results.Inc("busy")
+		}
+		return nil, err
+	}
+	defer release()
+	in, err := load()
+	if err != nil {
+		return nil, err
+	}
+	begin := time.Now()
+	a, err := p.run(ctx, job{p.limits, in})
+	p.seconds.Observe(time.Since(begin))
+	switch {
+	case errors.Is(err, ErrTimeout):
+		p.results.Inc("timeout")
+	case errors.Is(err, ErrMemory):
+		p.results.Inc("memory")
+	case err != nil:
+		p.results.Inc("failed")
+	case len(a.Problems) > 0:
+		p.results.Inc("refused")
+		var list fault.List
+		for i := range a.Problems {
+			list = append(list, &a.Problems[i])
+		}
+		return nil, list
+	case a.Result == nil:
+		p.results.Inc("failed")
+		return nil, fmt.Errorf("the core failed: %s", a.Failure)
+	default:
+		p.results.Inc("ok")
+	}
+	return a.Result, err
+}
+
+func (p *Pool) run(ctx context.Context, j job) (a answer, err error) {
+	running, cancel := context.WithTimeout(ctx, p.limits.Timeout)
+	defer cancel()
+	name := p.limits.Program
+	if name == "" {
+		name = itself
+	}
+	seconds := int(p.limits.Timeout/time.Second) + 1
+	cmd := exec.CommandContext(running, name, Command, strconv.FormatInt(p.limits.Memory, 10), strconv.Itoa(seconds))
+	cmd.Env = []string{"GOMAXPROCS=2"} // and nothing else, above all not the password of the database
+	cmd.Dir = "/"
+	cmd.WaitDelay = time.Second
+	stdin, err := cmd.StdinPipe()
+	if err != nil {
+		return a, err
+	}
+	stdout, err := cmd.StdoutPipe()
+	if err != nil {
+		return a, err
+	}
+	var messages tail
+	cmd.Stderr = &messages
+	if err := cmd.Start(); err != nil {
+		return a, fmt.Errorf("start a computation: %w", err)
+	}
+	go func() { // the process may end before it has read everything; its exit tells more than this error
+		_ = gob.NewEncoder(stdin).Encode(j)
+		_ = stdin.Close()
+	}()
+	// what the job itself allows, and some room for names, problems and the format
+	broken := gob.NewDecoder(io.LimitReader(stdout, p.limits.Result+p.limits.Bytes+(4<<20))).Decode(&a)
+	if broken != nil {
+		cancel() // nothing more to expect; also ends a process that writes without end
+	}
+	exit := cmd.Wait()
+	early := errors.Is(broken, io.EOF) || errors.Is(broken, io.ErrUnexpectedEOF)
+	switch {
+	case ctx.Err() != nil:
+		return a, ctx.Err()
+	case broken == nil:
+		return a, nil
+	case errors.Is(running.Err(), context.DeadlineExceeded), early && endedBy(cmd.ProcessState, "CPU time limit exceeded"):
+		return a, ErrTimeout
+	case early && endedBy(cmd.ProcessState, "killed"): // by the kernel, because the container is out of memory
+		return a, ErrMemory
+	case messages.about("out of memory", "cannot allocate memory", "failed to create new OS thread", "SIGSEGV: segmentation violation\nPC="):
+		// the last one is the runtime itself, when it finds no memory at a place where it does not check
+		return a, ErrMemory
+	}
+	p.log.ErrorContext(ctx, "a computation ended without a result", "result", fmt.Sprint(exit), "stack", messages.trace())
+	return a, errors.New("a computation ended without a result")
+}
+
+func endedBy(state *os.ProcessState, signal string) bool {
+	return state != nil && strings.Contains(state.String(), signal)
+}
+
+// tail keeps the beginning of what a process has to say, where the Go runtime names the reason of its end.
+type tail struct{ bytes.Buffer }
+
+func (t *tail) Write(data []byte) (int, error) {
+	t.Buffer.Write(data[:min(len(data), 4096-min(4096, t.Len()))])
+	return len(data), nil
+}
+
+// trace leaves out what may quote a building, such as the value of a panic.
+func (t *tail) trace() string {
+	var lines []string
+	for line := range strings.Lines(t.String()) {
+		if strings.HasPrefix(line, "\t") || strings.HasPrefix(line, "fatal error: ") || strings.HasPrefix(line, "compute: ") {
+			lines = append(lines, line)
+		}
+	}
+	return strings.Join(lines, "")
+}
+
+func (t *tail) about(texts ...string) bool {
+	return slices.ContainsFunc(texts, func(text string) bool { return strings.Contains(t.String(), text) })
+}
+
+// enter waits for a slot. The queue is short on purpose: a quick refusal is better than a long wait.
+func (p *Pool) enter(ctx context.Context, account string) (release func(), err error) {
+	p.mu.Lock()
+	own, ok := p.account[account]
+	if !ok {
+		own = &turn{slot: make(chan struct{}, 1)}
+		p.account[account] = own
+	}
+	if p.waiting >= p.limits.Queue || own.users >= perAccount {
+		if own.users == 0 {
+			delete(p.account, account)
+		}
+		p.mu.Unlock()
+		return nil, ErrBusy
+	}
+	p.waiting++
+	own.users++
+	p.mu.Unlock()
+
+	leave := func() {
+		p.mu.Lock()
+		defer p.mu.Unlock()
+		if own.users--; own.users == 0 {
+			delete(p.account, account)
+		}
+	}
+	defer func() {
+		p.mu.Lock()
+		p.waiting--
+		p.mu.Unlock()
+	}()
+	patience := time.NewTimer(p.limits.Wait)
+	defer patience.Stop()
+	select {
+	case own.slot <- struct{}{}:
+	case <-patience.C:
+		leave()
+		return nil, ErrBusy
+	case <-ctx.Done():
+		leave()
+		return nil, ctx.Err()
+	}
+	select {
+	case p.slots <- struct{}{}:
+	case <-patience.C:
+		<-own.slot
+		leave()
+		return nil, ErrBusy
+	case <-ctx.Done():
+		<-own.slot
+		leave()
+		return nil, ctx.Err()
+	}
+	return func() { <-p.slots; <-own.slot; leave() }, nil
+}

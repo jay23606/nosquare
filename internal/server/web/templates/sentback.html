@@ -1,0 +1,6 @@
+{{define "head"}}<meta http-equiv="refresh" content="0;url={{.Data.URL}}">{{end}}
+{{define "main"}}<section class="narrow card">
+  <h1>{{.T "consent.back_title"}}</h1>
+  <p>{{if .Data.Allowed}}{{.T "consent.allowed"}}{{else}}{{.T "consent.denied"}}{{end}}</p>
+  <p><a class="btn primary" href="{{.Data.URL}}">{{.T "consent.back"}}{{with .Data.Client}} {{.}}{{end}}</a></p>
+</section>{{end}}

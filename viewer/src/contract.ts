@@ -1,0 +1,336 @@
+/**
+ * Types for geometry.json 1.x. The authority is schema/geometry.schema.json; only fields the viewer
+ * reads are listed. Enumerations are open on purpose: a minor version may add values.
+ */
+export type P2 = [number, number];
+export type P3 = [number, number, number];
+export type Provenance = 'survey' | 'plan' | 'assumed';
+export type BuildState = 'existing' | 'planned' | 'under_construction' | 'removed';
+
+export interface Status {
+  state: BuildState;
+  determined: boolean;
+  provenance: Provenance;
+}
+export interface Quantity {
+  value: number | null;
+  sigma: number | null;
+  determined: boolean;
+  provenance: Provenance;
+}
+export interface Solid {
+  role: string;
+  bottom: P3[];
+  top: P3[];
+}
+export interface Layer {
+  id: string;
+  function: string;
+  material: string;
+  thickness: Quantity;
+  remainder?: boolean;
+  state?: BuildState;
+  drop?: Quantity | null;
+}
+export interface Surface extends Status {
+  kind: string;
+  facets: P3[][];
+  slope: { mm_per_m: number; direction_deg: number } | null;
+  layers: Layer[];
+  sigma: number | null;
+  /** Since 1.2: from the finished surface to the raw structure. */
+  build_up?: Quantity;
+}
+export type Props = Record<string, unknown>;
+/** Something with a name. `names` has it in other languages, like `types[].names` (since 1.1). */
+export interface Named {
+  name: string | null;
+  names?: Record<string, string>;
+}
+
+export interface Storey {
+  id: string;
+  name: string;
+  names?: Record<string, string>;
+  order: number;
+  elevation: Quantity;
+  height: Quantity | null;
+  outline: P2[] | null;
+  outline_parts?: P2[][];
+  gross_area: Quantity | null;
+  net_area: number;
+  rooms: string[];
+  /** Since 1.2. */
+  floor_build_up?: Quantity;
+  raw_elevation?: Quantity;
+  slab_thickness?: Quantity;
+}
+export interface Point {
+  id: string;
+  label: string | null;
+  kind: string;
+  storey: string | null;
+  room: string | null;
+  x: number | null;
+  y: number | null;
+  sigma_xy: number | null;
+}
+export interface Room extends Status {
+  id: string;
+  name: string;
+  names?: Record<string, string>;
+  type: string;
+  storey: string;
+  points: string[];
+  polygon: P2[];
+  floor: Surface;
+  ceiling: Surface;
+  area: Quantity;
+  perimeter: number;
+  clear_height: { min: number; max: number; sigma: number | null; determined: boolean; provenance: Provenance };
+  volume: number;
+  props: Props;
+  /** Since 1.2: without plaster, floor and ceiling build-up. */
+  raw?: { polygon: P2[]; area: number; clear_height: number | null };
+}
+export interface Wall extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  storey: string;
+  external: boolean;
+  faces: { room: string | null; line: P2[]; lean: Quantity }[];
+  footprint: P2[][];
+  solids: Solid[];
+  thickness: { min: number; max: number; mean: number; sigma: number | null; determined: boolean; provenance: Provenance };
+  layers: Layer[];
+  openings: string[];
+  /** Since 1.2; absent when nobody recorded it. */
+  load_bearing?: boolean;
+  props: Props;
+}
+export interface Opening extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  storey: string;
+  wall: string;
+  rooms: (string | null)[];
+  reference: string;
+  quad_inside: P3[];
+  quad_outside: P3[];
+  width: Quantity;
+  height: Quantity;
+  sill_height: Quantity;
+  clear_width: Quantity | null;
+  clear_height: Quantity | null;
+  hinge: number | null;
+  swing: number | null;
+  /** Since 1.2: all walls and storeys of an opening that goes through several, from the bottom up. */
+  walls?: string[];
+  storeys?: string[];
+  /** Since 1.1; from jamb 0 to jamb 1, positions as parts of the width. */
+  sashes?: { from: number; to: number; kind: string; hinge?: number }[];
+  props: Props;
+}
+export interface Slab extends Status {
+  id: string;
+  storey: string;
+  room: string;
+  solids: Solid[];
+}
+export interface Roof extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  planes: {
+    id: string;
+    ring: P3[];
+    underside: P3[];
+    thickness: Quantity;
+    pitch_deg: number;
+    area: number;
+    material: string | null;
+  }[];
+  /** Since 1.1: upright faces between a plane and a lower one beside it. */
+  cheeks?: Solid[];
+  props: Props;
+}
+export interface Stair extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  from: string;
+  to: string;
+  risers: number;
+  rise: Quantity;
+  going: Quantity;
+  width: Quantity;
+  walking_line: P3[];
+  solids: Solid[];
+  props: Props;
+}
+export interface BuildingElement extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  storey: string;
+  storeys: string[];
+  room: string | null;
+  position: P3;
+  direction: P2;
+  size: number[];
+  axis: P3[] | null;
+  spacing: number | null;
+  solids: Solid[];
+  /** Since 1.2: structural members. */
+  load_bearing?: boolean;
+  section?: string;
+  count?: number;
+  pitch_deg?: number;
+  opening?: string;
+  sigma: number | null;
+  props: Props;
+  /** Since 1.3: a free object; key in `objects` of the file, `solids` is empty. */
+  object?: string;
+}
+/** Since 1.3. x along `direction` of the element, y to its left, z up, from its `position`. */
+export interface ObjectShape {
+  parts: { color: string; solids: Solid[] }[];
+}
+export interface PropertyInfo {
+  names: Record<string, string>;
+  kind: string;
+  unit?: string;
+  /** Types, categories or kinds of objects it belongs to. */
+  for: string[];
+  /** Names of the values that occur. */
+  choices?: Record<string, Record<string, string>>;
+}
+export interface Node extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  storey: string;
+  room: string;
+  element: string | null;
+  position: P3;
+  direction: P2;
+  /** Since 1.1; for everything but "wall", `position` is the middle of the footprint. */
+  mount?: string;
+  size: number[];
+  mounting_height: number;
+  hidden: boolean;
+  gang: { id: string; index: number; count: number } | null;
+  ports: { id: string; role: string; position: P3 }[];
+  surface: { on: string; polygon: P3[]; pattern: P3[] | null; area: number } | null;
+  sigma: number | null;
+  props: Props;
+}
+export interface Segment extends Status {
+  id: string;
+  name: string | null;
+  names?: Record<string, string>;
+  type: string;
+  from: string;
+  to: string;
+  polyline: P3[];
+  length: number;
+  size: number[] | null;
+  sigma: number | null;
+  props: Props;
+}
+export interface Control {
+  id: string;
+  from: string;
+  to: string;
+  function: string;
+  channel: string | null;
+}
+export interface System {
+  id: string;
+  name: string;
+  names?: Record<string, string>;
+  type: string;
+  medium: string | null;
+  source: string | null;
+  /** Since 1.1; system that feeds the source. */
+  fed_by?: string | null;
+  nodes: Node[];
+  foreign_nodes: string[];
+  segments: Segment[];
+  controls: Control[];
+  length: number;
+}
+export interface TypeInfo {
+  names: Record<string, string>;
+  category: string;
+  layer: string;
+  symbol: string;
+  color: string | null;
+  ifc: string;
+  registered: boolean;
+  /** Since 1.1: group of a system type, whether a node type shuts a line off, how a wall or element looks. */
+  discipline?: string | null;
+  shut_off?: boolean;
+  appearance?: string;
+  /** Since 1.2: elements are switched on and off by group. */
+  group?: string;
+}
+export interface MaterialInfo {
+  names: Record<string, string>;
+  category: string;
+  color: string | null;
+  registered: boolean;
+}
+export interface Geometry {
+  format: string;
+  version: string;
+  locale: string;
+  building: { id: string; name: string; names?: Record<string, string>; north_deg: number | null; ground?: Quantity | null; bbox: [P3, P3] };
+  grid: { id: string; name: string; line: P2[] }[];
+  storeys: Storey[];
+  points: Point[];
+  rooms: Room[];
+  walls: Wall[];
+  openings: Opening[];
+  slabs: Slab[];
+  roofs: Roof[];
+  stairs: Stair[];
+  elements: BuildingElement[];
+  systems: System[];
+  types: Record<string, TypeInfo>;
+  /** Since 1.1, by the text used as `material`. */
+  materials: Record<string, MaterialInfo>;
+  /** Since 1.3: shapes shared by all free objects that look the same. */
+  objects: Record<string, ObjectShape>;
+  /** Since 1.3: registered properties that occur in `props`, by key. */
+  properties: Record<string, PropertyInfo>;
+  /** Since 1.3: id of the object -> key of the property -> where the value comes from. */
+  property_sources: Record<string, Record<string, string>>;
+}
+
+/** What a file may call itself; the first one is written today, the others by earlier versions. */
+const formats = [
+  'nosquare-geometry',
+  'aufmass-geometry',
+];
+
+/** Accepts every 1.x file; anything else is refused with a message that names what was found. */
+export function parseGeometry(data: unknown): Geometry {
+  const g = data as Partial<Geometry> | null;
+  if (!g || typeof g !== 'object' || !formats.includes(String(g.format))) {
+    throw new Error('Not a Nosquare geometry file (format is not "nosquare-geometry")');
+  }
+  if (!/^1\./.test(String(g.version))) throw new Error(`Unsupported geometry version ${g.version}; this viewer reads 1.x`);
+  const list = ['grid', 'storeys', 'points', 'rooms', 'walls', 'openings', 'slabs', 'roofs', 'stairs', 'elements', 'systems'] as const;
+  const filled = { ...g, types: g.types ?? {}, materials: g.materials ?? {}, objects: g.objects ?? {}, properties: g.properties ?? {}, property_sources: g.property_sources ?? {} } as Record<string, unknown>;
+  for (const key of list) filled[key] = g[key] ?? [];
+  return filled as unknown as Geometry;
+}

@@ -1,0 +1,7 @@
+types:
+  - type: "x-home:water_softener"
+    category: "node"
+    names: {en: "Water softener", de: "Enthärtungsanlage"}
+    ifc: "IfcFlowTreatmentDevice"
+    size: [400, 400, 1100]
+    mount: "floor"

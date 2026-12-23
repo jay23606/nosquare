@@ -1,0 +1,117 @@
+system:
+  id: "sys-circuit-living"
+  type: "elec:circuit"
+  name: "Sockets living room"
+  names: {de: "Steckdosen Wohnzimmer"}
+  source: "n-board"
+points:
+  - id: "p-circuit-living-1-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-living-1-2"
+    kind: "route"
+    placement: {host: {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}, anchor: "p-hall-2"}
+  - id: "p-circuit-living-1-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-2"}
+  - id: "p-circuit-living-2-1"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-2"}
+  - id: "p-circuit-living-2-2"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-3"}
+  - id: "p-circuit-living-3-1"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-3"}
+  - id: "p-circuit-living-3-2"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+  - id: "p-circuit-living-3-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+  - id: "p-circuit-living-4-1"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+  - id: "p-circuit-living-4-2"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+  - id: "p-circuit-living-5-1"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+  - id: "p-circuit-living-5-2"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+  - id: "p-circuit-living-5-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-4", "p-living-1"]}, anchor: "p-living-1"}
+  - id: "p-circuit-living-6-1"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-4", "p-living-1"]}, anchor: "p-living-1"}
+  - id: "p-circuit-living-6-2"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-1", "p-living-2"]}, anchor: "p-living-2"}
+  - id: "p-circuit-living-6-3"
+    kind: "route"
+    placement: {host: {room: "r-living", edge: ["p-living-1", "p-living-2"]}, anchor: "p-living-2"}
+nodes:
+  - id: "n-so-living-1"
+    type: "elec:socket"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-living-2"
+    type: "elec:socket"
+    placement: {host: {room: "r-living", edge: ["p-living-2", "p-living-3"]}, anchor: "p-living-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-living-3"
+    type: "elec:socket"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-living-4"
+    type: "elec:socket"
+    placement: {host: {room: "r-living", edge: ["p-living-3", "p-living-4"]}, anchor: "p-living-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-living-5"
+    type: "elec:socket"
+    placement: {host: {room: "r-living", edge: ["p-living-4", "p-living-1"]}, anchor: "p-living-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-living-6"
+    type: "elec:socket"
+    placement: {host: {room: "r-living", edge: ["p-living-1", "p-living-2"]}, anchor: "p-living-2"}
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-circuit-living-1"
+    type: "elec:cable"
+    from: "n-board/out"
+    to: "n-so-living-1/in"
+    route: [{via: "p-circuit-living-1-1"}, {via: "p-circuit-living-1-2"}, {via: "p-circuit-living-1-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-living-2"
+    type: "elec:cable"
+    from: "n-so-living-1/out"
+    to: "n-so-living-2/in"
+    route: [{via: "p-circuit-living-2-1"}, {via: "p-circuit-living-2-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-living-3"
+    type: "elec:cable"
+    from: "n-so-living-2/out"
+    to: "n-so-living-3/in"
+    route: [{via: "p-circuit-living-3-1"}, {via: "p-circuit-living-3-2"}, {via: "p-circuit-living-3-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-living-4"
+    type: "elec:cable"
+    from: "n-so-living-3/out"
+    to: "n-so-living-4/in"
+    route: [{via: "p-circuit-living-4-1"}, {via: "p-circuit-living-4-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-living-5"
+    type: "elec:cable"
+    from: "n-so-living-4/out"
+    to: "n-so-living-5/in"
+    route: [{via: "p-circuit-living-5-1"}, {via: "p-circuit-living-5-2"}, {via: "p-circuit-living-5-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-living-6"
+    type: "elec:cable"
+    from: "n-so-living-5/out"
+    to: "n-so-living-6/in"
+    route: [{via: "p-circuit-living-6-1"}, {via: "p-circuit-living-6-2"}, {via: "p-circuit-living-6-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}

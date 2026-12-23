@@ -1,0 +1,2 @@
+{{define "head"}}{{if .Asset "viewer.js"}}<script type="module" src="{{.Asset "viewer.js"}}"></script>{{end}}{{end}}
+{{define "main"}}{{if .Asset "viewer.js"}}<nosquare-viewer src="{{.Data.Source}}" lang="{{.Language}}"><a slot="building" class="btn small" href="/examples">{{.T "examples.back"}}</a></nosquare-viewer>{{else}}<p class="muted">{{.T "building.no_viewer"}}</p>{{end}}{{end}}

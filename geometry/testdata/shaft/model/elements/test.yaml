@@ -1,0 +1,7 @@
+points:
+  - {id: "p-a", kind: "structure"}
+  - {id: "p-b", kind: "structure"}
+  - {id: "p-c", kind: "structure"}
+  - {id: "p-d", kind: "structure"}
+elements:
+  - {id: "e-shaft", type: "core:slab_opening", name: "Shaft", slabs: ["s-upper"], outline: ["p-a", "p-b", "p-c", "p-d"]}

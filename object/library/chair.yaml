@@ -1,0 +1,36 @@
+object: {name: "Chair", names: {de: "Stuhl"}, type: "core:chair", note: "The back is on the side of the wall"}
+params:
+  - {name: "width", default: 450, min: 100, max: 8000}
+  - {name: "depth", default: 500, min: 50, max: 5000}
+  - {name: "height", default: 850, min: 20, max: 4000}
+  - {name: "seat_height", default: 460, min: 200, max: 800}
+  - {name: "leg", default: 35, min: 15, max: 80}
+colors: {body: "wood", seat: "wood"}
+parts:
+  - name: "seat"
+    shape: "board"
+    at: [0, 0, "seat_height - 30"]
+    size: ["width", "depth"]
+    thickness: 30
+    color: "seat"
+  - name: "leg"
+    shape: "box"
+    at: [0, 0, 0]
+    size: ["leg", "leg", "seat_height - 30"]
+    color: "body"
+    repeat: [{count: 2, step: ["width - leg", 0, 0]}, {count: 2, step: [0, "depth - leg", 0]}]
+  - name: "post"
+    shape: "prism"
+    along: "x"
+    at: [0, 0, "seat_height"]
+    outline: [[25, 0], [55, 0], [30, "height - seat_height"], [0, "height - seat_height"]]
+    length: "leg"
+    color: "body"
+    repeat: [{count: 2, step: ["width - leg", 0, 0]}]
+  - name: "back"
+    shape: "board"
+    lies: "front"
+    at: ["leg", 12, "height - 200"]
+    size: ["width - 2 * leg", 180]
+    thickness: 18
+    color: "body"

@@ -1,0 +1,50 @@
+# Referenced by their text in layers, roof planes and `core.material`. Any other text stays allowed.
+materials:
+  - {material: "gypsum plaster", names: {en: "Gypsum plaster", de: "Gipsputz"}, category: "plaster", color: "#f1efea"}
+  - {material: "lime plaster", names: {en: "Lime plaster", de: "Kalkputz"}, category: "plaster", color: "#f0ebdf"}
+  - {material: "clay plaster", names: {en: "Clay plaster", de: "Lehmputz"}, category: "plaster", color: "#d9c3a1"}
+  - {material: "mineral render", names: {en: "Mineral render", de: "Mineralischer Putz"}, category: "plaster", color: "#e9e6df"}
+  - {material: "lime render", names: {en: "Lime render", de: "Kalkaußenputz"}, category: "plaster", color: "#ece4d3"}
+  - {material: "sand-lime brick", names: {en: "Sand-lime brick", de: "Kalksandstein"}, category: "masonry", color: "#e3dfd6"}
+  - {material: "brick", names: {en: "Brick", de: "Ziegel"}, category: "masonry", color: "#b5654a"}
+  - {material: "aerated concrete", names: {en: "Aerated concrete", de: "Porenbeton"}, category: "masonry", color: "#e6e6e2"}
+  - {material: "natural stone", names: {en: "Natural stone", de: "Naturstein"}, category: "stone", color: "#a8a294"}
+  - {material: "reinforced concrete", names: {en: "Reinforced concrete", de: "Stahlbeton"}, category: "concrete", color: "#bdbcb8"}
+  - {material: "fair-faced reinforced concrete", names: {en: "Fair-faced reinforced concrete", de: "Sichtbeton"}, category: "concrete", color: "#c6c5c1"}
+  - {material: "cement screed", names: {en: "Cement screed", de: "Zementestrich"}, category: "concrete", color: "#b3b1ab"}
+  - {material: "mineral wool", names: {en: "Mineral wool", de: "Mineralwolle"}, category: "insulation", color: "#e8d27a"}
+  - {material: "EPS", names: {en: "EPS", de: "EPS-Dämmung"}, category: "insulation", color: "#eef0f2"}
+  - {material: "air", names: {en: "Air", de: "Luft"}, category: "air"}
+  - {material: "oak", names: {en: "Oak", de: "Eiche"}, category: "wood", color: "#b98d5a"}
+  - {material: "spruce", names: {en: "Spruce", de: "Fichte"}, category: "wood", color: "#dfc08f"}
+  - {material: "spruce floor boards", names: {en: "Spruce floor boards", de: "Fichtendielen"}, category: "wood", color: "#d6b27a"}
+  - {material: "timber decking", names: {en: "Timber decking", de: "Holzdielen, Terrasse"}, category: "wood", color: "#a98a68"}
+  - {material: "oak frame with clay", names: {en: "Oak frame with clay", de: "Eichenfachwerk mit Lehm"}, category: "wood", color: "#c2a077"}
+  - {material: "oak frame with wattle and daub", names: {en: "Oak frame with wattle and daub", de: "Eichenfachwerk mit Lehmgeflecht"}, category: "wood", color: "#c2a077"}
+  - {material: "gypsum board", names: {en: "Gypsum board", de: "Gipskartonplatte"}, category: "board", color: "#f4f3f0"}
+  - {material: "gypsum board, tiled", names: {en: "Gypsum board, tiled", de: "Gipskartonplatte, gefliest"}, category: "ceramic", color: "#e4eaec"}
+  - {material: "gypsum board on battens", names: {en: "Gypsum board on battens", de: "Gipskartonplatte auf Lattung"}, category: "board", color: "#f4f3f0"}
+  - {material: "metal studs with mineral wool", names: {en: "Metal studs with mineral wool", de: "Metallständer mit Mineralwolle"}, category: "insulation", color: "#d9d2b0"}
+  - {material: "metal ceiling panels", names: {en: "Metal ceiling panels", de: "Metall-Deckenplatten"}, category: "metal", color: "#e2e4e6"}
+  - {material: "raised access floor", names: {en: "Raised access floor", de: "Doppelboden"}, category: "board", color: "#b9b9b6"}
+  - {material: "tiles", names: {en: "Tiles", de: "Fliesen"}, category: "ceramic", color: "#d8dfe2"}
+  - {material: "ceramic rainscreen", names: {en: "Ceramic rainscreen", de: "Keramikfassade"}, category: "ceramic", color: "#c9b8a6"}
+  - {material: "clay tiles", names: {en: "Clay tiles", de: "Tonziegel"}, category: "roof_tile", color: "#a9563d"}
+  - {material: "gravel", names: {en: "Gravel", de: "Kies"}, category: "gravel", color: "#a9a69e"}
+  - {material: "green roof", names: {en: "Green roof", de: "Gründach"}, category: "planting", color: "#7f9b62"}
+  - {material: "photovoltaics", names: {en: "Photovoltaics", de: "Photovoltaik"}, category: "photovoltaics", color: "#27364f"}
+  - {material: "carpet tiles", names: {en: "Carpet tiles", de: "Teppichfliesen"}, category: "textile", color: "#8c8f98"}
+  - {material: "steel", names: {en: "Steel", de: "Stahl"}, category: "metal", color: "#8d949b"}
+  - {material: "stainless steel", names: {en: "Stainless steel", de: "Edelstahl"}, category: "metal", color: "#b9bfc5"}
+  - {material: "galvanised steel", names: {en: "Galvanised steel", de: "Verzinkter Stahl"}, category: "metal", color: "#a9b0b5"}
+  - {material: "cast iron", names: {en: "Cast iron", de: "Gusseisen"}, category: "metal", color: "#4c4f52"}
+  - {material: "copper", names: {en: "Copper", de: "Kupfer"}, category: "metal", color: "#b87333"}
+  - {material: "aluminium panel", names: {en: "Aluminium panel", de: "Aluminiumpaneel"}, category: "metal", color: "#c5cacf"}
+  - {material: "steel and oak", names: {en: "Steel and oak", de: "Stahl und Eiche"}, category: "metal", color: "#a39583"}
+  - {material: "glass", names: {en: "Glass", de: "Glas"}, category: "glass", color: "#aecbd9"}
+  - {material: "laminated glass", names: {en: "Laminated glass", de: "Verbundsicherheitsglas"}, category: "glass", color: "#aecbd9"}
+  - {material: "structural glazing", names: {en: "Structural glazing", de: "Ganzglas"}, category: "glass", color: "#aecbd9"}
+  - {material: "PE-RT", names: {en: "PE-RT", de: "PE-RT"}, category: "plastic", color: "#e9e9e9"}
+  - {material: "PP", names: {en: "PP", de: "PP"}, category: "plastic", color: "#9aa0a6"}
+  - {material: "stoneware", names: {en: "Stoneware", de: "Steinzeug"}, category: "ceramic", color: "#8a5a44"}
+  - {material: "unknown", names: {en: "Unknown", de: "Unbekannt"}, category: "unknown"}

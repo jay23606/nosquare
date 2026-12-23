@@ -1,0 +1,187 @@
+system:
+  id: "sys-waste-water"
+  type: "plumb:waste_water"
+  name: "Waste water"
+  names: {de: "Abwasser"}
+  medium: "waste water"
+  source: "n-sewer"
+points:
+  - id: "p-waste-water-3-1"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-3-2"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-3-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-4-1"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-1"}
+  - id: "p-waste-water-4-2"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-4-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-5-1"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}, anchor: "p-shower-3"}
+  - id: "p-waste-water-5-2"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}, anchor: "p-shower-3"}
+  - id: "p-waste-water-5-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-6-1"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, anchor: "p-kitchen-1"}
+  - id: "p-waste-water-6-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, anchor: "p-kitchen-2"}
+  - id: "p-waste-water-6-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-7-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-4"}
+  - id: "p-waste-water-7-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+  - id: "p-waste-water-7-3"
+    kind: "route"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+  - id: "p-waste-water-8-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-waste-water-8-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-waste-water-8-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-waste-water-9-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+  - id: "p-waste-water-9-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+  - id: "p-waste-water-9-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-waste-water-10-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-1"}
+  - id: "p-waste-water-10-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+  - id: "p-waste-water-10-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+  - id: "p-waste-water-11-1"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-5"]}, anchor: "p-bath-5"}
+  - id: "p-waste-water-11-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-5"]}, anchor: "p-bath-4"}
+  - id: "p-waste-water-11-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+nodes:
+  - id: "n-sewer"
+    name: "Sewer connection"
+    names: {de: "Kanalanschluss"}
+    type: "plumb:sewer_outlet"
+    placement: {host: {room: "r-shower", edge: ["p-shower-3", "p-shower-4"]}, anchor: "p-shower-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-stack-base"
+    name: "Foot of the stack"
+    names: {de: "Fuß des Fallrohrs"}
+    type: "plumb:junction"
+    placement: {host: {room: "r-shower", edge: ["p-shower-1", "p-shower-2"]}, anchor: "p-shower-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+  - id: "n-stack-upper"
+    name: "Stack, attic storey"
+    names: {de: "Fallrohr Dachgeschoss"}
+    type: "plumb:junction"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-4"]}, anchor: "p-bath-4"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+segments:
+  - id: "g-waste-water-1"
+    type: "plumb:pipe"
+    from: "n-stack-base/out"
+    to: "n-sewer/in"
+    route: []
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-2"
+    type: "plumb:pipe"
+    from: "n-stack-upper/out"
+    to: "n-stack-base/in"
+    route: []
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-3"
+    type: "plumb:pipe"
+    from: "n-wc-shower/out"
+    to: "n-stack-base/in-2"
+    route: [{via: "p-waste-water-3-1"}, {via: "p-waste-water-3-2"}, {via: "p-waste-water-3-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-4"
+    type: "plumb:pipe"
+    from: "n-basin-shower/out"
+    to: "n-stack-base/in-3"
+    route: [{via: "p-waste-water-4-1"}, {via: "p-waste-water-4-2"}, {via: "p-waste-water-4-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-5"
+    type: "plumb:pipe"
+    from: "n-shower-ground/out"
+    to: "n-stack-base/in-4"
+    route: [{via: "p-waste-water-5-1"}, {via: "p-waste-water-5-2"}, {via: "p-waste-water-5-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-6"
+    type: "plumb:pipe"
+    from: "n-kitchen-sink/out"
+    to: "n-stack-base/in-5"
+    route: [{via: "p-waste-water-6-1"}, {via: "p-waste-water-6-2"}, {via: "p-waste-water-6-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-7"
+    type: "plumb:pipe"
+    from: "n-washer/out"
+    to: "n-stack-base/in-6"
+    route: [{via: "p-waste-water-7-1"}, {via: "p-waste-water-7-2"}, {via: "p-waste-water-7-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-8"
+    type: "plumb:pipe"
+    from: "n-wc-bath/out"
+    to: "n-stack-upper/in"
+    route: [{via: "p-waste-water-8-1"}, {via: "p-waste-water-8-2"}, {via: "p-waste-water-8-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-9"
+    type: "plumb:pipe"
+    from: "n-basin-bath/out"
+    to: "n-stack-upper/in-2"
+    route: [{via: "p-waste-water-9-1"}, {via: "p-waste-water-9-2"}, {via: "p-waste-water-9-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-10"
+    type: "plumb:pipe"
+    from: "n-shower-bath/out"
+    to: "n-stack-upper/in-3"
+    route: [{via: "p-waste-water-10-1"}, {via: "p-waste-water-10-2"}, {via: "p-waste-water-10-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-11"
+    type: "plumb:pipe"
+    from: "n-tub-bath/out"
+    to: "n-stack-upper/in-4"
+    route: [{via: "p-waste-water-11-1"}, {via: "p-waste-water-11-2"}, {via: "p-waste-water-11-3"}]
+    props: {core.size: [50], core.material: "PP"}

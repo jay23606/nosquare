@@ -1,0 +1,228 @@
+import { readdirSync, existsSync, readFileSync } from 'node:fs';
+import { expect, type Page, test } from '@playwright/test';
+import type { Geometry } from '../src/contract.ts';
+
+const root = new URL('../../examples/', import.meta.url);
+const examples = readdirSync(root).filter((id) => existsSync(new URL(`${id}/derived/geometry.json`, root)));
+const shot = (name: string) => `test-results/shots/${name}.png`;
+
+/** Opens a view; fails on any console error, page error or request to another host. */
+async function open(page: Page, url: string) {
+  const problems: string[] = [];
+  page.on('console', (m) => m.type() === 'error' && problems.push(m.text()));
+  page.on('pageerror', (e) => problems.push(e.message));
+  page.on('request', (r) => !/^(http:\/\/127\.0\.0\.1:4198|data:|blob:)/.test(r.url()) && problems.push(`external request ${r.url()}`));
+  await page.goto(url);
+  await page.waitForFunction(() => (document.querySelector('nosquare-viewer')?.stats?.frames ?? 0) > 0);
+  return problems;
+}
+const view = (page: Page) => page.evaluate(() => document.querySelector('nosquare-viewer')!.view);
+
+for (const id of examples) {
+  const geo = JSON.parse(readFileSync(new URL(`${id}/derived/geometry.json`, root), 'utf8')) as Geometry;
+  test(`${id}: whole building, storey, room, systems, section, walk`, async ({ page }) => {
+    const problems = await open(page, `/?building=${id}&lang=en&theme=light`);
+    await page.screenshot({ path: shot(`${id}-whole`) });
+    const biggest = [...geo.rooms].sort((a, b) => (b.area.value ?? 0) - (a.area.value ?? 0))[0];
+    const views = {
+      storey: `storey=${biggest.storey}`,
+      room: `room=${biggest.id}&dims=1`,
+      systems: `mode=xray&layers=${[...new Set(geo.systems.map((s) => s.type))].join(',')}`,
+      section: 'cutv=y,5000',
+      explode: 'explode=1',
+      structure: 'structure=only',
+      top: `storey=${biggest.storey}&view=top`,
+      walk: `storey=${biggest.storey}&view=walk`,
+    };
+    for (const [name, hash] of Object.entries(views)) {
+      const frames = await page.evaluate((v) => {
+        const el = document.querySelector('nosquare-viewer')!;
+        const before = el.stats!.frames;
+        el.view = v;
+        return before;
+      }, hash);
+      await page.waitForFunction((n) => document.querySelector('nosquare-viewer')!.stats!.frames > n, frames);
+      await page.waitForTimeout(150);
+      await page.screenshot({ path: shot(`${id}-${name}`) });
+    }
+    const stats = await page.evaluate(() => document.querySelector('nosquare-viewer')!.stats!);
+    test.info().annotations.push({ type: 'stats', description: JSON.stringify(stats) });
+    expect(stats.calls).toBeLessThan(40);
+    expect(problems).toEqual([]);
+  });
+}
+
+test('search, focus, details, Escape and the link', async ({ page }) => {
+  const problems = await open(page, '/?building=detached-house&lang=en');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('dialog').getByRole('combobox').fill('kitchen');
+  await expect(page.getByRole('dialog').getByRole('option').first()).toContainText('Kitchen');
+  await page.keyboard.press('Enter');
+  expect(await view(page)).toBe('storey=s-ground&room=r-kitchen&sel=r-kitchen');
+  expect(new URL(page.url()).hash).toBe('#storey=s-ground&room=r-kitchen&sel=r-kitchen');
+  const detail = page.getByRole('complementary', { name: 'Details' });
+  await expect(detail).toContainText('12.88 m²');
+  await expect(detail).toContainText('2.500 m');
+  await page.keyboard.press('Escape');
+  expect(await view(page)).toBe('storey=s-ground');
+  await page.reload();
+  await page.waitForFunction(() => (document.querySelector('nosquare-viewer')?.stats?.frames ?? 0) > 0);
+  expect(await view(page)).toBe('storey=s-ground');
+  expect(problems).toEqual([]);
+});
+
+test('a click in the 3D view focuses a room, a click on a run traces it', async ({ page }) => {
+  await open(page, '/?building=detached-house&lang=de#storey=s-ground&view=top&labels=0');
+  await page.mouse.click(400, 480);
+  expect(await view(page)).toContain('room=r-');
+  await page.evaluate(() => (document.querySelector('nosquare-viewer')!.view = 'mode=xray&layers=elec:circuit&sel=g-circuit-cooker-1'));
+  const detail = page.getByRole('complementary', { name: 'Details' });
+  await expect(detail).toContainText('Zusammenhängender Strang');
+  await expect(detail).toContainText('3 Teile');
+  await expect(detail).toContainText('11,495 m');
+});
+
+test('measuring between two room corners gives the length of the wall', async ({ page }) => {
+  await open(page, '/?building=detached-house&lang=en#storey=s-ground&view=top&labels=0');
+  await page.keyboard.press('l');
+  const corners = await page.evaluate(() => {
+    const engine = (document.querySelector('nosquare-viewer') as unknown as { engine: import('../src/scene/engine.ts').Engine }).engine;
+    return [engine.toScreen(engine.toWorld([360, 4155, 0])), engine.toScreen(engine.toWorld([6760, 4155, 0]))];
+  });
+  await page.mouse.click(corners[0].x + 4, corners[0].y + 4);
+  await page.mouse.click(corners[1].x - 4, corners[1].y + 4);
+  await expect(page.getByText('6.400 m', { exact: true })).toBeVisible();
+  await page.screenshot({ path: shot('measure') });
+});
+
+test('the north sign turns with the camera', async ({ page }) => {
+  await open(page, '/?building=detached-house&lang=en');
+  const sign = () => page.locator('.north').evaluate((n) => Math.round((parseFloat(n.style.rotate) * 180) / Math.PI));
+  // From above +x is on the right; north lies 65° counter-clockwise of it, so 25° right of up.
+  await page.locator('.dock button', { hasText: 'Top' }).click();
+  await expect.poll(sign).toBe(25);
+  await page.locator('.dock button', { hasText: 'Orbit' }).click();
+  await page.waitForTimeout(1200);
+  const before = await sign();
+  await page.mouse.move(700, 500);
+  await page.mouse.down();
+  await page.mouse.move(900, 500, { steps: 5 });
+  await page.mouse.up();
+  await expect.poll(async () => Math.abs((await sign()) - before)).toBeGreaterThan(20);
+});
+
+test('long storey names are cut short, the bar stays inside the window', async ({ page }) => {
+  await page.route('**/buildings/detached-house.json', async (route) => {
+    const geo = await (await route.fetch()).json();
+    geo.storeys.forEach((s: { name: string }) => (s.name = `${s.name} with extension and roof terrace`));
+    await route.fulfill({ json: geo });
+  });
+  for (const width of [390, 820, 1280]) {
+    await page.setViewportSize({ width, height: 760 });
+    await open(page, '/?building=detached-house&lang=en');
+    const boxes = await page.locator('.top > *').evaluateAll((all) => all.map((x) => x.getBoundingClientRect()).map((r) => [r.left, r.right, r.top]));
+    for (const [left, right] of boxes) {
+      expect(left).toBeGreaterThanOrEqual(0);
+      expect(right).toBeLessThanOrEqual(width);
+    }
+    for (const [i, a] of boxes.entries()) for (const b of boxes.slice(i + 1)) expect(a[2] !== b[2] || a[1] <= b[0] || b[1] <= a[0]).toBe(true);
+    const name = page.getByRole('radio', { name: 'Ground floor with extension and roof terrace' });
+    expect(await name.evaluate((n) => n.scrollWidth > n.clientWidth)).toBe(true);
+    await page.screenshot({ path: shot(`long-names-${width}`) });
+  }
+});
+
+test('one click shows everything with water, a second one adds the data lines', async ({ page }) => {
+  const problems = await open(page, '/?building=detached-house&lang=en');
+  await page.getByRole('button', { name: 'Water', exact: true }).click();
+  expect(await view(page)).toBe('group=water');
+  const side = page.getByRole('complementary', { name: 'Building and layers' });
+  await expect(side).toContainText('Main water valve');
+  await side.locator('.room-lines summary', { hasText: 'Kitchen' }).click();
+  await expect(side).toContainText('Cold water → Kitchen sink');
+  await page.screenshot({ path: shot('lines-water') });
+  await page.getByRole('button', { name: 'Data', exact: true }).click();
+  expect(await view(page)).toBe('group=water,control');
+  await page.getByRole('button', { name: 'Water', exact: true }).click();
+  expect(await view(page)).toBe('group=control');
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: shot('lines-control') });
+  await page.getByRole('button', { name: 'Data', exact: true }).click();
+  expect(await view(page)).toBe('');
+  expect(problems).toEqual([]);
+});
+
+test('a wall tells what is in it, a water pipe which valve shuts it off', async ({ page }) => {
+  await open(page, '/?building=detached-house&lang=en#storey=s-ground&sel=w-kitchen-out-2');
+  const detail = page.getByRole('complementary', { name: 'Details' });
+  await expect(detail).toContainText('In or on this wall (9)');
+  await detail.getByRole('button', { name: 'Show in the building' }).click();
+  await page.waitForTimeout(300);
+  await page.screenshot({ path: shot('wall-contents') });
+  await page.evaluate(() => (document.querySelector('nosquare-viewer')!.view = 'group=water&sel=n-cold-riser'));
+  await expect(detail).toContainText('Shut off withValve cold water, attic storey');
+  await page.evaluate(() => (document.querySelector('nosquare-viewer')!.view = 'group=water&sel=n-sewer'));
+  await expect(detail).toContainText('Unknown: no shut-off valve is recorded');
+});
+
+test('toolbar tells its shortcuts', async ({ page }) => {
+  await open(page, '/?building=detached-house&lang=en');
+  await page.getByRole('button', { name: 'Section' }).hover();
+  await expect(page.locator('.tip')).toHaveText('SectionV');
+});
+
+test('state from outside: lamp on, events', async ({ page }) => {
+  await open(page, '/component.html');
+  const result = await page.evaluate(() => {
+    const el = document.querySelector('nosquare-viewer')!;
+    const seen: unknown[] = [];
+    el.addEventListener('nosquare-select', (e) => seen.push((e as CustomEvent).detail));
+    const lamp = el.listElements('node').find((n) => n.type === 'elec:luminaire')!;
+    const before = el.snapshot();
+    const ok = el.setElementState(lamp.id, { on: true });
+    const after = el.snapshot();
+    el.select(lamp.id);
+    return { ok, changed: before !== after, unknown: el.setElementState('n-none', { on: true }), seen, id: lamp.id };
+  });
+  expect(result).toEqual({ ok: true, changed: true, unknown: false, seen: [{ id: result.id, kind: 'node' }], id: result.id });
+});
+
+test('phone', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 390, height: 780 }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await open(page, 'http://127.0.0.1:4198/?building=detached-house&lang=de#room=r-kitchen&sel=r-kitchen');
+  await page.screenshot({ path: shot('phone-room') });
+  const wide = await page.evaluate(() => document.documentElement.scrollWidth);
+  expect(wide).toBe(390);
+  await context.close();
+});
+
+test('a colour mode shows its key and is easy to leave', async ({ page }) => {
+  const problems = await open(page, `/?building=${examples[0]}&lang=en#color=provenance`);
+  const key = page.locator('.colors');
+  await expect(key).toContainText('Colour by: Source');
+  await expect(key).toContainText('Assumed');
+  await key.getByRole('button', { name: 'Back to normal colours' }).click();
+  await expect(key).toBeHidden();
+  await page.evaluate(() => (document.querySelector('nosquare-viewer')!.view = 'color=uncertainty'));
+  await expect(key).toBeVisible();
+  await page.locator('canvas').press('Escape');
+  await expect(key).toBeHidden();
+  expect(problems).toEqual([]);
+});
+
+test('objects by a property, and furniture on and off', async ({ page }) => {
+  const problems = await open(page, '/?building=detached-house&lang=en&theme=light#storey=s-ground&sel=op-kitchen-south');
+  await expect(page.locator('.detail')).toContainText('GlazingTriple');
+  await page.locator('.detail').getByRole('button', { name: 'Glazing' }).click();
+  await page.locator('.legend').getByRole('button', { name: /^Triple/ }).click();
+  expect(await view(page)).toContain('color=core.glazing&value=triple');
+  await page.screenshot({ path: shot('property') });
+  await page.keyboard.press('Escape');
+  expect(await view(page)).not.toContain('value');
+  await page.keyboard.press('Control+k');
+  await page.getByRole('dialog').getByRole('combobox').fill('furniture');
+  await page.keyboard.press('Enter');
+  expect(await view(page)).toContain('off=furniture');
+  expect(problems).toEqual([]);
+});

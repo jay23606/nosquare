@@ -1,0 +1,69 @@
+# nosquare for a household or a small team. Copy example.env to .env, fill it in, then: docker compose up -d
+# To try it out with a mailbox in the browser (http://localhost:8025): docker compose --profile try up -d
+name: nosquare
+services:
+  nosquare:
+    image: ${NOSQUARE_IMAGE:-nosquare:local}
+    build: ../..
+    restart: unless-stopped
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+    env_file: .env
+    environment:
+      # the server gets neither of these; .env would bring them along
+      SUPERUSER_PASSWORD: ""
+      OWNER_PASSWORD: ""
+      NOSQUARE_DATABASE_URL: postgres://nosquare_server:${SERVER_PASSWORD:?}@database/nosquare?sslmode=disable
+      GOMEMLIMIT: 130MiB # of the server itself; two computations at a time need up to 170 MB each beside it
+    # Only this machine reaches the port. Put a reverse proxy with TLS in front of it for everybody else.
+    ports: ["127.0.0.1:${NOSQUARE_PORT:-8080}:8080"]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1
+
+  # Brings the database up to date and ends. Only this container knows the role that owns the tables.
+  migrate:
+    image: ${NOSQUARE_IMAGE:-nosquare:local}
+    build: ../..
+    command: [db, migrate]
+    depends_on:
+      database: {condition: service_healthy}
+    environment:
+      NOSQUARE_BASE_URL: ${NOSQUARE_BASE_URL:?}
+      NOSQUARE_DATABASE_URL: postgres://nosquare_server:${SERVER_PASSWORD:?}@database/nosquare?sslmode=disable
+      NOSQUARE_DATABASE_OWNER_URL: postgres://nosquare:${OWNER_PASSWORD:?}@database/nosquare?sslmode=disable
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 256m
+
+  database:
+    image: postgres:18-alpine@sha256:8b91ad9fee480dd9c050dd82285299bd6922db2a7cf19afb00fdb936ec561ce5
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${SUPERUSER_PASSWORD:?}
+      OWNER_PASSWORD: ${OWNER_PASSWORD:?}
+      SERVER_PASSWORD: ${SERVER_PASSWORD:?}
+    volumes:
+      - data:/var/lib/postgresql
+      - ./roles.sh:/docker-entrypoint-initdb.d/roles.sh:ro
+    healthcheck:
+      test: ["CMD", "psql", "-h", "127.0.0.1", "-U", "nosquare_server", "-d", "nosquare", "-c", "select 1"]
+      interval: 3s
+      retries: 40
+      start_period: 5s
+    mem_limit: 512m
+    memswap_limit: 512m
+    cpus: 1
+
+  mail:
+    profiles: [try]
+    image: axllent/mailpit:latest@sha256:1f1a10999bb1ff72519f4d2693b1e08d878dd90f3beeb6abb5ecf1889f960721
+    ports: ["127.0.0.1:${MAIL_PORT:-8025}:8025"]
+    mem_limit: 128m
+
+volumes:
+  data:

@@ -1,0 +1,25 @@
+---
+/** The three example buildings as cards. */
+import { BASE, demos } from '../demos';
+import Shot from './Shot.astro';
+---
+
+<div class="cards not-content">
+  {demos.map((d) => (
+    <a class="card" href={`${BASE}demo/${d.building}/`}>
+      <div class="picture"><Shot name={`${d.building}-card`} alt="" sizes="(min-width: 50rem) 23rem, 100vw" /></div>
+      <h3>{d.name}</h3>
+      <p>{d.summary}</p>
+    </a>
+  ))}
+</div>
+
+<style>
+  .cards { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-top: 1rem; }
+  .card { border: 1px solid var(--border); border-radius: 0.75rem; overflow: hidden; background: var(--card); text-decoration: none; color: inherit; transition: border-color 0.12s; }
+  .card:hover { border-color: var(--border-strong); }
+  .picture { aspect-ratio: 16 / 10; border-bottom: 1px solid var(--border); }
+  .picture :global(img) { width: 100%; height: 100%; object-fit: cover; display: block; }
+  h3 { font-size: 1rem; font-weight: 600; margin: 0.9rem 1.1rem 0.3rem; color: var(--sl-color-white); }
+  p { font-size: var(--sl-text-sm); line-height: 1.55; margin: 0 1.1rem 1.1rem; color: var(--sl-color-gray-2); }
+</style>

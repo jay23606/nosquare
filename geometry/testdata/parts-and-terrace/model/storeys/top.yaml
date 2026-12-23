@@ -1,0 +1,51 @@
+storey:
+  id: "s-top"
+  outline: ["p-top-0-0", "p-top-4-0", "p-top-4-4", "p-top-0-4"]
+  outline_parts: [["p-top-6-0", "p-top-9-0", "p-top-9-4", "p-top-6-4"]]
+rooms:
+  - id: "r-west"
+    name: "r-west"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-top-0d3-0d3", "p-top-3d7-0d3", "p-top-3d7-3d7", "p-top-0d3-3d7"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+  - id: "r-east"
+    name: "r-east"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-top-6d3-0d3", "p-top-8d7-0d3", "p-top-8d7-3d7", "p-top-6d3-3d7"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+  - id: "r-deck"
+    name: "r-deck"
+    type: "core:terrace"
+    lod: 1
+    boundary: ["p-top-4-0", "p-top-6-0", "p-top-6-4", "p-top-4-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "none"}
+walls:
+  - id: "w-east"
+    type: "core:wall"
+    faces:
+      - {room: "r-east", edge: ["p-top-6d3-0d3", "p-top-8d7-0d3"]}
+      - {outline: "s-top", edge: ["p-top-6-0", "p-top-9-0"]}
+    top: "roof"
+openings: []
+points:
+  - {id: "p-top-0-0", kind: "corner"}
+  - {id: "p-top-4-0", kind: "corner"}
+  - {id: "p-top-4-4", kind: "corner"}
+  - {id: "p-top-0-4", kind: "corner"}
+  - {id: "p-top-6-0", kind: "corner"}
+  - {id: "p-top-9-0", kind: "corner"}
+  - {id: "p-top-9-4", kind: "corner"}
+  - {id: "p-top-6-4", kind: "corner"}
+  - {id: "p-top-0d3-0d3", kind: "corner"}
+  - {id: "p-top-3d7-0d3", kind: "corner"}
+  - {id: "p-top-3d7-3d7", kind: "corner"}
+  - {id: "p-top-0d3-3d7", kind: "corner"}
+  - {id: "p-top-6d3-0d3", kind: "corner"}
+  - {id: "p-top-8d7-0d3", kind: "corner"}
+  - {id: "p-top-8d7-3d7", kind: "corner"}
+  - {id: "p-top-6d3-3d7", kind: "corner"}

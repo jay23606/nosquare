@@ -1,0 +1,28 @@
+object: {name: "Shelf", names: {de: "Regal"}, type: "core:shelf", note: "Upright shelf on the floor"}
+params:
+  - {name: "width", default: 800, min: 100, max: 8000}
+  - {name: "depth", default: 300, min: 50, max: 5000}
+  - {name: "height", default: 1800, min: 20, max: 4000}
+  - {name: "shelves", default: 5, min: 2, max: 20}
+  - {name: "columns", default: 1, min: 1, max: 12}
+  - {name: "board", default: 20, min: 5, max: 80}
+  - {name: "back", default: 0, min: 0, max: 1}
+colors: {body: "light_wood", back: "light_wood"}
+parts:
+  - name: "side"
+    shape: "board"
+    lies: "side"
+    size: ["depth", "height"]
+    thickness: "board"
+    color: "body"
+    repeat: [{count: "columns + 1", span: ["width - board", 0, 0]}]
+  - name: "shelf"
+    shape: "board"
+    at: ["board", 0, 0]
+    size: ["(width - board) / columns - board", "depth"]
+    thickness: "board"
+    color: "body"
+    repeat:
+      - {count: "shelves", span: [0, 0, "height - board"]}
+      - {count: "columns", step: ["(width - board) / columns", 0, 0]}
+  - {name: "back", shape: "board", lies: "front", size: ["width", "height"], thickness: "back * 5", color: "back"}

@@ -1,0 +1,23 @@
+bindings:
+  - {target: "n-ufh-living", entity: "climate.living", role: "setpoint"}
+  - {target: "n-ufh-kitchen", entity: "climate.kitchen", role: "setpoint"}
+  - {target: "n-ufh-study", entity: "climate.study", role: "setpoint"}
+  - {target: "n-ufh-hall", entity: "climate.hall", role: "setpoint"}
+  - {target: "n-ufh-shower", entity: "climate.shower", role: "setpoint"}
+  - {target: "n-ufh-bedroom", entity: "climate.bedroom", role: "setpoint"}
+  - {target: "n-ufh-child-1", entity: "climate.child_1", role: "setpoint"}
+  - {target: "n-ufh-child-2", entity: "climate.child_2", role: "setpoint"}
+  - {target: "n-ufh-landing", entity: "climate.landing", role: "setpoint"}
+  - {target: "n-ufh-bath", entity: "climate.bath", role: "setpoint"}
+  - {target: "n-light-living-a", entity: "light.living_a", role: "state"}
+  - {target: "n-light-living-b", entity: "light.living_b", role: "state"}
+  - {target: "n-light-kitchen", entity: "light.kitchen", role: "state"}
+  - {target: "n-light-study", entity: "light.study", role: "state"}
+  - {target: "n-light-hall", entity: "light.hall", role: "state"}
+  - {target: "n-light-utility", entity: "light.utility", role: "state"}
+  - {target: "n-light-shower", entity: "light.shower", role: "state"}
+  - {target: "n-light-bedroom", entity: "light.bedroom", role: "state"}
+  - {target: "n-light-child-1", entity: "light.child_1", role: "state"}
+  - {target: "n-light-child-2", entity: "light.child_2", role: "state"}
+  - {target: "n-light-landing", entity: "light.landing", role: "state"}
+  - {target: "n-light-bath", entity: "light.bath", role: "state"}

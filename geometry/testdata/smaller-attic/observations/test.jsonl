@@ -1,0 +1,27 @@
+{"id": "o-test-1", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-0-0", "value": [0, 0]}
+{"id": "o-test-2", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-6-0", "value": [6000, 0]}
+{"id": "o-test-3", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-6-4", "value": [6000, 4000]}
+{"id": "o-test-4", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-0-4", "value": [0, 4000]}
+{"id": "o-test-5", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-0d5-0d5", "value": [500.0, 500.0]}
+{"id": "o-test-6", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-5d5-0d5", "value": [5500.0, 500.0]}
+{"id": "o-test-7", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-5d5-3d5", "value": [5500.0, 3500.0]}
+{"id": "o-test-8", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-low-0d5-3d5", "value": [500.0, 3500.0]}
+{"id": "o-test-9", "source": "survey", "sigma": 1, "kind": "constraint", "relation": "level", "target": {"room": "r-low", "surface": "floor"}, "to": "s-low"}
+{"id": "o-test-10", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-2-0", "value": [2000, 0]}
+{"id": "o-test-11", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-4-0", "value": [4000, 0]}
+{"id": "o-test-12", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-4-4", "value": [4000, 4000]}
+{"id": "o-test-13", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-2-4", "value": [2000, 4000]}
+{"id": "o-test-14", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-2d3-0d3", "value": [2300.0, 300.0]}
+{"id": "o-test-15", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-3d7-0d3", "value": [3700.0, 300.0]}
+{"id": "o-test-16", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-3d7-3d7", "value": [3700.0, 3700.0]}
+{"id": "o-test-17", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-attic-2d3-3d7", "value": [2300.0, 3700.0]}
+{"id": "o-test-18", "source": "survey", "sigma": 1, "kind": "constraint", "relation": "level", "target": {"room": "r-attic", "surface": "floor"}, "to": "s-attic"}
+{"id": "o-test-19", "source": "survey", "sigma": 1, "kind": "level_transfer", "from": "s-low", "to": "s-attic", "value": 3000}
+{"id": "o-test-20", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-roof-0-0", "value": [0, 0, 3500.0]}
+{"id": "o-test-21", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-roof-3-0", "value": [3000, 0, 6500.0]}
+{"id": "o-test-22", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-roof-3-4", "value": [3000, 4000, 6500.0]}
+{"id": "o-test-23", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-roof-0-4", "value": [0, 4000, 3500.0]}
+{"id": "o-test-24", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-roof-6-0", "value": [6000, 0, 3500.0]}
+{"id": "o-test-25", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-roof-6-4", "value": [6000, 4000, 3500.0]}
+{"id": "o-test-26", "source": "survey", "sigma": 1, "kind": "dimension", "target": "e-roof", "param": "thickness", "value": 0.001}
+{"id": "o-test-27", "source": "survey", "sigma": 0.01, "kind": "level_transfer", "from": "s-low", "to": "s-attic", "value": 4000}

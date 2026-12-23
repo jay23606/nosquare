@@ -1,0 +1,5 @@
+{"id": "o-test-1", "source": "survey", "sigma": 5, "kind": "position", "target": "e-chimney", "along": 1000, "height": 0, "depth": 0}
+{"id": "o-test-2", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-chimney", "param": "width", "value": 400}
+{"id": "o-test-3", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-chimney", "param": "depth", "value": 500}
+{"id": "o-test-4", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-chimney", "param": "height", "value": 6000}
+{"id": "o-test-5", "source": "plan", "sigma": 5, "kind": "dimension", "target": "e-hole", "param": "clearance", "value": 50}

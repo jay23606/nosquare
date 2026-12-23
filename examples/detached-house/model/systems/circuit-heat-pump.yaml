@@ -1,0 +1,24 @@
+system:
+  id: "sys-circuit-heat-pump"
+  type: "elec:circuit"
+  name: "Heat pump"
+  names: {de: "Wärmepumpe"}
+  source: "n-board"
+points:
+  - id: "p-circuit-heat-pump-1-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-circuit-heat-pump-1-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-2", "p-utility-3"]}, anchor: "p-utility-3"}
+  - id: "p-circuit-heat-pump-1-3"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-3", "p-utility-4"]}, anchor: "p-utility-3"}
+nodes: []
+segments:
+  - id: "g-circuit-heat-pump-1"
+    type: "elec:cable"
+    from: "n-board/out-6"
+    to: "n-heat-pump/in"
+    route: [{via: "p-circuit-heat-pump-1-1"}, {via: "p-circuit-heat-pump-1-2"}, {via: "p-circuit-heat-pump-1-3"}]
+    props: {elec.cable: "NYM-J 5x2.5", core.size: [13], core.installation: "in_ceiling"}

@@ -1,0 +1,25 @@
+# invented: two wings around a small courtyard, windows close to each other
+draft: 1
+drawing: {number: "C-1", revision: a, issued: "2026-03-02"}
+sizes: finished
+chains:
+  - {axis: x, marks: [W, A, B, C, D, E, F, G], values: [300, 4400, 300, 2600, 300, 3800, 300], total: 12000}
+  - {axis: y, marks: [S, K, P, Q, N, O], values: [300, 2700, 300, 4400, 300], total: 8000}
+walls:
+  - {id: outer, name: "Wall", thickness: 300, load_bearing: true}
+storeys:
+  - id: ground
+    name: "Ground floor"
+    elevation: 0
+    clear_height: 2500
+    outline: {corners: [[W, S], [C, S], [C, P], [D, P], [D, S], [G, S], [G, O], [W, O]]}
+    rooms:
+      - {id: west, name: "West", box: [A, K, B, N]}
+      - {id: middle, name: "Middle", box: [C, Q, D, N]}
+      - {id: east, name: "East", box: [E, K, F, N]}
+    openings:
+      - {id: low, type: window, room: west, span: [5000, 5450], side: west, height: 2000, sill: 100}
+      - {id: high, type: window, room: west, span: [5460, 5910], side: west, height: 1250, sill: 880}
+      - {id: court-west, type: window, room: west, span: [900, 2100], side: east, height: 1250, sill: 900}
+      - {id: court-east, type: window, room: east, span: [1000, 2000], side: west, height: 1250, sill: 900}
+      - {id: court-back, type: window, room: middle, span: ["C+500", "C+1700"], side: south, height: 1400, sill: 750}

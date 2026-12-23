@@ -1,0 +1,44 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nosquare.name" . }}
+  labels: {{- include "nosquare.labels" . | nindent 4 }}
+  {{- with .Values.service.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  type: {{ .Values.service.type }}
+  selector:
+    {{- include "nosquare.selector" . | nindent 4 }}
+    app.kubernetes.io/component: server
+  ports:
+    - {name: http, port: {{ .Values.service.port }}, targetPort: http}
+---
+# For the metrics only. No ingress or route may point here.
+apiVersion: v1
+kind: Service
+metadata:
+  name: {{ include "nosquare.name" . }}-ops
+  labels:
+    {{- include "nosquare.labels" . | nindent 4 }}
+    app.kubernetes.io/component: ops
+spec:
+  selector:
+    {{- include "nosquare.selector" . | nindent 4 }}
+    app.kubernetes.io/component: server
+  ports:
+    - {name: ops, port: 9090, targetPort: ops}
+{{- if gt (int .Values.replicas) 1 }}
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: {{ include "nosquare.name" . }}
+  labels: {{- include "nosquare.labels" . | nindent 4 }}
+spec:
+  maxUnavailable: 1
+  selector:
+    matchLabels:
+      {{- include "nosquare.selector" . | nindent 6 }}
+      app.kubernetes.io/component: server
+{{- end }}

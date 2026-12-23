@@ -1,0 +1,48 @@
+{{define "main"}}<div class="column">
+<h1>{{.T "account.title"}}</h1>
+{{if .Data.Saved}}<div class="notice good" role="status"><p>{{.T "account.saved"}}</p></div>{{end}}
+<section class="card">
+  <h2>{{.T "account.you"}}</h2>
+  <p class="muted">{{.Person.Email}}</p>
+  <form method="post" action="/account" class="stack">
+    <label>{{.T "field.name"}} <input name="name" value="{{.Person.Name}}" autocomplete="name" maxlength="100"></label>
+    <p class="hint">{{.T "account.name_hint"}}</p>
+    <label>{{.T "field.company"}} <span class="muted">{{.T "field.optional"}}</span> <input name="company" value="{{.Person.Company}}" autocomplete="organization" maxlength="100"></label>
+    <label>{{.T "field.language"}} <select name="language">
+      <option value="de"{{if eq .Person.Locale "de"}} selected{{end}}>Deutsch</option>
+      <option value="en"{{if eq .Person.Locale "en"}} selected{{end}}>English</option></select></label>
+    <button class="btn primary">{{.T "account.save"}}</button>
+  </form>
+</section>
+<section class="card">
+  <h2>{{.T "account.sessions"}}</h2>
+  <p class="muted">{{.T "account.sessions_about"}}</p>
+  <ul class="rows">{{range .Data.Sessions}}
+    <li><div class="grow"><strong>{{or .ClientHint ($.T "account.unknown_client")}}</strong>
+      <small>{{$.T "account.last_used"}} <time datetime="{{$.Machine .LastUsedAt}}">{{$.Date .LastUsedAt}}</time></small></div>
+      {{if eq .ID $.Data.Current}}<span class="badge">{{$.T "account.this"}}</span>{{else}}<form method="post" action="/account/sessions/{{.ID}}/revoke"><button class="btn small">{{$.T "account.revoke"}}</button></form>{{end}}</li>{{end}}
+  </ul>
+  {{if gt (len .Data.Sessions) 1}}<form method="post" action="/account/sessions/others/revoke"><button class="btn">{{.T "account.revoke_others"}}</button></form>{{end}}
+</section>
+{{if .Data.MCP}}<section class="card" id="connections">
+  <h2>{{.T "connections.title"}}</h2>
+  <p class="muted">{{.T "connections.about"}}</p>
+  {{template "address" .}}
+  {{if .Data.Connections}}<ul class="rows">{{range $g := .Data.Connections}}
+    <li><div class="grow"><strong>{{.ClientName}}</strong> <span class="badge">{{if .MayWrite}}{{$.T "connections.write"}}{{else}}{{$.T "connections.read"}}{{end}}</span>
+      <small>{{range $i, $name := .Names}}{{if $i}}, {{end}}{{$name}}{{else}}{{$.T "connections.nothing"}}{{end}}</small>
+      <small>{{if .LastUsedAt}}{{$.T "account.last_used"}} <time datetime="{{$.Machine .LastUsedAt}}">{{$.Date .LastUsedAt}}</time>{{else}}{{$.T "connections.unused"}}{{end}}</small></div>
+      <form method="post" action="/account/connections/{{.ID}}"><button class="btn small" name="action" value="revoke">{{$.T "connections.end"}}</button></form>
+      {{if not .One}}<details class="whole"><summary>{{$.T "connections.change"}}</summary>
+        <form method="post" action="/account/connections/{{.ID}}" class="stack"><fieldset class="ticks"><legend>{{$.T "consent.buildings"}}</legend>
+          {{range $.Data.Buildings}}<label class="tick"><input type="checkbox" name="building" value="{{.ID}}"{{if $g.Has .ID}} checked{{end}}><span>{{.Name}}</span></label>{{end}}</fieldset>
+          <div class="pair"><button class="btn">{{$.T "account.save"}}</button></div></form></details>{{end}}</li>{{end}}
+  </ul>{{end}}
+</section>{{end}}
+<section class="card" id="leave">
+  <h2>{{.T "export.title"}}</h2>
+  <p class="muted">{{.T "export.about"}}</p>
+  <div class="pair"><a class="btn" href="/account/export" download>{{.T "export.button"}}</a>
+    <a class="btn danger" href="/account/close">{{.T "close.title"}}</a></div>
+</section>
+</div>{{end}}

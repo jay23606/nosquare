@@ -1,0 +1,7 @@
+points: []
+elements:
+  - id: "e-chimney"
+    type: "core:chimney"
+    passes: ["s-ground", "s-upper"]
+    placement: {host: {room: "r-living", edge: ["p-living-4", "p-living-1"]}, anchor: "p-living-1"}
+  - {id: "e-hole", type: "core:slab_opening", slabs: ["s-upper"], around: "e-chimney"}

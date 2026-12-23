@@ -1,0 +1,453 @@
+elements:
+  - id: "e-column-0-1"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-1", "p-open-w-0-2"]}, anchor: "p-open-w-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-2"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-3", "p-open-w-0-4"]}, anchor: "p-open-w-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-3"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-1", "p-open-w-0-2"]}, anchor: "p-open-w-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-4"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-3", "p-open-w-0-4"]}, anchor: "p-open-w-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-5"
+    type: "core:column"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-6"
+    type: "core:column"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-7"
+    type: "core:column"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-8"
+    type: "core:column"
+    placement: {host: {room: "r-north-2-0", edge: ["p-north-2-0-3", "p-north-2-0-4"]}, anchor: "p-north-2-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-9"
+    type: "core:column"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-1", "p-south-3-0-2"]}, anchor: "p-south-3-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-10"
+    type: "core:column"
+    placement: {host: {room: "r-north-3-0", edge: ["p-north-3-0-3", "p-north-3-0-4"]}, anchor: "p-north-3-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-11"
+    type: "core:column"
+    placement: {host: {room: "r-lobby-0", edge: ["p-lobby-0-1", "p-lobby-0-2"]}, anchor: "p-lobby-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-12"
+    type: "core:column"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-3", "p-north-4-0-4"]}, anchor: "p-north-4-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-13"
+    type: "core:column"
+    placement: {host: {room: "r-lobby-0", edge: ["p-lobby-0-1", "p-lobby-0-2"]}, anchor: "p-lobby-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-14"
+    type: "core:column"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-2", "p-north-4-0-3"]}, anchor: "p-north-4-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-15"
+    type: "core:column"
+    placement: {host: {room: "r-lobby-0", edge: ["p-lobby-0-1", "p-lobby-0-2"]}, anchor: "p-lobby-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-16"
+    type: "core:column"
+    placement: {host: {room: "r-north-5-0", edge: ["p-north-5-0-2", "p-north-5-0-3"]}, anchor: "p-north-5-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-17"
+    type: "core:column"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-1", "p-south-6-0-2"]}, anchor: "p-south-6-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-18"
+    type: "core:column"
+    placement: {host: {room: "r-north-6-0", edge: ["p-north-6-0-2", "p-north-6-0-3"]}, anchor: "p-north-6-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-19"
+    type: "core:column"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-1", "p-south-7-0-2"]}, anchor: "p-south-7-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-20"
+    type: "core:column"
+    placement: {host: {room: "r-north-7-0", edge: ["p-north-7-0-2", "p-north-7-0-3"]}, anchor: "p-north-7-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-21"
+    type: "core:column"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-22"
+    type: "core:column"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-2", "p-north-8-0-3"]}, anchor: "p-north-8-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-23"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-1", "p-open-e-0-2"]}, anchor: "p-open-e-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-24"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-3", "p-open-e-0-4"]}, anchor: "p-open-e-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-25"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-1", "p-open-e-0-2"]}, anchor: "p-open-e-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-26"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-3", "p-open-e-0-4"]}, anchor: "p-open-e-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-27"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-28"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-29"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-30"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-31"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-32"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-33"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-0-34"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-1"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-1", "p-open-w-1-2"]}, anchor: "p-open-w-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-2"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-3", "p-open-w-1-4"]}, anchor: "p-open-w-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-3"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-1", "p-open-w-1-2"]}, anchor: "p-open-w-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-4"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-3", "p-open-w-1-4"]}, anchor: "p-open-w-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-5"
+    type: "core:column"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}, anchor: "p-south-1-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-6"
+    type: "core:column"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-7"
+    type: "core:column"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-8"
+    type: "core:column"
+    placement: {host: {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}, anchor: "p-north-2-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-9"
+    type: "core:column"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}, anchor: "p-south-3-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-10"
+    type: "core:column"
+    placement: {host: {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}, anchor: "p-north-3-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-11"
+    type: "core:column"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-1", "p-void-hall-1-2"]}, anchor: "p-void-hall-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-12"
+    type: "core:column"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}, anchor: "p-north-4-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-13"
+    type: "core:column"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-1", "p-void-hall-1-2"]}, anchor: "p-void-hall-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-14"
+    type: "core:column"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-2", "p-north-4-1-3"]}, anchor: "p-north-4-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-15"
+    type: "core:column"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-1", "p-void-hall-1-2"]}, anchor: "p-void-hall-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-16"
+    type: "core:column"
+    placement: {host: {room: "r-north-5-1", edge: ["p-north-5-1-2", "p-north-5-1-3"]}, anchor: "p-north-5-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-17"
+    type: "core:column"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}, anchor: "p-south-6-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-18"
+    type: "core:column"
+    placement: {host: {room: "r-north-6-1", edge: ["p-north-6-1-2", "p-north-6-1-3"]}, anchor: "p-north-6-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-19"
+    type: "core:column"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}, anchor: "p-south-7-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-20"
+    type: "core:column"
+    placement: {host: {room: "r-north-7-1", edge: ["p-north-7-1-2", "p-north-7-1-3"]}, anchor: "p-north-7-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-21"
+    type: "core:column"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}, anchor: "p-south-8-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-22"
+    type: "core:column"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-2", "p-north-8-1-3"]}, anchor: "p-north-8-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-23"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-24"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-25"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-26"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-27"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-28"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-29"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-30"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-31"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-32"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-33"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-1-34"
+    type: "core:column"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-1"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-1", "p-open-w-2-2"]}, anchor: "p-open-w-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-2"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-3", "p-open-w-2-4"]}, anchor: "p-open-w-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-3"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-1", "p-open-w-2-2"]}, anchor: "p-open-w-2-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-4"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-3", "p-open-w-2-4"]}, anchor: "p-open-w-2-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-5"
+    type: "core:column"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-1", "p-south-1-2-2"]}, anchor: "p-south-1-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-6"
+    type: "core:column"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-7"
+    type: "core:column"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-8"
+    type: "core:column"
+    placement: {host: {room: "r-north-2-2", edge: ["p-north-2-2-3", "p-north-2-2-4"]}, anchor: "p-north-2-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-9"
+    type: "core:column"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-1", "p-south-3-2-2"]}, anchor: "p-south-3-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-10"
+    type: "core:column"
+    placement: {host: {room: "r-north-3-2", edge: ["p-north-3-2-3", "p-north-3-2-4"]}, anchor: "p-north-3-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-11"
+    type: "core:column"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-12"
+    type: "core:column"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-3", "p-north-4-2-4"]}, anchor: "p-north-4-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-13"
+    type: "core:column"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-14"
+    type: "core:column"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-2", "p-north-4-2-3"]}, anchor: "p-north-4-2-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-15"
+    type: "core:column"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-1", "p-south-5-2-2"]}, anchor: "p-south-5-2-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-16"
+    type: "core:column"
+    placement: {host: {room: "r-north-5-2", edge: ["p-north-5-2-2", "p-north-5-2-3"]}, anchor: "p-north-5-2-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-17"
+    type: "core:column"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-1", "p-south-6-2-2"]}, anchor: "p-south-6-2-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-18"
+    type: "core:column"
+    placement: {host: {room: "r-north-6-2", edge: ["p-north-6-2-2", "p-north-6-2-3"]}, anchor: "p-north-6-2-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-19"
+    type: "core:column"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-1", "p-south-7-2-2"]}, anchor: "p-south-7-2-2"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-20"
+    type: "core:column"
+    placement: {host: {room: "r-north-7-2", edge: ["p-north-7-2-2", "p-north-7-2-3"]}, anchor: "p-north-7-2-3"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-21"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-22"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-23"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-column-2-24"
+    type: "core:column"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+    props: {core.material: "reinforced concrete"}
+  - id: "e-lift-w"
+    name: "Lift W"
+    names: {de: "Aufzug West"}
+    type: "core:lift"
+    placement: {host: {room: "r-lift-w-0", edge: ["p-lift-w-0-3", "p-lift-w-0-4"]}, anchor: "p-lift-w-0-3"}
+    passes: ["s-level-0", "s-level-1", "s-level-2"]
+  - id: "e-lift-e"
+    name: "Lift E"
+    names: {de: "Aufzug Ost"}
+    type: "core:lift"
+    placement: {host: {room: "r-lift-e-0", edge: ["p-lift-e-0-3", "p-lift-e-0-4"]}, anchor: "p-lift-e-0-3"}
+    passes: ["s-level-0", "s-level-1", "s-level-2"]
+  - id: "e-balustrade-south"
+    name: "Balustrade"
+    names: {de: "Brüstungsgeländer"}
+    type: "core:balustrade"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "laminated glass"}
+  - id: "e-balustrade-north"
+    name: "Balustrade"
+    names: {de: "Brüstungsgeländer"}
+    type: "core:balustrade"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-3"}
+    props: {core.material: "laminated glass"}
+  - id: "e-balustrade-east"
+    name: "Balustrade"
+    names: {de: "Brüstungsgeländer"}
+    type: "core:balustrade"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "laminated glass"}
+  - id: "e-planter-s1"
+    name: "Planter"
+    names: {de: "Pflanzkübel"}
+    type: "core:planter"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-1"}
+    props: {core.material: "steel"}
+  - id: "e-planter-n1"
+    name: "Planter"
+    names: {de: "Pflanzkübel"}
+    type: "core:planter"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-4"}
+    props: {core.material: "steel"}
+  - id: "e-planter-s2"
+    name: "Planter"
+    names: {de: "Pflanzkübel"}
+    type: "core:planter"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "steel"}
+  - id: "e-planter-n2"
+    name: "Planter"
+    names: {de: "Pflanzkübel"}
+    type: "core:planter"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-3"}
+    props: {core.material: "steel"}
+  - id: "e-planter-s3"
+    name: "Planter"
+    names: {de: "Pflanzkübel"}
+    type: "core:planter"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-1", "p-open-e-1-2"]}, anchor: "p-open-e-1-2"}
+    props: {core.material: "steel"}
+  - id: "e-planter-n3"
+    name: "Planter"
+    names: {de: "Pflanzkübel"}
+    type: "core:planter"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-3", "p-open-e-1-4"]}, anchor: "p-open-e-1-3"}
+    props: {core.material: "steel"}
+  - id: "e-canopy"
+    name: "Canopy"
+    names: {de: "Vordach"}
+    type: "core:canopy"
+    placement: {host: {room: "r-lobby-0", edge: ["p-lobby-0-1", "p-lobby-0-2"]}, anchor: "p-lobby-0-1"}
+    props: {core.material: "aluminium panel"}
+  - id: "e-plant-room-w"
+    name: "Rooftop plant room"
+    names: {de: "Technikaufbau"}
+    type: "core:plant_enclosure"
+    placement: {host: {room: "r-lift-w-2", edge: ["p-lift-w-2-1", "p-lift-w-2-2"]}, anchor: "p-lift-w-2-1"}
+    props: {core.material: "galvanised steel"}
+  - id: "e-plant-room-e"
+    name: "Rooftop plant room"
+    names: {de: "Technikaufbau"}
+    type: "core:plant_enclosure"
+    placement: {host: {room: "r-lift-e-2", edge: ["p-lift-e-2-1", "p-lift-e-2-2"]}, anchor: "p-lift-e-2-1"}
+    props: {core.material: "galvanised steel"}

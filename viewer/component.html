@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Nosquare viewer: component in a page</title>
+    <link rel="stylesheet" href="./src/component.css" />
+    <script type="module" src="./src/component.ts"></script>
+  </head>
+  <body>
+    <main>
+      <h1>A building in a page</h1>
+      <p>The element fills the box it is given. This one shows a single storey with reduced controls.</p>
+      <nosquare-viewer src="./buildings/detached-house.json" view="storey=s-ground" embed></nosquare-viewer>
+      <p>Its state can be set from outside, for example from a home automation system:</p>
+      <p id="lamps"></p>
+      <pre><code>viewer.setElementState('n-light-kitchen', { on: true });
+viewer.addEventListener('nosquare-select', (e) => console.log(e.detail.id));</code></pre>
+    </main>
+  </body>
+</html>

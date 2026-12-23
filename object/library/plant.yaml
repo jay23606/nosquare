@@ -1,0 +1,35 @@
+object: {name: "Plant in a pot", names: {de: "Topfpflanze"}, type: "core:plant", note: ""}
+params:
+  - {name: "width", default: 600, min: 100, max: 8000}
+  - {name: "depth", default: 600, min: 50, max: 5000}
+  - {name: "height", default: 1200, min: 20, max: 4000}
+  - {name: "pot", default: 300, min: 50, max: 1000}
+colors: {pot: "stone", leaves: "green", stem: "dark_wood"}
+parts:
+  - name: "pot"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", 0]
+    radius: "width * 0.2"
+    radius_top: "width * 0.26"
+    length: "pot"
+    color: "pot"
+  - name: "stem"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", "pot"]
+    radius: 14
+    length: "(height - pot) * 0.4"
+    color: "stem"
+  - name: "leaves, lower"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", "pot + (height - pot) * 0.25"]
+    radius: "width * 0.25"
+    radius_top: "width * 0.5"
+    length: "(height - pot) * 0.3"
+    color: "leaves"
+  - name: "leaves, upper"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", "pot + (height - pot) * 0.55"]
+    radius: "width * 0.5"
+    radius_top: "width * 0.15"
+    length: "(height - pot) * 0.45"
+    color: "leaves"

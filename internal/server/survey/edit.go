@@ -1,0 +1,1043 @@
+package survey
+
+import (
+	"bytes"
+	"cmp"
+	"context"
+	"encoding/json"
+	"fmt"
+	"io/fs"
+	"maps"
+	"regexp"
+	"slices"
+	"strings"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/canon"
+	"github.com/layer87-labs/nosquare/fault"
+	"github.com/layer87-labs/nosquare/furniture"
+	"github.com/layer87-labs/nosquare/object"
+	"github.com/layer87-labs/nosquare/property"
+	"github.com/layer87-labs/nosquare/registry"
+	"github.com/layer87-labs/nosquare/schema"
+	"github.com/layer87-labs/nosquare/skill"
+	"github.com/layer87-labs/nosquare/storage"
+	"github.com/layer87-labs/nosquare/survey"
+)
+
+const (
+	maxOperations = 200
+	addedElements = "model/elements/added.yaml"
+	buildingFile  = "model/building.yaml"
+)
+
+// kinds of objects that can be edited: the list that holds them, and the part of the schema that describes them.
+var kinds = map[string]struct{ list, dir, part string }{
+	"room":     {"rooms", "model/storeys/", "room"},
+	"wall":     {"walls", "model/storeys/", "wall"},
+	"opening":  {"openings", "model/storeys/", "opening"},
+	"point":    {"points", "model/", "point"},
+	"element":  {"elements", "model/elements/", "element"},
+	"node":     {"nodes", "model/systems/", "node"},
+	"segment":  {"segments", "model/systems/", "segment"},
+	"control":  {"controls", "model/systems/", "control"},
+	"build_up": {"build_ups", buildingFile, "build_up"},
+	"storey":   {"storeys", buildingFile, ""},
+	"axis":     {"grid", buildingFile, ""},
+}
+
+// Kinds are the names of all of them, and the building itself.
+func Kinds() []string { return append(slices.Sorted(maps.Keys(kinds)), "building") }
+
+// EditArgs are the steps of one change.
+type EditArgs struct {
+	Operations   []Operation      `json:"operations" jsonschema:"steps in order; all of them or none take effect"`
+	Observations []map[string]any `json:"observations,omitempty" jsonschema:"measurements that belong to the change, e.g. the size and position of a new object, as in add_observations"`
+}
+
+// Operation is one step.
+type Operation struct {
+	Op string `json:"op" jsonschema:"add, set, remove, place, set_properties, save_template or add_fixture"`
+	// Kind is one of Kinds.
+	Kind    string         `json:"kind,omitempty" jsonschema:"building, storey, room, wall, opening, point, element, node, segment, control, build_up or axis"`
+	ID      string         `json:"id,omitempty" jsonschema:"object to change, or the name of a template"`
+	In      string         `json:"in,omitempty" jsonschema:"add: id of the storey (room, wall, opening, point) or of the system (node, segment, control) it belongs to"`
+	Values  map[string]any `json:"values,omitempty" jsonschema:"add: the whole object as read_model part=schema describes it, with its id; set: a JSON merge patch, so objects are merged, lists and values replaced, and null removes; set_properties: known or own properties such as glazing or my.paint, null for not known; save_template: the template as guide chapter objects describes it, its name as id"`
+	Place   *Place         `json:"place,omitempty" jsonschema:"place: a free object such as a shelf, a table or a bench, made from a template; with id: change the object that is there"`
+	Source  string         `json:"source,omitempty" jsonschema:"set_properties: survey (seen or measured), plan, statement (somebody said so; default) or assumption"`
+	Fixture *Fixture       `json:"fixture,omitempty" jsonschema:"add_fixture: a thing that stands against a wall, such as a chimney, a shelf or a kitchen unit"`
+}
+
+// Fixture is placed by the core, with its measurements. Lengths are mm.
+type Fixture struct {
+	Room     string    `json:"room"`
+	Type     string    `json:"type" jsonschema:"e.g. core:chimney, core:kitchen_unit; any namespace:name works and is drawn as a box"`
+	Name     string    `json:"name"`
+	Wall     [2]string `json:"wall" jsonschema:"the two corner numbers of the wall, as in marks of the room"`
+	Corner   string    `json:"corner" jsonschema:"corner number the distance is measured from, one of the two"`
+	Edge     string    `json:"edge" jsonschema:"near or far: which edge of the thing the distance goes to"`
+	Distance float64   `json:"distance"`
+	Width    float64   `json:"width"`
+	Depth    float64   `json:"depth"`
+	Height   float64   `json:"height,omitempty" jsonschema:"default: up to the ceiling"`
+	Sill     float64   `json:"sill,omitempty" jsonschema:"height of its lower edge above the floor"`
+	Assumed  bool      `json:"assumed,omitempty" jsonschema:"estimated, not measured"`
+}
+
+// step is an Operation with its values in their exact form.
+type step struct {
+	Op, Kind, ID, In string
+	Values           json.RawMessage
+	Place            *Place
+	Source           string
+	Fixture          *Fixture
+}
+
+// Place puts a free object into a room. Lengths are texts as people give them: 2400, 240cm, 2.4m, with ~ in front when
+// they are estimated.
+type Place struct {
+	Template string            `json:"template,omitempty" jsonschema:"name from read_model part=objects; only for a new object"`
+	Room     string            `json:"room,omitempty"`
+	Wall     *[2]string        `json:"wall,omitempty" jsonschema:"the two corner numbers of the wall behind it, as in marks of the room"`
+	Corner   string            `json:"corner,omitempty" jsonschema:"corner number the distance is measured from; default: the first"`
+	Distance string            `json:"distance,omitempty" jsonschema:"from the corner to the near side, 0: in the corner. Lengths: 2400 (mm), 240cm or 2.4m; ~2400 when estimated, never without ~ unless the person has said it"`
+	Middle   string            `json:"middle,omitempty" jsonschema:"instead of distance: from the corner to the middle of its back"`
+	Out      string            `json:"out,omitempty" jsonschema:"gap between the wall and its back"`
+	Above    string            `json:"above,omitempty" jsonschema:"height of its bottom above the floor"`
+	Turn     *float64          `json:"turn,omitempty" jsonschema:"degrees counter-clockwise from above; 0: its back is at the wall"`
+	Mirror   *bool             `json:"mirror,omitempty" jsonschema:"left and right exchanged; default: as the corner needs it"`
+	Sizes    map[string]string `json:"sizes,omitempty" jsonschema:"parameters of the template, e.g. width: 2400, depth: ~45cm, shelves: 5"`
+	Colors   map[string]string `json:"colors,omitempty" jsonschema:"e.g. seat: wood"`
+	Name     string            `json:"name,omitempty"`
+	Note     string            `json:"note,omitempty"`
+}
+
+// editor changes the files of the model. What it leaves behind is read by the core like every other building.
+type editor struct {
+	files map[string][]byte
+	roots map[string]*canon.Node // parsed files, by path
+	dirty map[string]bool
+}
+
+func (j *job) edit(ctx context.Context, now *state) (*Result, error) {
+	var args struct {
+		Operations   []step
+		Observations json.RawMessage
+	}
+	if err := j.Input.Tool.arguments(&args); err != nil {
+		return nil, err
+	}
+	if len(args.Operations) == 0 && len(args.Observations) == 0 || len(args.Operations) > maxOperations {
+		return nil, fault.New(fault.Usage, "operations", "give 1 to %d operations", maxOperations)
+	}
+	e := newEditor(now.files)
+	var removed []string
+	for i, s := range args.Operations {
+		var err error
+		switch s.Op {
+		case "add_fixture":
+			err = j.addFixture(ctx, e, s.Fixture)
+		case "place":
+			err = j.place(ctx, e, s.ID, s.Place)
+		case "set_properties":
+			err = j.setProperties(ctx, e, s)
+		case "save_template":
+			err = e.saveTemplate(s.ID, s.Values)
+		default:
+			err = e.step(s)
+		}
+		if err != nil {
+			return nil, at(err, fmt.Sprintf("operation %d", i+1))
+		}
+		if s.Op == "remove" {
+			removed = append(removed, s.ID)
+		}
+	}
+	c := Change{}
+	if len(removed) > 0 {
+		n, err := e.forget(now.b, removed)
+		if err != nil {
+			return nil, err
+		}
+		if n > 0 {
+			c.Remarks = append(c.Remarks, fmt.Sprintf("%d observations of the removed objects are removed too", n))
+		}
+	}
+	files := e.write()
+	if len(args.Observations) > 0 {
+		b, err := building.Load(ctx, storage.NewMemory(files), j.Limits.building())
+		if err != nil {
+			return nil, err
+		}
+		// the preview shows every value, and nothing is stored without a confirmation: no second question for them
+		var doubtful []string
+		if files, c.Added, doubtful, err = j.observe(ctx, &state{files: files, b: b, result: now.result}, "", args.Observations); err != nil {
+			return nil, err
+		}
+		c.Doubtful = doubtful
+	}
+	c.NeedsConfirm = !j.Input.Tool.Confirmed
+	return j.changed(ctx, now, files, c)
+}
+
+func at(err error, place string) error {
+	var list fault.List
+	for _, p := range fault.All(err) {
+		list = append(list, &fault.Error{Code: p.Code, Message: p.Message, Place: strings.TrimSuffix(place+": "+p.Place, ": ")})
+	}
+	return list
+}
+
+func newEditor(files map[string][]byte) *editor {
+	return &editor{files: files, roots: map[string]*canon.Node{}, dirty: map[string]bool{}}
+}
+
+func (e *editor) root(path string) (*canon.Node, error) {
+	if root := e.roots[path]; root != nil {
+		return root, nil
+	}
+	root, err := canon.ParseYAML(e.files[path], path)
+	if err == nil {
+		e.roots[path] = root
+	}
+	return root, err
+}
+
+// paths are the model files below a directory, or the one file of that name.
+func (e *editor) paths(dir string) []string {
+	var result []string
+	for path := range e.files {
+		if path == dir || strings.HasPrefix(path, "model/") && strings.HasPrefix(path, dir) && strings.HasSuffix(path, ".yaml") {
+			result = append(result, path)
+		}
+	}
+	for path := range e.roots {
+		if e.files[path] == nil && strings.HasPrefix(path, dir) {
+			result = append(result, path)
+		}
+	}
+	slices.Sort(result)
+	return result
+}
+
+func text(n *canon.Node, key string) string {
+	if v := n.Get(key); v != nil && v.Kind == canon.String {
+		return v.Text
+	}
+	return ""
+}
+
+// find returns the list that holds an object, and its place there.
+func (e *editor) find(kind, id string) (path string, list *canon.Node, index int, err error) {
+	k := kinds[kind]
+	for _, path := range e.paths(k.dir) {
+		root, err := e.root(path)
+		if err != nil {
+			return "", nil, 0, err
+		}
+		list := root.Get(k.list)
+		if list == nil || list.Kind != canon.List {
+			continue
+		}
+		if i := slices.IndexFunc(list.Items, func(n *canon.Node) bool { return text(n, "id") == id }); i >= 0 {
+			return path, list, i, nil
+		}
+	}
+	return "", nil, 0, fault.New(fault.Ref, kind, "there is no %s %q", kind, id)
+}
+
+func (e *editor) step(s step) error {
+	if _, ok := kinds[s.Kind]; !ok && s.Kind != "building" {
+		return fault.New(fault.Usage, "", "kind has to be one of %s", strings.Join(Kinds(), ", "))
+	}
+	var values *canon.Node
+	if s.Op != "remove" {
+		var err error
+		if values, err = canon.ParseJSON(s.Values, "values"); err != nil || values.Kind != canon.Map {
+			return fault.New(fault.Usage, "", "values have to be an object")
+		}
+	}
+	switch s.Op {
+	case "add":
+		return e.add(s.Kind, s.In, values)
+	case "set":
+		return e.set(s.Kind, s.ID, values)
+	case "remove":
+		if s.Kind == "building" || s.Kind == "storey" {
+			return fault.New(fault.Usage, "", "a %s cannot be removed here", s.Kind)
+		}
+		path, list, i, err := e.find(s.Kind, s.ID)
+		if err != nil {
+			return err
+		}
+		list.Items = slices.Delete(list.Items, i, i+1)
+		e.dirty[path] = true
+		return nil
+	}
+	return fault.New(fault.Usage, "", "op has to be add, set, remove, place, set_properties, save_template or add_fixture")
+}
+
+func (e *editor) set(kind, id string, values *canon.Node) error {
+	var target *canon.Node
+	path := buildingFile
+	if kind == "building" {
+		root, err := e.root(path)
+		if err != nil {
+			return err
+		}
+		target = root.Get("building")
+	} else {
+		var list *canon.Node
+		var i int
+		var err error
+		if path, list, i, err = e.find(kind, id); err != nil {
+			return err
+		}
+		target = list.Items[i]
+	}
+	if given := values.Get("id"); given != nil && given.Text != text(target, "id") {
+		return fault.New(fault.Usage, "", "an id cannot be changed; add a new object and remove the old one")
+	}
+	if kind == "storey" { // its outline is in the file of the storey
+		for _, key := range []string{"outline", "outline_parts"} {
+			ring := values.Get(key)
+			if ring == nil {
+				continue
+			}
+			values.Delete(key)
+			own, described, err := e.storeyFile(id)
+			if err != nil {
+				return err
+			}
+			patch := &canon.Node{Kind: canon.Map}
+			patch.Set(key, ring)
+			merge(described.Get("storey"), patch)
+			e.dirty[own] = true
+		}
+	}
+	merge(target, values)
+	e.dirty[path] = true
+	return nil
+}
+
+// merge applies a JSON merge patch (RFC 7396).
+func merge(target, patch *canon.Node) {
+	for i, key := range patch.Keys {
+		value, old := patch.Items[i], target.Get(key)
+		switch {
+		case value.Kind == canon.Null:
+			target.Delete(key)
+		case value.Kind == canon.Map && old != nil && old.Kind == canon.Map:
+			merge(old, value)
+		default:
+			target.Set(key, value)
+		}
+	}
+}
+
+func (e *editor) storeyFile(id string) (string, *canon.Node, error) {
+	return e.fileOf("model/storeys/", "storey", id)
+}
+
+func (e *editor) fileOf(dir, key, id string) (string, *canon.Node, error) {
+	for _, path := range e.paths(dir) {
+		root, err := e.root(path)
+		if err != nil {
+			return "", nil, err
+		}
+		if text(root.Get(key), "id") == id {
+			return path, root, nil
+		}
+	}
+	return "", nil, fault.New(fault.Ref, "in", "there is no %s %q", key, id)
+}
+
+func (e *editor) add(kind, in string, values *canon.Node) (err error) {
+	path, root := buildingFile, (*canon.Node)(nil)
+	switch kind {
+	case "building", "storey":
+		return fault.New(fault.Usage, "", "a %s cannot be added here; upload the files instead", kind)
+	case "room", "wall", "opening", "point":
+		path, root, err = e.storeyFile(in)
+	case "node", "segment", "control":
+		path, root, err = e.fileOf("model/systems/", "system", in)
+	case "element":
+		if path = addedElements; e.files[path] == nil && e.roots[path] == nil {
+			root = &canon.Node{Kind: canon.Map}
+			e.roots[path] = root
+			break
+		}
+		fallthrough
+	default:
+		root, err = e.root(path)
+	}
+	if err != nil {
+		return err
+	}
+	list := root.Get(kinds[kind].list)
+	if list == nil || list.Kind != canon.List {
+		list = &canon.Node{Kind: canon.List}
+		root.Set(kinds[kind].list, list)
+	}
+	list.Items = append(list.Items, values)
+	e.dirty[path] = true
+	return nil
+}
+
+// write returns all files with the changes so far.
+func (e *editor) write() map[string][]byte {
+	files := maps.Clone(e.files)
+	for path := range e.dirty {
+		files[path] = e.roots[path].YAML()
+	}
+	return files
+}
+
+// forget takes out the observations that speak of removed objects; the core refuses rows about something that is not
+// there. The version before keeps them.
+func (e *editor) forget(b *building.Building, removed []string) (count int, err error) {
+	files := maps.Clone(e.files)
+	for _, s := range b.Sessions {
+		gone := map[string]bool{}
+		for _, o := range s.Rows {
+			if slices.ContainsFunc(o.Mentioned(), func(id string) bool { return slices.Contains(removed, id) }) {
+				gone[o.ID] = true
+			}
+		}
+		if len(gone) == 0 {
+			continue
+		}
+		var kept [][]byte
+		for line := range bytes.Lines(files[s.Path]) {
+			if len(bytes.TrimSpace(line)) > 0 {
+				row, err := canon.ParseJSON(line, s.Path)
+				if err != nil {
+					return 0, err
+				}
+				if gone[text(row, "id")] {
+					count++
+					continue
+				}
+			}
+			kept = append(kept, line)
+		}
+		files[s.Path] = bytes.Join(kept, nil)
+	}
+	e.files = files
+	return count, nil
+}
+
+// placing lets the core change the files. It needs the building as it is after the steps before.
+func (j *job) placing(ctx context.Context, e *editor, change func(*survey.Catalogue, building.Store) error) error {
+	store := storage.NewMemory(e.write())
+	files, err := j.readBack(ctx, store)
+	if err != nil {
+		return err
+	}
+	b, derived, err := j.derive(ctx, files)
+	if err != nil {
+		return err
+	}
+	catalogue, err := survey.NewCatalogue(ctx, b, survey.FactsFrom(b, derived))
+	if err != nil {
+		return err
+	}
+	if err := change(catalogue, store); err != nil {
+		return err
+	}
+	if files, err = j.readBack(ctx, store); err != nil {
+		return err
+	}
+	*e = *newEditor(files)
+	return nil
+}
+
+func (j *job) addFixture(ctx context.Context, e *editor, f *Fixture) error {
+	if f == nil {
+		return fault.New(fault.Usage, "", "fixture is missing")
+	}
+	return j.placing(ctx, e, func(catalogue *survey.Catalogue, store building.Store) error {
+		_, err := catalogue.AddFixture(ctx, store, survey.NewFixture{Room: f.Room, Type: f.Type, Name: f.Name, Wall: f.Wall, Corner: f.Corner,
+			Edge: f.Edge, Distance: f.Distance, Width: f.Width, Depth: f.Depth, Height: f.Height, Sill: f.Sill, Assumed: f.Assumed,
+			Date: j.Input.Tool.Time[:10]})
+		return err
+	})
+}
+
+func (j *job) place(ctx context.Context, e *editor, id string, p *Place) error {
+	if p == nil {
+		return fault.New(fault.Usage, "", "place is missing")
+	}
+	c := furniture.Change{Name: p.Name, Note: p.Note, Turn: p.Turn, Mirror: p.Mirror, Colors: p.Colors, Params: map[string]furniture.Measure{},
+		Middle: p.Middle != "", Origin: furniture.Origin{Source: "survey", By: j.Input.Tool.By, Date: j.Input.Tool.Time[:10]}}
+	for _, length := range []struct {
+		text   string
+		target **furniture.Measure
+	}{{p.Distance, &c.Along}, {p.Middle, &c.Along}, {p.Out, &c.Out}, {p.Above, &c.Above}} {
+		if length.text != "" {
+			m, err := furniture.ParseMeasure(length.text)
+			if err != nil {
+				return err
+			}
+			*length.target = &m
+		}
+	}
+	for name, text := range p.Sizes {
+		m, err := furniture.ParseMeasure(text)
+		if err != nil {
+			return err
+		}
+		c.Params[name] = m
+	}
+	return j.placing(ctx, e, func(catalogue *survey.Catalogue, store building.Store) error {
+		if p.Wall != nil {
+			rooms := catalogue.Rooms()
+			i := slices.IndexFunc(rooms, func(r *survey.Room) bool { return r.ID == p.Room })
+			if i < 0 {
+				return fault.New(fault.Ref, "room", "there is no %s %q", "room", p.Room)
+			}
+			c.Room = p.Room
+			var err error
+			if c.Edge, c.Anchor, err = rooms[i].Wall(catalogue.Building.Room(p.Room).Boundary, *p.Wall, p.Corner); err != nil {
+				return err
+			}
+		}
+		if id != "" {
+			return furniture.Set(ctx, store, catalogue.Building, id, c)
+		}
+		_, err := furniture.Add(ctx, store, catalogue.Building, p.Template, c)
+		return err
+	})
+}
+
+var sources = []string{"survey", "plan", "statement", "assumption"}
+
+// setProperties records what somebody knows about an object, with its source, like the command prop set.
+func (j *job) setProperties(ctx context.Context, e *editor, s step) error {
+	values, err := canon.ParseJSON(s.Values, "values")
+	if err != nil || values.Kind != canon.Map || len(values.Keys) == 0 {
+		return fault.New(fault.Usage, "", "properties are missing")
+	}
+	source := cmp.Or(s.Source, "statement")
+	if !slices.Contains(sources, source) {
+		return fault.New(fault.Usage, "source", "the source is survey, plan, statement or assumption")
+	}
+	files := e.write()
+	b, err := building.Load(ctx, storage.NewMemory(files), j.Limits.building())
+	if err != nil {
+		return err
+	}
+	var settings []property.Setting
+	for i, name := range values.Keys {
+		key, err := property.Key(b.Registry, name)
+		if err != nil {
+			return err
+		}
+		var text string
+		switch v := values.Items[i]; v.Kind {
+		case canon.Null:
+		case canon.String:
+			text = v.Text
+		case canon.Map, canon.List:
+			return fault.New(fault.Usage, name, "a value is a text, a number, yes or no, or null")
+		default:
+			data, err := v.MarshalJSON()
+			if err != nil {
+				return err
+			}
+			text = string(data)
+		}
+		value, err := property.Read(b.Registry, key, text)
+		if err != nil {
+			return err
+		}
+		settings = append(settings, property.Setting{Target: s.ID, Key: key, Value: value})
+	}
+	t := j.Input.Tool
+	rows, err := property.Rows(b, settings, property.Origin{Source: source, By: t.By, Date: t.Time[:10]})
+	if err != nil || len(rows) == 0 {
+		return err
+	}
+	store := storage.NewMemory(files)
+	if _, err := b.Add(ctx, store, t.Time[:10]+"-properties", rows, building.AddOptions{By: t.By, Time: t.Time}); err != nil {
+		return err
+	}
+	if files, err = j.readBack(ctx, store); err != nil {
+		return err
+	}
+	*e = *newEditor(files)
+	return nil
+}
+
+var templateName = regexp.MustCompile(`^[a-z][a-z0-9-]{0,59}$`)
+
+func (e *editor) saveTemplate(name string, values json.RawMessage) error {
+	if !templateName.MatchString(name) || len(values) == 0 {
+		return fault.New(fault.Usage, "id", "a template with a name of small letters, digits and - is needed")
+	}
+	path := object.Dir + name + ".yaml"
+	node, err := canon.ParseJSON(values, "values")
+	if err != nil {
+		return err
+	}
+	if _, _, err := object.Parse(node.YAML(), path); err != nil {
+		return err
+	}
+	e.roots[path], e.dirty[path] = node, true
+	return nil
+}
+
+// Differences --------------------------------------------------------------------------------------------------------------
+
+// Difference lists what differs between two states of a model.
+type Difference struct {
+	Added        []Named         `json:"added"`
+	Changed      []ChangedObject `json:"changed"`
+	Removed      []Named         `json:"removed"`
+	Observations struct {
+		Added   int `json:"added"`
+		Removed int `json:"removed"`
+	} `json:"observations"`
+	More int `json:"more,omitempty"` // objects that are not listed
+}
+
+// Named is an object by its id.
+type Named struct {
+	Kind string `json:"kind"`
+	ID   string `json:"id"`
+	Name string `json:"name,omitempty"`
+}
+
+// ChangedObject names the fields that differ.
+type ChangedObject struct {
+	Named
+	Fields map[string]FieldChange `json:"fields"`
+}
+
+// FieldChange is a value before and after; missing means that there was none.
+type FieldChange struct {
+	Before *canon.Node `json:"before,omitempty"`
+	After  *canon.Node `json:"after,omitempty"`
+}
+
+const shownObjects = 100
+
+type described struct {
+	Named
+	node *canon.Node
+}
+
+// objects of a building by id, from all of its model files.
+func objects(b *building.Building) map[string]described {
+	result := map[string]described{}
+	for _, f := range b.Files {
+		if info := f.Root.Get("building"); f.Path == buildingFile && info != nil {
+			result[text(info, "id")] = described{Named{"building", text(info, "id"), text(info, "name")}, info}
+		}
+		if name, ok := strings.CutPrefix(f.Path, object.Dir); ok {
+			name = strings.TrimSuffix(name, ".yaml")
+			result["template "+name] = described{Named{"template", name, text(f.Root.Get("object"), "name")}, f.Root}
+			continue
+		}
+		for kind, k := range kinds {
+			list := f.Root.Get(k.list)
+			if !strings.HasPrefix(f.Path, k.dir) || list == nil {
+				continue
+			}
+			for _, n := range list.Items {
+				id := text(n, "id")
+				result[id] = described{Named{kind, id, text(n, "name")}, n}
+			}
+		}
+		if s := f.Root.Get("storey"); s != nil && text(s, "id") != "" { // the outline; the name is in the list of storeys
+			result[text(s, "id")+" outline"] = described{Named{"storey", text(s, "id"), ""}, s}
+		}
+		if s := f.Root.Get("system"); s != nil {
+			result[text(s, "id")] = described{Named{"system", text(s, "id"), text(s, "name")}, s}
+		}
+	}
+	return result
+}
+
+func difference(before, after *building.Building) Difference {
+	d := Difference{Added: []Named{}, Changed: []ChangedObject{}, Removed: []Named{}}
+	was, is := objects(before), objects(after)
+	room := func() bool {
+		if len(d.Added)+len(d.Changed)+len(d.Removed) < shownObjects {
+			return true
+		}
+		d.More++
+		return false
+	}
+	for _, id := range slices.Sorted(maps.Keys(is)) {
+		old, known := was[id]
+		if !known {
+			if room() {
+				d.Added = append(d.Added, is[id].Named)
+			}
+			continue
+		}
+		fields := map[string]FieldChange{}
+		for _, key := range slices.Concat(old.node.Keys, is[id].node.Keys) {
+			a, b := old.node.Get(key), is[id].node.Get(key)
+			if !same(a, b) {
+				fields[key] = FieldChange{a, b}
+			}
+		}
+		if len(fields) > 0 && room() {
+			d.Changed = append(d.Changed, ChangedObject{is[id].Named, fields})
+		}
+	}
+	for _, id := range slices.Sorted(maps.Keys(was)) {
+		if _, still := is[id]; !still && room() {
+			d.Removed = append(d.Removed, was[id].Named)
+		}
+	}
+	rows := map[string]bool{}
+	for _, o := range before.Observations {
+		rows[o.ID] = true
+	}
+	for _, o := range after.Observations {
+		if rows[o.ID] {
+			delete(rows, o.ID)
+		} else {
+			d.Observations.Added++
+		}
+	}
+	d.Observations.Removed = len(rows)
+	return d
+}
+
+func same(a, b *canon.Node) bool {
+	if a == nil || b == nil {
+		return a == b
+	}
+	x, errX := a.MarshalJSON()
+	y, errY := b.MarshalJSON()
+	return errX == nil && errY == nil && bytes.Equal(x, y)
+}
+
+// Parts of the model --------------------------------------------------------------------------------------------------------
+
+// ReadArgs name a part of the model.
+type ReadArgs struct {
+	Part   string `json:"part" jsonschema:"overview: storeys, rooms, systems, things; storey: every object of one storey; object: one object with its geometry and observations; observations: the rows, latest first; and for editing: objects: the templates of free objects, with id the source of one; properties: the known properties; schema: the format of a kind of object; types: registered types; guide: how a survey is done"`
+	ID     string `json:"id,omitempty" jsonschema:"storey and object: its id; observations: only those about this object; schema: a kind such as opening, or observation; types: a category such as element or opening; guide: a chapter"`
+	Offset int    `json:"offset,omitempty" jsonschema:"continue at next_offset of the last answer"`
+}
+
+type item struct {
+	Kind   string      `json:"kind"`
+	Values *canon.Node `json:"values"`
+}
+
+type brief struct {
+	ID     string   `json:"id"`
+	Name   string   `json:"name,omitempty"`
+	Type   string   `json:"type,omitempty"`
+	Room   string   `json:"room,omitempty"`
+	Storey string   `json:"storey,omitempty"`
+	Area   *float64 `json:"area_m2,omitempty"`
+}
+
+func (j *job) read(ctx context.Context, now *state) (*Result, error) {
+	var args ReadArgs
+	if err := j.Input.Tool.arguments(&args); err != nil {
+		return nil, err
+	}
+	switch args.Part {
+	case "overview":
+		return j.overview(now, args.Offset)
+	case "storey":
+		return j.storey(now, args)
+	case "object":
+		return j.object(ctx, now, args)
+	case "objects":
+		return j.templates(now, args.ID)
+	case "observations":
+		rows := rowsAbout(now.b, args.ID)
+		slices.Reverse(rows)
+		slices.SortStableFunc(rows, func(a, b *canon.Node) int { return cmp.Compare(text(b, "time"), text(a, "time")) })
+		shown, next := page(rows, args.Offset, 200, pageBytes)
+		return answered(struct {
+			Total        int           `json:"total"`
+			Observations []*canon.Node `json:"observations"`
+			Next         int           `json:"next_offset,omitempty"`
+		}{len(rows), shown, next})
+	}
+	return nil, fault.New(fault.Usage, "part", "there is no part %q", args.Part)
+}
+
+func (j *job) overview(now *state, offset int) (*Result, error) {
+	g := now.result.Geometry
+	name := func(n building.Named) string {
+		if n.Name != nil {
+			return *n.Name
+		}
+		return ""
+	}
+	var all []listed
+	for _, r := range g.Rooms {
+		all = append(all, listed{"room", brief{ID: r.ID, Name: name(r.Named), Type: r.Type, Storey: r.Storey, Area: r.Area.Value}})
+	}
+	for _, s := range now.b.Storeys {
+		for _, o := range s.Openings {
+			all = append(all, listed{"opening", brief{ID: o.ID, Name: name(o.Named), Type: o.Type, Storey: s.ID}})
+		}
+	}
+	for _, e := range now.b.Elements {
+		room := e.Room
+		if room == "" && e.Placement != nil {
+			room = e.Placement.Host.Room
+		}
+		all = append(all, listed{"element", brief{ID: e.ID, Name: name(e.Named), Type: e.Type, Room: room}})
+	}
+	storeys, systems := []brief{}, []brief{}
+	for _, s := range now.b.Storeys {
+		storeys = append(storeys, brief{ID: s.ID, Name: name(s.Named)})
+	}
+	for _, s := range now.b.Systems {
+		systems = append(systems, brief{ID: s.ID, Name: name(s.Named), Type: s.Type})
+	}
+	shown, next := page(all, offset, 400, pageBytes)
+	return answered(struct {
+		Building building.Info `json:"building"`
+		Summary  Summary       `json:"summary"`
+		Storeys  []brief       `json:"storeys"`
+		Systems  []brief       `json:"systems"`
+		Objects  []listed      `json:"objects"`
+		Next     int           `json:"next_offset,omitempty"`
+	}{now.b.Info, summaryOf(now.b, now.result), storeys, systems, shown, next})
+}
+
+// templates lists what free objects can be made from, or shows the source of one.
+func (j *job) templates(now *state, name string) (*Result, error) {
+	if name != "" {
+		if own := now.files[object.Dir+name+".yaml"]; own != nil {
+			return answered(map[string]string{"source": string(own)})
+		}
+		source, err := object.Source(name)
+		if err != nil {
+			return nil, fault.New(fault.Ref, "id", "there is no object %q", name)
+		}
+		return answered(map[string]string{"source": string(source)})
+	}
+	type template struct {
+		Name       string            `json:"name"`
+		Title      string            `json:"title"`
+		Own        bool              `json:"own,omitempty"`
+		Parameters []object.Param    `json:"parameters"`
+		Colors     map[string]string `json:"colors,omitempty"`
+	}
+	list := []template{}
+	own := now.b.Templates()
+	names := append(slices.Collect(maps.Keys(object.Library())), own...)
+	slices.Sort(names)
+	for _, name := range slices.Compact(names) {
+		t := now.b.Template(name)
+		list = append(list, template{name, t.Object.Name, slices.Contains(own, name), t.Params, t.Colors})
+	}
+	return answered(map[string]any{"templates": list})
+}
+
+type listed struct {
+	Kind string `json:"kind"`
+	brief
+}
+
+func (j *job) storey(now *state, args ReadArgs) (*Result, error) {
+	e := newEditor(now.files)
+	_, root, err := e.storeyFile(args.ID)
+	if err != nil {
+		return nil, err
+	}
+	var all []item
+	for _, kind := range []string{"room", "wall", "opening", "point"} {
+		if list := root.Get(kinds[kind].list); list != nil {
+			for _, n := range list.Items {
+				all = append(all, item{kind, n})
+			}
+		}
+	}
+	shown, next := page(all, args.Offset, 400, pageBytes)
+	return answered(struct {
+		Storey  *canon.Node `json:"storey"`
+		Objects []item      `json:"objects"`
+		Next    int         `json:"next_offset,omitempty"`
+	}{root.Get("storey"), shown, next})
+}
+
+func rowsAbout(b *building.Building, id string) []*canon.Node {
+	rows := []*canon.Node{}
+	for _, s := range b.Sessions {
+		about := map[string]bool{}
+		for _, o := range s.Rows {
+			about[o.ID] = id == "" || slices.Contains(o.Mentioned(), id)
+		}
+		for line := range bytes.Lines(s.Raw) {
+			if row, err := canon.ParseJSON(line, s.Path); err == nil && about[text(row, "id")] {
+				rows = append(rows, row)
+			}
+		}
+	}
+	return rows
+}
+
+func (j *job) object(ctx context.Context, now *state, args ReadArgs) (*Result, error) {
+	o, ok := objects(now.b)[args.ID]
+	if !ok {
+		return nil, fault.New(fault.Ref, "id", "there is no object %q", args.ID)
+	}
+	rows, next := page(rowsAbout(now.b, args.ID), args.Offset, 100, pageBytes/2)
+	answer := struct {
+		Kind         string            `json:"kind"`
+		Values       *canon.Node       `json:"values"`
+		Marks        map[string]string `json:"marks,omitempty"`    // of a room: corner numbers as on the measuring sheet
+		Geometry     any               `json:"geometry,omitempty"` // computed, in mm
+		Observations []*canon.Node     `json:"observations"`
+		Next         int               `json:"next_offset,omitempty"`
+		Remark       string            `json:"remark,omitempty"`
+	}{Kind: o.Kind, Values: o.node, Observations: rows, Next: next}
+	if o.Kind == "room" {
+		catalogue, err := survey.NewCatalogue(ctx, now.b, survey.FactsFrom(now.b, now.result))
+		if err != nil {
+			return nil, err
+		}
+		for _, r := range catalogue.Rooms() {
+			if r.ID == args.ID {
+				answer.Marks = r.Marks
+			}
+		}
+	}
+	if shape := j.shape(now, args.ID); shape != nil {
+		if data, err := canon.JSON(shape); err != nil {
+			return nil, err
+		} else if len(data) <= pageBytes {
+			answer.Geometry = shape
+		} else {
+			answer.Remark = "the geometry is too large to show here"
+		}
+	}
+	return answered(answer)
+}
+
+// shape is the computed form of an object.
+func (j *job) shape(now *state, id string) any {
+	g := now.result.Geometry
+	for _, r := range g.Rooms {
+		if r.ID == id {
+			return r
+		}
+	}
+	for _, w := range g.Walls {
+		if w.ID == id {
+			return w
+		}
+	}
+	for _, o := range g.Openings {
+		if o.ID == id {
+			return o
+		}
+	}
+	for _, e := range g.Elements {
+		if e.ID == id {
+			return e
+		}
+	}
+	for _, p := range g.Points {
+		if p.ID == id {
+			return p
+		}
+	}
+	return nil
+}
+
+// Reference -----------------------------------------------------------------------------------------------------------------
+
+// Reference answers what does not depend on a building; false when the part does.
+func Reference(args ReadArgs) (answer any, known bool, err error) {
+	switch args.Part {
+	case "schema":
+		return format(args.ID)
+	case "types":
+		return types(args.ID)
+	case "guide":
+		return guide(args.ID)
+	case "properties":
+		known, err := registry.New()
+		if err != nil {
+			return nil, true, err
+		}
+		return map[string]any{"properties": known.Properties(), "remark": "any other key needs a prefix of its own, e.g. my.paint"}, true, nil
+	}
+	return nil, false, nil
+}
+
+// format returns the schema of one kind of object with everything it refers to.
+func format(kind string) (any, bool, error) {
+	var whole struct {
+		Defs map[string]any `json:"$defs"`
+	}
+	if kind == "observation" {
+		var s any
+		err := json.Unmarshal(schema.Source(schema.Observation), &s)
+		return s, true, err
+	}
+	k, ok := kinds[kind]
+	if !ok || k.part == "" {
+		return nil, true, fault.New(fault.Usage, "id", "there is a schema for observation, %s", strings.Join(withSchema(), ", "))
+	}
+	if err := json.Unmarshal(schema.Source(schema.Model), &whole); err != nil {
+		return nil, true, err
+	}
+	used := map[string]any{}
+	var collect func(any)
+	collect = func(value any) {
+		switch v := value.(type) {
+		case map[string]any:
+			if ref, ok := v["$ref"].(string); ok {
+				if name := strings.TrimPrefix(ref, "#/$defs/"); used[name] == nil {
+					used[name] = whole.Defs[name]
+					collect(whole.Defs[name])
+				}
+			}
+			for _, child := range v {
+				collect(child)
+			}
+		case []any:
+			for _, child := range v {
+				collect(child)
+			}
+		}
+	}
+	collect(whole.Defs[k.part])
+	return map[string]any{"schema": whole.Defs[k.part], "$defs": used}, true, nil
+}
+
+func withSchema() []string {
+	return slices.DeleteFunc(Kinds(), func(k string) bool { return kinds[k].part == "" })
+}
+
+func types(category string) (any, bool, error) {
+	known, err := registry.New()
+	if err != nil {
+		return nil, true, err
+	}
+	result := []registry.Type{}
+	for _, t := range known.Types() {
+		if category == "" || t.Category == category {
+			result = append(result, t)
+		}
+	}
+	return map[string]any{"types": result, "remark": "any other namespace:name is allowed too and is drawn as a plain box"}, true, nil
+}
+
+func guide(chapter string) (any, bool, error) {
+	data, err := fs.ReadFile(skill.Files, "nosquare/"+cmp.Or(chapter, "SKILL")+".md")
+	if err != nil {
+		return nil, true, fault.New(fault.Usage, "id", "the chapters are SKILL, topology, values, findings, heights, obstacles, objects, drawings")
+	}
+	return map[string]any{"text": string(data), "remark": "It is written for the command line. Here check, building_status, next_measurements, " +
+		"import_sheet, add_observations and edit_model do the same, and every change becomes a version by itself. Objects: read_model part=objects lists the templates, " +
+		"edit_model places them (place), saves templates of one's own (save_template) and records properties (set_properties); view_link shows the person the result."}, true, nil
+}

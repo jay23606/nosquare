@@ -1,0 +1,43 @@
+system:
+  id: "sys-supply"
+  type: "elec:supply"
+  name: "Electrical supply"
+  names: {de: "Stromzuführung"}
+  source: "n-power-entry"
+points:
+  - id: "p-supply-1-1"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+  - id: "p-supply-1-2"
+    kind: "route"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+nodes:
+  - id: "n-power-entry"
+    name: "Electrical service entry"
+    names: {de: "Strom-Hausanschluss"}
+    type: "elec:service_entry"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-board"
+    name: "Distribution board"
+    names: {de: "Verteiler"}
+    type: "elec:board"
+    placement: {host: {room: "r-utility", edge: ["p-utility-4", "p-utility-1"]}, anchor: "p-utility-4"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+      - {id: "out-9", role: "out"}
+segments:
+  - id: "g-supply-1"
+    type: "elec:cable"
+    from: "n-power-entry/out"
+    to: "n-board/in"
+    route: [{via: "p-supply-1-1"}, {via: "p-supply-1-2"}]
+    props: {elec.cable: "NYM-J 5x16", core.size: [25]}

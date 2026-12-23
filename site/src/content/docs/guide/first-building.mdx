@@ -1,0 +1,96 @@
+---
+title: Your first building in 10 minutes
+description: One room with a door, from an empty folder to the 3D view, including a wrong measurement that gets caught.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import building from '../../../../samples/first-room/building.yaml?raw';
+import ground from '../../../../samples/first-room/ground.yaml?raw';
+import sketch from '../../../../samples/first-room/sketch.json?raw';
+import measured from '../../../../samples/first-room/measured.json?raw';
+import wrong from '../../../../samples/first-room/wrong.json?raw';
+import derive from '../../../generated/first-room-derive.txt?raw';
+import check from '../../../generated/first-room-check.txt?raw';
+import conflict from '../../../generated/first-room-conflict.txt?raw';
+
+This is one kitchen with one door, typed by hand so that you see every part. For a whole house let [the AI](../claude-code/) write the files, and only do the measuring.
+
+You need `nosquare` on your computer: see [Installation](../installation/).
+
+## 1. Create the folder
+
+```sh
+nosquare init my-house --name "My house"
+cd my-house
+```
+
+Replace the two files below. They say what exists, not how large it is.
+
+<Code code={building} lang="yaml" title="model/building.yaml" wrap />
+
+The kitchen has four corners, listed counter-clockwise seen from above. The door sits between corner 1 and corner 2.
+
+<Code code={ground} lang="yaml" title="model/storeys/ground.yaml" wrap />
+
+## 2. Add what the sketch tells you
+
+The outside of the house was not measured. A sketch gives rough positions, 80 mm more or less. Floor and ceiling count as level until someone checks.
+
+<Code code={sketch} lang="json" title="sketch.json" wrap />
+
+## 3. Add what you measured
+
+Four walls, two diagonals, the sections along the wall with the door, a height and the door itself. All in millimetres.
+
+<Code code={measured} lang="json" title="measured.json" wrap />
+
+```sh
+nosquare obs add --session sketch --file sketch.json
+nosquare obs add --session measured --file measured.json
+```
+
+## 4. Compute and check
+
+```sh
+nosquare derive
+```
+
+<Code code={derive} lang="text" wrap />
+
+```sh
+nosquare check
+```
+
+<Code code={check} lang="text" wrap />
+
+No contradictions. One remark stays: the thickness was measured at the door only, so nothing says how far the kitchen lies from the outside of the other walls. The shape of the room is not affected.
+
+The laser and the rough sketch did not get equal weight: a value that is good to 3 mm counts far more than one that is good to 80 mm.
+
+## 5. Look at it
+
+Open the [full viewer](../../viewer/) and drop the file `derived/geometry.json` onto the page. It is read in your browser and not uploaded.
+
+Switch on the dimensions with <kbd>M</kbd>. No two walls have the same length, and the corners are not square. That is the kitchen as you measured it.
+
+## 6. Make a mistake
+
+Now a second person measures the diagonal from 2 to 4 again and writes down 5673. The first value was 5637. Two digits are swapped.
+
+<Code code={wrong} lang="json" title="wrong.json" wrap />
+
+```sh
+nosquare obs add --session wrong --file wrong.json
+nosquare derive
+nosquare check
+```
+
+<Code code={conflict} lang="text" wrap />
+
+The program does not average the two and carry on. It reports that the values cannot all be true, and the exit code is 1. In this small room there are not enough other checks to be sure which value is guilty, but the wrong one sticks out most. Measure that diagonal once more and you know.
+
+## Next
+
+- [Measure a real room](../measuring/) with the printed sheet instead of typing files.
+- [Let Claude Code do the typing](../claude-code/).
+- [See what the viewer can do](../viewer/).

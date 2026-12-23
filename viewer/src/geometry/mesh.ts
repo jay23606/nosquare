@@ -1,0 +1,174 @@
+import { ShapeUtils, Vector2 } from 'three';
+import type { P3, Solid } from '../contract.ts';
+
+/** Flat-shaded triangle soup in the units of the input. `shade` darkens a vertex (1 = colour of the object). */
+export interface Mesh {
+  position: number[];
+  normal: number[];
+  shade: number[];
+}
+export const emptyMesh = (): Mesh => ({ position: [], normal: [], shade: [] });
+
+export const sub = (a: P3, b: P3): P3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const add = (a: P3, b: P3): P3 => [a[0] + b[0], a[1] + b[1], a[2] + b[2]];
+export const scale = (a: P3, s: number): P3 => [a[0] * s, a[1] * s, a[2] * s];
+export const dot = (a: P3, b: P3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const cross = (a: P3, b: P3): P3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+export const length = (a: P3) => Math.hypot(a[0], a[1], a[2]);
+export const unit = (a: P3): P3 => scale(a, 1 / (length(a) || 1));
+export const lerp = (a: P3, b: P3, t: number): P3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+
+/** Normal of a ring by Newell's method, length = 2 × area. Works for concave and slightly non-planar rings. */
+export function ringNormal(ring: P3[]): P3 {
+  const n: P3 = [0, 0, 0];
+  ring.forEach((a, i) => {
+    const b = ring[(i + 1) % ring.length];
+    n[0] += (a[1] - b[1]) * (a[2] + b[2]);
+    n[1] += (a[2] - b[2]) * (a[0] + b[0]);
+    n[2] += (a[0] - b[0]) * (a[1] + b[1]);
+  });
+  return n;
+}
+
+/** Triangles of a ring as index triples, oriented like the ring. Handles concave rings and vertical faces. */
+export function triangulate(ring: P3[]): [number, number, number][] {
+  const n = ringNormal(ring);
+  const [ax, ay, az] = n.map(Math.abs);
+  // Project along the dominant axis, keeping the orientation counter-clockwise.
+  const flat = ring.map((p) => {
+    if (az >= ax && az >= ay) return new Vector2(n[2] >= 0 ? p[0] : -p[0], p[1]);
+    if (ax >= ay) return new Vector2(n[0] >= 0 ? p[1] : -p[1], p[2]);
+    return new Vector2(n[1] >= 0 ? p[2] : -p[2], p[0]);
+  });
+  return ShapeUtils.triangulateShape(flat, []) as [number, number, number][];
+}
+
+export function pushTriangle(mesh: Mesh, a: P3, b: P3, c: P3, shade = 1) {
+  const n = cross(sub(b, a), sub(c, a));
+  const len = length(n);
+  if (len < 1e-9) return;
+  for (const p of [a, b, c]) {
+    mesh.position.push(p[0], p[1], p[2]);
+    mesh.normal.push(n[0] / len, n[1] / len, n[2] / len);
+    mesh.shade.push(shade);
+  }
+}
+
+export function pushRing(mesh: Mesh, ring: P3[], shade = 1, flip = false) {
+  for (const [a, b, c] of triangulate(ring)) {
+    if (flip) pushTriangle(mesh, ring[a], ring[c], ring[b], shade);
+    else pushTriangle(mesh, ring[a], ring[b], ring[c], shade);
+  }
+}
+
+export interface PrismOptions {
+  topShade?: number;
+  noTop?: boolean;
+  noBottom?: boolean;
+  /** Replaces the side quad of edge i by other quads, e.g. the uncovered parts next to a neighbour. */
+  side?: (i: number, quad: [P3, P3, P3, P3]) => [P3, P3, P3, P3][];
+}
+
+export function pushPrism(mesh: Mesh, solid: Solid, options: PrismOptions = {}) {
+  const { bottom, top } = solid;
+  if (!options.noBottom) pushRing(mesh, bottom, 1, true);
+  if (!options.noTop) pushRing(mesh, top, options.topShade ?? 1);
+  bottom.forEach((a, i) => {
+    const j = (i + 1) % bottom.length;
+    const quad: [P3, P3, P3, P3] = [a, bottom[j], top[j], top[i]];
+    for (const [p, q, r, s] of options.side ? options.side(i, quad) : [quad]) {
+      pushTriangle(mesh, p, q, r);
+      pushTriangle(mesh, p, r, s);
+    }
+  });
+}
+
+/** Volume enclosed by a closed mesh (divergence theorem), in cubic input units. */
+export function meshVolume(mesh: Mesh): number {
+  let v = 0;
+  const p = mesh.position;
+  for (let i = 0; i < p.length; i += 9) {
+    v += dot([p[i], p[i + 1], p[i + 2]], cross([p[i + 3], p[i + 4], p[i + 5]], [p[i + 6], p[i + 7], p[i + 8]]));
+  }
+  return v / 6;
+}
+
+export function solidVolume(solid: Solid): number {
+  const mesh = emptyMesh();
+  pushPrism(mesh, solid);
+  return meshVolume(mesh);
+}
+
+type Quad = [P3, P3, P3, P3];
+
+/**
+ * Finds the parts of a side face that no other solid covers. Pieces of a wall touch along whole plan edges; without
+ * their common faces a wall reads as one body when it is drawn transparent. Only faces over the same plan edge are
+ * compared; heights may slope.
+ */
+export function uncoveredSides(solids: Solid[]) {
+  const key = (a: P3, b: P3) => `${a[0]},${a[1]};${b[0]},${b[1]}`;
+  const sides = new Map<string, Quad[]>();
+  for (const s of solids) {
+    s.bottom.forEach((a, i) => {
+      const j = (i + 1) % s.bottom.length;
+      const k = key(a, s.bottom[j]);
+      const quad: Quad = [a, s.bottom[j], s.top[j], s.top[i]];
+      const list = sides.get(k);
+      if (list) list.push(quad);
+      else sides.set(k, [quad]);
+    });
+  }
+  return (_i: number, quad: Quad): Quad[] => {
+    const others = sides.get(key(quad[1], quad[0]));
+    if (!others) return [quad];
+    // Heights at both ends as pairs [z at a, z at b]; the neighbour runs in the opposite direction.
+    let parts = [{ lo: [quad[0][2], quad[1][2]], hi: [quad[3][2], quad[2][2]] }];
+    for (const o of others) {
+      const lo = [o[1][2], o[0][2]];
+      const hi = [o[2][2], o[3][2]];
+      parts = parts.flatMap((p) => {
+        if (hi[0] + hi[1] <= p.lo[0] + p.lo[1] || lo[0] + lo[1] >= p.hi[0] + p.hi[1]) return [p];
+        const rest = [];
+        if (lo[0] + lo[1] > p.lo[0] + p.lo[1] + 0.2) rest.push({ lo: p.lo, hi: lo });
+        if (hi[0] + hi[1] < p.hi[0] + p.hi[1] - 0.2) rest.push({ lo: hi, hi: p.hi });
+        return rest;
+      });
+    }
+    const at = (p: P3, z: number): P3 => [p[0], p[1], z];
+    return parts.map((p) => [at(quad[0], p.lo[0]), at(quad[1], p.lo[1]), at(quad[1], p.hi[1]), at(quad[0], p.hi[0])]);
+  };
+}
+
+/** The piece of an upright prism between two heights, or null when nothing is left. */
+export function clampSolid(solid: Solid, low: number, high: number): Solid | null {
+  const cut = (ring: P3[]): P3[] => ring.map((p) => [p[0], p[1], Math.min(high, Math.max(low, p[2]))]);
+  const [bottom, top] = [cut(solid.bottom), cut(solid.top)];
+  return top.some((p, i) => p[2] - bottom[i][2] > 0.5) ? { role: solid.role, bottom, top } : null;
+}
+
+/** Solids of a shape, given along its own axes, at a place in the building. */
+export function placeSolids(solids: Solid[], origin: P3, direction: [number, number]): Solid[] {
+  const n = Math.hypot(...direction) || 1;
+  const [dx, dy] = [direction[0] / n, direction[1] / n];
+  const at = ([x, y, z]: P3): P3 => [origin[0] + dx * x - dy * y, origin[1] + dy * x + dx * y, origin[2] + z];
+  return solids.map((s) => ({ role: s.role, bottom: s.bottom.map(at), top: s.top.map(at) }));
+}
+
+/** Box with a plan direction along its width; `origin` is the middle of its back at the bottom, depth to the left. */
+export function boxSolid(origin: P3, direction: [number, number], width: number, depth: number, height: number, centred = false): Solid {
+  const [dx, dy] = direction;
+  const at = (w: number, d: number, z: number): P3 => [origin[0] + dx * w - dy * d, origin[1] + dy * w + dx * d, origin[2] + z];
+  const [d0, d1] = centred ? [-depth / 2, depth / 2] : [0, depth];
+  const ring = (z: number) => [at(-width / 2, d0, z), at(width / 2, d0, z), at(width / 2, d1, z), at(-width / 2, d1, z)];
+  return { role: 'body', bottom: ring(0), top: ring(height) };
+}
+
+export function cylinderSolid(centre: P3, radius: number, height: number, sides = 20): Solid {
+  const ring = (z: number): P3[] =>
+    Array.from({ length: sides }, (_, i) => {
+      const a = (i / sides) * 2 * Math.PI;
+      return [centre[0] + radius * Math.cos(a), centre[1] + radius * Math.sin(a), centre[2] + z];
+    });
+  return { role: 'body', bottom: ring(0), top: ring(height) };
+}

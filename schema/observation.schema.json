@@ -1,0 +1,778 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nosquare.invalid/schema/observation-1.json",
+  "title": "one line of observations/<session>.jsonl",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "kind",
+    "source"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^o-[a-z0-9]+(-[a-z0-9]+)*-[0-9]+$"
+    },
+    "kind": {
+      "enum": [
+        "distance",
+        "height_below_line",
+        "height_above_line",
+        "clear_height",
+        "level_transfer",
+        "thickness",
+        "offset",
+        "plumb",
+        "angle",
+        "dimension",
+        "chain",
+        "coordinate",
+        "position",
+        "level_reading",
+        "slope",
+        "constraint",
+        "property",
+        "photo",
+        "note",
+        "skip"
+      ]
+    },
+    "value": {},
+    "sigma": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "instrument": {
+      "type": "string"
+    },
+    "source": {
+      "enum": [
+        "survey",
+        "plan",
+        "photo",
+        "lidar",
+        "statement",
+        "assumption"
+      ]
+    },
+    "by": {
+      "type": "string"
+    },
+    "time": {
+      "type": "string"
+    },
+    "label": {
+      "type": "string"
+    },
+    "evidence": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "supersedes": {
+      "type": "string"
+    },
+    "reference": {
+      "enum": [
+        "finished",
+        "structural",
+        "reveal",
+        "frame_outer",
+        "glass"
+      ],
+      "description": "which surface was touched; default finished plaster"
+    },
+    "from": {
+      "$ref": "#/$defs/id"
+    },
+    "to": {
+      "$ref": "#/$defs/id"
+    },
+    "at": {
+      "$ref": "#/$defs/id"
+    },
+    "wall": {
+      "$ref": "#/$defs/id"
+    },
+    "chord": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/id"
+      },
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "over": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "length": {
+      "type": "number",
+      "exclusiveMinimum": 0
+    },
+    "target": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "$ref": "#/$defs/room_surface"
+        },
+        {
+          "$ref": "#/$defs/wall_face"
+        }
+      ]
+    },
+    "param": {
+      "type": "string",
+      "description": "dimension: which one; property: its key, e.g. core.glazing"
+    },
+    "relation": {
+      "enum": [
+        "perpendicular",
+        "parallel",
+        "collinear",
+        "level",
+        "plumb",
+        "equal"
+      ]
+    },
+    "points": {
+      "type": "array",
+      "items": {
+        "anyOf": [
+          {
+            "$ref": "#/$defs/id"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "minItems": 2
+    },
+    "unit": {
+      "enum": [
+        "mm_per_m",
+        "percent",
+        "degree"
+      ]
+    },
+    "along": {
+      "type": "number"
+    },
+    "height": {
+      "type": "number"
+    },
+    "depth": {
+      "type": "number"
+    },
+    "values": {
+      "type": "array",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 1,
+      "description": "chain: the single dimensions in order, in mm"
+    },
+    "total": {
+      "type": "number",
+      "exclusiveMinimum": 0,
+      "description": "chain: the overall dimension written on the drawing"
+    },
+    "axis": {
+      "enum": [
+        "x",
+        "y"
+      ],
+      "description": "chain: direction in plan; without it the points lie on one line"
+    },
+    "datum": {
+      "enum": [
+        "finished",
+        "raw"
+      ],
+      "description": "heights: whether they count from and to the finished surfaces (default) or the raw structure"
+    },
+    "drawing": {
+      "type": "string",
+      "description": "number of the drawing the value was read from"
+    },
+    "revision": {
+      "type": "string",
+      "description": "index of the drawing, e.g. b"
+    },
+    "issued": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+      "description": "date of the revision; of two values for the same thing the later one counts"
+    },
+    "question": {
+      "type": "boolean",
+      "description": "note: still to be answered; an answer is a new note that supersedes it"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "distance"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "from",
+          "to",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "height_below_line"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "height_above_line"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "clear_height"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "level_transfer"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "from",
+          "to",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "thickness"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "wall",
+          "at",
+          "value",
+          "reference",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number",
+            "exclusiveMinimum": 0
+          },
+          "reference": {
+            "enum": [
+              "finished",
+              "structural"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "offset"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "chord",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "plumb"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "wall",
+          "value",
+          "over",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "angle"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "from",
+          "to",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "dimension"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "param",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "target": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "coordinate"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "at",
+          "value",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 2,
+            "maxItems": 3
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "position"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "along",
+          "height",
+          "depth",
+          "sigma"
+        ],
+        "properties": {
+          "target": {
+            "$ref": "#/$defs/id"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "level_reading"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "value",
+          "length",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "target": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "slope"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "from",
+          "to",
+          "value",
+          "unit",
+          "sigma"
+        ],
+        "properties": {
+          "value": {
+            "type": "number"
+          },
+          "target": {
+            "$ref": "#/$defs/room_surface"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "constraint"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "relation",
+          "sigma"
+        ],
+        "properties": {
+          "target": {
+            "type": "object"
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 2,
+            "maxItems": 4
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "photo"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "evidence"
+        ],
+        "properties": {}
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "note"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "note"
+        ],
+        "properties": {}
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "skip"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "note"
+        ],
+        "properties": {}
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "property"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "target",
+          "param",
+          "value"
+        ],
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "param": {
+            "type": "string",
+            "pattern": "^[A-Za-z][A-Za-z0-9_-]*\\.[A-Za-z][A-Za-z0-9_.]*$",
+            "maxLength": 100
+          },
+          "value": {
+            "type": [
+              "string",
+              "number",
+              "boolean",
+              "null"
+            ],
+            "maxLength": 1000,
+            "description": "null: not recorded; it takes back an older value"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "chain"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "then": {
+        "required": [
+          "values"
+        ],
+        "properties": {}
+      }
+    }
+  ],
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+    },
+    "room_surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "room",
+        "surface"
+      ],
+      "properties": {
+        "room": {
+          "$ref": "#/$defs/id"
+        },
+        "surface": {
+          "enum": [
+            "floor",
+            "ceiling"
+          ]
+        }
+      }
+    },
+    "wall_face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "wall"
+      ],
+      "properties": {
+        "wall": {
+          "$ref": "#/$defs/id"
+        },
+        "room": {
+          "$ref": "#/$defs/id",
+          "description": "only the face towards this room"
+        }
+      }
+    }
+  }
+}

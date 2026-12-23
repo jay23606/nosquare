@@ -1,0 +1,567 @@
+{"id": "o-assumed-0001", "kind": "constraint", "relation": "level", "target": {"room": "r-open-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0002", "kind": "constraint", "relation": "level", "target": {"room": "r-open-w-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0003", "kind": "constraint", "relation": "level", "target": {"room": "r-open-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0004", "kind": "constraint", "relation": "level", "target": {"room": "r-open-e-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0005", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-s-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0006", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-s-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0007", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-n-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0008", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-n-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0009", "kind": "constraint", "relation": "level", "target": {"room": "r-north-1-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0010", "kind": "constraint", "relation": "level", "target": {"room": "r-north-1-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0011", "kind": "constraint", "relation": "level", "target": {"room": "r-south-1-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0012", "kind": "constraint", "relation": "level", "target": {"room": "r-south-1-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0013", "kind": "constraint", "relation": "level", "target": {"room": "r-north-2-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0014", "kind": "constraint", "relation": "level", "target": {"room": "r-north-2-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0015", "kind": "constraint", "relation": "level", "target": {"room": "r-south-2-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0016", "kind": "constraint", "relation": "level", "target": {"room": "r-south-2-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0017", "kind": "constraint", "relation": "level", "target": {"room": "r-north-3-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0018", "kind": "constraint", "relation": "level", "target": {"room": "r-north-3-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0019", "kind": "constraint", "relation": "level", "target": {"room": "r-south-3-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0020", "kind": "constraint", "relation": "level", "target": {"room": "r-south-3-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0021", "kind": "constraint", "relation": "level", "target": {"room": "r-north-4-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0022", "kind": "constraint", "relation": "level", "target": {"room": "r-north-4-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0023", "kind": "constraint", "relation": "level", "target": {"room": "r-lobby-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0024", "kind": "constraint", "relation": "level", "target": {"room": "r-north-5-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0025", "kind": "constraint", "relation": "level", "target": {"room": "r-north-5-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0026", "kind": "constraint", "relation": "level", "target": {"room": "r-north-6-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0027", "kind": "constraint", "relation": "level", "target": {"room": "r-north-6-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0028", "kind": "constraint", "relation": "level", "target": {"room": "r-south-6-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0029", "kind": "constraint", "relation": "level", "target": {"room": "r-south-6-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0030", "kind": "constraint", "relation": "level", "target": {"room": "r-north-7-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0031", "kind": "constraint", "relation": "level", "target": {"room": "r-north-7-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0032", "kind": "constraint", "relation": "level", "target": {"room": "r-south-7-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0033", "kind": "constraint", "relation": "level", "target": {"room": "r-south-7-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0034", "kind": "constraint", "relation": "level", "target": {"room": "r-north-8-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0035", "kind": "constraint", "relation": "level", "target": {"room": "r-north-8-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0036", "kind": "constraint", "relation": "level", "target": {"room": "r-south-8-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0037", "kind": "constraint", "relation": "level", "target": {"room": "r-south-8-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0038", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-1-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0039", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-1-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0040", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-2-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0041", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-2-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0042", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-3-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0043", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-3-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0044", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-4-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0045", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-4-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0046", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0047", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0048", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-w-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0049", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0050", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0051", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0052", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-w-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0053", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0054", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-w-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0055", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-w-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0056", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-w-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0057", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0058", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0059", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-e-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0060", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0061", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0062", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0063", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-e-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0064", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0065", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-e-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0066", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-e-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0067", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-e-0", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0068", "kind": "constraint", "relation": "level", "target": {"room": "r-atrium-0", "surface": "floor"}, "sigma": 10, "to": "s-level-0", "source": "assumption"}
+{"id": "o-assumed-0069", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0070", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-corridor-s-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0071", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-corridor-n-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0072", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-north-1-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0073", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-south-1-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0074", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-stairwell-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0075", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-closet-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0076", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0077", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-0-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0078", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0079", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0080", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0081", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-corridor-s-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0082", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-corridor-n-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0083", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-north-8-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0084", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-south-8-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0085", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-stairwell-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0086", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-0-closet-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0087", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-south-1-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0088", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-south-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0089", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-south-3-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0090", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-lobby-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0091", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-south-6-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0092", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-south-7-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0093", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-south-8-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0094", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-inner-1-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0095", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-inner-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0096", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-inner-3-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0097", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-inner-4-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0098", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-stairwell-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0099", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-lift-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0100", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-wc-women-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0101", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-stairwell-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0102", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-lift-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0103", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-wc-women-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0104", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-0-atrium-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0105", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-inner-1-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0106", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-inner-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0107", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-inner-3-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0108", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-inner-4-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0109", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-closet-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0110", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-wc-access-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0111", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-wc-men-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0112", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-closet-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0113", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-wc-access-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0114", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-wc-men-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0115", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-atrium-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0116", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-1-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0117", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0118", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-3-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0119", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-4-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0120", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-5-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0121", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-6-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0122", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-7-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0123", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-0-north-8-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0124", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-1-0-north-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0125", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-1-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0126", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-1-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0127", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-1-0-south-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0128", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-2-0-north-3-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0129", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-2-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0130", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-2-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0131", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-2-0-south-3-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0132", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-3-0-north-4-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0133", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-3-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0134", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-3-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0135", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-3-0-lobby-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0136", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-4-0-north-5-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0137", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-4-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0138", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lobby-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0139", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lobby-0-south-6-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0140", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-5-0-north-6-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0141", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-5-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0142", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-6-0-north-7-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0143", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-6-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0144", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-6-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0145", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-6-0-south-7-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0146", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-7-0-north-8-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0147", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-7-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0148", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-7-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0149", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-7-0-south-8-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0150", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-8-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0151", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-8-0-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0152", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-0-inner-2-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0153", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-0-wc-women-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0154", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-0-wc-men-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0155", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-2-0-atrium-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0156", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-3-0-inner-4-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0157", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-3-0-atrium-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0158", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-4-0-wc-women-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0159", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-4-0-wc-men-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0160", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-0-lift-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0161", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-0-shaft-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0162", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-0-wc-access-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0163", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-0-closet-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0164", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-w-0-wc-access-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0165", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-w-0-wc-women-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0166", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-w-0-shaft-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0167", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-w-0-wc-women-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0168", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-w-0-wc-access-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0169", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-access-w-0-wc-men-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0170", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-women-w-0-wc-men-w-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0171", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-0-closet-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0172", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-0-lift-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0173", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-0-shaft-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0174", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-0-wc-access-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0175", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-e-0-wc-access-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0176", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-e-0-shaft-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0177", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-e-0-wc-women-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0178", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-e-0-wc-access-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0179", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-e-0-wc-women-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0180", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-access-e-0-wc-men-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0181", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-women-e-0-wc-men-e-0"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0182", "kind": "constraint", "relation": "level", "target": {"room": "r-open-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0183", "kind": "constraint", "relation": "level", "target": {"room": "r-open-w-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0184", "kind": "constraint", "relation": "level", "target": {"room": "r-open-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0185", "kind": "constraint", "relation": "level", "target": {"room": "r-open-e-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0186", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-s-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0187", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-s-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0188", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-n-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0189", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-n-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0190", "kind": "constraint", "relation": "level", "target": {"room": "r-north-1-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0191", "kind": "constraint", "relation": "level", "target": {"room": "r-north-1-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0192", "kind": "constraint", "relation": "level", "target": {"room": "r-south-1-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0193", "kind": "constraint", "relation": "level", "target": {"room": "r-south-1-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0194", "kind": "constraint", "relation": "level", "target": {"room": "r-north-2-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0195", "kind": "constraint", "relation": "level", "target": {"room": "r-north-2-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0196", "kind": "constraint", "relation": "level", "target": {"room": "r-south-2-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0197", "kind": "constraint", "relation": "level", "target": {"room": "r-south-2-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0198", "kind": "constraint", "relation": "level", "target": {"room": "r-north-3-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0199", "kind": "constraint", "relation": "level", "target": {"room": "r-north-3-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0200", "kind": "constraint", "relation": "level", "target": {"room": "r-south-3-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0201", "kind": "constraint", "relation": "level", "target": {"room": "r-south-3-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0202", "kind": "constraint", "relation": "level", "target": {"room": "r-north-4-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0203", "kind": "constraint", "relation": "level", "target": {"room": "r-north-4-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0204", "kind": "constraint", "relation": "level", "target": {"room": "r-void-hall-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0205", "kind": "constraint", "relation": "level", "target": {"room": "r-void-hall-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0206", "kind": "constraint", "relation": "level", "target": {"room": "r-north-5-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0207", "kind": "constraint", "relation": "level", "target": {"room": "r-north-5-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0208", "kind": "constraint", "relation": "level", "target": {"room": "r-north-6-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0209", "kind": "constraint", "relation": "level", "target": {"room": "r-north-6-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0210", "kind": "constraint", "relation": "level", "target": {"room": "r-south-6-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0211", "kind": "constraint", "relation": "level", "target": {"room": "r-south-6-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0212", "kind": "constraint", "relation": "level", "target": {"room": "r-north-7-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0213", "kind": "constraint", "relation": "level", "target": {"room": "r-north-7-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0214", "kind": "constraint", "relation": "level", "target": {"room": "r-south-7-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0215", "kind": "constraint", "relation": "level", "target": {"room": "r-south-7-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0216", "kind": "constraint", "relation": "level", "target": {"room": "r-north-8-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0217", "kind": "constraint", "relation": "level", "target": {"room": "r-north-8-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0218", "kind": "constraint", "relation": "level", "target": {"room": "r-south-8-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0219", "kind": "constraint", "relation": "level", "target": {"room": "r-south-8-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0220", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-1-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0221", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-1-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0222", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-2-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0223", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-2-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0224", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-3-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0225", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-3-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0226", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-4-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0227", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-4-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0228", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0229", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0230", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-w-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0231", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0232", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0233", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0234", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-w-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0235", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0236", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-w-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0237", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0238", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-w-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0239", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0240", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0241", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-e-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0242", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0243", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0244", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0245", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-e-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0246", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0247", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-e-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0248", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0249", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-e-1", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0250", "kind": "constraint", "relation": "level", "target": {"room": "r-void-w-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0251", "kind": "constraint", "relation": "level", "target": {"room": "r-void-e-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0252", "kind": "constraint", "relation": "level", "target": {"room": "r-bridge-1", "surface": "floor"}, "sigma": 10, "to": "s-level-1", "source": "assumption"}
+{"id": "o-assumed-0253", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0254", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-corridor-s-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0255", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-corridor-n-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0256", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-north-1-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0257", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-south-1-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0258", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-stairwell-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0259", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-closet-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0260", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0261", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-1-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0262", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0263", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0264", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0265", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-corridor-s-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0266", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-corridor-n-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0267", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-north-8-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0268", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-south-8-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0269", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-stairwell-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0270", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-e-1-closet-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0271", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-south-1-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0272", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-south-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0273", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-south-3-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0274", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-void-hall-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0275", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-south-6-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0276", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-south-7-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0277", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-south-8-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0278", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-inner-1-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0279", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-inner-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0280", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-inner-3-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0281", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-inner-4-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0282", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-stairwell-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0283", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-lift-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0284", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-wc-women-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0285", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-stairwell-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0286", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-lift-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0287", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-wc-women-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0288", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-void-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0289", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-void-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0290", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-1-bridge-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0291", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-inner-1-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0292", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-inner-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0293", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-inner-3-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0294", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-inner-4-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0295", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-closet-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0296", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-wc-access-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0297", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-wc-men-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0298", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-closet-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0299", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-wc-access-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0300", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-wc-men-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0301", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-void-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0302", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-void-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0303", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-bridge-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0304", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-1-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0305", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0306", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-3-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0307", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-4-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0308", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-5-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0309", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-6-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0310", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-7-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0311", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-1-north-8-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0312", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-1-1-north-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0313", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-1-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0314", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-1-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0315", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-1-1-south-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0316", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-2-1-north-3-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0317", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-2-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0318", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-2-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0319", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-2-1-south-3-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0320", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-3-1-north-4-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0321", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-3-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0322", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-3-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0323", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-3-1-void-hall-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0324", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-4-1-north-5-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0325", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-4-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0326", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-void-hall-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0327", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-void-hall-1-south-6-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0328", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-5-1-north-6-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0329", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-5-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0330", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-6-1-north-7-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0331", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-6-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0332", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-6-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0333", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-6-1-south-7-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0334", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-7-1-north-8-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0335", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-7-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0336", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-7-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0337", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-7-1-south-8-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0338", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-8-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0339", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-8-1-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0340", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-1-inner-2-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0341", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-1-wc-women-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0342", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-1-wc-men-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0343", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-2-1-void-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0344", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-3-1-inner-4-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0345", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-3-1-void-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0346", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-4-1-wc-women-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0347", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-4-1-wc-men-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0348", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-1-lift-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0349", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-1-shaft-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0350", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-1-wc-access-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0351", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-1-closet-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0352", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-w-1-wc-access-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0353", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-w-1-wc-women-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0354", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-w-1-shaft-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0355", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-w-1-wc-women-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0356", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-w-1-wc-access-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0357", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-access-w-1-wc-men-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0358", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-women-w-1-wc-men-w-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0359", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-1-closet-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0360", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-1-lift-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0361", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-1-shaft-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0362", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-1-wc-access-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0363", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-e-1-wc-access-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0364", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-e-1-shaft-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0365", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-e-1-wc-women-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0366", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-e-1-wc-access-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0367", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-e-1-wc-women-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0368", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-access-e-1-wc-men-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0369", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-women-e-1-wc-men-e-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0370", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-void-w-1-bridge-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0371", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-void-e-1-bridge-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0372", "kind": "constraint", "relation": "level", "target": {"room": "r-open-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0373", "kind": "constraint", "relation": "level", "target": {"room": "r-open-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0374", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-s-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0375", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-s-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0376", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-n-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0377", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor-n-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0378", "kind": "constraint", "relation": "level", "target": {"room": "r-north-1-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0379", "kind": "constraint", "relation": "level", "target": {"room": "r-north-1-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0380", "kind": "constraint", "relation": "level", "target": {"room": "r-south-1-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0381", "kind": "constraint", "relation": "level", "target": {"room": "r-south-1-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0382", "kind": "constraint", "relation": "level", "target": {"room": "r-north-2-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0383", "kind": "constraint", "relation": "level", "target": {"room": "r-north-2-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0384", "kind": "constraint", "relation": "level", "target": {"room": "r-south-2-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0385", "kind": "constraint", "relation": "level", "target": {"room": "r-south-2-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0386", "kind": "constraint", "relation": "level", "target": {"room": "r-north-3-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0387", "kind": "constraint", "relation": "level", "target": {"room": "r-north-3-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0388", "kind": "constraint", "relation": "level", "target": {"room": "r-south-3-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0389", "kind": "constraint", "relation": "level", "target": {"room": "r-south-3-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0390", "kind": "constraint", "relation": "level", "target": {"room": "r-north-4-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0391", "kind": "constraint", "relation": "level", "target": {"room": "r-north-4-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0392", "kind": "constraint", "relation": "level", "target": {"room": "r-south-4-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0393", "kind": "constraint", "relation": "level", "target": {"room": "r-south-4-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0394", "kind": "constraint", "relation": "level", "target": {"room": "r-north-5-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0395", "kind": "constraint", "relation": "level", "target": {"room": "r-north-5-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0396", "kind": "constraint", "relation": "level", "target": {"room": "r-south-5-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0397", "kind": "constraint", "relation": "level", "target": {"room": "r-south-5-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0398", "kind": "constraint", "relation": "level", "target": {"room": "r-north-6-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0399", "kind": "constraint", "relation": "level", "target": {"room": "r-north-6-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0400", "kind": "constraint", "relation": "level", "target": {"room": "r-south-6-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0401", "kind": "constraint", "relation": "level", "target": {"room": "r-south-6-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0402", "kind": "constraint", "relation": "level", "target": {"room": "r-north-7-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0403", "kind": "constraint", "relation": "level", "target": {"room": "r-north-7-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0404", "kind": "constraint", "relation": "level", "target": {"room": "r-south-7-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0405", "kind": "constraint", "relation": "level", "target": {"room": "r-south-7-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0406", "kind": "constraint", "relation": "level", "target": {"room": "r-north-8-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0407", "kind": "constraint", "relation": "level", "target": {"room": "r-north-8-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0408", "kind": "constraint", "relation": "level", "target": {"room": "r-south-8-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0409", "kind": "constraint", "relation": "level", "target": {"room": "r-south-8-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0410", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-1-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0411", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-1-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0412", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-2-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0413", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-2-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0414", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-3-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0415", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-3-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0416", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-4-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0417", "kind": "constraint", "relation": "level", "target": {"room": "r-inner-4-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0418", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0419", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0420", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0421", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0422", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0423", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0424", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0425", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0426", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0427", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0428", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0429", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0430", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0431", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-w-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0432", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0433", "kind": "constraint", "relation": "level", "target": {"room": "r-stairwell-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0434", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0435", "kind": "constraint", "relation": "level", "target": {"room": "r-closet-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0436", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0437", "kind": "constraint", "relation": "level", "target": {"room": "r-lift-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0438", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0439", "kind": "constraint", "relation": "level", "target": {"room": "r-shaft-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0440", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0441", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-access-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0442", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0443", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-women-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0444", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0445", "kind": "constraint", "relation": "level", "target": {"room": "r-wc-men-e-2", "surface": "ceiling"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0446", "kind": "constraint", "relation": "level", "target": {"room": "r-void-w-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0447", "kind": "constraint", "relation": "level", "target": {"room": "r-void-e-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0448", "kind": "constraint", "relation": "level", "target": {"room": "r-bridge-2", "surface": "floor"}, "sigma": 10, "to": "s-level-2", "source": "assumption"}
+{"id": "o-assumed-0449", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0450", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-corridor-s-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0451", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-corridor-n-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0452", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-north-1-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0453", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-south-1-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0454", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-stairwell-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0455", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-closet-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0456", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0457", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-open-w-2-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0458", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-1-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0459", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0460", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-3-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0461", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0462", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-5-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0463", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-6-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0464", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-7-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0465", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-south-8-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0466", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0467", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-inner-1-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0468", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-inner-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0469", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-inner-3-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0470", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-inner-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0471", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-stairwell-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0472", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-lift-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0473", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-wc-women-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0474", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-stairwell-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0475", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-lift-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0476", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-wc-women-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0477", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-void-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0478", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-void-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0479", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-s-2-bridge-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0480", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-inner-1-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0481", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-inner-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0482", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-inner-3-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0483", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-inner-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0484", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-closet-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0485", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-wc-access-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0486", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-wc-men-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0487", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-closet-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0488", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-wc-access-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0489", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-wc-men-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0490", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-void-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0491", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-void-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0492", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-bridge-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0493", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0494", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-1-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0495", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0496", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-3-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0497", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0498", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-5-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0499", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-6-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0500", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-7-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0501", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-n-2-north-8-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0502", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-1-2-north-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0503", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-1-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0504", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-1-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0505", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-1-2-south-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0506", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-2-2-north-3-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0507", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-2-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0508", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-2-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0509", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-2-2-south-3-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0510", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-3-2-north-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0511", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-3-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0512", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-3-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0513", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-3-2-south-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0514", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-4-2-north-5-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0515", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-4-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0516", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-4-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0517", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-4-2-south-5-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0518", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-5-2-north-6-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0519", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-5-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0520", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-5-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0521", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-5-2-south-6-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0522", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-6-2-north-7-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0523", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-6-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0524", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-6-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0525", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-6-2-south-7-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0526", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-7-2-north-8-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0527", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-7-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0528", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-7-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0529", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-7-2-south-8-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0530", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-8-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0531", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-north-8-2-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0532", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-8-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0533", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-south-8-2-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0534", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-2-inner-2-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0535", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-2-wc-women-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0536", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-1-2-wc-men-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0537", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-2-2-void-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0538", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-3-2-inner-4-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0539", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-3-2-void-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0540", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-4-2-wc-women-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0541", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-inner-4-2-wc-men-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0542", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-2-lift-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0543", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-2-shaft-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0544", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-2-wc-access-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0545", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-w-2-closet-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0546", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-w-2-wc-access-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0547", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-w-2-wc-women-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0548", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-w-2-shaft-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0549", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-w-2-wc-women-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0550", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-w-2-wc-access-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0551", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-access-w-2-wc-men-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0552", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-women-w-2-wc-men-w-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0553", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0554", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-2-closet-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0555", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-2-lift-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0556", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-2-shaft-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0557", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stairwell-e-2-wc-access-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0558", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-e-2-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0559", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-closet-e-2-wc-access-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0560", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-e-2-shaft-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0561", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-lift-e-2-wc-women-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0562", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-e-2-wc-access-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0563", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-shaft-e-2-wc-women-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0564", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-access-e-2-wc-men-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0565", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-wc-women-e-2-wc-men-e-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0566", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-void-w-2-bridge-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0567", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-void-e-2-bridge-2"}, "sigma": 5, "source": "assumption"}

@@ -1,0 +1,936 @@
+system:
+  id: "sys-hot-water"
+  type: "plumb:hot_water"
+  name: "Hot water"
+  names: {de: "Warmwasser"}
+  medium: "water"
+  fed_by: "sys-cold-water"
+  source: "n-hot-water-tank"
+points:
+  - id: "p-hot-water-1-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-hot-water-1-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-hot-water-1-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-hot-water-1-4"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-hot-water-1-5"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-1"}
+  - id: "p-hot-water-4-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-hot-water-4-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-4"
+  - id: "p-hot-water-4-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-1"
+  - id: "p-hot-water-5-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-hot-water-5-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-4"
+  - id: "p-hot-water-5-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-4"
+  - id: "p-hot-water-6-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-hot-water-6-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-4"
+  - id: "p-hot-water-6-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-4", "p-wc-men-w-0-1"]}, anchor: "p-wc-men-w-0-1"}
+  - id: "p-hot-water-7-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-hot-water-7-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-4"
+  - id: "p-hot-water-7-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-4", "p-wc-men-w-0-1"]}, anchor: "p-wc-men-w-0-1"}
+  - id: "p-hot-water-8-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-hot-water-8-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-4", "p-shaft-w-0-1"]}, anchor: "p-shaft-w-0-1"}
+  - id: "p-hot-water-8-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-4", "p-wc-access-w-0-1"]}
+      anchor: "p-wc-access-w-0-4"
+  - id: "p-hot-water-12-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-hot-water-12-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-hot-water-12-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-1"
+  - id: "p-hot-water-13-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-hot-water-13-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-hot-water-13-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-hot-water-14-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-hot-water-14-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-hot-water-14-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-4", "p-wc-men-w-1-1"]}, anchor: "p-wc-men-w-1-1"}
+  - id: "p-hot-water-15-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-hot-water-15-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-hot-water-15-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-4", "p-wc-men-w-1-1"]}, anchor: "p-wc-men-w-1-1"}
+  - id: "p-hot-water-16-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-hot-water-16-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-4", "p-shaft-w-1-1"]}, anchor: "p-shaft-w-1-1"}
+  - id: "p-hot-water-16-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-4", "p-wc-access-w-1-1"]}
+      anchor: "p-wc-access-w-1-4"
+  - id: "p-hot-water-17-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-hot-water-17-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-4", "p-inner-1-1-1"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-hot-water-17-3"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-4", "p-inner-1-1-1"]}, anchor: "p-inner-1-1-4"}
+  - id: "p-hot-water-22-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-hot-water-22-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-hot-water-22-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-1"
+  - id: "p-hot-water-23-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-hot-water-23-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-hot-water-23-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-hot-water-24-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-hot-water-24-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-hot-water-24-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-4", "p-wc-men-w-2-1"]}, anchor: "p-wc-men-w-2-1"}
+  - id: "p-hot-water-25-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-hot-water-25-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-hot-water-25-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-4", "p-wc-men-w-2-1"]}, anchor: "p-wc-men-w-2-1"}
+  - id: "p-hot-water-26-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-hot-water-26-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-4", "p-shaft-w-2-1"]}, anchor: "p-shaft-w-2-1"}
+  - id: "p-hot-water-26-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-4", "p-wc-access-w-2-1"]}
+      anchor: "p-wc-access-w-2-4"
+  - id: "p-hot-water-27-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-hot-water-27-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-4", "p-inner-1-2-1"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-hot-water-27-3"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-4", "p-inner-1-2-1"]}, anchor: "p-inner-1-2-4"}
+  - id: "p-hot-water-29-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-hot-water-29-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-4", "p-inner-4-0-1"]}, anchor: "p-inner-4-0-1"}
+  - id: "p-hot-water-29-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-1"}
+  - id: "p-hot-water-32-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-hot-water-32-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-3"
+  - id: "p-hot-water-32-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-2"
+  - id: "p-hot-water-33-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-hot-water-33-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-3"
+  - id: "p-hot-water-33-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-3"
+  - id: "p-hot-water-34-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-hot-water-34-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-3"
+  - id: "p-hot-water-34-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-2", "p-wc-men-e-0-3"]}, anchor: "p-wc-men-e-0-2"}
+  - id: "p-hot-water-35-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-hot-water-35-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-3"
+  - id: "p-hot-water-35-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-2", "p-wc-men-e-0-3"]}, anchor: "p-wc-men-e-0-2"}
+  - id: "p-hot-water-36-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-hot-water-36-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-hot-water-36-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-hot-water-40-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-40-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-hot-water-40-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-2"
+  - id: "p-hot-water-41-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-41-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-hot-water-41-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-hot-water-42-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-42-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-hot-water-42-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-2", "p-wc-men-e-1-3"]}, anchor: "p-wc-men-e-1-2"}
+  - id: "p-hot-water-43-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-43-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-hot-water-43-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-2", "p-wc-men-e-1-3"]}, anchor: "p-wc-men-e-1-2"}
+  - id: "p-hot-water-44-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-44-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-44-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-hot-water-45-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-hot-water-45-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-hot-water-45-3"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}, anchor: "p-inner-4-1-3"}
+  - id: "p-hot-water-50-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-50-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-hot-water-50-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-2"
+  - id: "p-hot-water-51-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-51-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-hot-water-51-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-hot-water-52-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-52-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-hot-water-52-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-2", "p-wc-men-e-2-3"]}, anchor: "p-wc-men-e-2-2"}
+  - id: "p-hot-water-53-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-53-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-hot-water-53-3"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-2", "p-wc-men-e-2-3"]}, anchor: "p-wc-men-e-2-2"}
+  - id: "p-hot-water-54-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-54-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-54-3"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-hot-water-55-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-hot-water-55-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-2", "p-inner-4-2-3"]}, anchor: "p-inner-4-2-2"}
+  - id: "p-hot-water-55-3"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-2", "p-inner-4-2-3"]}, anchor: "p-inner-4-2-3"}
+nodes:
+  - id: "n-hot-water-tank"
+    name: "Hot water storage"
+    names: {de: "Warmwasserspeicher"}
+    type: "plumb:storage"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-hot-riser-w-0"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-hot-floor-valve-w-0"
+    name: "Valve hot water, W0"
+    names: {de: "Absperrventil Warmwasser, W0"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-manifold-w-0"
+    name: "Hot water manifold"
+    names: {de: "Verteiler Warmwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-1"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+  - id: "n-hot-riser-w-1"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-hot-floor-valve-w-1"
+    name: "Valve hot water, W1"
+    names: {de: "Absperrventil Warmwasser, W1"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-manifold-w-1"
+    name: "Hot water manifold"
+    names: {de: "Verteiler Warmwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-1"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-hot-water-valve-kitchen-sink-w-1-14"
+    name: "Valve hot water, kitchen sink"
+    names: {de: "Absperrventil Warmwasser, Küchenspüle"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-4", "p-inner-1-1-1"]}, anchor: "p-inner-1-1-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-riser-w-2"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-floor-valve-w-2"
+    name: "Valve hot water, W2"
+    names: {de: "Absperrventil Warmwasser, W2"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-manifold-w-2"
+    name: "Hot water manifold"
+    names: {de: "Verteiler Warmwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-1"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-hot-water-valve-kitchen-sink-w-2-14"
+    name: "Valve hot water, kitchen sink"
+    names: {de: "Absperrventil Warmwasser, Küchenspüle"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-4", "p-inner-1-2-1"]}, anchor: "p-inner-1-2-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-riser-e-0"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-hot-floor-valve-e-0"
+    name: "Valve hot water, E0"
+    names: {de: "Absperrventil Warmwasser, E0"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-manifold-e-0"
+    name: "Hot water manifold"
+    names: {de: "Verteiler Warmwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-1"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+  - id: "n-hot-riser-e-1"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-hot-floor-valve-e-1"
+    name: "Valve hot water, E1"
+    names: {de: "Absperrventil Warmwasser, E1"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-manifold-e-1"
+    name: "Hot water manifold"
+    names: {de: "Verteiler Warmwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-1"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-hot-water-valve-kitchen-sink-e-1-14"
+    name: "Valve hot water, kitchen sink"
+    names: {de: "Absperrventil Warmwasser, Küchenspüle"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}, anchor: "p-inner-4-1-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-riser-e-2"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-floor-valve-e-2"
+    name: "Valve hot water, E2"
+    names: {de: "Absperrventil Warmwasser, E2"}
+    type: "plumb:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-hot-manifold-e-2"
+    name: "Hot water manifold"
+    names: {de: "Verteiler Warmwasser"}
+    type: "plumb:manifold"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-1"}
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-hot-water-valve-kitchen-sink-e-2-14"
+    name: "Valve hot water, kitchen sink"
+    names: {de: "Absperrventil Warmwasser, Küchenspüle"}
+    type: "plumb:angle_valve"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-2", "p-inner-4-2-3"]}, anchor: "p-inner-4-2-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+segments:
+  - id: "g-hot-water-1"
+    type: "plumb:pipe"
+    from: "n-hot-water-tank/out"
+    to: "n-hot-riser-w-0/in"
+    route:
+      - {via: "p-hot-water-1-1"}
+      - {via: "p-hot-water-1-2"}
+      - {via: "p-hot-water-1-3"}
+      - {via: "p-hot-water-1-4"}
+      - {via: "p-hot-water-1-5"}
+    props: {core.size: [35], core.material: "stainless steel"}
+  - id: "g-hot-water-2"
+    type: "plumb:pipe"
+    from: "n-hot-riser-w-0/out"
+    to: "n-hot-floor-valve-w-0/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-3"
+    type: "plumb:pipe"
+    from: "n-hot-floor-valve-w-0/out"
+    to: "n-hot-manifold-w-0/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-4"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-0/out"
+    to: "n-basin-w-0-4/in-2"
+    route: [{via: "p-hot-water-4-1"}, {via: "p-hot-water-4-2"}, {via: "p-hot-water-4-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-5"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-0/out-2"
+    to: "n-basin-w-0-5/in-2"
+    route: [{via: "p-hot-water-5-1"}, {via: "p-hot-water-5-2"}, {via: "p-hot-water-5-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-6"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-0/out-3"
+    to: "n-basin-w-0-10/in-2"
+    route: [{via: "p-hot-water-6-1"}, {via: "p-hot-water-6-2"}, {via: "p-hot-water-6-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-7"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-0/out-4"
+    to: "n-basin-w-0-11/in-2"
+    route: [{via: "p-hot-water-7-1"}, {via: "p-hot-water-7-2"}, {via: "p-hot-water-7-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-8"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-0/out-5"
+    to: "n-basin-w-0-13/in-2"
+    route: [{via: "p-hot-water-8-1"}, {via: "p-hot-water-8-2"}, {via: "p-hot-water-8-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-9"
+    type: "plumb:pipe"
+    from: "n-hot-riser-w-0/out-2"
+    to: "n-hot-riser-w-1/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-10"
+    type: "plumb:pipe"
+    from: "n-hot-riser-w-1/out"
+    to: "n-hot-floor-valve-w-1/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-11"
+    type: "plumb:pipe"
+    from: "n-hot-floor-valve-w-1/out"
+    to: "n-hot-manifold-w-1/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-12"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-1/out"
+    to: "n-basin-w-1-4/in-2"
+    route: [{via: "p-hot-water-12-1"}, {via: "p-hot-water-12-2"}, {via: "p-hot-water-12-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-13"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-1/out-2"
+    to: "n-basin-w-1-5/in-2"
+    route: [{via: "p-hot-water-13-1"}, {via: "p-hot-water-13-2"}, {via: "p-hot-water-13-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-14"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-1/out-3"
+    to: "n-basin-w-1-10/in-2"
+    route: [{via: "p-hot-water-14-1"}, {via: "p-hot-water-14-2"}, {via: "p-hot-water-14-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-15"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-1/out-4"
+    to: "n-basin-w-1-11/in-2"
+    route: [{via: "p-hot-water-15-1"}, {via: "p-hot-water-15-2"}, {via: "p-hot-water-15-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-16"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-1/out-5"
+    to: "n-basin-w-1-13/in-2"
+    route: [{via: "p-hot-water-16-1"}, {via: "p-hot-water-16-2"}, {via: "p-hot-water-16-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-17"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-1/out-6"
+    to: "n-hot-water-valve-kitchen-sink-w-1-14/in"
+    route: [{via: "p-hot-water-17-1"}, {via: "p-hot-water-17-2"}, {via: "p-hot-water-17-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-18"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-kitchen-sink-w-1-14/out"
+    to: "n-kitchen-sink-w-1-14/in-2"
+    route: []
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-19"
+    type: "plumb:pipe"
+    from: "n-hot-riser-w-1/out-2"
+    to: "n-hot-riser-w-2/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-20"
+    type: "plumb:pipe"
+    from: "n-hot-riser-w-2/out"
+    to: "n-hot-floor-valve-w-2/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-21"
+    type: "plumb:pipe"
+    from: "n-hot-floor-valve-w-2/out"
+    to: "n-hot-manifold-w-2/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-22"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-2/out"
+    to: "n-basin-w-2-4/in-2"
+    route: [{via: "p-hot-water-22-1"}, {via: "p-hot-water-22-2"}, {via: "p-hot-water-22-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-23"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-2/out-2"
+    to: "n-basin-w-2-5/in-2"
+    route: [{via: "p-hot-water-23-1"}, {via: "p-hot-water-23-2"}, {via: "p-hot-water-23-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-24"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-2/out-3"
+    to: "n-basin-w-2-10/in-2"
+    route: [{via: "p-hot-water-24-1"}, {via: "p-hot-water-24-2"}, {via: "p-hot-water-24-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-25"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-2/out-4"
+    to: "n-basin-w-2-11/in-2"
+    route: [{via: "p-hot-water-25-1"}, {via: "p-hot-water-25-2"}, {via: "p-hot-water-25-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-26"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-2/out-5"
+    to: "n-basin-w-2-13/in-2"
+    route: [{via: "p-hot-water-26-1"}, {via: "p-hot-water-26-2"}, {via: "p-hot-water-26-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-27"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-w-2/out-6"
+    to: "n-hot-water-valve-kitchen-sink-w-2-14/in"
+    route: [{via: "p-hot-water-27-1"}, {via: "p-hot-water-27-2"}, {via: "p-hot-water-27-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-28"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-kitchen-sink-w-2-14/out"
+    to: "n-kitchen-sink-w-2-14/in-2"
+    route: []
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-29"
+    type: "plumb:pipe"
+    from: "n-hot-water-tank/out-2"
+    to: "n-hot-riser-e-0/in"
+    route: [{via: "p-hot-water-29-1"}, {via: "p-hot-water-29-2"}, {via: "p-hot-water-29-3"}]
+    props: {core.size: [35], core.material: "stainless steel"}
+  - id: "g-hot-water-30"
+    type: "plumb:pipe"
+    from: "n-hot-riser-e-0/out"
+    to: "n-hot-floor-valve-e-0/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-31"
+    type: "plumb:pipe"
+    from: "n-hot-floor-valve-e-0/out"
+    to: "n-hot-manifold-e-0/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-32"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-0/out"
+    to: "n-basin-e-0-4/in-2"
+    route: [{via: "p-hot-water-32-1"}, {via: "p-hot-water-32-2"}, {via: "p-hot-water-32-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-33"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-0/out-2"
+    to: "n-basin-e-0-5/in-2"
+    route: [{via: "p-hot-water-33-1"}, {via: "p-hot-water-33-2"}, {via: "p-hot-water-33-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-34"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-0/out-3"
+    to: "n-basin-e-0-10/in-2"
+    route: [{via: "p-hot-water-34-1"}, {via: "p-hot-water-34-2"}, {via: "p-hot-water-34-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-35"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-0/out-4"
+    to: "n-basin-e-0-11/in-2"
+    route: [{via: "p-hot-water-35-1"}, {via: "p-hot-water-35-2"}, {via: "p-hot-water-35-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-36"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-0/out-5"
+    to: "n-basin-e-0-13/in-2"
+    route: [{via: "p-hot-water-36-1"}, {via: "p-hot-water-36-2"}, {via: "p-hot-water-36-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-37"
+    type: "plumb:pipe"
+    from: "n-hot-riser-e-0/out-2"
+    to: "n-hot-riser-e-1/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-38"
+    type: "plumb:pipe"
+    from: "n-hot-riser-e-1/out"
+    to: "n-hot-floor-valve-e-1/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-39"
+    type: "plumb:pipe"
+    from: "n-hot-floor-valve-e-1/out"
+    to: "n-hot-manifold-e-1/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-40"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-1/out"
+    to: "n-basin-e-1-4/in-2"
+    route: [{via: "p-hot-water-40-1"}, {via: "p-hot-water-40-2"}, {via: "p-hot-water-40-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-41"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-1/out-2"
+    to: "n-basin-e-1-5/in-2"
+    route: [{via: "p-hot-water-41-1"}, {via: "p-hot-water-41-2"}, {via: "p-hot-water-41-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-42"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-1/out-3"
+    to: "n-basin-e-1-10/in-2"
+    route: [{via: "p-hot-water-42-1"}, {via: "p-hot-water-42-2"}, {via: "p-hot-water-42-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-43"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-1/out-4"
+    to: "n-basin-e-1-11/in-2"
+    route: [{via: "p-hot-water-43-1"}, {via: "p-hot-water-43-2"}, {via: "p-hot-water-43-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-44"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-1/out-5"
+    to: "n-basin-e-1-13/in-2"
+    route: [{via: "p-hot-water-44-1"}, {via: "p-hot-water-44-2"}, {via: "p-hot-water-44-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-45"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-1/out-6"
+    to: "n-hot-water-valve-kitchen-sink-e-1-14/in"
+    route: [{via: "p-hot-water-45-1"}, {via: "p-hot-water-45-2"}, {via: "p-hot-water-45-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-46"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-kitchen-sink-e-1-14/out"
+    to: "n-kitchen-sink-e-1-14/in-2"
+    route: []
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-47"
+    type: "plumb:pipe"
+    from: "n-hot-riser-e-1/out-2"
+    to: "n-hot-riser-e-2/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-48"
+    type: "plumb:pipe"
+    from: "n-hot-riser-e-2/out"
+    to: "n-hot-floor-valve-e-2/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-49"
+    type: "plumb:pipe"
+    from: "n-hot-floor-valve-e-2/out"
+    to: "n-hot-manifold-e-2/in"
+    route: []
+    props: {core.size: [28], core.material: "stainless steel"}
+  - id: "g-hot-water-50"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-2/out"
+    to: "n-basin-e-2-4/in-2"
+    route: [{via: "p-hot-water-50-1"}, {via: "p-hot-water-50-2"}, {via: "p-hot-water-50-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-51"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-2/out-2"
+    to: "n-basin-e-2-5/in-2"
+    route: [{via: "p-hot-water-51-1"}, {via: "p-hot-water-51-2"}, {via: "p-hot-water-51-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-52"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-2/out-3"
+    to: "n-basin-e-2-10/in-2"
+    route: [{via: "p-hot-water-52-1"}, {via: "p-hot-water-52-2"}, {via: "p-hot-water-52-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-53"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-2/out-4"
+    to: "n-basin-e-2-11/in-2"
+    route: [{via: "p-hot-water-53-1"}, {via: "p-hot-water-53-2"}, {via: "p-hot-water-53-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-54"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-2/out-5"
+    to: "n-basin-e-2-13/in-2"
+    route: [{via: "p-hot-water-54-1"}, {via: "p-hot-water-54-2"}, {via: "p-hot-water-54-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-55"
+    type: "plumb:pipe"
+    from: "n-hot-manifold-e-2/out-6"
+    to: "n-hot-water-valve-kitchen-sink-e-2-14/in"
+    route: [{via: "p-hot-water-55-1"}, {via: "p-hot-water-55-2"}, {via: "p-hot-water-55-3"}]
+    props: {core.size: [18], core.material: "stainless steel"}
+  - id: "g-hot-water-56"
+    type: "plumb:pipe"
+    from: "n-hot-water-valve-kitchen-sink-e-2-14/out"
+    to: "n-kitchen-sink-e-2-14/in-2"
+    route: []
+    props: {core.size: [18], core.material: "stainless steel"}

@@ -1,0 +1,93 @@
+points:
+  - {id: "p-rafters-south-1", kind: "structure"}
+  - {id: "p-rafters-south-2", kind: "structure"}
+  - {id: "p-rafters-south-3", kind: "structure"}
+  - {id: "p-rafters-north-1", kind: "structure"}
+  - {id: "p-rafters-north-2", kind: "structure"}
+  - {id: "p-rafters-north-3", kind: "structure"}
+  - {id: "p-collar-ties-1", kind: "structure"}
+  - {id: "p-collar-ties-2", kind: "structure"}
+  - {id: "p-collar-ties-3", kind: "structure"}
+  - {id: "p-ridge-purlin-1", kind: "structure"}
+  - {id: "p-ridge-purlin-2", kind: "structure"}
+  - {id: "p-wall-plate-south-1", kind: "structure"}
+  - {id: "p-wall-plate-south-2", kind: "structure"}
+  - {id: "p-wall-plate-north-1", kind: "structure"}
+  - {id: "p-wall-plate-north-2", kind: "structure"}
+  - {id: "p-ridge-posts-1", kind: "structure"}
+  - {id: "p-ridge-posts-2", kind: "structure"}
+  - {id: "p-ridge-posts-3", kind: "structure"}
+  - {id: "p-ring-beam-1", kind: "structure"}
+  - {id: "p-ring-beam-2", kind: "structure"}
+  - {id: "p-ring-beam-3", kind: "structure"}
+  - {id: "p-ring-beam-4", kind: "structure"}
+  - {id: "p-ring-beam-5", kind: "structure"}
+  - {id: "p-ring-beam-6", kind: "structure"}
+  - {id: "p-pipe-shaft-1", kind: "structure"}
+  - {id: "p-pipe-shaft-2", kind: "structure"}
+  - {id: "p-pipe-shaft-3", kind: "structure"}
+  - {id: "p-pipe-shaft-4", kind: "structure"}
+elements:
+  - id: "e-rafters-south"
+    name: "Rafters south"
+    names: {de: "Sparren Süd"}
+    type: "core:rafter"
+    line: ["p-rafters-south-1", "p-rafters-south-2"]
+    ends: "plumb"
+    last: true
+    towards: "p-rafters-south-3"
+  - id: "e-rafters-north"
+    name: "Rafters north"
+    names: {de: "Sparren Nord"}
+    type: "core:rafter"
+    line: ["p-rafters-north-1", "p-rafters-north-2"]
+    ends: "plumb"
+    last: true
+    towards: "p-rafters-north-3"
+  - id: "e-collar-ties"
+    name: "Collar ties"
+    names: {de: "Kehlbalken"}
+    type: "core:collar_tie"
+    line: ["p-collar-ties-1", "p-collar-ties-2"]
+    towards: "p-collar-ties-3"
+  - id: "e-ridge-purlin"
+    name: "Ridge purlin"
+    names: {de: "Firstpfette"}
+    type: "core:purlin"
+    line: ["p-ridge-purlin-1", "p-ridge-purlin-2"]
+    level: "top"
+  - id: "e-wall-plate-south"
+    name: "Wall plate south"
+    names: {de: "Fußpfette Süd"}
+    type: "core:wall_plate"
+    line: ["p-wall-plate-south-1", "p-wall-plate-south-2"]
+    level: "top"
+  - id: "e-wall-plate-north"
+    name: "Wall plate north"
+    names: {de: "Fußpfette Nord"}
+    type: "core:wall_plate"
+    line: ["p-wall-plate-north-1", "p-wall-plate-north-2"]
+    level: "top"
+  - id: "e-ridge-posts"
+    name: "Posts below the ridge"
+    names: {de: "Firststützen"}
+    type: "core:post"
+    line: ["p-ridge-posts-1", "p-ridge-posts-2"]
+    towards: "p-ridge-posts-3"
+  - id: "e-ring-beam"
+    name: "Ring beam"
+    names: {de: "Ringanker"}
+    type: "core:ring_beam"
+    line: ["p-ring-beam-1", "p-ring-beam-2", "p-ring-beam-3", "p-ring-beam-4", "p-ring-beam-5", "p-ring-beam-6"]
+    level: "top"
+  - id: "e-lintel-front-door"
+    name: "Lintel front door"
+    names: {de: "Sturz Haustür"}
+    type: "core:lintel"
+    over: "op-front-door"
+  - id: "e-pipe-shaft"
+    name: "Slab opening for the pipes"
+    names: {de: "Deckenöffnung für Leitungen"}
+    type: "core:slab_opening"
+    slabs: ["s-upper"]
+    outline: ["p-pipe-shaft-1", "p-pipe-shaft-2", "p-pipe-shaft-3", "p-pipe-shaft-4"]

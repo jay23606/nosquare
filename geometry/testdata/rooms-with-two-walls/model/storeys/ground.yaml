@@ -1,0 +1,103 @@
+storey: {id: "s-ground", outline: ["p-ground-x1", "p-ground-x2", "p-ground-x3", "p-ground-x4"]}
+points:
+  - {id: "p-ground-x1", kind: "outline"}
+  - {id: "p-ground-x2", kind: "outline"}
+  - {id: "p-ground-x3", kind: "outline"}
+  - {id: "p-ground-x4", kind: "outline"}
+  - {id: "p-store-1", kind: "corner"}
+  - {id: "p-store-2", kind: "corner"}
+  - {id: "p-store-3", kind: "corner"}
+  - {id: "p-store-4", kind: "corner"}
+  - {id: "p-hall-1", kind: "corner"}
+  - {id: "p-hall-2", kind: "corner"}
+  - {id: "p-hall-3", kind: "corner"}
+  - {id: "p-hall-4", kind: "corner"}
+  - {id: "p-hall-5", kind: "corner"}
+  - {id: "p-hall-6", kind: "corner"}
+  - {id: "p-store-door-j1", kind: "opening_edge", on: ["p-store-1", "p-store-2"]}
+  - {id: "p-store-door-j2", kind: "opening_edge", on: ["p-store-1", "p-store-2"]}
+rooms:
+  - id: "r-store"
+    name: "Store"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-store-1", "p-store-door-j1", "p-store-door-j2", "p-store-2", "p-store-3", "p-store-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101"}
+  - id: "r-hall"
+    name: "Hall"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-hall-1", "p-hall-2", "p-hall-3", "p-hall-4", "p-hall-5", "p-hall-6"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101"}
+walls:
+  - id: "w-store-hall"
+    type: "core:wall"
+    faces: [{room: "r-store", edge: ["p-store-1", "p-store-2"]}, {room: "r-hall", edge: ["p-hall-5", "p-hall-6"]}]
+    build_up: "b-partition"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.LoadBearing: false}
+  - id: "w-store-hall-2"
+    type: "core:wall"
+    faces: [{room: "r-store", edge: ["p-store-2", "p-store-3"]}, {room: "r-hall", edge: ["p-hall-4", "p-hall-5"]}]
+    build_up: "b-partition"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.LoadBearing: false}
+  - id: "w-store-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-store", edge: ["p-store-3", "p-store-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-store-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-store", edge: ["p-store-4", "p-store-1"]}
+      - {outline: "s-ground", edge: ["p-ground-x4", "p-ground-x1"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-1", "p-hall-2"]}
+      - {outline: "s-ground", edge: ["p-ground-x1", "p-ground-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-2", "p-hall-3"]}
+      - {outline: "s-ground", edge: ["p-ground-x2", "p-ground-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-3", "p-hall-4"]}
+      - {outline: "s-ground", edge: ["p-ground-x3", "p-ground-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-hall-out-4"
+    type: "core:wall"
+    faces:
+      - {room: "r-hall", edge: ["p-hall-6", "p-hall-1"]}
+      - {outline: "s-ground", edge: ["p-ground-x4", "p-ground-x1"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+openings:
+  - id: "op-store-door"
+    type: "core:door"
+    host: "w-store-hall"
+    jambs: {inside: ["p-store-door-j1", "p-store-door-j2"]}
+    reference: "structural"
+    props: {core.drawing: "A-101"}

@@ -1,0 +1,19 @@
+{"id": "o-test-1", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-0-0", "value": [0, 0]}
+{"id": "o-test-2", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-4-0", "value": [4000, 0]}
+{"id": "o-test-3", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-4-4", "value": [4000, 4000]}
+{"id": "o-test-4", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-0-4", "value": [0, 4000]}
+{"id": "o-test-5", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-6-0", "value": [6000, 0]}
+{"id": "o-test-6", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-9-0", "value": [9000, 0]}
+{"id": "o-test-7", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-9-4", "value": [9000, 4000]}
+{"id": "o-test-8", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-6-4", "value": [6000, 4000]}
+{"id": "o-test-9", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-0d3-0d3", "value": [300.0, 300.0]}
+{"id": "o-test-10", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-3d7-0d3", "value": [3700.0, 300.0]}
+{"id": "o-test-11", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-3d7-3d7", "value": [3700.0, 3700.0]}
+{"id": "o-test-12", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-0d3-3d7", "value": [300.0, 3700.0]}
+{"id": "o-test-13", "source": "survey", "sigma": 1, "kind": "constraint", "relation": "level", "target": {"room": "r-west", "surface": "floor"}, "to": "s-top"}
+{"id": "o-test-14", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-6d3-0d3", "value": [6300.0, 300.0]}
+{"id": "o-test-15", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-8d7-0d3", "value": [8700.0, 300.0]}
+{"id": "o-test-16", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-8d7-3d7", "value": [8700.0, 3700.0]}
+{"id": "o-test-17", "source": "survey", "sigma": 1, "kind": "coordinate", "at": "p-top-6d3-3d7", "value": [6300.0, 3700.0]}
+{"id": "o-test-18", "source": "survey", "sigma": 1, "kind": "constraint", "relation": "level", "target": {"room": "r-east", "surface": "floor"}, "to": "s-top"}
+{"id": "o-test-19", "source": "survey", "sigma": 1, "kind": "constraint", "relation": "level", "target": {"room": "r-deck", "surface": "floor"}, "to": "s-top"}

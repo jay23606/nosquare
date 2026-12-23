@@ -1,0 +1,364 @@
+# Data model
+
+Schema 1 as implemented in `schema/` (the JSON Schemas are the authority; type registry in `registry/types/`). Everything here is a design decision unless marked **[assumed]**. All keys and identifiers are English; display names are free text in any language. Lengths are millimetres, angles degrees.
+
+## 1. Three layers
+
+```mermaid
+flowchart LR
+    O[Observations<br/>what was measured, seen, read off a plan<br/>append-only] --> S((solve))
+    T[Model<br/>what exists and how it connects<br/>no coordinates] --> S
+    F[Findings<br/>confirmed deviations] --> C((check))
+    S --> G[Derived geometry<br/>coordinates with uncertainty<br/>never hand-edited]
+    G --> C
+    G --> V[drawings, glTF, IFC]
+```
+
+| Layer | Contains | Who writes | Rule |
+|---|---|---|---|
+| Observations | raw values with instrument, uncertainty, source, time | CLI `obs add` | append-only; a correction is a new line that supersedes |
+| Model | storeys, rooms, points, walls, openings, elements, networks, types | CLI on behalf of the AI; readable and reviewable by a person | no coordinates, no measured numbers |
+| Derived | coordinates, surfaces, solids, areas, residuals | `derive` only | reproducible byte for byte from the two layers above |
+
+Plan dimensions, pixel-derived positions and LiDAR results are observations too, just with a large sigma. That replaces the old status values: "from plan" is a source with 30 to 200 mm uncertainty, and a laser measurement with 3 mm outweighs it automatically.
+
+## 2. Storage format
+
+| Option | For | Against | Verdict |
+|---|---|---|---|
+| YAML | readable, comments, diffs well, every model writes it | type traps, indentation | **model files**, strict subset (YAML 1.2, quoted strings, no anchors), always written by the CLI in canonical form |
+| JSON | strict, universal | noisy to read, no comments | **derived files** (sorted keys, fixed rounding) |
+| JSONL | one record per line, append-only, merges cleanly, streamable | not for nested structures | **observations** |
+| Own text DSL | compact | parser, tooling, no model knows it | no |
+| SQLite | queries, large data | binary in git, no diff, no review | no as source; allowed as a throwaway index for large buildings |
+
+Everything is validated by JSON Schema (`schema/`), YAML included.
+
+## 3. Building directory
+
+```
+nosquare.yaml                 schema version, tool version range, locale, instruments with default sigma
+model/
+  building.yaml              name, datum point, north, storeys
+  storeys/<storey>.yaml      rooms, points, walls, openings of one storey
+  elements/<topic>.yaml      stairs, chimney, roof, fixtures
+  systems/<system>.yaml      one network per file
+  bindings/home-assistant.yaml
+  objects/<name>.yaml        own templates of free objects (optional)
+types/*.yaml                 own registered types (optional)
+observations/<session>.jsonl one file per measuring session, e.g. 2026-12-23-a
+evidence/                    photos, scans, plan images (Git LFS or outside git, referenced by hash)
+findings.yaml                confirmed and open findings
+derived/geometry.json        committed; derived/report.json (residuals, redundancy)
+plans/<date>/                released drawing sets
+```
+
+## 4. Identifiers and versioning
+
+- Ids are permanent, lowercase ASCII, `<prefix>-<slug>`: `s-` storey, `r-` room, `p-` point, `w-` wall, `op-` opening, `e-` element, `n-` network node, `g-` segment, `sys-` system, `c-` control, `b-` wall build-up, `ax-` grid axis, `bldg-` building, `o-` observation, `f-` finding. Unique per building.
+- An id never encodes position, compass direction or order and is never reused. Renaming changes `name`, not the id. Sheet labels (`A1`, `M17`) are aliases stored next to the id.
+- Observation ids are `o-<session>-<running number>`; one session file has one writer, so parallel sessions merge without conflict.
+- `nosquare.yaml`: `schema: 1`, `nosquare: ">=0.1,<0.2"`. Schema changes come with a numbered migration.
+- History is git. No backup files, no status fields per value.
+
+## 5. Observations
+
+One JSON object per line. Common fields: `id`, `kind`, `value`, `sigma` (1 σ, default from the instrument), `instrument`, `source` (`survey` | `plan` | `photo` | `lidar` | `statement` | `assumption`), `by`, `time` (`at` is the place), `reference` (which surface was touched, see below), optional `label`, `evidence`, `note`, `supersedes`.
+
+| kind | Refers to | Meaning |
+|---|---|---|
+| `distance` | `from`, `to` (points) | straight distance at reference height |
+| `height_below_line`, `height_above_line` | `at` (point) | reference line to floor / to ceiling |
+| `clear_height` | `at` | floor to ceiling, when there is no line |
+| `level_transfer` | `from`, `to` (storeys: finished floor level; rooms: reference line; points: floor at that point, e.g. the two sides of a door) | height difference |
+| `level_reading` | `target` (room surface with `from`, `to`; or wall face), `length` | spirit level: offset in mm over the length of the level. Floor: positive when `to` is higher. Wall: positive when the top leans away from the room |
+| `slope` | `target` (room surface), `from`, `to`, `unit` | rise towards `to` in mm per m, percent or degrees |
+| `thickness` | `wall`, `at` (point on a face, or an opening: its first jamb), `reference` (required) | wall thickness at a place |
+| `offset` | `at`, `chord: [p, p]` | perpendicular distance of a point from a chord (bulge, kink) |
+| `plumb` | `at`, `over` (height) | horizontal lean of a face over a height |
+| `angle` | `at`, `from`, `to` | measured angle, rarely used |
+| `position` | `target`, `along`, `height`, `depth` | where a node, element or route point sits relative to its host edge |
+| `dimension` | `target`, `param`, optional `reference` | a parameter of an opening or element (width of reveal at top, sill height, pipe diameter) |
+| `property` | `target`, `param`, `value` (text, number, yes or no, or `null`: not known) | a property of any object, see section 8 |
+| `coordinate` | `at` | approximate position from a plan or scan, always with large sigma |
+| `constraint` | points or faces, `relation` | an assumption: `perpendicular`, `parallel`, `collinear`, `level`, `plumb`, `equal`; has a sigma like a measurement |
+| `chain` | `points` (or `null`), `values`, optional `axis`, `total` | a row of dimensions from a drawing; only checked, never adjusted |
+| `photo`, `note`, `skip` | any id | evidence, remark (`question: true`: still to be answered), "not measurable, reason" |
+
+**Drawings.** `drawing`, `revision` and `issued` say where a value was read. Of two values for the same thing the later issued one counts; both stay in the files. See [from-drawings.md](from-drawings.md).
+
+**Raw or finished floor.** `datum: raw` on `level_transfer`, `clear_height`, `sill_height`, the `height` of a wall and coordinates with a height means the raw structure; the default is the finished surface. Conversion uses the existing `layers` of the room (without `structure`), else the dimensions `floor_build_up` and `ceiling_build_up` of the storey. When a layer is unknown the value is not used and `check` says so. `slab_thickness` of a storey is the raw slab it stands on, also for the lowest one; the same dimension of a room replaces it there. A stair connects finished floors; `reference: "raw"` makes it count between raw slabs.
+
+**Finished or raw.** `reference: finished` (default) means the plaster surface, `structural` the raw wall. Raw thicknesses and raw room sides are converted with the plaster layers of the wall build-up; when a plaster thickness is unknown, or for a raw diagonal, the measurement is not used and `check` says so.
+
+**Level and plumb without a line laser.** The standard assumptions are written as `constraint` observations with source `assumption`: `level` on a floor (optionally `to` a storey) and `plumb` on a wall. Once a spirit-level reading, a slope or heights from a reference line exist for the same surface, the assumption is relaxed to a tenth of its strength (floors, ceilings) or dropped (walls), and `derived/report.json` lists it under `overridden_assumptions`.
+
+Assumptions are visible and weighted, never silent. If "perpendicular" is assumed for a room in a crooked house, its residual stands out and `check` proposes dropping it.
+
+```json
+{"id":"o-2026-12-23-a-001","kind":"distance","from":"p-st1","to":"p-st2","value":4212,"sigma":3,"instrument":"laser","source":"survey","by":"owner","time":"2026-12-23T10:02:00+01:00","label":"M1"}
+{"id":"o-2026-12-23-a-002","kind":"distance","from":"p-st2","to":"p-st3","value":3655,"sigma":3,"instrument":"laser","source":"survey","by":"owner","time":"2026-12-23T10:03:00+01:00","label":"M2"}
+{"id":"o-2026-12-23-a-005","kind":"distance","from":"p-st1","to":"p-st3","value":5531,"sigma":3,"instrument":"laser","source":"survey","by":"owner","time":"2026-12-23T10:06:00+01:00","label":"M5"}
+{"id":"o-2026-12-23-a-006","kind":"distance","from":"p-st2","to":"p-st4","value":5673,"sigma":3,"instrument":"laser","source":"survey","by":"owner","time":"2026-12-23T10:07:00+01:00","label":"M6"}
+{"id":"o-2026-12-23-a-011","kind":"height_below_line","at":"p-st3","value":1062,"sigma":2,"instrument":"folding_rule","source":"survey","by":"owner","time":"2026-12-23T10:15:00+01:00"}
+{"id":"o-2026-12-23-a-019","kind":"distance","from":"p-st2","to":"p-st4","value":5637,"sigma":3,"instrument":"laser","source":"survey","by":"owner","time":"2026-12-23T10:31:00+01:00","label":"M6","supersedes":"o-2026-12-23-a-006","note":"misheard: 5673 read back, re-measured"}
+{"id":"o-2025-plan-014","kind":"distance","from":"p-st1","to":"p-st2","value":4250,"sigma":50,"instrument":"plan_scale","source":"plan","evidence":"evidence/plan-ground-floor.jpg"}
+```
+
+## 6. Model: topology and semantics
+
+**Boundaries** run counter-clockwise seen from above. **Points** are named places without coordinates: room corners, opening edges, kinks, reference marks. **Rooms** are closed rings of points on the room-side wall surface at reference height. **Walls** are the solid between two room-side faces, or between one face and the outside ring; their thickness is derived (or observed where it can be measured). That is how a survey really works: rooms are measured from inside and linked through openings, and varying thickness falls out without a special case.
+
+```yaml
+# model/storeys/ground.yaml (invented example: Krummhof, parlour)
+storey: {id: "s-ground", name: "Erdgeschoss", reference_line: "ref-ground"}
+points:
+  - {id: "p-st1", kind: "corner", label: "A1"}
+  - {id: "p-st2", kind: "corner", label: "A2"}
+  - {id: "p-st3", kind: "corner", label: "A3"}
+  - {id: "p-st4", kind: "corner", label: "A4"}
+  - {id: "p-st5", kind: "opening_edge", label: "A5", on: ["p-st1", "p-st2"]}
+  - {id: "p-st6", kind: "opening_edge", label: "A6", on: ["p-st1", "p-st2"]}
+rooms:
+  - id: "r-parlour"
+    name: "Stube"
+    type: "core:room"
+    lod: 2
+    boundary: ["p-st1", "p-st5", "p-st6", "p-st2", "p-st3", "p-st4"]
+    floor:   {surface: "points"}          # height at every boundary point, triangulated
+    ceiling: {surface: "points"}
+walls:
+  - id: "w-parlour-street"
+    type: "core:wall"
+    faces: [{room: "r-parlour", edge: ["p-st1", "p-st2"]}, {outline: "s-ground", edge: ["p-ex1", "p-ex2"]}]
+    props: {"core.construction": "timber_frame", "core.infill": "wattle_and_daub", "Pset_WallCommon.IsExternal": true}
+openings:
+  - id: "op-parlour-window-1"
+    type: "core:window"
+    host: "w-parlour-street"
+    jambs: {inside: ["p-st5", "p-st6"]}
+    shape: "rectangle"                    # or segmental_arch, trapezoid, polygon
+    props: {"core.sashes": 2, "core.opening_type": ["turn", "turn"], "core.glazing": "double"}
+```
+
+### Wall build-up
+
+Layers are described once per build-up in `building.yaml` (`build_ups`), ordered from face 0 (inside) to face 1, and referenced by the wall:
+
+```yaml
+build_ups:
+  - id: "b-outer"
+    name: "Outer wall"
+    layers:
+      - {id: "plaster_in", function: "plaster", material: "lime plaster"}
+      - {id: "masonry", function: "structure", material: "brick"}
+      - {id: "render", function: "plaster", material: "lime render"}
+```
+
+Thickness is a `dimension` observation on `b-outer/masonry`, or on `w-street/masonry` for one wall that differs. Unknown layers simply have none. One unknown layer is computed as the remainder of the derived wall thickness; known layers that do not fit into the derived range (min to max along the wall) raise `layers_thickness_mismatch`.
+
+### Ceilings, beams and construction state
+
+- `floor` and `ceiling` may carry `layers` from the room into the structure. A layer with a `drop` dimension hangs below the measured surface (suspended ceiling).
+- Every object, surface and layer may have a `state`: `existing` (default), `planned`, `under_construction`, `removed`. "Raw joists now, suspended ceiling later" is a ceiling `under_construction` with a layer `planned`.
+- `core:boxed_beam` and `core:beam` have a `run` between two points on the sides of the room and the dimensions `width`, `height`, `underside`. `core:joists` additionally have `spacing`; the run gives direction and position of one joist.
+- **Void above a ceiling.** An older part with lower rooms under a level upper floor leaves empty space. It is a ceiling layer with `function: "air"` and a `thickness`, after the layers in front of it: `[{id: "boards", function: "suspended", …}, {id: "space", function: "air", …}]`. The measured clear height stays the visible ceiling; the floor above starts behind the void. Without a thickness no void is drawn.
+- **Below a roof** a ceiling can be `surface: "roof"`: it follows the underside of the roof planes up to the measured clear height, or to the ridge when there is none. One height is enough for an attic. Measured slopes (`points` with break lines) are the better choice as soon as they exist.
+- A wall with `top: "roof"` ends at the roof or at the storey above, whichever is lower. That covers eaves below the upper floor. An outer wall beside a smaller upper storey goes on up to the roof.
+- **Structural members** (`core:rafter`, `purlin`, `collar_tie`, `wall_plate`, `trimmer`, `ring_beam`, `lintel`, `upstand_beam`, `post`, `brace`, `beam`) have a `line` of points with heights, so any inclination, and need no room. `level` says which height of the cross-section the line gives (`underside`, `axis`, `top`), `section` its shape (`rectangle`, `round`, `i`, `u`, `l`, `t`), `ends: "plumb"` cuts rafters upright. Sizes are dimensions: `width`, `height`, `web`, `flange`. More than two points, or `closed: true`, make a ring beam. A lintel names its opening with `over` and a `bearing`.
+- **Arrays.** `towards: <point>` repeats a member up to that point, by the dimensions `spacing`, `start` and `count`; a `count` without `spacing` is spread evenly. `last: true` adds one at the end, `omit: [3]` leaves the third out. When that point has a height, the members rise or fall evenly towards it.
+- `core:niche` is a recess in one face of a wall: `placement` on a room edge, the dimensions `width`, `height`, `depth`, `sill_height` (floor to its lower edge) and `offset` (anchor to its near side); a `position` observation stands in for the last two. It is taken out of the wall's solids; the footprint stays whole.
+- Load-bearing is a property of the type; `load_bearing` on the element, or `Pset_WallCommon.LoadBearing` on a wall, says otherwise. A chimney is not structure.
+- **Holes in slabs** are elements of type `core:slab_opening` with the storeys in `slabs` and either an `outline` or `around: <element or stair>` with a `clearance`. They cut floor, slab and the ceiling below. Stairs still cut by being listed in `openings` of the surface.
+- **Windows over several storeys** belong to the lowest wall and list the walls above under `continues_in`.
+- Luminaires on a beam: `placement: {host: {element: "e-beam"}, anchor: <end of the run>}`.
+
+Every named object may carry `names: {de: "..."}` next to `name`. A `dimension` observation `ground` on the building gives the terrain level, `sashes` on an opening its division. Materials are free text; those in `types/materials.yaml` have names, category and colour.
+
+A storey whose parts do not touch (the attics of two wings) lists the further outside rings under `outline_parts`; faces refer to the storey and are found by their end points. Areas outside the building (`core:terrace`) are rooms without walls; they do not count as net area, and a roof terrace carries the slab over the rooms below.
+
+A wall face is addressed by its room and its two end points, so inserting a kink point does not shift any other address. Explicit entries for a face are written only when there is something to say (material, lean, bulge points).
+
+### Levels of detail, chosen per room and per object
+
+| LOD | What is stored | Observations needed | Typical use |
+|---|---|---|---|
+| 0 sketch | room with name and neighbours; rectangle from two lengths and one height | 3 | planning, placeholder |
+| 1 polygon | corners, straight faces, free angles, wall thickness at openings, one height | sides, diagonals, chains, links at the doors (17 to 26) | modern building, drawing 1:100 |
+| 2 deformation-aware | plus height of floor and ceiling at every point, kinks and bulge points, lean, thickness at several places | 20 to 30 | old house, drawing 1:50 |
+| 3 surveyed surface | plus dense points or a referenced scan mesh, individual timbers | scan or total station | building research; outside V1 |
+
+A simple room stays simple: a ring of four points and a height. Nothing in LOD 2 has to exist before it is needed, and upgrading a room only adds points and observations. The levels deliberately resemble the four accuracy levels of German building surveys (Eckstein/Gromer) [verified: existence; values not read in the original].
+
+### How irregular things are represented
+
+| Reality | Representation |
+|---|---|
+| Non-right angles | nothing special: corners are free points, diagonals determine them |
+| Crooked or bulging wall | extra points of kind `kink` on the face, fixed by `offset` or distances; the face becomes a polyline |
+| Varying wall thickness | wall = solid between two faces; `thickness` observations at openings tie the faces together; derived thickness is reported as min/max |
+| Leaning (battered) wall | `plumb` at points gives a second ring at ceiling height; the face becomes a ruled surface |
+| Sloped or uneven floor, sagging ceiling | heights at boundary points and optional interior points; surface `points` = triangulation; `plane` = best-fit plane with residuals; `level` = one height |
+| Level change within a storey, split level | each room may have its own reference line, tied by `level_transfer`; a storey is a grouping, not a z-plane. The step itself is an element (`core:step`) or the threshold of an opening |
+| Roof slope, knee wall | the ceiling surface has break lines: points along the knee-wall top and along the bend to the flat part, each with a height. The roof itself is an element made of planes over its own points (eaves, ridge, hips) |
+| Stairs | element with start and end reference, run polyline, number of risers; going and rise are derived and checked against observations. Between two flights lies a landing or, with `winders: n` on the second one, n wedge-shaped treads: both strings are divided into equal parts, for quarter and half turns, also when the winders begin before the corner. `construction: open` draws boards of `tread_thickness` (dimension, default 40 mm) between two strings, without it the steps rest on each other |
+| Chimney, shaft | element with a cross-section and a vertical extent through storeys (`passes: [s-ground, s-upper, …]`), an outline of points per storey where it is visible |
+
+## 7. Openings
+
+An opening lives in a wall, is positioned by its jamb points (part of the wall's dimension chain) and carries parameters filled by `dimension` observations. Every parameter names its `reference`: `reveal` (clear, plaster to plaster), `structural` (masonry or timber opening), `frame_outer`, `glass`.
+
+| Group | Parameters |
+|---|---|
+| Size | `width_top`, `width_mid`, `width_bottom`, `height_left`, `height_right`, `diagonal_1`, `diagonal_2` |
+| Vertical position | `sill_height` (from floor), `sill_below_line`, `head_below_ceiling` or `head_above_line` |
+| Depth | `reveal_depth_inside_left/right`, `reveal_depth_outside`, `frame_depth`, `wall_thickness` |
+| Frame and sashes | `frame_width_side/top/bottom`, `mullions`, `transoms`, sash list with opening type and handle side |
+| Around it | `sill_board_projection`, `shutter_box_height/depth`, `lintel_type`, `threshold_height` (doors), `swing` and `hinge_side` (doors) |
+
+Width at three heights and height at two sides lets a skewed opening be stored as it is; the drawing uses the derived quadrilateral, and a rectangular type simply has equal values.
+
+## 8. Elements, types and extension
+
+- Every object has `type: "<namespace>:<name>"`. Namespaces of the core: `core`, `hvac`, `plumb`, `elec`, `net`. Private or experimental types use `x-<owner>:<name>`.
+- A type is registered by a file `types/<namespace>/<name>.yaml` (in the tool or in the building directory): JSON Schema of its `props`, required ports, default layer, plan symbol, 3D proxy shape, IFC class, translations of its display name.
+- `props` is a flat map of namespaced keys. Keys starting with `Pset_` or `Qto_` use the IFC4 property set names verbatim (`Pset_WallCommon.IsExternal`); others are `<namespace>.<name>`.
+- **An unknown type is not an error.** It is validated against the base schema (id, type, placement, props as free map), kept through every round trip, drawn as a generic symbol with its name, and exported to IFC as `IfcBuildingElementProxy`. A warning lists unregistered types. A type moves into the core after its second real use.
+- Placement of anything: `placement: {host: {room, edge} | {element}, anchor: <end of the edge>, from: floor | ceiling | storey | underside}`; the numbers are one `position` observation (`along`, `height`, `depth`), so "about here, from a photo" is simply a large sigma.
+- One registry file per namespace, `types/<namespace>.yaml`, instead of one file per type.
+
+### Properties
+
+Every object with an id can carry properties. `registry/types/properties.yaml` lists the known ones with labels in both languages, kind (`choice`, `number` with unit and range, `text`, `date`, `yes_no`), choices, further words for dictation and the types they belong to: glazing, frame, U-value, opening kind, shutter, fire and smoke protection, lock, risers, stringers, material, year, manufacturer, colour, date of installation. Unknown keys are kept and shown as somebody's own.
+
+A property is written in `props` of the model or, better, as an observation: that has a source, a date and a history. The observation wins, a later one replaces an earlier one, and `null` says that nobody knows (it also takes back a value of the model or type). `nosquare prop set --type window --room Kitchen glazing=double` writes observations, `nosquare obs parse "all windows in the kitchen are double glazed"` proposes that command, `nosquare export csv` writes a table. `core.risers` and `core.stringers` change the solids of a stair.
+
+This is not an inventory: no quantities, prices or documents.
+
+### Free objects
+
+A shelf or a bench is an element with `object: <template>`, a type (`core:shelf`, `core:object`, ...) and a placement; its sizes are `dimension` observations like all others, so an estimate has a large sigma. `align: side` places its near side instead of its middle, `turn` turns it, `mirror` exchanges left and right, `colors` changes named colours.
+
+The template is one of the library (`nosquare object list`) or `model/objects/<name>.yaml`, which wins. It is data, not code:
+
+```yaml
+# model/objects/crate-shelf.yaml (invented)
+object: {name: "Crate shelf", names: {de: "Kistenregal"}, type: "core:shelf"}
+params:                       # width, depth and height are required: the box around the object
+  - {name: "width", default: 900}
+  - {name: "depth", default: 300}
+  - {name: "height", default: 1200}
+  - {name: "shelves", default: 4, min: 2, max: 12}
+parts:                        # x to the right seen from the front, y into the room, z up
+  - {name: "side", shape: "board", lies: "side", size: ["depth", "height"], thickness: 20, repeat: [{count: 2, span: ["width - 20", 0, 0]}]}
+  - {name: "shelf", shape: "board", size: ["width", "depth"], thickness: 20, repeat: [{count: "shelves", span: [0, 0, "height - 20"]}]}
+```
+
+Shapes: `box`, `board`, `wedge`, `cylinder`, `tube`, `prism`. Values are numbers or arithmetic (`+ - * /`, brackets) with parameters. Templates cannot use other templates. `check` reports objects that reach through walls, floors and ceilings, stand in front of doors or in each other.
+
+## 9. Trades: one generic network graph
+
+All building services use the same four concepts.
+
+| Concept | Meaning | Examples |
+|---|---|---|
+| `system` | one connected network with a medium | `plumb:cold_water`, `plumb:waste_water`, `plumb:gas`, `elec:circuit`, `net:ethernet`, `hvac:heating_circuit`, `hvac:ventilation`, `hvac:flue` |
+| `node` | a thing with ports and a placement | meter, distribution board, socket, switch, luminaire, tap, valve, manifold, radiator, boiler, access point, junction, surface heating area |
+| `port` | a typed connection on a node | `supply`, `return`, `in`, `out`, `L1`, `rj45-1` |
+| `segment` | a run from port to port | pipe, cable, duct, flue; with route, size, material, installation |
+
+```yaml
+# model/systems/heating-ground.yaml (invented)
+system: {id: "sys-heat-ground", type: "hvac:heating_circuit", name: "Heizkreis Erdgeschoss", medium: "water"}
+nodes:
+  - id: "n-manifold-ground"
+    type: "hvac:manifold"
+    placement: {host: {room: "r-hall", edge: ["p-h2", "p-h3"]}, anchor: "p-h2"}
+    ports: [{id: "c1-supply", role: "supply"}, {id: "c1-return", role: "return"}]
+  - id: "n-ufh-parlour"
+    type: "hvac:surface_heating"
+    surface: {host: "r-parlour", on: "floor", inset: 150}   # on: floor | ceiling | wall face
+    props: {"hvac.pipe_spacing": 150, "hvac.pipe": "PE-RT 16x2", "hvac.pattern": "spiral"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+segments:
+  - id: "g-heat-parlour-supply"
+    type: "hvac:pipe"
+    from: "n-manifold-ground/c1-supply"
+    to: "n-ufh-parlour/supply"
+    route: [{via: "p-rt1"}, {via: "p-rt2"}]              # route points, positioned by observations
+    props: {"core.installation": "in_screed", "core.visibility": "concealed", "core.evidence": ["evidence/2026-12-20-hall-floor-open.jpg"]}
+```
+
+- `controls` are logical relations between nodes: a push button acts on channel A3 of an actuator, the channel on a luminaire. They work with and without a bus; KNX is the system type `net:knx`.
+- Boxes behind plaster carry `hidden: true`; inserts of one multi-gang frame share a `gang` id. Installation height is the `height` of the position.
+- `fed_by` names the system that feeds this one. Valves are nodes of a type with `shut_off: true`, placed between two segments; `nosquare trace <id>` answers which of them closes a pipe.
+- `source` names the node a network starts from; `check` reports nodes that do not reach it.
+- Surface heating in floor, wall or ceiling is a node with a `surface` on a host face; the pipe pattern is a property, the exact loop geometry optional (LOD).
+- A chimney is a building element and, as `hvac:flue`, a segment of its system.
+- Route points are ordinary points. Shell-stage capture means: photo as evidence, a few `dimension` observations from wall edges, done before the wall is closed.
+- Queries run on the graph: everything on a circuit, everything fed through a valve, every segment inside a wall.
+- Layers in drawings and the viewer are the system types; "all water pipes in the house" is one filter.
+
+**IFC4 mapping** [assumed: class names from memory, to be verified against buildingSMART when the export is built]: storey `IfcBuildingStorey`, room `IfcSpace`, wall `IfcWall`, floor/ceiling `IfcSlab`, roof `IfcRoof`, window `IfcWindow`, door `IfcDoor`, stairs `IfcStair`, chimney `IfcChimney`, system `IfcDistributionSystem`, port `IfcDistributionPort`, pipe `IfcPipeSegment`, fitting `IfcPipeFitting`, cable `IfcCableSegment`, duct `IfcDuctSegment`, socket `IfcOutlet`, switch `IfcSwitchingDevice`, luminaire `IfcLightFixture`, sanitary `IfcSanitaryTerminal`, radiator `IfcSpaceHeater`, valve `IfcValve`, boiler `IfcBoiler`, board `IfcElectricDistributionBoard`, meter `IfcFlowMeter`, sensor `IfcSensor`, unknown `IfcBuildingElementProxy`. Surface heating has no single obvious class; planned as pipe segments with a property set.
+
+## 10. Findings and confirmed deviations
+
+`check` produces findings with a stable id (rule plus involved objects). A finding is `open`, `confirmed` or `resolved`. A confirmation records who, when, what magnitude and the evidence. It is not an exemption from measuring: it applies while the derived value stays within its band and reopens otherwise.
+
+```yaml
+# findings.yaml (invented)
+- id: "f-step-parlour-chamber"
+  rule: "level_change_between_rooms"
+  objects: ["r-parlour", "r-chamber", "op-door-parlour-chamber"]
+  status: "confirmed"
+  derived: {value: 100, sigma: 3, unit: "mm"}
+  confirmation:
+    statement: "Chamber floor is one step higher; original construction"
+    by: "owner"
+    at: "2026-12-23"
+    valid_within: 10            # reopens if the derived value leaves 100 ± 10 mm
+    evidence: ["o-2026-12-23-a-031", "o-2026-12-23-a-044", "evidence/2026-12-23-step.jpg"]
+  model: "e-step-chamber"       # the step is also an element, so drawings show it
+```
+
+Rule classes: `contradiction` (measurements disagree; never confirmable, only fixable by superseding), `anomaly` (unusual but possible; confirmable), `plan_deviation` (plan and survey differ; informational), `undetermined` (measurements missing).
+
+## 11. Derived geometry
+
+Format and rules for readers: [geometry-format.md](geometry-format.md).
+
+`derived/geometry.json` holds, per point, `x`, `y` and where known `z_floor`, `z_ceiling`, each with standard deviation and a flag `determined`; per room the polygon, surfaces, area and volume with uncertainty; per wall the solid outline and thickness range; per opening the placed quadrilateral; per segment the polyline. A header carries the tool version, the hash of all inputs and the datum.
+
+- Coordinate system: right-handed, origin at the datum point named in `building.yaml`, z = 0 at finished floor level there, x-axis along a named reference edge. North is an angle observed like anything else.
+- The adjustment fixes the datum (one point, one direction, one height) and reports any part of the building that is not tied to it instead of placing it silently.
+- Fixed solver settings, fixed iteration order and output rounded to 0.1 mm make the file reproducible. `derived/report.json` lists residuals, `conflicts` (strength `recheck` or `contradiction`, with all equally likely suspects), the estimated `scatter` and `straightness`, and `quality` per room and storey.
+- `quality.grade`: `drawing` when the least certain distance between two corners has σ ≤ 12 mm in a room, ≤ 25 mm in a storey (one line width at 1:100) and the ceiling heights are known; `view` up to 150 mm; else `sketch`. `sigma` is that distance in mm, null when a corner is not placed.
+- Equations know their source: `survey`, `plan`, `assumed`, `straight` (a point on a wall lies on the line between its corners) and `default` (square corners, usual wall thickness, door width and reveal where nobody said anything). Only `survey` can be wrong in a finding; `default` never makes a room "determined".
+
+## 12. Home Assistant binding
+
+Bindings live in their own file so the model stays independent of HA and entity renames touch one place.
+
+```yaml
+# model/bindings/home-assistant.yaml (invented)
+bindings:
+  - {target: "n-light-parlour-1", entity: "light.parlour_ceiling", role: "state"}
+  - {target: "n-ufh-parlour", entity: "climate.parlour", role: "setpoint"}
+  - {target: "r-parlour", entity: "sensor.parlour_temperature", role: "temperature"}
+  - {target: "op-parlour-window-1", entity: "binary_sensor.parlour_window", role: "open"}
+```
+
+The viewer card resolves entities through the `hass` object it is given; no token and no entity state is stored in the model. `check` can compare against an exported entity list and report bindings that point nowhere.
+
+## Files from before the name
+
+The product was called aufmass until its first release. What was made then stays readable:
+
+| Written then | Read as |
+|---|---|
+| `aufmass.yaml` marks the building | `nosquare.yaml`. If both exist, the new one counts |
+| key `aufmass` in that file | `nosquare` |
+| `format: aufmass-geometry` in `derived/geometry.json` | `nosquare-geometry`, in the drawings and the viewer |
+| measuring sheets (PDF) with the mark `aufmass-sheet` | sheets with the same id, so a sheet that was printed or sent can still be imported |
+
+The program calls the stored geometry stale until `nosquare derive` has run once. To move a building over, rename the file and the key, run `nosquare derive` and `nosquare skill install .`, and delete `.claude/skills/aufmass`. Nothing else in it holds the name.

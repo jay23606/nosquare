@@ -1,0 +1,22 @@
+types:
+  - {type: "plumb:cold_water", category: "system", names: {en: "Cold water", de: "Kaltwasser"}, ifc: "IfcDistributionSystem", color: "#2f7fd1", discipline: "water"}
+  - {type: "plumb:hot_water", category: "system", names: {en: "Hot water", de: "Warmwasser"}, ifc: "IfcDistributionSystem", color: "#d14b3a", discipline: "water"}
+  - {type: "plumb:waste_water", category: "system", names: {en: "Waste water", de: "Abwasser"}, ifc: "IfcDistributionSystem", color: "#8a6a3f", discipline: "water"}
+  - {type: "plumb:gas", category: "system", names: {en: "Gas", de: "Gas"}, ifc: "IfcDistributionSystem", color: "#d9b21f", discipline: "gas"}
+  - {type: "plumb:pipe", category: "segment", names: {en: "Pipe", de: "Rohr"}, ifc: "IfcPipeSegment"}
+  - {type: "plumb:water_entry", category: "node", names: {en: "Water service entry", de: "Wasser-Hausanschluss"}, ifc: "IfcFlowMeter", size: [300, 150, 200]}
+  - {type: "plumb:gas_entry", category: "node", names: {en: "Gas service entry", de: "Gas-Hausanschluss"}, ifc: "IfcFlowMeter", size: [300, 200, 300]}
+  - {type: "plumb:manifold", category: "node", names: {en: "Water manifold", de: "Wasserverteiler"}, ifc: "IfcPipeFitting", size: [400, 80, 200]}
+  - {type: "plumb:junction", category: "node", names: {en: "Branch", de: "Abzweig"}, ifc: "IfcPipeFitting", size: [80, 80, 80], mount: "inline"}
+  - {type: "plumb:sewer_outlet", category: "node", names: {en: "Sewer outlet", de: "Kanalanschluss"}, ifc: "IfcPipeFitting", size: [160, 160, 160], mount: "inline"}
+  - {type: "plumb:storage", category: "node", names: {en: "Hot water storage", de: "Warmwasserspeicher"}, ifc: "IfcTank", size: [600, 600, 1500]}
+  - {type: "plumb:wc", category: "node", names: {en: "Toilet", de: "WC"}, ifc: "IfcSanitaryTerminal", size: [370, 540, 400]}
+  - {type: "plumb:basin", category: "node", names: {en: "Washbasin", de: "Waschtisch"}, ifc: "IfcSanitaryTerminal", size: [600, 480, 200]}
+  - {type: "plumb:shower", category: "node", names: {en: "Shower", de: "Dusche"}, ifc: "IfcSanitaryTerminal", size: [900, 900, 40]}
+  - {type: "plumb:bathtub", category: "node", names: {en: "Bathtub", de: "Badewanne"}, ifc: "IfcSanitaryTerminal", size: [1800, 800, 580]}
+  - {type: "plumb:kitchen_sink", category: "node", names: {en: "Kitchen sink", de: "Küchenspüle"}, ifc: "IfcSanitaryTerminal", size: [600, 500, 200]}
+  - {type: "plumb:washing_machine", category: "node", names: {en: "Washing machine", de: "Waschmaschine"}, ifc: "IfcElectricAppliance", size: [600, 600, 850]}
+  - {type: "plumb:urinal", category: "node", names: {en: "Urinal", de: "Urinal"}, ifc: "IfcSanitaryTerminal", size: [350, 350, 600]}
+  - {type: "plumb:shut_off_valve", category: "node", names: {en: "Shut-off valve", de: "Absperrventil"}, ifc: "IfcValve", size: [90, 90, 90], mount: "inline", shut_off: true}
+  - {type: "plumb:angle_valve", category: "node", names: {en: "Angle valve", de: "Eckventil"}, ifc: "IfcValve", size: [50, 60, 50], shut_off: true}
+  - {type: "plumb:gas_valve", category: "node", names: {en: "Gas shut-off valve", de: "Gas-Absperrhahn"}, ifc: "IfcValve", size: [90, 90, 90], mount: "inline", shut_off: true}

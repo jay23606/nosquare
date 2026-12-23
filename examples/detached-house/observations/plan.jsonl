@@ -1,0 +1,800 @@
+{"id": "o-plan-0001", "kind": "dimension", "target": "b-outer/plaster_in", "param": "thickness", "value": 15, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0002", "kind": "dimension", "target": "b-outer/masonry", "param": "thickness", "value": 175, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0003", "kind": "dimension", "target": "b-outer/insulation", "param": "thickness", "value": 160, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0004", "kind": "dimension", "target": "b-outer/render", "param": "thickness", "value": 10, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0005", "kind": "dimension", "target": "b-bearing/plaster_a", "param": "thickness", "value": 15, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0006", "kind": "dimension", "target": "b-bearing/masonry", "param": "thickness", "value": 175, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0007", "kind": "dimension", "target": "b-bearing/plaster_b", "param": "thickness", "value": 15, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0008", "kind": "dimension", "target": "b-partition/plaster_a", "param": "thickness", "value": 15, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0009", "kind": "dimension", "target": "b-partition/masonry", "param": "thickness", "value": 115, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0010", "kind": "dimension", "target": "b-partition/plaster_b", "param": "thickness", "value": 15, "sigma": 3, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0011", "kind": "dimension", "target": "bldg-detached-house", "param": "ground", "value": -150, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0012", "kind": "dimension", "target": "bldg-detached-house", "param": "north", "value": 65, "sigma": 2, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0013", "kind": "coordinate", "at": "p-ground-x1", "value": [0, 0], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0014", "kind": "coordinate", "at": "p-ground-x2", "value": [10720, 0], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0015", "kind": "coordinate", "at": "p-ground-x3", "value": [10720, 8720], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0016", "kind": "coordinate", "at": "p-ground-x4", "value": [0, 8720], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0017", "kind": "coordinate", "at": "p-upper-x1", "value": [0, 0], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0018", "kind": "coordinate", "at": "p-upper-x2", "value": [10720, 0], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0019", "kind": "coordinate", "at": "p-upper-x3", "value": [10720, 8720], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0020", "kind": "coordinate", "at": "p-upper-x4", "value": [0, 8720], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0021", "kind": "level_transfer", "from": "s-ground", "to": "s-upper", "value": 2800, "sigma": 10, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0022", "kind": "coordinate", "at": "p-living-1", "value": [360, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0023", "kind": "coordinate", "at": "p-living-2", "value": [6760, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0024", "kind": "coordinate", "at": "p-living-3", "value": [6760, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0025", "kind": "coordinate", "at": "p-living-4", "value": [360, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0026", "kind": "dimension", "target": "r-living/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0027", "kind": "dimension", "target": "r-living/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0028", "kind": "dimension", "target": "r-living/floor/insulation", "param": "thickness", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0029", "kind": "clear_height", "at": "p-living-1", "value": 2500, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0030", "kind": "coordinate", "at": "p-kitchen-1", "value": [6965, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0031", "kind": "coordinate", "at": "p-kitchen-2", "value": [10360, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0032", "kind": "coordinate", "at": "p-kitchen-3", "value": [10360, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0033", "kind": "coordinate", "at": "p-kitchen-4", "value": [6965, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0034", "kind": "dimension", "target": "r-kitchen/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0035", "kind": "dimension", "target": "r-kitchen/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0036", "kind": "dimension", "target": "r-kitchen/floor/insulation", "param": "thickness", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0037", "kind": "clear_height", "at": "p-kitchen-1", "value": 2500, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0038", "kind": "coordinate", "at": "p-study-1", "value": [360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0039", "kind": "coordinate", "at": "p-study-2", "value": [3360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0040", "kind": "coordinate", "at": "p-study-3", "value": [3360, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0041", "kind": "coordinate", "at": "p-study-4", "value": [360, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0042", "kind": "dimension", "target": "r-study/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0043", "kind": "dimension", "target": "r-study/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0044", "kind": "dimension", "target": "r-study/floor/insulation", "param": "thickness", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0045", "kind": "clear_height", "at": "p-study-1", "value": 2500, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0046", "kind": "coordinate", "at": "p-hall-1", "value": [3505, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0047", "kind": "coordinate", "at": "p-hall-2", "value": [6760, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0048", "kind": "coordinate", "at": "p-hall-3", "value": [6760, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0049", "kind": "coordinate", "at": "p-hall-4", "value": [3505, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0050", "kind": "dimension", "target": "r-hall/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0051", "kind": "dimension", "target": "r-hall/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0052", "kind": "dimension", "target": "r-hall/floor/insulation", "param": "thickness", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0053", "kind": "clear_height", "at": "p-hall-1", "value": 2500, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0054", "kind": "coordinate", "at": "p-utility-1", "value": [6965, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0055", "kind": "coordinate", "at": "p-utility-2", "value": [10360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0056", "kind": "coordinate", "at": "p-utility-3", "value": [10360, 6460], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0057", "kind": "coordinate", "at": "p-utility-4", "value": [6965, 6460], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0058", "kind": "dimension", "target": "r-utility/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0059", "kind": "dimension", "target": "r-utility/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0060", "kind": "dimension", "target": "r-utility/floor/insulation", "param": "thickness", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0061", "kind": "clear_height", "at": "p-utility-1", "value": 2500, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0062", "kind": "coordinate", "at": "p-shower-1", "value": [6965, 6605], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0063", "kind": "coordinate", "at": "p-shower-2", "value": [10360, 6605], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0064", "kind": "coordinate", "at": "p-shower-3", "value": [10360, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0065", "kind": "coordinate", "at": "p-shower-4", "value": [6965, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0066", "kind": "dimension", "target": "r-shower/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0067", "kind": "dimension", "target": "r-shower/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0068", "kind": "dimension", "target": "r-shower/floor/insulation", "param": "thickness", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0069", "kind": "clear_height", "at": "p-shower-1", "value": 2500, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0070", "kind": "coordinate", "at": "p-bedroom-1", "value": [360, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0071", "kind": "coordinate", "at": "p-bedroom-2", "value": [5260, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0072", "kind": "coordinate", "at": "p-bedroom-3", "value": [5260, 1860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0073", "kind": "coordinate", "at": "p-bedroom-4", "value": [5260, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0074", "kind": "coordinate", "at": "p-bedroom-5", "value": [360, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0075", "kind": "coordinate", "at": "p-bedroom-6", "value": [360, 1860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0076", "kind": "dimension", "target": "r-bedroom/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0077", "kind": "dimension", "target": "r-bedroom/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0078", "kind": "dimension", "target": "r-bedroom/floor/insulation", "param": "thickness", "value": 40, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0079", "kind": "clear_height", "at": "p-bedroom-1", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0080", "kind": "clear_height", "at": "p-bedroom-2", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0081", "kind": "clear_height", "at": "p-bedroom-3", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0082", "kind": "clear_height", "at": "p-bedroom-4", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0083", "kind": "clear_height", "at": "p-bedroom-5", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0084", "kind": "clear_height", "at": "p-bedroom-6", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0085", "kind": "coordinate", "at": "p-child-1-1", "value": [5405, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0086", "kind": "coordinate", "at": "p-child-1-2", "value": [10360, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0087", "kind": "coordinate", "at": "p-child-1-3", "value": [10360, 1860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0088", "kind": "coordinate", "at": "p-child-1-4", "value": [10360, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0089", "kind": "coordinate", "at": "p-child-1-5", "value": [5405, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0090", "kind": "coordinate", "at": "p-child-1-6", "value": [5405, 1860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0091", "kind": "dimension", "target": "r-child-1/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0092", "kind": "dimension", "target": "r-child-1/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0093", "kind": "dimension", "target": "r-child-1/floor/insulation", "param": "thickness", "value": 40, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0094", "kind": "clear_height", "at": "p-child-1-1", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0095", "kind": "clear_height", "at": "p-child-1-2", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0096", "kind": "clear_height", "at": "p-child-1-3", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0097", "kind": "clear_height", "at": "p-child-1-4", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0098", "kind": "clear_height", "at": "p-child-1-5", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0099", "kind": "clear_height", "at": "p-child-1-6", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0100", "kind": "coordinate", "at": "p-child-2-1", "value": [360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0101", "kind": "coordinate", "at": "p-child-2-2", "value": [3360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0102", "kind": "coordinate", "at": "p-child-2-3", "value": [3360, 6860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0103", "kind": "coordinate", "at": "p-child-2-4", "value": [3360, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0104", "kind": "coordinate", "at": "p-child-2-5", "value": [360, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0105", "kind": "coordinate", "at": "p-child-2-6", "value": [360, 6860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0106", "kind": "dimension", "target": "r-child-2/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0107", "kind": "dimension", "target": "r-child-2/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0108", "kind": "dimension", "target": "r-child-2/floor/insulation", "param": "thickness", "value": 40, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0109", "kind": "clear_height", "at": "p-child-2-1", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0110", "kind": "clear_height", "at": "p-child-2-2", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0111", "kind": "clear_height", "at": "p-child-2-3", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0112", "kind": "clear_height", "at": "p-child-2-4", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0113", "kind": "clear_height", "at": "p-child-2-5", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0114", "kind": "clear_height", "at": "p-child-2-6", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0115", "kind": "coordinate", "at": "p-landing-1", "value": [3505, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0116", "kind": "coordinate", "at": "p-landing-2", "value": [6760, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0117", "kind": "coordinate", "at": "p-landing-3", "value": [6760, 6860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0118", "kind": "coordinate", "at": "p-landing-4", "value": [6760, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0119", "kind": "coordinate", "at": "p-landing-5", "value": [3505, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0120", "kind": "coordinate", "at": "p-landing-6", "value": [3505, 6860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0121", "kind": "dimension", "target": "r-landing/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0122", "kind": "dimension", "target": "r-landing/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0123", "kind": "dimension", "target": "r-landing/floor/insulation", "param": "thickness", "value": 40, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0124", "kind": "clear_height", "at": "p-landing-1", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0125", "kind": "clear_height", "at": "p-landing-2", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0126", "kind": "clear_height", "at": "p-landing-3", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0127", "kind": "clear_height", "at": "p-landing-4", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0128", "kind": "clear_height", "at": "p-landing-5", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0129", "kind": "clear_height", "at": "p-landing-6", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0130", "kind": "coordinate", "at": "p-bath-1", "value": [6965, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0131", "kind": "coordinate", "at": "p-bath-2", "value": [10360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0132", "kind": "coordinate", "at": "p-bath-3", "value": [10360, 6860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0133", "kind": "coordinate", "at": "p-bath-4", "value": [10360, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0134", "kind": "coordinate", "at": "p-bath-5", "value": [6965, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0135", "kind": "coordinate", "at": "p-bath-6", "value": [6965, 6860], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0136", "kind": "dimension", "target": "r-bath/floor/finish", "param": "thickness", "value": 15, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0137", "kind": "dimension", "target": "r-bath/floor/screed", "param": "thickness", "value": 65, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0138", "kind": "dimension", "target": "r-bath/floor/insulation", "param": "thickness", "value": 40, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0139", "kind": "clear_height", "at": "p-bath-1", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0140", "kind": "clear_height", "at": "p-bath-2", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0141", "kind": "clear_height", "at": "p-bath-3", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0142", "kind": "clear_height", "at": "p-bath-4", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0143", "kind": "clear_height", "at": "p-bath-5", "value": 1200, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0144", "kind": "clear_height", "at": "p-bath-6", "value": 2400, "sigma": 20, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0145", "kind": "coordinate", "at": "p-front-door-j1", "value": [6647.5, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0146", "kind": "coordinate", "at": "p-front-door-j2", "value": [5512.5, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0147", "kind": "dimension", "target": "op-front-door", "param": "height", "value": 2135, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0148", "kind": "dimension", "target": "op-front-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0149", "kind": "dimension", "target": "op-front-door", "param": "clear_width", "value": 1010, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0150", "kind": "dimension", "target": "op-front-door", "param": "clear_height", "value": 2070, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0151", "kind": "coordinate", "at": "p-study-door-j1", "value": [3360, 4467.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0152", "kind": "coordinate", "at": "p-study-door-j2", "value": [3360, 5352.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0153", "kind": "dimension", "target": "op-study-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0154", "kind": "dimension", "target": "op-study-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0155", "kind": "dimension", "target": "op-study-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0156", "kind": "dimension", "target": "op-study-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0157", "kind": "coordinate", "at": "p-living-door-j1", "value": [6502.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0158", "kind": "coordinate", "at": "p-living-door-j2", "value": [5617.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0159", "kind": "dimension", "target": "op-living-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0160", "kind": "dimension", "target": "op-living-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0161", "kind": "dimension", "target": "op-living-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0162", "kind": "dimension", "target": "op-living-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0163", "kind": "coordinate", "at": "p-utility-door-j1", "value": [6760, 4517.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0164", "kind": "coordinate", "at": "p-utility-door-j2", "value": [6760, 5402.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0165", "kind": "dimension", "target": "op-utility-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0166", "kind": "dimension", "target": "op-utility-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0167", "kind": "dimension", "target": "op-utility-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0168", "kind": "dimension", "target": "op-utility-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0169", "kind": "coordinate", "at": "p-shower-door-j1", "value": [6760, 6880], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0170", "kind": "coordinate", "at": "p-shower-door-j2", "value": [6760, 7640], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0171", "kind": "dimension", "target": "op-shower-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0172", "kind": "dimension", "target": "op-shower-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0173", "kind": "dimension", "target": "op-shower-door", "param": "clear_width", "value": 676, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0174", "kind": "dimension", "target": "op-shower-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0175", "kind": "coordinate", "at": "p-kitchen-utility-j1", "value": [10102.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0176", "kind": "coordinate", "at": "p-kitchen-utility-j2", "value": [9217.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0177", "kind": "dimension", "target": "op-kitchen-utility", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0178", "kind": "dimension", "target": "op-kitchen-utility", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0179", "kind": "dimension", "target": "op-kitchen-utility", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0180", "kind": "dimension", "target": "op-kitchen-utility", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0181", "kind": "coordinate", "at": "p-living-kitchen-j1", "value": [6760, 1380], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0182", "kind": "coordinate", "at": "p-living-kitchen-j2", "value": [6760, 3140], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0183", "kind": "dimension", "target": "op-living-kitchen", "param": "height", "value": 2135, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0184", "kind": "dimension", "target": "op-living-kitchen", "param": "sill_height", "value": 0, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0185", "kind": "coordinate", "at": "p-terrace-j1", "value": [1305, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0186", "kind": "coordinate", "at": "p-terrace-j2", "value": [3815, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0187", "kind": "dimension", "target": "op-terrace", "param": "height", "value": 2260, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0188", "kind": "dimension", "target": "op-terrace", "param": "sill_height", "value": 0, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0189", "kind": "coordinate", "at": "p-living-south-j1", "value": [4705, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0190", "kind": "coordinate", "at": "p-living-south-j2", "value": [6215, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0191", "kind": "dimension", "target": "op-living-south", "param": "height", "value": 2260, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0192", "kind": "dimension", "target": "op-living-south", "param": "sill_height", "value": 0, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0193", "kind": "coordinate", "at": "p-living-west-j1", "value": [360, 2765], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0194", "kind": "coordinate", "at": "p-living-west-j2", "value": [360, 1755], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0195", "kind": "dimension", "target": "op-living-west", "param": "height", "value": 1350, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0196", "kind": "dimension", "target": "op-living-west", "param": "sill_height", "value": 900, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0197", "kind": "coordinate", "at": "p-kitchen-south-j1", "value": [7780, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0198", "kind": "coordinate", "at": "p-kitchen-south-j2", "value": [9540, 360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0199", "kind": "dimension", "target": "op-kitchen-south", "param": "height", "value": 1150, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0200", "kind": "dimension", "target": "op-kitchen-south", "param": "sill_height", "value": 1100, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0201", "kind": "coordinate", "at": "p-kitchen-east-j1", "value": [10360, 1755], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0202", "kind": "coordinate", "at": "p-kitchen-east-j2", "value": [10360, 2765], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0203", "kind": "dimension", "target": "op-kitchen-east", "param": "height", "value": 1150, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0204", "kind": "dimension", "target": "op-kitchen-east", "param": "sill_height", "value": 1100, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0205", "kind": "coordinate", "at": "p-utility-east-j1", "value": [10360, 5180], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0206", "kind": "coordinate", "at": "p-utility-east-j2", "value": [10360, 5940], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0207", "kind": "dimension", "target": "op-utility-east", "param": "height", "value": 760, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0208", "kind": "dimension", "target": "op-utility-east", "param": "sill_height", "value": 1450, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0209", "kind": "coordinate", "at": "p-shower-north-j1", "value": [8640, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0210", "kind": "coordinate", "at": "p-shower-north-j2", "value": [7880, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0211", "kind": "dimension", "target": "op-shower-north", "param": "height", "value": 760, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0212", "kind": "dimension", "target": "op-shower-north", "param": "sill_height", "value": 1450, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0213", "kind": "coordinate", "at": "p-study-north-j1", "value": [2615, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0214", "kind": "coordinate", "at": "p-study-north-j2", "value": [1105, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0215", "kind": "dimension", "target": "op-study-north", "param": "height", "value": 1350, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0216", "kind": "dimension", "target": "op-study-north", "param": "sill_height", "value": 900, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0217", "kind": "coordinate", "at": "p-stair-window-j1", "value": [5055, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0218", "kind": "coordinate", "at": "p-stair-window-j2", "value": [3855, 8360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0219", "kind": "dimension", "target": "op-stair-window", "param": "height", "value": 2450, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0220", "kind": "dimension", "target": "op-stair-window", "param": "sill_height", "value": 1100, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0221", "kind": "coordinate", "at": "p-bedroom-door-j1", "value": [4802.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0222", "kind": "coordinate", "at": "p-bedroom-door-j2", "value": [3917.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0223", "kind": "dimension", "target": "op-bedroom-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0224", "kind": "dimension", "target": "op-bedroom-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0225", "kind": "dimension", "target": "op-bedroom-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0226", "kind": "dimension", "target": "op-bedroom-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0227", "kind": "coordinate", "at": "p-child-1-door-j1", "value": [6602.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0228", "kind": "coordinate", "at": "p-child-1-door-j2", "value": [5717.5, 4155], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0229", "kind": "dimension", "target": "op-child-1-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0230", "kind": "dimension", "target": "op-child-1-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0231", "kind": "dimension", "target": "op-child-1-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0232", "kind": "dimension", "target": "op-child-1-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0233", "kind": "coordinate", "at": "p-child-2-door-j1", "value": [3360, 4467.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0234", "kind": "coordinate", "at": "p-child-2-door-j2", "value": [3360, 5352.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0235", "kind": "dimension", "target": "op-child-2-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0236", "kind": "dimension", "target": "op-child-2-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0237", "kind": "dimension", "target": "op-child-2-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0238", "kind": "dimension", "target": "op-child-2-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0239", "kind": "coordinate", "at": "p-bath-door-j1", "value": [6760, 5517.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0240", "kind": "coordinate", "at": "p-bath-door-j2", "value": [6760, 6402.5], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0241", "kind": "dimension", "target": "op-bath-door", "param": "height", "value": 2010, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0242", "kind": "dimension", "target": "op-bath-door", "param": "sill_height", "value": 0, "sigma": 5, "reference": "structural", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0243", "kind": "dimension", "target": "op-bath-door", "param": "clear_width", "value": 801, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0244", "kind": "dimension", "target": "op-bath-door", "param": "clear_height", "value": 1972, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0245", "kind": "coordinate", "at": "p-bedroom-west-j1", "value": [360, 3715], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0246", "kind": "coordinate", "at": "p-bedroom-west-j2", "value": [360, 2205], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0247", "kind": "dimension", "target": "op-bedroom-west", "param": "height", "value": 1350, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0248", "kind": "dimension", "target": "op-bedroom-west", "param": "sill_height", "value": 900, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0249", "kind": "coordinate", "at": "p-child-1-east-j1", "value": [10360, 2205], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0250", "kind": "coordinate", "at": "p-child-1-east-j2", "value": [10360, 3715], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0251", "kind": "dimension", "target": "op-child-1-east", "param": "height", "value": 1350, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0252", "kind": "dimension", "target": "op-child-1-east", "param": "sill_height", "value": 900, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0253", "kind": "coordinate", "at": "p-child-2-west-j1", "value": [360, 6515], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0254", "kind": "coordinate", "at": "p-child-2-west-j2", "value": [360, 5005], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0255", "kind": "dimension", "target": "op-child-2-west", "param": "height", "value": 1350, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0256", "kind": "dimension", "target": "op-child-2-west", "param": "sill_height", "value": 900, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0257", "kind": "coordinate", "at": "p-bath-east-j1", "value": [10360, 5255], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0258", "kind": "coordinate", "at": "p-bath-east-j2", "value": [10360, 6265], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0259", "kind": "dimension", "target": "op-bath-east", "param": "height", "value": 1350, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0260", "kind": "dimension", "target": "op-bath-east", "param": "sill_height", "value": 900, "sigma": 5, "reference": "reveal", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0261", "kind": "coordinate", "at": "p-stair-1", "value": [4955, 5470], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0262", "kind": "coordinate", "at": "p-stair-2", "value": [4955, 7360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0263", "kind": "coordinate", "at": "p-stair-3", "value": [3955, 7360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0264", "kind": "coordinate", "at": "p-stair-4", "value": [3955, 5470], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0265", "kind": "dimension", "target": "e-stair", "param": "width", "value": 900, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0266", "kind": "dimension", "target": "e-stair", "param": "landing_depth", "value": 1000, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0267", "kind": "coordinate", "at": "p-roof-1", "value": [-300, -500, 3696.2], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0268", "kind": "coordinate", "at": "p-roof-2", "value": [11020, -500, 3696.2], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0269", "kind": "coordinate", "at": "p-roof-3", "value": [11020, 4360, 7584.2], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0270", "kind": "coordinate", "at": "p-roof-4", "value": [-300, 4360, 7584.2], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0271", "kind": "coordinate", "at": "p-roof-5", "value": [11020, 9220, 3696.2], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0272", "kind": "coordinate", "at": "p-roof-6", "value": [-300, 9220, 3696.2], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0273", "kind": "dimension", "target": "e-roof", "param": "thickness", "value": 300, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0274", "kind": "dimension", "target": "s-ground", "param": "slab_thickness", "value": 250, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0275", "kind": "dimension", "target": "s-ground", "param": "ceiling_build_up", "value": 0, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0276", "kind": "dimension", "target": "s-upper", "param": "slab_thickness", "value": 180, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0277", "kind": "coordinate", "at": "p-rafters-south-1", "value": [-260, -480, 3358], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0278", "kind": "coordinate", "at": "p-rafters-south-2", "value": [-260, 4360, 7230], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0279", "kind": "coordinate", "at": "p-rafters-south-3", "value": [10980, -480], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0280", "kind": "dimension", "target": "e-rafters-south", "param": "width", "value": 80, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0281", "kind": "dimension", "target": "e-rafters-south", "param": "height", "value": 220, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0282", "kind": "dimension", "target": "e-rafters-south", "param": "spacing", "value": 750, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0283", "kind": "coordinate", "at": "p-rafters-north-1", "value": [-260, 9200, 3358], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0284", "kind": "coordinate", "at": "p-rafters-north-2", "value": [-260, 4360, 7230], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0285", "kind": "coordinate", "at": "p-rafters-north-3", "value": [10980, 9200], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0286", "kind": "dimension", "target": "e-rafters-north", "param": "width", "value": 80, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0287", "kind": "dimension", "target": "e-rafters-north", "param": "height", "value": 220, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0288", "kind": "dimension", "target": "e-rafters-north", "param": "spacing", "value": 750, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0289", "kind": "coordinate", "at": "p-collar-ties-1", "value": [570, 1840, 5215], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0290", "kind": "coordinate", "at": "p-collar-ties-2", "value": [570, 6880, 5215], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0291", "kind": "coordinate", "at": "p-collar-ties-3", "value": [10360, 1840], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0292", "kind": "dimension", "target": "e-collar-ties", "param": "width", "value": 80, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0293", "kind": "dimension", "target": "e-collar-ties", "param": "height", "value": 180, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0294", "kind": "dimension", "target": "e-collar-ties", "param": "spacing", "value": 750, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0295", "kind": "coordinate", "at": "p-ridge-purlin-1", "value": [-260, 4360, 7250], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0296", "kind": "coordinate", "at": "p-ridge-purlin-2", "value": [10980, 4360, 7250], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0297", "kind": "dimension", "target": "e-ridge-purlin", "param": "width", "value": 140, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0298", "kind": "dimension", "target": "e-ridge-purlin", "param": "height", "value": 240, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0299", "kind": "coordinate", "at": "p-wall-plate-south-1", "value": [20, 280, 3986], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0300", "kind": "coordinate", "at": "p-wall-plate-south-2", "value": [10700, 280, 3986], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0301", "kind": "dimension", "target": "e-wall-plate-south", "param": "width", "value": 140, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0302", "kind": "dimension", "target": "e-wall-plate-south", "param": "height", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0303", "kind": "coordinate", "at": "p-wall-plate-north-1", "value": [20, 8440, 3986], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0304", "kind": "coordinate", "at": "p-wall-plate-north-2", "value": [10700, 8440, 3986], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0305", "kind": "dimension", "target": "e-wall-plate-north", "param": "width", "value": 140, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0306", "kind": "dimension", "target": "e-wall-plate-north", "param": "height", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0307", "kind": "coordinate", "at": "p-ridge-posts-1", "value": [1360, 4360, 5200], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0308", "kind": "coordinate", "at": "p-ridge-posts-2", "value": [1360, 4360, 7010], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0309", "kind": "coordinate", "at": "p-ridge-posts-3", "value": [9360, 4360], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0310", "kind": "dimension", "target": "e-ridge-posts", "param": "width", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0311", "kind": "dimension", "target": "e-ridge-posts", "param": "height", "value": 120, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0312", "kind": "dimension", "target": "e-ridge-posts", "param": "count", "value": 3, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0313", "kind": "coordinate", "at": "p-ring-beam-1", "value": [5050, 8463, 2680], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0314", "kind": "coordinate", "at": "p-ring-beam-2", "value": [10463, 8463, 2680], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0315", "kind": "coordinate", "at": "p-ring-beam-3", "value": [10463, 257, 2680], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0316", "kind": "coordinate", "at": "p-ring-beam-4", "value": [257, 257, 2680], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0317", "kind": "coordinate", "at": "p-ring-beam-5", "value": [257, 8463, 2680], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0318", "kind": "coordinate", "at": "p-ring-beam-6", "value": [3850, 8463, 2680], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0319", "kind": "dimension", "target": "e-ring-beam", "param": "width", "value": 175, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0320", "kind": "dimension", "target": "e-ring-beam", "param": "height", "value": 180, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0321", "kind": "dimension", "target": "e-lintel-front-door", "param": "height", "value": 240, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0322", "kind": "dimension", "target": "e-lintel-front-door", "param": "width", "value": 175, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0323", "kind": "dimension", "target": "e-lintel-front-door", "param": "bearing", "value": 200, "sigma": 5, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0324", "kind": "coordinate", "at": "p-pipe-shaft-1", "value": [10000, 6605], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0325", "kind": "coordinate", "at": "p-pipe-shaft-2", "value": [10360, 6605], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0326", "kind": "coordinate", "at": "p-pipe-shaft-3", "value": [10360, 6905], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0327", "kind": "coordinate", "at": "p-pipe-shaft-4", "value": [10000, 6905], "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0328", "kind": "chain", "axis": "x", "points": ["p-ground-x1", "p-living-1", "p-living-2", "p-kitchen-1", "p-kitchen-2", "p-ground-x2"], "values": [360, 6400, 205, 3395, 360], "drawing": "A-101", "total": 10720, "revision": "b", "issued": "2025-09-15", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0329", "kind": "chain", "axis": "y", "points": ["p-ground-x1", "p-living-1", "p-living-4", "p-study-1", "p-study-4", "p-ground-x4"], "values": [360, 3795, 205, 4000, 360], "drawing": "A-101", "total": 8720, "revision": "b", "issued": "2025-09-15", "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0330", "kind": "position", "target": "n-water-entry", "along": 400, "height": 1000, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0331", "kind": "position", "target": "n-hot-water-tank", "along": 1500, "height": 750, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0332", "kind": "position", "target": "n-cold-manifold", "along": 1100, "height": 1300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0333", "kind": "position", "target": "n-hot-manifold", "along": 1600, "height": 1300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0334", "kind": "position", "target": "n-cold-riser", "along": 1650, "height": 200, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0335", "kind": "position", "target": "n-hot-riser", "along": 1650, "height": 200, "depth": 300, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0336", "kind": "position", "target": "n-sewer", "along": 150, "height": -450, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0337", "kind": "position", "target": "n-stack-base", "along": 150, "height": -380, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0338", "kind": "position", "target": "n-stack-upper", "along": 1650, "height": -230, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0339", "kind": "position", "target": "n-main-water-valve", "along": 700, "height": 1000, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0340", "kind": "position", "target": "p-cold-water-2-1", "along": 700, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0341", "kind": "position", "target": "p-cold-water-2-2", "along": 1100, "height": -80, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0342", "kind": "position", "target": "p-cold-water-2-3", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0343", "kind": "position", "target": "n-tank-valve", "along": 1495, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0344", "kind": "position", "target": "p-cold-water-3-1", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0345", "kind": "position", "target": "p-cold-water-3-2", "along": 1495, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0346", "kind": "position", "target": "p-cold-water-3-3", "along": 1495, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0347", "kind": "position", "target": "p-hot-water-1-1", "along": 1440, "height": -80, "depth": 60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0348", "kind": "position", "target": "p-hot-water-1-2", "along": 1540, "height": -80, "depth": 60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0349", "kind": "position", "target": "p-hot-water-1-3", "along": 1540, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0350", "kind": "position", "target": "n-cold-riser-valve", "along": 800, "height": 1600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0351", "kind": "position", "target": "p-cold-water-6-1", "along": 800, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0352", "kind": "position", "target": "p-cold-water-6-2", "along": 200, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0353", "kind": "position", "target": "p-cold-water-6-3", "along": 200, "height": 2650, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0354", "kind": "position", "target": "n-hot-riser-valve", "along": 1350, "height": 1600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0355", "kind": "position", "target": "p-hot-water-3-1", "along": 1350, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0356", "kind": "position", "target": "p-hot-water-3-2", "along": 300, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0357", "kind": "position", "target": "p-hot-water-3-3", "along": 300, "height": 2600, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0358", "kind": "position", "target": "n-wc-shower", "along": 700, "height": 200, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0359", "kind": "position", "target": "n-cold-water-valve-wc-shower", "along": 700, "height": 750, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0360", "kind": "position", "target": "p-cold-water-7-1", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0361", "kind": "position", "target": "p-cold-water-7-2", "along": 700, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0362", "kind": "position", "target": "p-cold-water-7-3", "along": 700, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0363", "kind": "position", "target": "p-waste-water-3-1", "along": 700, "height": -160, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0364", "kind": "position", "target": "p-waste-water-3-2", "along": 150, "height": -171, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0365", "kind": "position", "target": "p-waste-water-3-3", "along": 150, "height": -173.1, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0366", "kind": "position", "target": "n-basin-shower", "along": 1695, "height": 850, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0367", "kind": "position", "target": "n-cold-water-valve-basin-shower", "along": 1625, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0368", "kind": "position", "target": "p-cold-water-9-1", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0369", "kind": "position", "target": "p-cold-water-9-2", "along": 1625, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0370", "kind": "position", "target": "p-cold-water-9-3", "along": 1625, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0371", "kind": "position", "target": "n-hot-water-valve-basin-shower", "along": 1620, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0372", "kind": "position", "target": "p-hot-water-4-1", "along": 1540, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0373", "kind": "position", "target": "p-hot-water-4-2", "along": 1680, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0374", "kind": "position", "target": "p-hot-water-4-3", "along": 1680, "height": -80, "depth": 60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0375", "kind": "position", "target": "p-waste-water-4-1", "along": 1695, "height": -160, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0376", "kind": "position", "target": "p-waste-water-4-2", "along": 150, "height": -191, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0377", "kind": "position", "target": "p-waste-water-4-3", "along": 150, "height": -193.1, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0378", "kind": "position", "target": "n-shower-ground", "along": 450, "height": 20, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0379", "kind": "position", "target": "n-cold-water-valve-shower-ground", "along": 525, "height": 1050, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0380", "kind": "position", "target": "p-cold-water-11-1", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0381", "kind": "position", "target": "p-cold-water-11-2", "along": 525, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0382", "kind": "position", "target": "p-cold-water-11-3", "along": 525, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0383", "kind": "position", "target": "n-hot-water-valve-shower-ground", "along": 375, "height": 1050, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0384", "kind": "position", "target": "p-hot-water-6-1", "along": 1540, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0385", "kind": "position", "target": "p-hot-water-6-2", "along": 315, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0386", "kind": "position", "target": "p-hot-water-6-3", "along": 315, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0387", "kind": "position", "target": "p-waste-water-5-1", "along": 450, "height": -160, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0388", "kind": "position", "target": "p-waste-water-5-2", "along": 150, "height": -166, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0389", "kind": "position", "target": "p-waste-water-5-3", "along": 150, "height": -199, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0390", "kind": "position", "target": "n-kitchen-sink", "along": 1695, "height": 850, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0391", "kind": "position", "target": "n-cold-water-valve-kitchen-sink", "along": 1625, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0392", "kind": "position", "target": "p-cold-water-13-1", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0393", "kind": "position", "target": "p-cold-water-13-2", "along": 1625, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0394", "kind": "position", "target": "p-cold-water-13-3", "along": 1625, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0395", "kind": "position", "target": "n-hot-water-valve-kitchen-sink", "along": 1620, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0396", "kind": "position", "target": "p-hot-water-8-1", "along": 1540, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0397", "kind": "position", "target": "p-hot-water-8-2", "along": 1680, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0398", "kind": "position", "target": "p-hot-water-8-3", "along": 1680, "height": -80, "depth": 60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0399", "kind": "position", "target": "p-waste-water-6-1", "along": 1695, "height": -160, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0400", "kind": "position", "target": "p-waste-water-6-2", "along": 150, "height": -191, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0401", "kind": "position", "target": "p-waste-water-6-3", "along": 150, "height": -318, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0402", "kind": "position", "target": "n-washer", "along": 1095, "height": 425, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0403", "kind": "position", "target": "n-cold-water-valve-washer", "along": 1095, "height": 1000, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0404", "kind": "position", "target": "p-cold-water-15-1", "along": 1100, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0405", "kind": "position", "target": "p-cold-water-15-2", "along": 1095, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0406", "kind": "position", "target": "p-waste-water-7-1", "along": 1095, "height": -160, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0407", "kind": "position", "target": "p-waste-water-7-2", "along": 150, "height": -203, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0408", "kind": "position", "target": "p-waste-water-7-3", "along": 150, "height": -208, "depth": 105, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0409", "kind": "position", "target": "n-wc-bath", "along": 1050, "height": 200, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0410", "kind": "position", "target": "n-cold-water-valve-wc-bath", "along": 1050, "height": 750, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0411", "kind": "position", "target": "p-cold-water-17-1", "along": 1650, "height": -80, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0412", "kind": "position", "target": "p-cold-water-17-2", "along": 1650, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0413", "kind": "position", "target": "p-cold-water-17-3", "along": 1050, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0414", "kind": "position", "target": "p-waste-water-8-1", "along": 1050, "height": -130, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0415", "kind": "position", "target": "p-waste-water-8-2", "along": 1050, "height": -133, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0416", "kind": "position", "target": "p-waste-water-8-3", "along": 1650, "height": -145, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0417", "kind": "position", "target": "n-basin-bath", "along": 700, "height": 850, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0418", "kind": "position", "target": "n-cold-water-valve-basin-bath", "along": 625, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0419", "kind": "position", "target": "p-cold-water-19-1", "along": 1650, "height": -80, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0420", "kind": "position", "target": "p-cold-water-19-2", "along": 1650, "height": -80, "depth": 625, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0421", "kind": "position", "target": "p-cold-water-19-3", "along": 625, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0422", "kind": "position", "target": "n-hot-water-valve-basin-bath", "along": 775, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0423", "kind": "position", "target": "p-hot-water-10-1", "along": 1590, "height": -80, "depth": 240, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0424", "kind": "position", "target": "p-hot-water-10-2", "along": 1590, "height": -80, "depth": 715, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0425", "kind": "position", "target": "p-hot-water-10-3", "along": 715, "height": -80, "depth": 60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0426", "kind": "position", "target": "p-waste-water-9-1", "along": 700, "height": -130, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0427", "kind": "position", "target": "p-waste-water-9-2", "along": 150, "height": -141, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0428", "kind": "position", "target": "p-waste-water-9-3", "along": 1650, "height": -188, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0429", "kind": "position", "target": "n-shower-bath", "along": 695, "height": 20, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0430", "kind": "position", "target": "n-cold-water-valve-shower-bath", "along": 770, "height": 1050, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0431", "kind": "position", "target": "p-cold-water-21-1", "along": 1650, "height": -80, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0432", "kind": "position", "target": "p-cold-water-21-2", "along": 1650, "height": -80, "depth": 770, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0433", "kind": "position", "target": "p-cold-water-21-3", "along": 770, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0434", "kind": "position", "target": "n-hot-water-valve-shower-bath", "along": 620, "height": 1050, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0435", "kind": "position", "target": "p-hot-water-12-1", "along": 1590, "height": -80, "depth": 240, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0436", "kind": "position", "target": "p-hot-water-12-2", "along": 1590, "height": -80, "depth": 680, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0437", "kind": "position", "target": "p-hot-water-12-3", "along": 680, "height": -80, "depth": 60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0438", "kind": "position", "target": "p-waste-water-10-1", "along": 695, "height": -130, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0439", "kind": "position", "target": "p-waste-water-10-2", "along": 150, "height": -181, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0440", "kind": "position", "target": "p-waste-water-10-3", "along": 1650, "height": -228, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0441", "kind": "position", "target": "n-tub-bath", "along": 1695, "height": 290, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0442", "kind": "position", "target": "n-cold-water-valve-tub-bath", "along": 1620, "height": 700, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0443", "kind": "position", "target": "p-cold-water-23-1", "along": 1650, "height": -80, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0444", "kind": "position", "target": "p-cold-water-23-2", "along": 1650, "height": -80, "depth": 1620, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0445", "kind": "position", "target": "p-cold-water-23-3", "along": 1620, "height": -80, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0446", "kind": "position", "target": "n-hot-water-valve-tub-bath", "along": 1625, "height": 700, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0447", "kind": "position", "target": "p-hot-water-14-1", "along": 1590, "height": -80, "depth": 240, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0448", "kind": "position", "target": "p-hot-water-14-2", "along": 1590, "height": -80, "depth": 1565, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0449", "kind": "position", "target": "p-hot-water-14-3", "along": 1565, "height": -80, "depth": -60, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0450", "kind": "position", "target": "p-waste-water-11-1", "along": 1695, "height": -130, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0451", "kind": "position", "target": "p-waste-water-11-2", "along": 150, "height": -161, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0452", "kind": "position", "target": "p-waste-water-11-3", "along": 1650, "height": -194, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0453", "kind": "position", "target": "n-heat-pump", "along": 350, "height": 900, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0454", "kind": "position", "target": "n-heat-pump-outdoor", "along": 900, "height": 400, "depth": -885, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0455", "kind": "position", "target": "n-manifold-ground", "along": 1700, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0456", "kind": "position", "target": "n-manifold-upper", "along": 1100, "height": 500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0457", "kind": "position", "target": "n-outdoor-valve-supply", "along": 500, "height": 400, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0458", "kind": "position", "target": "n-outdoor-valve-return", "along": 350, "height": 400, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0459", "kind": "position", "target": "p-heating-1-1", "along": 500, "height": 400, "depth": -885, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0460", "kind": "position", "target": "p-heating-2-1", "along": 500, "height": 2350, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0461", "kind": "position", "target": "p-heating-2-2", "along": 500, "height": 2350, "depth": 350, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0462", "kind": "position", "target": "p-heating-2-3", "along": 350, "height": 2350, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0463", "kind": "position", "target": "p-heating-3-1", "along": 350, "height": 400, "depth": -885, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0464", "kind": "position", "target": "p-heating-4-1", "along": 350, "height": 2390, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0465", "kind": "position", "target": "p-heating-4-2", "along": 350, "height": 2390, "depth": 350, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0466", "kind": "position", "target": "p-heating-4-3", "along": 350, "height": 2390, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0467", "kind": "position", "target": "n-manifold-ground-valve-supply", "along": 1270, "height": 350, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0468", "kind": "position", "target": "n-manifold-ground-valve-return", "along": 1170, "height": 350, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0469", "kind": "position", "target": "p-heating-5-1", "along": 350, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0470", "kind": "position", "target": "p-heating-5-2", "along": 1900, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0471", "kind": "position", "target": "p-heating-5-3", "along": 1270, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0472", "kind": "position", "target": "p-heating-7-1", "along": 300, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0473", "kind": "position", "target": "p-heating-7-2", "along": 1850, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0474", "kind": "position", "target": "p-heating-7-3", "along": 1220, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0475", "kind": "position", "target": "n-manifold-upper-valve-supply", "along": 1530, "height": 350, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0476", "kind": "position", "target": "n-manifold-upper-valve-return", "along": 1630, "height": 350, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0477", "kind": "position", "target": "p-heating-9-1", "along": 1900, "height": -60, "depth": 350, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0478", "kind": "position", "target": "p-heating-9-2", "along": 1900, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0479", "kind": "position", "target": "p-heating-9-3", "along": 1530, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0480", "kind": "position", "target": "p-heating-11-1", "along": 1850, "height": -60, "depth": 300, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0481", "kind": "position", "target": "p-heating-11-2", "along": 1850, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0482", "kind": "position", "target": "p-heating-11-3", "along": 1580, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0483", "kind": "position", "target": "p-heating-13-1", "along": 350, "height": 2300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0484", "kind": "position", "target": "p-heating-13-2", "along": 1500, "height": 2300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0485", "kind": "position", "target": "p-heating-13-3", "along": 1500, "height": 2300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0486", "kind": "position", "target": "p-heating-14-1", "along": 300, "height": 2300, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0487", "kind": "position", "target": "p-heating-14-2", "along": 1450, "height": 2300, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0488", "kind": "position", "target": "p-heating-14-3", "along": 1450, "height": 2300, "depth": 50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0489", "kind": "position", "target": "n-ufh-living", "along": 1200, "height": -40, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0490", "kind": "position", "target": "p-heating-15-1", "along": 1700, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0491", "kind": "position", "target": "p-heating-15-2", "along": 1700, "height": -60, "depth": 1200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0492", "kind": "position", "target": "p-heating-15-3", "along": 1200, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0493", "kind": "position", "target": "p-heating-16-1", "along": 1750, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0494", "kind": "position", "target": "p-heating-16-2", "along": 1750, "height": -60, "depth": 1150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0495", "kind": "position", "target": "p-heating-16-3", "along": 1150, "height": -60, "depth": 145, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0496", "kind": "position", "target": "n-ufh-kitchen", "along": 695, "height": -40, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0497", "kind": "position", "target": "p-heating-17-1", "along": 1700, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0498", "kind": "position", "target": "p-heating-17-2", "along": 695, "height": -60, "depth": 400, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0499", "kind": "position", "target": "p-heating-17-3", "along": 695, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0500", "kind": "position", "target": "p-heating-18-1", "along": 1750, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0501", "kind": "position", "target": "p-heating-18-2", "along": 745, "height": -60, "depth": 350, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0502", "kind": "position", "target": "p-heating-18-3", "along": 745, "height": -60, "depth": 145, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0503", "kind": "position", "target": "n-ufh-study", "along": 1400, "height": -40, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0504", "kind": "position", "target": "p-heating-19-1", "along": 1700, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0505", "kind": "position", "target": "p-heating-19-2", "along": 1700, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0506", "kind": "position", "target": "p-heating-19-3", "along": 1400, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0507", "kind": "position", "target": "p-heating-20-1", "along": 1750, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0508", "kind": "position", "target": "p-heating-20-2", "along": 1750, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0509", "kind": "position", "target": "p-heating-20-3", "along": 1450, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0510", "kind": "position", "target": "n-ufh-hall", "along": 1600, "height": -40, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0511", "kind": "position", "target": "p-heating-21-1", "along": 1700, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0512", "kind": "position", "target": "p-heating-21-2", "along": 1700, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0513", "kind": "position", "target": "p-heating-21-3", "along": 1600, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0514", "kind": "position", "target": "p-heating-22-1", "along": 1750, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0515", "kind": "position", "target": "p-heating-22-2", "along": 1750, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0516", "kind": "position", "target": "p-heating-22-3", "along": 1650, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0517", "kind": "position", "target": "n-ufh-shower", "along": 200, "height": -40, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0518", "kind": "position", "target": "p-heating-23-1", "along": 1700, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0519", "kind": "position", "target": "p-heating-23-2", "along": 400, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0520", "kind": "position", "target": "p-heating-23-3", "along": 200, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0521", "kind": "position", "target": "p-heating-24-1", "along": 1750, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0522", "kind": "position", "target": "p-heating-24-2", "along": 350, "height": -60, "depth": 245, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0523", "kind": "position", "target": "p-heating-24-3", "along": 245, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0524", "kind": "position", "target": "n-ufh-bedroom", "along": 200, "height": -40, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0525", "kind": "position", "target": "p-heating-25-1", "along": 1100, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0526", "kind": "position", "target": "p-heating-25-2", "along": 1355, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0527", "kind": "position", "target": "p-heating-25-3", "along": 200, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0528", "kind": "position", "target": "p-heating-26-1", "along": 1050, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0529", "kind": "position", "target": "p-heating-26-2", "along": 1405, "height": -60, "depth": 145, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0530", "kind": "position", "target": "p-heating-26-3", "along": 150, "height": -60, "depth": 145, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0531", "kind": "position", "target": "n-ufh-child-1", "along": 1255, "height": -40, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0532", "kind": "position", "target": "p-heating-27-1", "along": 1100, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0533", "kind": "position", "target": "p-heating-27-2", "along": 1100, "height": -60, "depth": 100, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0534", "kind": "position", "target": "p-heating-27-3", "along": 1255, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0535", "kind": "position", "target": "p-heating-28-1", "along": 1050, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0536", "kind": "position", "target": "p-heating-28-2", "along": 1050, "height": -60, "depth": 50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0537", "kind": "position", "target": "p-heating-28-3", "along": 1305, "height": -60, "depth": 145, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0538", "kind": "position", "target": "n-ufh-child-2", "along": 1400, "height": -40, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0539", "kind": "position", "target": "p-heating-29-1", "along": 1100, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0540", "kind": "position", "target": "p-heating-29-2", "along": 1100, "height": -60, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0541", "kind": "position", "target": "p-heating-29-3", "along": 700, "height": -60, "depth": 600, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0542", "kind": "position", "target": "p-heating-29-4", "along": 600, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0543", "kind": "position", "target": "p-heating-29-5", "along": 1400, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0544", "kind": "position", "target": "p-heating-30-1", "along": 1050, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0545", "kind": "position", "target": "p-heating-30-2", "along": 1050, "height": -60, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0546", "kind": "position", "target": "p-heating-30-3", "along": 700, "height": -60, "depth": 600, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0547", "kind": "position", "target": "p-heating-30-4", "along": 600, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0548", "kind": "position", "target": "p-heating-30-5", "along": 1450, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0549", "kind": "position", "target": "n-ufh-landing", "along": 300, "height": -40, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0550", "kind": "position", "target": "p-heating-31-1", "along": 1100, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0551", "kind": "position", "target": "p-heating-31-2", "along": 1100, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0552", "kind": "position", "target": "p-heating-31-3", "along": 300, "height": -60, "depth": 200, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0553", "kind": "position", "target": "p-heating-32-1", "along": 1050, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0554", "kind": "position", "target": "p-heating-32-2", "along": 1050, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0555", "kind": "position", "target": "p-heating-32-3", "along": 350, "height": -60, "depth": 150, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0556", "kind": "position", "target": "n-ufh-bath", "along": 1400, "height": -40, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0557", "kind": "position", "target": "p-heating-33-1", "along": 1100, "height": -60, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0558", "kind": "position", "target": "p-heating-33-2", "along": 1100, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0559", "kind": "position", "target": "p-heating-33-3", "along": 1400, "height": -60, "depth": 195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0560", "kind": "position", "target": "p-heating-34-1", "along": 1050, "height": -60, "depth": -50, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0561", "kind": "position", "target": "p-heating-34-2", "along": 1050, "height": -60, "depth": 245, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0562", "kind": "position", "target": "p-heating-34-3", "along": 1350, "height": -60, "depth": 245, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0563", "kind": "position", "target": "n-power-entry", "along": 850, "height": 1500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0564", "kind": "position", "target": "n-board", "along": 400, "height": 1400, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0565", "kind": "position", "target": "p-supply-1-1", "along": 850, "height": 2300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0566", "kind": "position", "target": "p-supply-1-2", "along": 400, "height": 2300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0567", "kind": "position", "target": "n-so-living-1", "along": 600, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0568", "kind": "position", "target": "n-so-living-2", "along": 495, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0569", "kind": "position", "target": "n-so-living-3", "along": 3100, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0570", "kind": "position", "target": "n-so-living-4", "along": 400, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0571", "kind": "position", "target": "n-so-living-5", "along": 700, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0572", "kind": "position", "target": "n-so-living-6", "along": 2500, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0573", "kind": "position", "target": "p-circuit-living-1-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0574", "kind": "position", "target": "p-circuit-living-1-2", "along": 1700, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0575", "kind": "position", "target": "p-circuit-living-1-3", "along": 600, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0576", "kind": "position", "target": "p-circuit-living-2-1", "along": 600, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0577", "kind": "position", "target": "p-circuit-living-2-2", "along": 495, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0578", "kind": "position", "target": "p-circuit-living-3-1", "along": 495, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0579", "kind": "position", "target": "p-circuit-living-3-2", "along": 3100, "height": 2650, "depth": 495, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0580", "kind": "position", "target": "p-circuit-living-3-3", "along": 3100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0581", "kind": "position", "target": "p-circuit-living-4-1", "along": 3100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0582", "kind": "position", "target": "p-circuit-living-4-2", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0583", "kind": "position", "target": "p-circuit-living-5-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0584", "kind": "position", "target": "p-circuit-living-5-2", "along": 0, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0585", "kind": "position", "target": "p-circuit-living-5-3", "along": 700, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0586", "kind": "position", "target": "p-circuit-living-6-1", "along": 700, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0587", "kind": "position", "target": "p-circuit-living-6-2", "along": 2500, "height": 2650, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0588", "kind": "position", "target": "p-circuit-living-6-3", "along": 2500, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0589", "kind": "position", "target": "n-so-kitchen-1", "along": 395, "height": 1150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0590", "kind": "position", "target": "n-so-kitchen-2", "along": 400, "height": 1150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0591", "kind": "position", "target": "n-so-kitchen-3", "along": 700, "height": 1150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0592", "kind": "position", "target": "n-so-kitchen-4", "along": 795, "height": 1150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0593", "kind": "position", "target": "p-circuit-kitchen-1-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0594", "kind": "position", "target": "p-circuit-kitchen-1-2", "along": 400, "height": 2650, "depth": 395, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0595", "kind": "position", "target": "p-circuit-kitchen-1-3", "along": 395, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0596", "kind": "position", "target": "p-circuit-kitchen-2-1", "along": 395, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0597", "kind": "position", "target": "p-circuit-kitchen-2-2", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0598", "kind": "position", "target": "p-circuit-kitchen-3-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0599", "kind": "position", "target": "p-circuit-kitchen-3-2", "along": 0, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0600", "kind": "position", "target": "p-circuit-kitchen-3-3", "along": 700, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0601", "kind": "position", "target": "p-circuit-kitchen-4-1", "along": 700, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0602", "kind": "position", "target": "p-circuit-kitchen-4-2", "along": 795, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0603", "kind": "position", "target": "n-cooker", "along": 1100, "height": 400, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0604", "kind": "position", "target": "p-circuit-cooker-1-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0605", "kind": "position", "target": "p-circuit-cooker-1-2", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0606", "kind": "position", "target": "p-circuit-cooker-1-3", "along": 1100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0607", "kind": "position", "target": "n-so-study-1", "along": 100, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0608", "kind": "position", "target": "n-so-study-2", "along": 400, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0609", "kind": "position", "target": "n-so-study-3", "along": 400, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0610", "kind": "position", "target": "n-so-study-4", "along": 300, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0611", "kind": "position", "target": "p-circuit-study-1-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0612", "kind": "position", "target": "p-circuit-study-1-2", "along": 100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0613", "kind": "position", "target": "p-circuit-study-1-3", "along": 100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0614", "kind": "position", "target": "p-circuit-study-2-1", "along": 100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0615", "kind": "position", "target": "p-circuit-study-2-2", "along": 100, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0616", "kind": "position", "target": "p-circuit-study-2-3", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0617", "kind": "position", "target": "p-circuit-study-3-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0618", "kind": "position", "target": "p-circuit-study-3-2", "along": 400, "height": 2650, "depth": 400, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0619", "kind": "position", "target": "p-circuit-study-3-3", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0620", "kind": "position", "target": "p-circuit-study-4-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0621", "kind": "position", "target": "p-circuit-study-4-2", "along": 0, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0622", "kind": "position", "target": "p-circuit-study-4-3", "along": 300, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0623", "kind": "position", "target": "n-so-utility-1", "along": 795, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0624", "kind": "position", "target": "n-so-shower-1", "along": 1095, "height": 1150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0625", "kind": "position", "target": "p-circuit-utility-1-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0626", "kind": "position", "target": "p-circuit-utility-1-2", "along": 795, "height": 2650, "depth": 400, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0627", "kind": "position", "target": "p-circuit-utility-1-3", "along": 795, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0628", "kind": "position", "target": "p-circuit-utility-2-1", "along": 795, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0629", "kind": "position", "target": "p-circuit-utility-2-2", "along": 1095, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0630", "kind": "position", "target": "p-circuit-utility-2-3", "along": 1095, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0631", "kind": "position", "target": "p-circuit-heat-pump-1-1", "along": 400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0632", "kind": "position", "target": "p-circuit-heat-pump-1-2", "along": 400, "height": 2650, "depth": 350, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0633", "kind": "position", "target": "p-circuit-heat-pump-1-3", "along": 350, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0634", "kind": "position", "target": "n-so-south-1", "along": 700, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0635", "kind": "position", "target": "n-so-south-2", "along": 300, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0636", "kind": "position", "target": "n-so-south-3", "along": 1700, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0637", "kind": "position", "target": "n-so-south-4", "along": 700, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0638", "kind": "position", "target": "n-so-south-5", "along": 1700, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0639", "kind": "position", "target": "n-so-south-6", "along": 300, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0640", "kind": "position", "target": "p-circuit-bedrooms-1-1", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0641", "kind": "position", "target": "p-circuit-bedrooms-1-2", "along": 1560, "height": -100, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0642", "kind": "position", "target": "p-circuit-bedrooms-1-3", "along": 700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0643", "kind": "position", "target": "p-circuit-bedrooms-2-1", "along": 700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0644", "kind": "position", "target": "p-circuit-bedrooms-2-2", "along": 700, "height": -100, "depth": 300, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0645", "kind": "position", "target": "p-circuit-bedrooms-2-3", "along": 300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0646", "kind": "position", "target": "p-circuit-bedrooms-3-1", "along": 300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0647", "kind": "position", "target": "p-circuit-bedrooms-3-2", "along": 0, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0648", "kind": "position", "target": "p-circuit-bedrooms-3-3", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0649", "kind": "position", "target": "p-circuit-bedrooms-4-1", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0650", "kind": "position", "target": "p-circuit-bedrooms-4-2", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0651", "kind": "position", "target": "p-circuit-bedrooms-4-3", "along": 700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0652", "kind": "position", "target": "p-circuit-bedrooms-5-1", "along": 700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0653", "kind": "position", "target": "p-circuit-bedrooms-5-2", "along": 700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0654", "kind": "position", "target": "p-circuit-bedrooms-5-3", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0655", "kind": "position", "target": "p-circuit-bedrooms-6-1", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0656", "kind": "position", "target": "p-circuit-bedrooms-6-2", "along": 1700, "height": -100, "depth": 300, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0657", "kind": "position", "target": "p-circuit-bedrooms-6-3", "along": 300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0658", "kind": "position", "target": "n-so-north-1", "along": 1000, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0659", "kind": "position", "target": "n-so-north-2", "along": 300, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0660", "kind": "position", "target": "n-so-north-3", "along": 1300, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0661", "kind": "position", "target": "n-so-north-4", "along": 1400, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0662", "kind": "position", "target": "p-circuit-north-1-1", "along": 1700, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0663", "kind": "position", "target": "p-circuit-north-1-2", "along": 1700, "height": -100, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0664", "kind": "position", "target": "p-circuit-north-1-3", "along": 700, "height": -100, "depth": 600, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0665", "kind": "position", "target": "p-circuit-north-1-4", "along": 600, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0666", "kind": "position", "target": "p-circuit-north-1-5", "along": 1000, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0667", "kind": "position", "target": "p-circuit-north-2-1", "along": 1000, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0668", "kind": "position", "target": "p-circuit-north-2-2", "along": 1000, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0669", "kind": "position", "target": "p-circuit-north-2-3", "along": 300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0670", "kind": "position", "target": "p-circuit-north-3-1", "along": 300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0671", "kind": "position", "target": "p-circuit-north-3-2", "along": 1300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0672", "kind": "position", "target": "p-circuit-north-4-1", "along": 1300, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0673", "kind": "position", "target": "p-circuit-north-4-2", "along": 0, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0674", "kind": "position", "target": "p-circuit-north-4-3", "along": 1400, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0675", "kind": "position", "target": "n-actuator-light", "along": 450, "height": 1500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0676", "kind": "position", "target": "n-light-living-a", "along": 1900, "height": 2470, "depth": 1895, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0677", "kind": "position", "target": "p-circuit-lights-2-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0678", "kind": "position", "target": "p-circuit-lights-2-2", "along": 1895, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0679", "kind": "position", "target": "p-circuit-lights-2-3", "along": 1900, "height": 2650, "depth": 1895, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0680", "kind": "position", "target": "n-light-living-b", "along": 1895, "height": 2470, "depth": 1800, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0681", "kind": "position", "target": "p-circuit-lights-3-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0682", "kind": "position", "target": "p-circuit-lights-3-2", "along": 1895, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0683", "kind": "position", "target": "p-circuit-lights-3-3", "along": 1895, "height": 2650, "depth": 1800, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0684", "kind": "position", "target": "n-light-kitchen", "along": 1895, "height": 2470, "depth": 1695, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0685", "kind": "position", "target": "p-circuit-lights-4-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0686", "kind": "position", "target": "p-circuit-lights-4-2", "along": 1695, "height": 2650, "depth": 450, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0687", "kind": "position", "target": "p-circuit-lights-4-3", "along": 1895, "height": 2650, "depth": 1695, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0688", "kind": "position", "target": "n-light-study", "along": 2000, "height": 2470, "depth": 1500, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0689", "kind": "position", "target": "p-circuit-lights-5-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0690", "kind": "position", "target": "p-circuit-lights-5-2", "along": 1650, "height": 2650, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0691", "kind": "position", "target": "p-circuit-lights-5-3", "along": 700, "height": 2650, "depth": 600, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0692", "kind": "position", "target": "p-circuit-lights-5-4", "along": 1500, "height": 2650, "depth": 600, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0693", "kind": "position", "target": "p-circuit-lights-5-5", "along": 2000, "height": 2650, "depth": 1500, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0694", "kind": "position", "target": "n-light-hall", "along": 2000, "height": 2470, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0695", "kind": "position", "target": "p-circuit-lights-6-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0696", "kind": "position", "target": "p-circuit-lights-6-2", "along": 1650, "height": 2650, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0697", "kind": "position", "target": "p-circuit-lights-6-3", "along": 2000, "height": 2650, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0698", "kind": "position", "target": "n-light-utility", "along": 1695, "height": 2470, "depth": 1000, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0699", "kind": "position", "target": "p-circuit-lights-7-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0700", "kind": "position", "target": "p-circuit-lights-7-2", "along": 1695, "height": 2650, "depth": 450, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0701", "kind": "position", "target": "p-circuit-lights-7-3", "along": 1695, "height": 2650, "depth": 1000, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0702", "kind": "position", "target": "n-light-shower", "along": 1695, "height": 2470, "depth": 855, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0703", "kind": "position", "target": "p-circuit-lights-8-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0704", "kind": "position", "target": "p-circuit-lights-8-2", "along": 1695, "height": 2650, "depth": 450, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0705", "kind": "position", "target": "p-circuit-lights-8-3", "along": 1695, "height": 2650, "depth": 855, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0706", "kind": "position", "target": "n-light-bedroom", "along": 2450, "height": 2370, "depth": 1195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0707", "kind": "position", "target": "p-circuit-lights-9-1", "along": 1650, "height": 2460, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0708", "kind": "position", "target": "p-circuit-lights-9-2", "along": 1650, "height": 2460, "depth": 550, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0709", "kind": "position", "target": "p-circuit-lights-9-3", "along": 2450, "height": 2460, "depth": 1195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0710", "kind": "position", "target": "n-light-child-1", "along": 2455, "height": 2370, "depth": 1195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0711", "kind": "position", "target": "p-circuit-lights-10-1", "along": 1650, "height": 2460, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0712", "kind": "position", "target": "p-circuit-lights-10-2", "along": 1650, "height": 2460, "depth": 895, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0713", "kind": "position", "target": "p-circuit-lights-10-3", "along": 2455, "height": 2460, "depth": 1195, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0714", "kind": "position", "target": "n-light-child-2", "along": 1500, "height": 2370, "depth": 1400, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0715", "kind": "position", "target": "p-circuit-lights-11-1", "along": 1650, "height": 2460, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0716", "kind": "position", "target": "p-circuit-lights-11-2", "along": 1650, "height": 2460, "depth": 1500, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0717", "kind": "position", "target": "p-circuit-lights-11-3", "along": 1500, "height": 2460, "depth": 1400, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0718", "kind": "position", "target": "n-light-landing", "along": 1500, "height": 2370, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0719", "kind": "position", "target": "p-circuit-lights-12-1", "along": 1650, "height": 2460, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0720", "kind": "position", "target": "p-circuit-lights-12-2", "along": 1650, "height": 2460, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0721", "kind": "position", "target": "p-circuit-lights-12-3", "along": 1500, "height": 2460, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0722", "kind": "position", "target": "n-light-bath", "along": 1695, "height": 2370, "depth": 1500, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0723", "kind": "position", "target": "p-circuit-lights-13-1", "along": 1650, "height": 2460, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0724", "kind": "position", "target": "p-circuit-lights-13-2", "along": 1695, "height": 2460, "depth": 1650, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0725", "kind": "position", "target": "p-circuit-lights-13-3", "along": 1695, "height": 2460, "depth": 1500, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0726", "kind": "position", "target": "n-knx-power", "along": 320, "height": 1500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0727", "kind": "position", "target": "n-button-living", "along": 1400, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0728", "kind": "position", "target": "p-knx-2-1", "along": 450, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0729", "kind": "position", "target": "p-knx-2-2", "along": 0, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0730", "kind": "position", "target": "p-knx-2-3", "along": 1400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0731", "kind": "position", "target": "n-button-kitchen", "along": 1300, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0732", "kind": "position", "target": "p-knx-3-1", "along": 1400, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0733", "kind": "position", "target": "p-knx-3-2", "along": 1300, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0734", "kind": "position", "target": "n-button-study", "along": 1150, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0735", "kind": "position", "target": "p-knx-4-1", "along": 1300, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0736", "kind": "position", "target": "p-knx-4-2", "along": 3000, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0737", "kind": "position", "target": "p-knx-4-3", "along": 1150, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0738", "kind": "position", "target": "n-button-utility", "along": 80, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0739", "kind": "position", "target": "p-knx-5-1", "along": 1150, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0740", "kind": "position", "target": "p-knx-5-2", "along": 80, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0741", "kind": "position", "target": "p-knx-5-3", "along": 80, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0742", "kind": "position", "target": "n-button-shower", "along": 600, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0743", "kind": "position", "target": "p-knx-6-1", "along": 80, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0744", "kind": "position", "target": "p-knx-6-2", "along": 600, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0745", "kind": "position", "target": "n-button-bedroom", "along": 350, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0746", "kind": "position", "target": "p-knx-7-1", "along": 600, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0747", "kind": "position", "target": "p-knx-7-2", "along": 1560, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0748", "kind": "position", "target": "p-knx-7-3", "along": 350, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0749", "kind": "position", "target": "n-button-child-1", "along": 1305, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0750", "kind": "position", "target": "p-knx-8-1", "along": 350, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0751", "kind": "position", "target": "p-knx-8-2", "along": 1305, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0752", "kind": "position", "target": "n-button-child-2", "along": 1150, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0753", "kind": "position", "target": "p-knx-9-1", "along": 1305, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0754", "kind": "position", "target": "p-knx-9-2", "along": 1900, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0755", "kind": "position", "target": "p-knx-9-3", "along": 1150, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0756", "kind": "position", "target": "n-button-bath", "along": 1050, "height": 1100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0757", "kind": "position", "target": "p-knx-10-1", "along": 1150, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0758", "kind": "position", "target": "p-knx-10-2", "along": 1050, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0759", "kind": "position", "target": "p-knx-10-3", "along": 1050, "height": -100, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0760", "kind": "position", "target": "n-presence-hall", "along": 1300, "height": 2480, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0761", "kind": "position", "target": "p-knx-11-1", "along": 1050, "height": 2650, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0762", "kind": "position", "target": "p-knx-11-2", "along": 1050, "height": 2650, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0763", "kind": "position", "target": "p-knx-11-3", "along": 1300, "height": 2650, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0764", "kind": "position", "target": "n-presence-landing", "along": 700, "height": 2380, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0765", "kind": "position", "target": "p-knx-12-1", "along": 1300, "height": -100, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0766", "kind": "position", "target": "p-knx-12-2", "along": 700, "height": -100, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0767", "kind": "position", "target": "n-telecom", "along": 695, "height": 1500, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0768", "kind": "position", "target": "n-rack", "along": 1195, "height": 1700, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0769", "kind": "position", "target": "n-study-data-1", "along": 1400, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0770", "kind": "position", "target": "n-study-data-2", "along": 1329, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0771", "kind": "position", "target": "n-data-living", "along": 795, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0772", "kind": "position", "target": "n-data-bedroom", "along": 1200, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0773", "kind": "position", "target": "n-data-child-1", "along": 295, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0774", "kind": "position", "target": "n-data-child-2", "along": 1700, "height": 300, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0775", "kind": "position", "target": "n-ap-ground", "along": 700, "height": 2480, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0776", "kind": "position", "target": "n-ap-upper", "along": 1555, "height": 2380, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0777", "kind": "position", "target": "p-network-2-1", "along": 1195, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0778", "kind": "position", "target": "p-network-2-2", "along": 0, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0779", "kind": "position", "target": "p-network-2-3", "along": 1400, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0780", "kind": "position", "target": "p-network-3-1", "along": 1195, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0781", "kind": "position", "target": "p-network-3-2", "along": 0, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0782", "kind": "position", "target": "p-network-3-3", "along": 1329, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0783", "kind": "position", "target": "p-network-4-1", "along": 1195, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0784", "kind": "position", "target": "p-network-4-2", "along": 0, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0785", "kind": "position", "target": "p-network-4-3", "along": 795, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0786", "kind": "position", "target": "p-network-5-1", "along": 1195, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0787", "kind": "position", "target": "p-network-5-2", "along": 1200, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0788", "kind": "position", "target": "p-network-5-3", "along": 1200, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0789", "kind": "position", "target": "p-network-6-1", "along": 1195, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0790", "kind": "position", "target": "p-network-6-2", "along": 0, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0791", "kind": "position", "target": "p-network-6-3", "along": 295, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0792", "kind": "position", "target": "p-network-7-1", "along": 1195, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0793", "kind": "position", "target": "p-network-7-2", "along": 0, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0794", "kind": "position", "target": "p-network-7-3", "along": 1700, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0795", "kind": "position", "target": "p-network-8-1", "along": 1195, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0796", "kind": "position", "target": "p-network-8-2", "along": 700, "height": 2600, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0797", "kind": "position", "target": "p-network-8-3", "along": 700, "height": 2600, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0798", "kind": "position", "target": "p-network-9-1", "along": 1195, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0799", "kind": "position", "target": "p-network-9-2", "along": 1555, "height": -150, "depth": 0, "sigma": 30, "instrument": "plan", "source": "plan"}
+{"id": "o-plan-0800", "kind": "position", "target": "p-network-9-3", "along": 1555, "height": -150, "depth": 700, "sigma": 30, "instrument": "plan", "source": "plan"}

@@ -1,0 +1,3166 @@
+system:
+  id: "sys-heating"
+  type: "hvac:heating_circuit"
+  name: "Heating"
+  names: {de: "Heizung"}
+  medium: "water"
+  source: "n-district-heating"
+points:
+  - id: "p-heating-2-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-2-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-4-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-4-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-5-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-5-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-heating-5-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-5-4"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-5-5"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-6-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-6-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-heating-6-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-6-4"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-6-5"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-11-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-11-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-11-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-11-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-11-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-1"}
+  - id: "p-heating-12-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-12-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-12-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-12-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-12-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-2"}
+  - id: "p-heating-13-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-13-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-13-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-1"}
+  - id: "p-heating-14-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-14-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-2"}
+  - id: "p-heating-14-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+  - id: "p-heating-15-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-15-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-1", "p-inner-2-0-2"]}, anchor: "p-inner-2-0-1"}
+  - id: "p-heating-15-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-1", "p-south-3-0-2"]}, anchor: "p-south-3-0-1"}
+  - id: "p-heating-16-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-16-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-2", "p-inner-2-0-3"]}, anchor: "p-inner-2-0-2"}
+  - id: "p-heating-16-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-1", "p-south-3-0-2"]}, anchor: "p-south-3-0-2"}
+  - id: "p-heating-17-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-17-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-17-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-3"}
+  - id: "p-heating-18-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-18-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-3", "p-shaft-w-0-4"]}, anchor: "p-shaft-w-0-4"}
+  - id: "p-heating-18-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-4"}
+  - id: "p-heating-19-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-19-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-2"}
+  - id: "p-heating-19-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-0", edge: ["p-north-2-0-3", "p-north-2-0-4"]}, anchor: "p-north-2-0-3"}
+  - id: "p-heating-20-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-20-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-20-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-0", edge: ["p-north-2-0-3", "p-north-2-0-4"]}, anchor: "p-north-2-0-4"}
+  - id: "p-heating-21-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-21-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-1", "p-inner-2-0-2"]}, anchor: "p-inner-2-0-2"}
+  - id: "p-heating-21-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-0", edge: ["p-north-3-0-3", "p-north-3-0-4"]}, anchor: "p-north-3-0-3"}
+  - id: "p-heating-22-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-22-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-1", "p-inner-2-0-2"]}, anchor: "p-inner-2-0-1"}
+  - id: "p-heating-22-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-0", edge: ["p-north-3-0-3", "p-north-3-0-4"]}, anchor: "p-north-3-0-4"}
+  - id: "p-heating-23-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-23-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-3"}
+  - id: "p-heating-23-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-3", "p-north-4-0-4"]}, anchor: "p-north-4-0-3"}
+  - id: "p-heating-24-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-24-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-3"}
+  - id: "p-heating-24-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-3", "p-north-4-0-4"]}, anchor: "p-north-4-0-4"}
+  - id: "p-heating-25-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-25-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-25-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-25-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-25-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-26-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-26-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-26-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-26-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-26-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-27-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-27-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-27-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-27-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-27-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+  - id: "p-heating-28-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-28-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-heating-28-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-heating-28-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-28-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-heating-29-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-heating-29-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-1", "p-north-1-0-2"]}, anchor: "p-north-1-0-2"}
+  - id: "p-heating-29-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+  - id: "p-heating-30-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-3"}
+  - id: "p-heating-30-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-1", "p-north-1-0-2"]}, anchor: "p-north-1-0-2"}
+  - id: "p-heating-30-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+  - id: "p-heating-37-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-37-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-37-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-37-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-37-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}, anchor: "p-south-1-1-1"}
+  - id: "p-heating-38-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-38-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-38-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-38-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-38-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}, anchor: "p-south-1-1-2"}
+  - id: "p-heating-39-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-39-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-39-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-1"}
+  - id: "p-heating-40-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-40-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-2"}
+  - id: "p-heating-40-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+  - id: "p-heating-41-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-41-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-1", "p-inner-2-1-2"]}, anchor: "p-inner-2-1-1"}
+  - id: "p-heating-41-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}, anchor: "p-south-3-1-1"}
+  - id: "p-heating-42-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-42-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-2", "p-inner-2-1-3"]}, anchor: "p-inner-2-1-2"}
+  - id: "p-heating-42-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}, anchor: "p-south-3-1-2"}
+  - id: "p-heating-43-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-43-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-43-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-3"}
+  - id: "p-heating-44-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-44-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-3", "p-shaft-w-1-4"]}, anchor: "p-shaft-w-1-4"}
+  - id: "p-heating-44-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-4"}
+  - id: "p-heating-45-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-45-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-2"}
+  - id: "p-heating-45-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}, anchor: "p-north-2-1-3"}
+  - id: "p-heating-46-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-46-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-46-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}, anchor: "p-north-2-1-4"}
+  - id: "p-heating-47-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-47-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-1", "p-inner-2-1-2"]}, anchor: "p-inner-2-1-2"}
+  - id: "p-heating-47-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}, anchor: "p-north-3-1-3"}
+  - id: "p-heating-48-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-48-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-1", "p-inner-2-1-2"]}, anchor: "p-inner-2-1-1"}
+  - id: "p-heating-48-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}, anchor: "p-north-3-1-4"}
+  - id: "p-heating-49-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-49-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-3"}
+  - id: "p-heating-49-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}, anchor: "p-north-4-1-3"}
+  - id: "p-heating-50-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-50-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-3"}
+  - id: "p-heating-50-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}, anchor: "p-north-4-1-4"}
+  - id: "p-heating-51-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-51-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-51-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-51-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-51-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-52-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-52-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-52-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-52-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-52-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-53-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-53-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-53-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-53-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-53-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+  - id: "p-heating-54-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-54-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-heating-54-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-heating-54-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-54-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-heating-55-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-heating-55-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-1", "p-north-1-1-2"]}, anchor: "p-north-1-1-2"}
+  - id: "p-heating-55-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+  - id: "p-heating-56-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-3"}
+  - id: "p-heating-56-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-1", "p-north-1-1-2"]}, anchor: "p-north-1-1-2"}
+  - id: "p-heating-56-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+  - id: "p-heating-63-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-63-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-63-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-63-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-63-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-1", "p-south-1-2-2"]}, anchor: "p-south-1-2-1"}
+  - id: "p-heating-64-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-64-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-64-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-64-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-64-5"
+    kind: "route"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-1", "p-south-1-2-2"]}, anchor: "p-south-1-2-2"}
+  - id: "p-heating-65-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-65-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-65-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-1"}
+  - id: "p-heating-66-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-66-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-2"}
+  - id: "p-heating-66-3"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-heating-67-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-67-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-1", "p-inner-2-2-2"]}, anchor: "p-inner-2-2-1"}
+  - id: "p-heating-67-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-1", "p-south-3-2-2"]}, anchor: "p-south-3-2-1"}
+  - id: "p-heating-68-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-68-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-2", "p-inner-2-2-3"]}, anchor: "p-inner-2-2-2"}
+  - id: "p-heating-68-3"
+    kind: "route"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-1", "p-south-3-2-2"]}, anchor: "p-south-3-2-2"}
+  - id: "p-heating-69-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-69-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-69-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-69-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-69-5"
+    kind: "route"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-1"}
+  - id: "p-heating-70-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-70-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-70-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-70-4"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-70-5"
+    kind: "route"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-2"}
+  - id: "p-heating-71-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-71-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-71-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-3"}
+  - id: "p-heating-72-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-72-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-3", "p-shaft-w-2-4"]}, anchor: "p-shaft-w-2-4"}
+  - id: "p-heating-72-3"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-4"}
+  - id: "p-heating-73-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-73-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-2"}
+  - id: "p-heating-73-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-2", edge: ["p-north-2-2-3", "p-north-2-2-4"]}, anchor: "p-north-2-2-3"}
+  - id: "p-heating-74-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-74-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-74-3"
+    kind: "route"
+    placement: {host: {room: "r-north-2-2", edge: ["p-north-2-2-3", "p-north-2-2-4"]}, anchor: "p-north-2-2-4"}
+  - id: "p-heating-75-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-75-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-1", "p-inner-2-2-2"]}, anchor: "p-inner-2-2-2"}
+  - id: "p-heating-75-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-2", edge: ["p-north-3-2-3", "p-north-3-2-4"]}, anchor: "p-north-3-2-3"}
+  - id: "p-heating-76-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-76-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-1", "p-inner-2-2-2"]}, anchor: "p-inner-2-2-1"}
+  - id: "p-heating-76-3"
+    kind: "route"
+    placement: {host: {room: "r-north-3-2", edge: ["p-north-3-2-3", "p-north-3-2-4"]}, anchor: "p-north-3-2-4"}
+  - id: "p-heating-77-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-77-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-3"}
+  - id: "p-heating-77-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-3", "p-north-4-2-4"]}, anchor: "p-north-4-2-3"}
+  - id: "p-heating-78-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-78-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-3"}
+  - id: "p-heating-78-3"
+    kind: "route"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-3", "p-north-4-2-4"]}, anchor: "p-north-4-2-4"}
+  - id: "p-heating-79-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-79-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-79-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-79-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-79-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-80-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-80-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-80-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-80-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-80-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-81-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-81-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-81-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-81-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-81-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+  - id: "p-heating-82-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-82-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-heating-82-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-heating-82-4"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-82-5"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-heating-83-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-heating-83-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-1", "p-north-1-2-2"]}, anchor: "p-north-1-2-2"}
+  - id: "p-heating-83-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+  - id: "p-heating-84-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-3"}
+  - id: "p-heating-84-2"
+    kind: "route"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-1", "p-north-1-2-2"]}, anchor: "p-north-1-2-2"}
+  - id: "p-heating-84-3"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+  - id: "p-heating-85-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-85-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-4", "p-inner-4-0-1"]}, anchor: "p-inner-4-0-1"}
+  - id: "p-heating-85-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-86-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+  - id: "p-heating-86-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-4", "p-inner-4-0-1"]}, anchor: "p-inner-4-0-1"}
+  - id: "p-heating-86-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-91-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-91-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-heating-91-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-heating-91-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+  - id: "p-heating-91-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-1"}
+  - id: "p-heating-92-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-92-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-heating-92-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-heating-92-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+  - id: "p-heating-92-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-2"}
+  - id: "p-heating-93-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-93-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-1"}
+  - id: "p-heating-93-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-1", "p-south-7-0-2"]}, anchor: "p-south-7-0-1"}
+  - id: "p-heating-94-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-94-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-2", "p-inner-4-0-3"]}, anchor: "p-inner-4-0-2"}
+  - id: "p-heating-94-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-1", "p-south-7-0-2"]}, anchor: "p-south-7-0-2"}
+  - id: "p-heating-95-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-95-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-1", "p-inner-3-0-2"]}, anchor: "p-inner-3-0-1"}
+  - id: "p-heating-95-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-1", "p-south-6-0-2"]}, anchor: "p-south-6-0-1"}
+  - id: "p-heating-96-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-96-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-1", "p-inner-3-0-2"]}, anchor: "p-inner-3-0-2"}
+  - id: "p-heating-96-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-1", "p-south-6-0-2"]}, anchor: "p-south-6-0-2"}
+  - id: "p-heating-97-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-97-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-97-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-3"}
+  - id: "p-heating-98-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-98-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-3", "p-shaft-e-0-4"]}, anchor: "p-shaft-e-0-4"}
+  - id: "p-heating-98-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-4"}
+  - id: "p-heating-99-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-99-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-2"}
+  - id: "p-heating-99-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-0", edge: ["p-north-7-0-3", "p-north-7-0-4"]}, anchor: "p-north-7-0-3"}
+  - id: "p-heating-100-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-100-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-1"}
+  - id: "p-heating-100-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-0", edge: ["p-north-7-0-3", "p-north-7-0-4"]}, anchor: "p-north-7-0-4"}
+  - id: "p-heating-101-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-101-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-1", "p-inner-3-0-2"]}, anchor: "p-inner-3-0-2"}
+  - id: "p-heating-101-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-0", edge: ["p-north-6-0-3", "p-north-6-0-4"]}, anchor: "p-north-6-0-3"}
+  - id: "p-heating-102-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-102-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-0", edge: ["p-inner-3-0-1", "p-inner-3-0-2"]}, anchor: "p-inner-3-0-1"}
+  - id: "p-heating-102-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-0", edge: ["p-north-6-0-3", "p-north-6-0-4"]}, anchor: "p-north-6-0-4"}
+  - id: "p-heating-103-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-103-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-3"}
+  - id: "p-heating-103-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-0", edge: ["p-north-5-0-3", "p-north-5-0-4"]}, anchor: "p-north-5-0-3"}
+  - id: "p-heating-104-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-104-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-3"}
+  - id: "p-heating-104-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-0", edge: ["p-north-5-0-3", "p-north-5-0-4"]}, anchor: "p-north-5-0-4"}
+  - id: "p-heating-105-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-105-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-heating-105-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-heating-105-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-heating-105-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-heating-106-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-106-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-2"
+  - id: "p-heating-106-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-heating-106-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-heating-106-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-heating-107-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-107-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-2"}
+  - id: "p-heating-107-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-heating-107-4"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-heating-107-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-heating-108-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-108-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-1", "p-inner-4-0-2"]}, anchor: "p-inner-4-0-2"}
+  - id: "p-heating-108-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-2"
+  - id: "p-heating-108-4"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+  - id: "p-heating-108-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+  - id: "p-heating-109-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-heating-109-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-1", "p-north-8-0-2"]}, anchor: "p-north-8-0-2"}
+  - id: "p-heating-109-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+  - id: "p-heating-110-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-3"}
+  - id: "p-heating-110-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-1", "p-north-8-0-2"]}, anchor: "p-north-8-0-2"}
+  - id: "p-heating-110-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+  - id: "p-heating-117-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-117-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-heating-117-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-heating-117-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+  - id: "p-heating-117-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}, anchor: "p-south-8-1-1"}
+  - id: "p-heating-118-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-118-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-heating-118-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-heating-118-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+  - id: "p-heating-118-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}, anchor: "p-south-8-1-2"}
+  - id: "p-heating-119-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-119-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-1"}
+  - id: "p-heating-119-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}, anchor: "p-south-7-1-1"}
+  - id: "p-heating-120-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-120-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-heating-120-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}, anchor: "p-south-7-1-2"}
+  - id: "p-heating-121-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-121-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}, anchor: "p-inner-3-1-1"}
+  - id: "p-heating-121-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}, anchor: "p-south-6-1-1"}
+  - id: "p-heating-122-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-122-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}, anchor: "p-inner-3-1-2"}
+  - id: "p-heating-122-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}, anchor: "p-south-6-1-2"}
+  - id: "p-heating-123-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-123-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-123-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-3"}
+  - id: "p-heating-124-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-124-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-3", "p-shaft-e-1-4"]}, anchor: "p-shaft-e-1-4"}
+  - id: "p-heating-124-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-4"}
+  - id: "p-heating-125-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-125-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-heating-125-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-1", edge: ["p-north-7-1-3", "p-north-7-1-4"]}, anchor: "p-north-7-1-3"}
+  - id: "p-heating-126-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-126-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-1"}
+  - id: "p-heating-126-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-1", edge: ["p-north-7-1-3", "p-north-7-1-4"]}, anchor: "p-north-7-1-4"}
+  - id: "p-heating-127-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-127-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}, anchor: "p-inner-3-1-2"}
+  - id: "p-heating-127-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-1", edge: ["p-north-6-1-3", "p-north-6-1-4"]}, anchor: "p-north-6-1-3"}
+  - id: "p-heating-128-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-128-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-1", edge: ["p-inner-3-1-1", "p-inner-3-1-2"]}, anchor: "p-inner-3-1-1"}
+  - id: "p-heating-128-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-1", edge: ["p-north-6-1-3", "p-north-6-1-4"]}, anchor: "p-north-6-1-4"}
+  - id: "p-heating-129-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-129-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-3"}
+  - id: "p-heating-129-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-1", edge: ["p-north-5-1-3", "p-north-5-1-4"]}, anchor: "p-north-5-1-3"}
+  - id: "p-heating-130-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-130-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-3"}
+  - id: "p-heating-130-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-1", edge: ["p-north-5-1-3", "p-north-5-1-4"]}, anchor: "p-north-5-1-4"}
+  - id: "p-heating-131-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-131-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-heating-131-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-heating-131-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-heating-131-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-heating-132-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-132-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-2"
+  - id: "p-heating-132-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-heating-132-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-heating-132-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-heating-133-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-133-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-heating-133-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-2"
+  - id: "p-heating-133-4"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-heating-133-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-heating-134-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-134-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-1", "p-inner-4-1-2"]}, anchor: "p-inner-4-1-2"}
+  - id: "p-heating-134-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-2"
+  - id: "p-heating-134-4"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+  - id: "p-heating-134-5"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-heating-135-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-heating-135-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}, anchor: "p-north-8-1-2"}
+  - id: "p-heating-135-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-heating-136-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-3"}
+  - id: "p-heating-136-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-1", "p-north-8-1-2"]}, anchor: "p-north-8-1-2"}
+  - id: "p-heating-136-3"
+    kind: "route"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+  - id: "p-heating-143-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-143-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-heating-143-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-heating-143-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-heating-143-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-1", "p-south-8-2-2"]}, anchor: "p-south-8-2-1"}
+  - id: "p-heating-144-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-144-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-heating-144-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-heating-144-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-heating-144-5"
+    kind: "route"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-1", "p-south-8-2-2"]}, anchor: "p-south-8-2-2"}
+  - id: "p-heating-145-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-145-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-1", "p-inner-4-2-2"]}, anchor: "p-inner-4-2-1"}
+  - id: "p-heating-145-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-1", "p-south-7-2-2"]}, anchor: "p-south-7-2-1"}
+  - id: "p-heating-146-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-146-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-2", "p-inner-4-2-3"]}, anchor: "p-inner-4-2-2"}
+  - id: "p-heating-146-3"
+    kind: "route"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-1", "p-south-7-2-2"]}, anchor: "p-south-7-2-2"}
+  - id: "p-heating-147-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-147-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-1", "p-inner-3-2-2"]}, anchor: "p-inner-3-2-1"}
+  - id: "p-heating-147-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-1", "p-south-6-2-2"]}, anchor: "p-south-6-2-1"}
+  - id: "p-heating-148-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-148-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-1", "p-inner-3-2-2"]}, anchor: "p-inner-3-2-2"}
+  - id: "p-heating-148-3"
+    kind: "route"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-1", "p-south-6-2-2"]}, anchor: "p-south-6-2-2"}
+  - id: "p-heating-149-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-149-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-heating-149-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-heating-149-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-heating-149-5"
+    kind: "route"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-1", "p-south-5-2-2"]}, anchor: "p-south-5-2-1"}
+  - id: "p-heating-150-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-150-2"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-2"
+  - id: "p-heating-150-3"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-heating-150-4"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+  - id: "p-heating-150-5"
+    kind: "route"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-1", "p-south-5-2-2"]}, anchor: "p-south-5-2-2"}
+  - id: "p-heating-151-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-151-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-151-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-3"}
+  - id: "p-heating-152-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-152-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-3", "p-shaft-e-2-4"]}, anchor: "p-shaft-e-2-4"}
+  - id: "p-heating-152-3"
+    kind: "route"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-4"}
+  - id: "p-heating-153-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-153-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-1", "p-inner-4-2-2"]}, anchor: "p-inner-4-2-2"}
+  - id: "p-heating-153-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-2", edge: ["p-north-7-2-3", "p-north-7-2-4"]}, anchor: "p-north-7-2-3"}
+  - id: "p-heating-154-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-154-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-1", "p-inner-4-2-2"]}, anchor: "p-inner-4-2-1"}
+  - id: "p-heating-154-3"
+    kind: "route"
+    placement: {host: {room: "r-north-7-2", edge: ["p-north-7-2-3", "p-north-7-2-4"]}, anchor: "p-north-7-2-4"}
+  - id: "p-heating-155-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-155-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-1", "p-inner-3-2-2"]}, anchor: "p-inner-3-2-2"}
+  - id: "p-heating-155-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-2", edge: ["p-north-6-2-3", "p-north-6-2-4"]}, anchor: "p-north-6-2-3"}
+  - id: "p-heating-156-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-156-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-3-2", edge: ["p-inner-3-2-1", "p-inner-3-2-2"]}, anchor: "p-inner-3-2-1"}
+  - id: "p-heating-156-3"
+    kind: "route"
+    placement: {host: {room: "r-north-6-2", edge: ["p-north-6-2-3", "p-north-6-2-4"]}, anchor: "p-north-6-2-4"}
+  - id: "p-heating-157-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-heating-157-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-3"}
+  - id: "p-heating-157-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-2", edge: ["p-north-5-2-3", "p-north-5-2-4"]}, anchor: "p-north-5-2-3"}
+  - id: "p-heating-158-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-3"}
+  - id: "p-heating-158-2"
+    kind: "route"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-3"}
+  - id: "p-heating-158-3"
+    kind: "route"
+    placement: {host: {room: "r-north-5-2", edge: ["p-north-5-2-3", "p-north-5-2-4"]}, anchor: "p-north-5-2-4"}
+nodes:
+  - id: "n-district-heating"
+    name: "District heating station"
+    names: {de: "Fernwärmestation"}
+    type: "hvac:district_heating"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-heating-main"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-station-valve-supply"
+    name: "Valve district heating, supply"
+    names: {de: "Absperrventil Fernwärme, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-station-valve-return"
+    name: "Valve district heating, return"
+    names: {de: "Absperrventil Fernwärme, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-inner-4-0", edge: ["p-inner-4-0-3", "p-inner-4-0-4"]}, anchor: "p-inner-4-0-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-riser-w-0"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-heating-valve-w-0-supply"
+    name: "Valve heating, W0, supply"
+    names: {de: "Absperrventil Heizung, W0, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-valve-w-0-return"
+    name: "Valve heating, W0, return"
+    names: {de: "Absperrventil Heizung, W0, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-manifold-w-0"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+      - {id: "supply-10", role: "supply"}
+      - {id: "return-10", role: "return"}
+      - {id: "supply-11", role: "supply"}
+      - {id: "return-11", role: "return"}
+  - id: "n-radiator-w-0-1"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-2"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-1", "p-south-2-0-2"]}, anchor: "p-south-2-0-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-3"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-1", "p-south-3-0-2"]}, anchor: "p-south-3-0-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-4"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-1-0", edge: ["p-north-1-0-3", "p-north-1-0-4"]}, anchor: "p-north-1-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-5"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-2-0", edge: ["p-north-2-0-3", "p-north-2-0-4"]}, anchor: "p-north-2-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-6"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-3-0", edge: ["p-north-3-0-3", "p-north-3-0-4"]}, anchor: "p-north-3-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-7"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-4-0", edge: ["p-north-4-0-3", "p-north-4-0-4"]}, anchor: "p-north-4-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-8"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-9"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-0-10"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-heating-riser-w-1"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-heating-valve-w-1-supply"
+    name: "Valve heating, W1, supply"
+    names: {de: "Absperrventil Heizung, W1, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-valve-w-1-return"
+    name: "Valve heating, W1, return"
+    names: {de: "Absperrventil Heizung, W1, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-manifold-w-1"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+      - {id: "supply-10", role: "supply"}
+      - {id: "return-10", role: "return"}
+      - {id: "supply-11", role: "supply"}
+      - {id: "return-11", role: "return"}
+  - id: "n-radiator-w-1-1"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-1", "p-south-1-1-2"]}, anchor: "p-south-1-1-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-2"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-1", "p-south-2-1-2"]}, anchor: "p-south-2-1-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-3"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-1", "p-south-3-1-2"]}, anchor: "p-south-3-1-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-4"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-1-1", edge: ["p-north-1-1-3", "p-north-1-1-4"]}, anchor: "p-north-1-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-5"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-2-1", edge: ["p-north-2-1-3", "p-north-2-1-4"]}, anchor: "p-north-2-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-6"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-3-1", edge: ["p-north-3-1-3", "p-north-3-1-4"]}, anchor: "p-north-3-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-7"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-4-1", edge: ["p-north-4-1-3", "p-north-4-1-4"]}, anchor: "p-north-4-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-8"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-9"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-1-10"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-heating-riser-w-2"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+  - id: "n-heating-valve-w-2-supply"
+    name: "Valve heating, W2, supply"
+    names: {de: "Absperrventil Heizung, W2, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-valve-w-2-return"
+    name: "Valve heating, W2, return"
+    names: {de: "Absperrventil Heizung, W2, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-manifold-w-2"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+      - {id: "supply-10", role: "supply"}
+      - {id: "return-10", role: "return"}
+      - {id: "supply-11", role: "supply"}
+      - {id: "return-11", role: "return"}
+      - {id: "supply-12", role: "supply"}
+      - {id: "return-12", role: "return"}
+  - id: "n-radiator-w-2-1"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-1", "p-south-1-2-2"]}, anchor: "p-south-1-2-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-2"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-1", "p-south-2-2-2"]}, anchor: "p-south-2-2-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-3"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-1", "p-south-3-2-2"]}, anchor: "p-south-3-2-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-4"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-1", "p-south-4-2-2"]}, anchor: "p-south-4-2-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-5"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-1-2", edge: ["p-north-1-2-3", "p-north-1-2-4"]}, anchor: "p-north-1-2-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-6"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-2-2", edge: ["p-north-2-2-3", "p-north-2-2-4"]}, anchor: "p-north-2-2-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-7"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-3-2", edge: ["p-north-3-2-3", "p-north-3-2-4"]}, anchor: "p-north-3-2-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-8"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-4-2", edge: ["p-north-4-2-3", "p-north-4-2-4"]}, anchor: "p-north-4-2-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-9"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-10"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-w-2-11"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-heating-riser-e-0"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-heating-valve-e-0-supply"
+    name: "Valve heating, E0, supply"
+    names: {de: "Absperrventil Heizung, E0, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-valve-e-0-return"
+    name: "Valve heating, E0, return"
+    names: {de: "Absperrventil Heizung, E0, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-manifold-e-0"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-2", "p-shaft-e-0-3"]}, anchor: "p-shaft-e-0-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+      - {id: "supply-10", role: "supply"}
+      - {id: "return-10", role: "return"}
+      - {id: "supply-11", role: "supply"}
+      - {id: "return-11", role: "return"}
+  - id: "n-radiator-e-0-1"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-2"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-7-0", edge: ["p-south-7-0-1", "p-south-7-0-2"]}, anchor: "p-south-7-0-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-3"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-6-0", edge: ["p-south-6-0-1", "p-south-6-0-2"]}, anchor: "p-south-6-0-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-4"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-8-0", edge: ["p-north-8-0-3", "p-north-8-0-4"]}, anchor: "p-north-8-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-5"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-7-0", edge: ["p-north-7-0-3", "p-north-7-0-4"]}, anchor: "p-north-7-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-6"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-6-0", edge: ["p-north-6-0-3", "p-north-6-0-4"]}, anchor: "p-north-6-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-7"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-5-0", edge: ["p-north-5-0-3", "p-north-5-0-4"]}, anchor: "p-north-5-0-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-8"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-9"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-0-10"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-e-0", edge: ["p-open-e-0-2", "p-open-e-0-3"]}, anchor: "p-open-e-0-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-heating-riser-e-1"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+  - id: "n-heating-valve-e-1-supply"
+    name: "Valve heating, E1, supply"
+    names: {de: "Absperrventil Heizung, E1, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-valve-e-1-return"
+    name: "Valve heating, E1, return"
+    names: {de: "Absperrventil Heizung, E1, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-manifold-e-1"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-2", "p-shaft-e-1-3"]}, anchor: "p-shaft-e-1-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+      - {id: "supply-10", role: "supply"}
+      - {id: "return-10", role: "return"}
+      - {id: "supply-11", role: "supply"}
+      - {id: "return-11", role: "return"}
+  - id: "n-radiator-e-1-1"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-8-1", edge: ["p-south-8-1-1", "p-south-8-1-2"]}, anchor: "p-south-8-1-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-2"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-7-1", edge: ["p-south-7-1-1", "p-south-7-1-2"]}, anchor: "p-south-7-1-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-3"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-6-1", edge: ["p-south-6-1-1", "p-south-6-1-2"]}, anchor: "p-south-6-1-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-4"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-8-1", edge: ["p-north-8-1-3", "p-north-8-1-4"]}, anchor: "p-north-8-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-5"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-7-1", edge: ["p-north-7-1-3", "p-north-7-1-4"]}, anchor: "p-north-7-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-6"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-6-1", edge: ["p-north-6-1-3", "p-north-6-1-4"]}, anchor: "p-north-6-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-7"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-5-1", edge: ["p-north-5-1-3", "p-north-5-1-4"]}, anchor: "p-north-5-1-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-8"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-9"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-2"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-1-10"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-open-e-1", edge: ["p-open-e-1-2", "p-open-e-1-3"]}, anchor: "p-open-e-1-3"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-heating-riser-e-2"
+    type: "hvac:junction"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+  - id: "n-heating-valve-e-2-supply"
+    name: "Valve heating, E2, supply"
+    names: {de: "Absperrventil Heizung, E2, Vorlauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-valve-e-2-return"
+    name: "Valve heating, E2, return"
+    names: {de: "Absperrventil Heizung, E2, Rücklauf"}
+    type: "hvac:shut_off_valve"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-heating-manifold-e-2"
+    name: "Heating manifold"
+    names: {de: "Heizkreisverteiler"}
+    type: "hvac:manifold"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-2", "p-shaft-e-2-3"]}, anchor: "p-shaft-e-2-2"}
+    ports:
+      - {id: "supply", role: "supply"}
+      - {id: "return", role: "return"}
+      - {id: "supply-2", role: "supply"}
+      - {id: "return-2", role: "return"}
+      - {id: "supply-3", role: "supply"}
+      - {id: "return-3", role: "return"}
+      - {id: "supply-4", role: "supply"}
+      - {id: "return-4", role: "return"}
+      - {id: "supply-5", role: "supply"}
+      - {id: "return-5", role: "return"}
+      - {id: "supply-6", role: "supply"}
+      - {id: "return-6", role: "return"}
+      - {id: "supply-7", role: "supply"}
+      - {id: "return-7", role: "return"}
+      - {id: "supply-8", role: "supply"}
+      - {id: "return-8", role: "return"}
+      - {id: "supply-9", role: "supply"}
+      - {id: "return-9", role: "return"}
+  - id: "n-radiator-e-2-1"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-8-2", edge: ["p-south-8-2-1", "p-south-8-2-2"]}, anchor: "p-south-8-2-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-2"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-7-2", edge: ["p-south-7-2-1", "p-south-7-2-2"]}, anchor: "p-south-7-2-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-3"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-6-2", edge: ["p-south-6-2-1", "p-south-6-2-2"]}, anchor: "p-south-6-2-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-4"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-south-5-2", edge: ["p-south-5-2-1", "p-south-5-2-2"]}, anchor: "p-south-5-2-1"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-5"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-8-2", edge: ["p-north-8-2-3", "p-north-8-2-4"]}, anchor: "p-north-8-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-6"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-7-2", edge: ["p-north-7-2-3", "p-north-7-2-4"]}, anchor: "p-north-7-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-7"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-6-2", edge: ["p-north-6-2-3", "p-north-6-2-4"]}, anchor: "p-north-6-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+  - id: "n-radiator-e-2-8"
+    type: "hvac:radiator"
+    placement: {host: {room: "r-north-5-2", edge: ["p-north-5-2-3", "p-north-5-2-4"]}, anchor: "p-north-5-2-4"}
+    ports: [{id: "supply", role: "supply"}, {id: "return", role: "return"}]
+segments:
+  - id: "g-heating-1"
+    type: "hvac:pipe"
+    from: "n-district-heating/supply"
+    to: "n-station-valve-supply/in"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-heating-2"
+    type: "hvac:pipe"
+    from: "n-station-valve-supply/out"
+    to: "n-heating-main/supply"
+    route: [{via: "p-heating-2-1"}, {via: "p-heating-2-2"}]
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-heating-3"
+    type: "hvac:pipe"
+    from: "n-district-heating/return"
+    to: "n-station-valve-return/in"
+    route: []
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-heating-4"
+    type: "hvac:pipe"
+    from: "n-station-valve-return/out"
+    to: "n-heating-main/return"
+    route: [{via: "p-heating-4-1"}, {via: "p-heating-4-2"}]
+    props: {core.size: [80], core.material: "steel"}
+  - id: "g-heating-5"
+    type: "hvac:pipe"
+    from: "n-heating-main/supply-2"
+    to: "n-heating-riser-w-0/supply"
+    route:
+      - {via: "p-heating-5-1"}
+      - {via: "p-heating-5-2"}
+      - {via: "p-heating-5-3"}
+      - {via: "p-heating-5-4"}
+      - {via: "p-heating-5-5"}
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-6"
+    type: "hvac:pipe"
+    from: "n-heating-main/return-2"
+    to: "n-heating-riser-w-0/return"
+    route:
+      - {via: "p-heating-6-1"}
+      - {via: "p-heating-6-2"}
+      - {via: "p-heating-6-3"}
+      - {via: "p-heating-6-4"}
+      - {via: "p-heating-6-5"}
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-7"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-0/supply-2"
+    to: "n-heating-valve-w-0-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-8"
+    type: "hvac:pipe"
+    from: "n-heating-valve-w-0-supply/out"
+    to: "n-heating-manifold-w-0/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-9"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-0/return-2"
+    to: "n-heating-valve-w-0-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-10"
+    type: "hvac:pipe"
+    from: "n-heating-valve-w-0-return/out"
+    to: "n-heating-manifold-w-0/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-11"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-2"
+    to: "n-radiator-w-0-1/supply"
+    route:
+      - {via: "p-heating-11-1"}
+      - {via: "p-heating-11-2"}
+      - {via: "p-heating-11-3"}
+      - {via: "p-heating-11-4"}
+      - {via: "p-heating-11-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-12"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-2"
+    to: "n-radiator-w-0-1/return"
+    route:
+      - {via: "p-heating-12-1"}
+      - {via: "p-heating-12-2"}
+      - {via: "p-heating-12-3"}
+      - {via: "p-heating-12-4"}
+      - {via: "p-heating-12-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-13"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-3"
+    to: "n-radiator-w-0-2/supply"
+    route: [{via: "p-heating-13-1"}, {via: "p-heating-13-2"}, {via: "p-heating-13-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-14"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-3"
+    to: "n-radiator-w-0-2/return"
+    route: [{via: "p-heating-14-1"}, {via: "p-heating-14-2"}, {via: "p-heating-14-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-15"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-4"
+    to: "n-radiator-w-0-3/supply"
+    route: [{via: "p-heating-15-1"}, {via: "p-heating-15-2"}, {via: "p-heating-15-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-16"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-4"
+    to: "n-radiator-w-0-3/return"
+    route: [{via: "p-heating-16-1"}, {via: "p-heating-16-2"}, {via: "p-heating-16-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-17"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-5"
+    to: "n-radiator-w-0-4/supply"
+    route: [{via: "p-heating-17-1"}, {via: "p-heating-17-2"}, {via: "p-heating-17-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-18"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-5"
+    to: "n-radiator-w-0-4/return"
+    route: [{via: "p-heating-18-1"}, {via: "p-heating-18-2"}, {via: "p-heating-18-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-19"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-6"
+    to: "n-radiator-w-0-5/supply"
+    route: [{via: "p-heating-19-1"}, {via: "p-heating-19-2"}, {via: "p-heating-19-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-20"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-6"
+    to: "n-radiator-w-0-5/return"
+    route: [{via: "p-heating-20-1"}, {via: "p-heating-20-2"}, {via: "p-heating-20-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-21"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-7"
+    to: "n-radiator-w-0-6/supply"
+    route: [{via: "p-heating-21-1"}, {via: "p-heating-21-2"}, {via: "p-heating-21-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-22"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-7"
+    to: "n-radiator-w-0-6/return"
+    route: [{via: "p-heating-22-1"}, {via: "p-heating-22-2"}, {via: "p-heating-22-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-23"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-8"
+    to: "n-radiator-w-0-7/supply"
+    route: [{via: "p-heating-23-1"}, {via: "p-heating-23-2"}, {via: "p-heating-23-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-24"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-8"
+    to: "n-radiator-w-0-7/return"
+    route: [{via: "p-heating-24-1"}, {via: "p-heating-24-2"}, {via: "p-heating-24-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-25"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-9"
+    to: "n-radiator-w-0-8/supply"
+    route:
+      - {via: "p-heating-25-1"}
+      - {via: "p-heating-25-2"}
+      - {via: "p-heating-25-3"}
+      - {via: "p-heating-25-4"}
+      - {via: "p-heating-25-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-26"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-9"
+    to: "n-radiator-w-0-8/return"
+    route:
+      - {via: "p-heating-26-1"}
+      - {via: "p-heating-26-2"}
+      - {via: "p-heating-26-3"}
+      - {via: "p-heating-26-4"}
+      - {via: "p-heating-26-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-27"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-10"
+    to: "n-radiator-w-0-9/supply"
+    route:
+      - {via: "p-heating-27-1"}
+      - {via: "p-heating-27-2"}
+      - {via: "p-heating-27-3"}
+      - {via: "p-heating-27-4"}
+      - {via: "p-heating-27-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-28"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-10"
+    to: "n-radiator-w-0-9/return"
+    route:
+      - {via: "p-heating-28-1"}
+      - {via: "p-heating-28-2"}
+      - {via: "p-heating-28-3"}
+      - {via: "p-heating-28-4"}
+      - {via: "p-heating-28-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-29"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/supply-11"
+    to: "n-radiator-w-0-10/supply"
+    route: [{via: "p-heating-29-1"}, {via: "p-heating-29-2"}, {via: "p-heating-29-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-30"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-0/return-11"
+    to: "n-radiator-w-0-10/return"
+    route: [{via: "p-heating-30-1"}, {via: "p-heating-30-2"}, {via: "p-heating-30-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-31"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-0/supply-3"
+    to: "n-heating-riser-w-1/supply"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-32"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-0/return-3"
+    to: "n-heating-riser-w-1/return"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-33"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-1/supply-2"
+    to: "n-heating-valve-w-1-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-34"
+    type: "hvac:pipe"
+    from: "n-heating-valve-w-1-supply/out"
+    to: "n-heating-manifold-w-1/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-35"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-1/return-2"
+    to: "n-heating-valve-w-1-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-36"
+    type: "hvac:pipe"
+    from: "n-heating-valve-w-1-return/out"
+    to: "n-heating-manifold-w-1/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-37"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-2"
+    to: "n-radiator-w-1-1/supply"
+    route:
+      - {via: "p-heating-37-1"}
+      - {via: "p-heating-37-2"}
+      - {via: "p-heating-37-3"}
+      - {via: "p-heating-37-4"}
+      - {via: "p-heating-37-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-38"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-2"
+    to: "n-radiator-w-1-1/return"
+    route:
+      - {via: "p-heating-38-1"}
+      - {via: "p-heating-38-2"}
+      - {via: "p-heating-38-3"}
+      - {via: "p-heating-38-4"}
+      - {via: "p-heating-38-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-39"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-3"
+    to: "n-radiator-w-1-2/supply"
+    route: [{via: "p-heating-39-1"}, {via: "p-heating-39-2"}, {via: "p-heating-39-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-40"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-3"
+    to: "n-radiator-w-1-2/return"
+    route: [{via: "p-heating-40-1"}, {via: "p-heating-40-2"}, {via: "p-heating-40-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-41"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-4"
+    to: "n-radiator-w-1-3/supply"
+    route: [{via: "p-heating-41-1"}, {via: "p-heating-41-2"}, {via: "p-heating-41-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-42"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-4"
+    to: "n-radiator-w-1-3/return"
+    route: [{via: "p-heating-42-1"}, {via: "p-heating-42-2"}, {via: "p-heating-42-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-43"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-5"
+    to: "n-radiator-w-1-4/supply"
+    route: [{via: "p-heating-43-1"}, {via: "p-heating-43-2"}, {via: "p-heating-43-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-44"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-5"
+    to: "n-radiator-w-1-4/return"
+    route: [{via: "p-heating-44-1"}, {via: "p-heating-44-2"}, {via: "p-heating-44-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-45"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-6"
+    to: "n-radiator-w-1-5/supply"
+    route: [{via: "p-heating-45-1"}, {via: "p-heating-45-2"}, {via: "p-heating-45-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-46"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-6"
+    to: "n-radiator-w-1-5/return"
+    route: [{via: "p-heating-46-1"}, {via: "p-heating-46-2"}, {via: "p-heating-46-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-47"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-7"
+    to: "n-radiator-w-1-6/supply"
+    route: [{via: "p-heating-47-1"}, {via: "p-heating-47-2"}, {via: "p-heating-47-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-48"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-7"
+    to: "n-radiator-w-1-6/return"
+    route: [{via: "p-heating-48-1"}, {via: "p-heating-48-2"}, {via: "p-heating-48-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-49"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-8"
+    to: "n-radiator-w-1-7/supply"
+    route: [{via: "p-heating-49-1"}, {via: "p-heating-49-2"}, {via: "p-heating-49-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-50"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-8"
+    to: "n-radiator-w-1-7/return"
+    route: [{via: "p-heating-50-1"}, {via: "p-heating-50-2"}, {via: "p-heating-50-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-51"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-9"
+    to: "n-radiator-w-1-8/supply"
+    route:
+      - {via: "p-heating-51-1"}
+      - {via: "p-heating-51-2"}
+      - {via: "p-heating-51-3"}
+      - {via: "p-heating-51-4"}
+      - {via: "p-heating-51-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-52"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-9"
+    to: "n-radiator-w-1-8/return"
+    route:
+      - {via: "p-heating-52-1"}
+      - {via: "p-heating-52-2"}
+      - {via: "p-heating-52-3"}
+      - {via: "p-heating-52-4"}
+      - {via: "p-heating-52-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-53"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-10"
+    to: "n-radiator-w-1-9/supply"
+    route:
+      - {via: "p-heating-53-1"}
+      - {via: "p-heating-53-2"}
+      - {via: "p-heating-53-3"}
+      - {via: "p-heating-53-4"}
+      - {via: "p-heating-53-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-54"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-10"
+    to: "n-radiator-w-1-9/return"
+    route:
+      - {via: "p-heating-54-1"}
+      - {via: "p-heating-54-2"}
+      - {via: "p-heating-54-3"}
+      - {via: "p-heating-54-4"}
+      - {via: "p-heating-54-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-55"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/supply-11"
+    to: "n-radiator-w-1-10/supply"
+    route: [{via: "p-heating-55-1"}, {via: "p-heating-55-2"}, {via: "p-heating-55-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-56"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-1/return-11"
+    to: "n-radiator-w-1-10/return"
+    route: [{via: "p-heating-56-1"}, {via: "p-heating-56-2"}, {via: "p-heating-56-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-57"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-1/supply-3"
+    to: "n-heating-riser-w-2/supply"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-58"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-1/return-3"
+    to: "n-heating-riser-w-2/return"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-59"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-2/supply-2"
+    to: "n-heating-valve-w-2-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-60"
+    type: "hvac:pipe"
+    from: "n-heating-valve-w-2-supply/out"
+    to: "n-heating-manifold-w-2/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-61"
+    type: "hvac:pipe"
+    from: "n-heating-riser-w-2/return-2"
+    to: "n-heating-valve-w-2-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-62"
+    type: "hvac:pipe"
+    from: "n-heating-valve-w-2-return/out"
+    to: "n-heating-manifold-w-2/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-63"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-2"
+    to: "n-radiator-w-2-1/supply"
+    route:
+      - {via: "p-heating-63-1"}
+      - {via: "p-heating-63-2"}
+      - {via: "p-heating-63-3"}
+      - {via: "p-heating-63-4"}
+      - {via: "p-heating-63-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-64"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-2"
+    to: "n-radiator-w-2-1/return"
+    route:
+      - {via: "p-heating-64-1"}
+      - {via: "p-heating-64-2"}
+      - {via: "p-heating-64-3"}
+      - {via: "p-heating-64-4"}
+      - {via: "p-heating-64-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-65"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-3"
+    to: "n-radiator-w-2-2/supply"
+    route: [{via: "p-heating-65-1"}, {via: "p-heating-65-2"}, {via: "p-heating-65-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-66"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-3"
+    to: "n-radiator-w-2-2/return"
+    route: [{via: "p-heating-66-1"}, {via: "p-heating-66-2"}, {via: "p-heating-66-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-67"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-4"
+    to: "n-radiator-w-2-3/supply"
+    route: [{via: "p-heating-67-1"}, {via: "p-heating-67-2"}, {via: "p-heating-67-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-68"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-4"
+    to: "n-radiator-w-2-3/return"
+    route: [{via: "p-heating-68-1"}, {via: "p-heating-68-2"}, {via: "p-heating-68-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-69"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-5"
+    to: "n-radiator-w-2-4/supply"
+    route:
+      - {via: "p-heating-69-1"}
+      - {via: "p-heating-69-2"}
+      - {via: "p-heating-69-3"}
+      - {via: "p-heating-69-4"}
+      - {via: "p-heating-69-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-70"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-5"
+    to: "n-radiator-w-2-4/return"
+    route:
+      - {via: "p-heating-70-1"}
+      - {via: "p-heating-70-2"}
+      - {via: "p-heating-70-3"}
+      - {via: "p-heating-70-4"}
+      - {via: "p-heating-70-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-71"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-6"
+    to: "n-radiator-w-2-5/supply"
+    route: [{via: "p-heating-71-1"}, {via: "p-heating-71-2"}, {via: "p-heating-71-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-72"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-6"
+    to: "n-radiator-w-2-5/return"
+    route: [{via: "p-heating-72-1"}, {via: "p-heating-72-2"}, {via: "p-heating-72-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-73"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-7"
+    to: "n-radiator-w-2-6/supply"
+    route: [{via: "p-heating-73-1"}, {via: "p-heating-73-2"}, {via: "p-heating-73-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-74"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-7"
+    to: "n-radiator-w-2-6/return"
+    route: [{via: "p-heating-74-1"}, {via: "p-heating-74-2"}, {via: "p-heating-74-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-75"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-8"
+    to: "n-radiator-w-2-7/supply"
+    route: [{via: "p-heating-75-1"}, {via: "p-heating-75-2"}, {via: "p-heating-75-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-76"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-8"
+    to: "n-radiator-w-2-7/return"
+    route: [{via: "p-heating-76-1"}, {via: "p-heating-76-2"}, {via: "p-heating-76-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-77"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-9"
+    to: "n-radiator-w-2-8/supply"
+    route: [{via: "p-heating-77-1"}, {via: "p-heating-77-2"}, {via: "p-heating-77-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-78"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-9"
+    to: "n-radiator-w-2-8/return"
+    route: [{via: "p-heating-78-1"}, {via: "p-heating-78-2"}, {via: "p-heating-78-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-79"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-10"
+    to: "n-radiator-w-2-9/supply"
+    route:
+      - {via: "p-heating-79-1"}
+      - {via: "p-heating-79-2"}
+      - {via: "p-heating-79-3"}
+      - {via: "p-heating-79-4"}
+      - {via: "p-heating-79-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-80"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-10"
+    to: "n-radiator-w-2-9/return"
+    route:
+      - {via: "p-heating-80-1"}
+      - {via: "p-heating-80-2"}
+      - {via: "p-heating-80-3"}
+      - {via: "p-heating-80-4"}
+      - {via: "p-heating-80-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-81"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-11"
+    to: "n-radiator-w-2-10/supply"
+    route:
+      - {via: "p-heating-81-1"}
+      - {via: "p-heating-81-2"}
+      - {via: "p-heating-81-3"}
+      - {via: "p-heating-81-4"}
+      - {via: "p-heating-81-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-82"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-11"
+    to: "n-radiator-w-2-10/return"
+    route:
+      - {via: "p-heating-82-1"}
+      - {via: "p-heating-82-2"}
+      - {via: "p-heating-82-3"}
+      - {via: "p-heating-82-4"}
+      - {via: "p-heating-82-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-83"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/supply-12"
+    to: "n-radiator-w-2-11/supply"
+    route: [{via: "p-heating-83-1"}, {via: "p-heating-83-2"}, {via: "p-heating-83-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-84"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-w-2/return-12"
+    to: "n-radiator-w-2-11/return"
+    route: [{via: "p-heating-84-1"}, {via: "p-heating-84-2"}, {via: "p-heating-84-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-85"
+    type: "hvac:pipe"
+    from: "n-heating-main/supply-3"
+    to: "n-heating-riser-e-0/supply"
+    route: [{via: "p-heating-85-1"}, {via: "p-heating-85-2"}, {via: "p-heating-85-3"}]
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-86"
+    type: "hvac:pipe"
+    from: "n-heating-main/return-3"
+    to: "n-heating-riser-e-0/return"
+    route: [{via: "p-heating-86-1"}, {via: "p-heating-86-2"}, {via: "p-heating-86-3"}]
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-87"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-0/supply-2"
+    to: "n-heating-valve-e-0-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-88"
+    type: "hvac:pipe"
+    from: "n-heating-valve-e-0-supply/out"
+    to: "n-heating-manifold-e-0/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-89"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-0/return-2"
+    to: "n-heating-valve-e-0-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-90"
+    type: "hvac:pipe"
+    from: "n-heating-valve-e-0-return/out"
+    to: "n-heating-manifold-e-0/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-91"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-2"
+    to: "n-radiator-e-0-1/supply"
+    route:
+      - {via: "p-heating-91-1"}
+      - {via: "p-heating-91-2"}
+      - {via: "p-heating-91-3"}
+      - {via: "p-heating-91-4"}
+      - {via: "p-heating-91-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-92"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-2"
+    to: "n-radiator-e-0-1/return"
+    route:
+      - {via: "p-heating-92-1"}
+      - {via: "p-heating-92-2"}
+      - {via: "p-heating-92-3"}
+      - {via: "p-heating-92-4"}
+      - {via: "p-heating-92-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-93"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-3"
+    to: "n-radiator-e-0-2/supply"
+    route: [{via: "p-heating-93-1"}, {via: "p-heating-93-2"}, {via: "p-heating-93-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-94"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-3"
+    to: "n-radiator-e-0-2/return"
+    route: [{via: "p-heating-94-1"}, {via: "p-heating-94-2"}, {via: "p-heating-94-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-95"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-4"
+    to: "n-radiator-e-0-3/supply"
+    route: [{via: "p-heating-95-1"}, {via: "p-heating-95-2"}, {via: "p-heating-95-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-96"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-4"
+    to: "n-radiator-e-0-3/return"
+    route: [{via: "p-heating-96-1"}, {via: "p-heating-96-2"}, {via: "p-heating-96-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-97"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-5"
+    to: "n-radiator-e-0-4/supply"
+    route: [{via: "p-heating-97-1"}, {via: "p-heating-97-2"}, {via: "p-heating-97-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-98"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-5"
+    to: "n-radiator-e-0-4/return"
+    route: [{via: "p-heating-98-1"}, {via: "p-heating-98-2"}, {via: "p-heating-98-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-99"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-6"
+    to: "n-radiator-e-0-5/supply"
+    route: [{via: "p-heating-99-1"}, {via: "p-heating-99-2"}, {via: "p-heating-99-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-100"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-6"
+    to: "n-radiator-e-0-5/return"
+    route: [{via: "p-heating-100-1"}, {via: "p-heating-100-2"}, {via: "p-heating-100-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-101"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-7"
+    to: "n-radiator-e-0-6/supply"
+    route: [{via: "p-heating-101-1"}, {via: "p-heating-101-2"}, {via: "p-heating-101-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-102"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-7"
+    to: "n-radiator-e-0-6/return"
+    route: [{via: "p-heating-102-1"}, {via: "p-heating-102-2"}, {via: "p-heating-102-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-103"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-8"
+    to: "n-radiator-e-0-7/supply"
+    route: [{via: "p-heating-103-1"}, {via: "p-heating-103-2"}, {via: "p-heating-103-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-104"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-8"
+    to: "n-radiator-e-0-7/return"
+    route: [{via: "p-heating-104-1"}, {via: "p-heating-104-2"}, {via: "p-heating-104-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-105"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-9"
+    to: "n-radiator-e-0-8/supply"
+    route:
+      - {via: "p-heating-105-1"}
+      - {via: "p-heating-105-2"}
+      - {via: "p-heating-105-3"}
+      - {via: "p-heating-105-4"}
+      - {via: "p-heating-105-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-106"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-9"
+    to: "n-radiator-e-0-8/return"
+    route:
+      - {via: "p-heating-106-1"}
+      - {via: "p-heating-106-2"}
+      - {via: "p-heating-106-3"}
+      - {via: "p-heating-106-4"}
+      - {via: "p-heating-106-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-107"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-10"
+    to: "n-radiator-e-0-9/supply"
+    route:
+      - {via: "p-heating-107-1"}
+      - {via: "p-heating-107-2"}
+      - {via: "p-heating-107-3"}
+      - {via: "p-heating-107-4"}
+      - {via: "p-heating-107-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-108"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-10"
+    to: "n-radiator-e-0-9/return"
+    route:
+      - {via: "p-heating-108-1"}
+      - {via: "p-heating-108-2"}
+      - {via: "p-heating-108-3"}
+      - {via: "p-heating-108-4"}
+      - {via: "p-heating-108-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-109"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/supply-11"
+    to: "n-radiator-e-0-10/supply"
+    route: [{via: "p-heating-109-1"}, {via: "p-heating-109-2"}, {via: "p-heating-109-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-110"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-0/return-11"
+    to: "n-radiator-e-0-10/return"
+    route: [{via: "p-heating-110-1"}, {via: "p-heating-110-2"}, {via: "p-heating-110-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-111"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-0/supply-3"
+    to: "n-heating-riser-e-1/supply"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-112"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-0/return-3"
+    to: "n-heating-riser-e-1/return"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-113"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-1/supply-2"
+    to: "n-heating-valve-e-1-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-114"
+    type: "hvac:pipe"
+    from: "n-heating-valve-e-1-supply/out"
+    to: "n-heating-manifold-e-1/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-115"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-1/return-2"
+    to: "n-heating-valve-e-1-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-116"
+    type: "hvac:pipe"
+    from: "n-heating-valve-e-1-return/out"
+    to: "n-heating-manifold-e-1/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-117"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-2"
+    to: "n-radiator-e-1-1/supply"
+    route:
+      - {via: "p-heating-117-1"}
+      - {via: "p-heating-117-2"}
+      - {via: "p-heating-117-3"}
+      - {via: "p-heating-117-4"}
+      - {via: "p-heating-117-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-118"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-2"
+    to: "n-radiator-e-1-1/return"
+    route:
+      - {via: "p-heating-118-1"}
+      - {via: "p-heating-118-2"}
+      - {via: "p-heating-118-3"}
+      - {via: "p-heating-118-4"}
+      - {via: "p-heating-118-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-119"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-3"
+    to: "n-radiator-e-1-2/supply"
+    route: [{via: "p-heating-119-1"}, {via: "p-heating-119-2"}, {via: "p-heating-119-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-120"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-3"
+    to: "n-radiator-e-1-2/return"
+    route: [{via: "p-heating-120-1"}, {via: "p-heating-120-2"}, {via: "p-heating-120-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-121"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-4"
+    to: "n-radiator-e-1-3/supply"
+    route: [{via: "p-heating-121-1"}, {via: "p-heating-121-2"}, {via: "p-heating-121-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-122"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-4"
+    to: "n-radiator-e-1-3/return"
+    route: [{via: "p-heating-122-1"}, {via: "p-heating-122-2"}, {via: "p-heating-122-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-123"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-5"
+    to: "n-radiator-e-1-4/supply"
+    route: [{via: "p-heating-123-1"}, {via: "p-heating-123-2"}, {via: "p-heating-123-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-124"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-5"
+    to: "n-radiator-e-1-4/return"
+    route: [{via: "p-heating-124-1"}, {via: "p-heating-124-2"}, {via: "p-heating-124-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-125"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-6"
+    to: "n-radiator-e-1-5/supply"
+    route: [{via: "p-heating-125-1"}, {via: "p-heating-125-2"}, {via: "p-heating-125-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-126"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-6"
+    to: "n-radiator-e-1-5/return"
+    route: [{via: "p-heating-126-1"}, {via: "p-heating-126-2"}, {via: "p-heating-126-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-127"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-7"
+    to: "n-radiator-e-1-6/supply"
+    route: [{via: "p-heating-127-1"}, {via: "p-heating-127-2"}, {via: "p-heating-127-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-128"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-7"
+    to: "n-radiator-e-1-6/return"
+    route: [{via: "p-heating-128-1"}, {via: "p-heating-128-2"}, {via: "p-heating-128-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-129"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-8"
+    to: "n-radiator-e-1-7/supply"
+    route: [{via: "p-heating-129-1"}, {via: "p-heating-129-2"}, {via: "p-heating-129-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-130"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-8"
+    to: "n-radiator-e-1-7/return"
+    route: [{via: "p-heating-130-1"}, {via: "p-heating-130-2"}, {via: "p-heating-130-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-131"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-9"
+    to: "n-radiator-e-1-8/supply"
+    route:
+      - {via: "p-heating-131-1"}
+      - {via: "p-heating-131-2"}
+      - {via: "p-heating-131-3"}
+      - {via: "p-heating-131-4"}
+      - {via: "p-heating-131-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-132"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-9"
+    to: "n-radiator-e-1-8/return"
+    route:
+      - {via: "p-heating-132-1"}
+      - {via: "p-heating-132-2"}
+      - {via: "p-heating-132-3"}
+      - {via: "p-heating-132-4"}
+      - {via: "p-heating-132-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-133"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-10"
+    to: "n-radiator-e-1-9/supply"
+    route:
+      - {via: "p-heating-133-1"}
+      - {via: "p-heating-133-2"}
+      - {via: "p-heating-133-3"}
+      - {via: "p-heating-133-4"}
+      - {via: "p-heating-133-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-134"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-10"
+    to: "n-radiator-e-1-9/return"
+    route:
+      - {via: "p-heating-134-1"}
+      - {via: "p-heating-134-2"}
+      - {via: "p-heating-134-3"}
+      - {via: "p-heating-134-4"}
+      - {via: "p-heating-134-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-135"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/supply-11"
+    to: "n-radiator-e-1-10/supply"
+    route: [{via: "p-heating-135-1"}, {via: "p-heating-135-2"}, {via: "p-heating-135-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-136"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-1/return-11"
+    to: "n-radiator-e-1-10/return"
+    route: [{via: "p-heating-136-1"}, {via: "p-heating-136-2"}, {via: "p-heating-136-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-137"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-1/supply-3"
+    to: "n-heating-riser-e-2/supply"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-138"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-1/return-3"
+    to: "n-heating-riser-e-2/return"
+    route: []
+    props: {core.size: [65], core.material: "steel"}
+  - id: "g-heating-139"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-2/supply-2"
+    to: "n-heating-valve-e-2-supply/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-140"
+    type: "hvac:pipe"
+    from: "n-heating-valve-e-2-supply/out"
+    to: "n-heating-manifold-e-2/supply"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-141"
+    type: "hvac:pipe"
+    from: "n-heating-riser-e-2/return-2"
+    to: "n-heating-valve-e-2-return/in"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-142"
+    type: "hvac:pipe"
+    from: "n-heating-valve-e-2-return/out"
+    to: "n-heating-manifold-e-2/return"
+    route: []
+    props: {core.size: [50], core.material: "steel"}
+  - id: "g-heating-143"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-2"
+    to: "n-radiator-e-2-1/supply"
+    route:
+      - {via: "p-heating-143-1"}
+      - {via: "p-heating-143-2"}
+      - {via: "p-heating-143-3"}
+      - {via: "p-heating-143-4"}
+      - {via: "p-heating-143-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-144"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-2"
+    to: "n-radiator-e-2-1/return"
+    route:
+      - {via: "p-heating-144-1"}
+      - {via: "p-heating-144-2"}
+      - {via: "p-heating-144-3"}
+      - {via: "p-heating-144-4"}
+      - {via: "p-heating-144-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-145"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-3"
+    to: "n-radiator-e-2-2/supply"
+    route: [{via: "p-heating-145-1"}, {via: "p-heating-145-2"}, {via: "p-heating-145-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-146"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-3"
+    to: "n-radiator-e-2-2/return"
+    route: [{via: "p-heating-146-1"}, {via: "p-heating-146-2"}, {via: "p-heating-146-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-147"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-4"
+    to: "n-radiator-e-2-3/supply"
+    route: [{via: "p-heating-147-1"}, {via: "p-heating-147-2"}, {via: "p-heating-147-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-148"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-4"
+    to: "n-radiator-e-2-3/return"
+    route: [{via: "p-heating-148-1"}, {via: "p-heating-148-2"}, {via: "p-heating-148-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-149"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-5"
+    to: "n-radiator-e-2-4/supply"
+    route:
+      - {via: "p-heating-149-1"}
+      - {via: "p-heating-149-2"}
+      - {via: "p-heating-149-3"}
+      - {via: "p-heating-149-4"}
+      - {via: "p-heating-149-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-150"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-5"
+    to: "n-radiator-e-2-4/return"
+    route:
+      - {via: "p-heating-150-1"}
+      - {via: "p-heating-150-2"}
+      - {via: "p-heating-150-3"}
+      - {via: "p-heating-150-4"}
+      - {via: "p-heating-150-5"}
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-151"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-6"
+    to: "n-radiator-e-2-5/supply"
+    route: [{via: "p-heating-151-1"}, {via: "p-heating-151-2"}, {via: "p-heating-151-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-152"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-6"
+    to: "n-radiator-e-2-5/return"
+    route: [{via: "p-heating-152-1"}, {via: "p-heating-152-2"}, {via: "p-heating-152-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-153"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-7"
+    to: "n-radiator-e-2-6/supply"
+    route: [{via: "p-heating-153-1"}, {via: "p-heating-153-2"}, {via: "p-heating-153-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-154"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-7"
+    to: "n-radiator-e-2-6/return"
+    route: [{via: "p-heating-154-1"}, {via: "p-heating-154-2"}, {via: "p-heating-154-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-155"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-8"
+    to: "n-radiator-e-2-7/supply"
+    route: [{via: "p-heating-155-1"}, {via: "p-heating-155-2"}, {via: "p-heating-155-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-156"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-8"
+    to: "n-radiator-e-2-7/return"
+    route: [{via: "p-heating-156-1"}, {via: "p-heating-156-2"}, {via: "p-heating-156-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-157"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/supply-9"
+    to: "n-radiator-e-2-8/supply"
+    route: [{via: "p-heating-157-1"}, {via: "p-heating-157-2"}, {via: "p-heating-157-3"}]
+    props: {core.size: [20], core.material: "steel"}
+  - id: "g-heating-158"
+    type: "hvac:pipe"
+    from: "n-heating-manifold-e-2/return-9"
+    to: "n-radiator-e-2-8/return"
+    route: [{via: "p-heating-158-1"}, {via: "p-heating-158-2"}, {via: "p-heating-158-3"}]
+    props: {core.size: [20], core.material: "steel"}

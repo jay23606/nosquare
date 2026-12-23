@@ -1,0 +1,89 @@
+storey: {id: "s-upper", outline: ["p-upper-x1", "p-upper-x2", "p-upper-x3", "p-upper-x4"]}
+points:
+  - {id: "p-upper-x1", kind: "outline"}
+  - {id: "p-upper-x2", kind: "outline"}
+  - {id: "p-upper-x3", kind: "outline"}
+  - {id: "p-upper-x4", kind: "outline"}
+  - {id: "p-attic-1", kind: "corner"}
+  - {id: "p-attic-2", kind: "corner"}
+  - {id: "p-attic-3", kind: "corner"}
+  - {id: "p-attic-4", kind: "corner"}
+  - {id: "p-landing-1", kind: "corner"}
+  - {id: "p-landing-2", kind: "corner"}
+  - {id: "p-landing-3", kind: "corner"}
+  - {id: "p-landing-4", kind: "corner"}
+rooms:
+  - id: "r-attic"
+    name: "Attic room"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-attic-1", "p-attic-2", "p-attic-3", "p-attic-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101"}
+  - id: "r-landing"
+    name: "Landing"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-landing-1", "p-landing-2", "p-landing-3", "p-landing-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+    props: {core.drawing: "A-101"}
+walls:
+  - id: "w-attic-landing"
+    type: "core:wall"
+    faces:
+      - {room: "r-attic", edge: ["p-attic-2", "p-attic-3"]}
+      - {room: "r-landing", edge: ["p-landing-4", "p-landing-1"]}
+    build_up: "b-bearing"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.LoadBearing: true}
+  - id: "w-attic-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-attic", edge: ["p-attic-1", "p-attic-2"]}
+      - {outline: "s-upper", edge: ["p-upper-x1", "p-upper-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-attic-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-attic", edge: ["p-attic-3", "p-attic-4"]}
+      - {outline: "s-upper", edge: ["p-upper-x3", "p-upper-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-attic-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-attic", edge: ["p-attic-4", "p-attic-1"]}
+      - {outline: "s-upper", edge: ["p-upper-x4", "p-upper-x1"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing", edge: ["p-landing-1", "p-landing-2"]}
+      - {outline: "s-upper", edge: ["p-upper-x1", "p-upper-x2"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing", edge: ["p-landing-2", "p-landing-3"]}
+      - {outline: "s-upper", edge: ["p-upper-x2", "p-upper-x3"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing", edge: ["p-landing-3", "p-landing-4"]}
+      - {outline: "s-upper", edge: ["p-upper-x3", "p-upper-x4"]}
+    build_up: "b-outer"
+    top: "storey"
+    props: {core.drawing: "A-101", Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+openings: []

@@ -1,0 +1,144 @@
+// Package houses gives tests the example buildings and changed copies of them.
+package houses
+
+import (
+	"context"
+	"encoding/json"
+	"fmt"
+	"os"
+	"path/filepath"
+	"runtime"
+	"slices"
+	"strings"
+	"testing"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/storage"
+)
+
+// Examples are the buildings in examples/.
+var Examples = []string{"detached-house", "terraced-house", "office"}
+
+// Root is the directory of the repository.
+func Root() string {
+	_, file, _, _ := runtime.Caller(0)
+	return filepath.Join(filepath.Dir(file), "..", "..")
+}
+
+// House is a copy of a building in memory.
+type House struct {
+	*storage.Memory
+	t testing.TB
+	n int
+}
+
+// Example returns a copy of an example without its derived files.
+func Example(t testing.TB, name string) *House {
+	t.Helper()
+	return Open(t, filepath.Join(Root(), "examples", name))
+}
+
+// Open copies a building directory without its derived files.
+func Open(t testing.TB, dir string) *House {
+	t.Helper()
+	files := map[string][]byte{}
+	all, err := filepath.Glob(filepath.Join(dir, "*.yaml"))
+	for _, pattern := range []string{"model/*.yaml", "model/*/*.yaml", "observations/*.jsonl"} {
+		more, _ := filepath.Glob(filepath.Join(dir, filepath.FromSlash(pattern)))
+		all = append(all, more...)
+	}
+	if err != nil || len(all) == 0 {
+		t.Fatalf("no building in %s: %v", dir, err)
+	}
+	for _, path := range all {
+		data, err := os.ReadFile(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		name, _ := filepath.Rel(dir, path)
+		files[filepath.ToSlash(name)] = data
+	}
+	return &House{Memory: storage.NewMemory(files), t: t}
+}
+
+// Text returns a file.
+func (h *House) Text(name string) string {
+	h.t.Helper()
+	data, err := building.ReadFile(context.Background(), h, name, 1<<30)
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	return string(data)
+}
+
+// Edit replaces every occurrence of a text, which has to exist.
+func (h *House) Edit(name, old, changed string) {
+	h.t.Helper()
+	text := h.Text(name)
+	if !strings.Contains(text, old) {
+		h.t.Fatalf("%s does not contain %q", name, old)
+	}
+	if err := h.Write(context.Background(), name, []byte(strings.ReplaceAll(text, old, changed))); err != nil {
+		h.t.Fatal(err)
+	}
+}
+
+// DropLines removes all lines that contain a text.
+func (h *House) DropLines(name, part string) {
+	h.t.Helper()
+	lines := strings.Split(h.Text(name), "\n")
+	kept := slices.DeleteFunc(slices.Clone(lines), func(l string) bool { return strings.Contains(l, part) })
+	if len(kept) == len(lines) {
+		h.t.Fatalf("%s has no line with %q", name, part)
+	}
+	if err := h.Write(context.Background(), name, []byte(strings.Join(kept, "\n"))); err != nil {
+		h.t.Fatal(err)
+	}
+}
+
+// Row is an observation; id, source (survey) and sigma (3) are added when they are missing.
+type Row map[string]any
+
+// Add appends observations with the ids o-test-1, o-test-2, …
+func (h *House) Add(rows ...Row) {
+	h.t.Helper()
+	for _, row := range rows {
+		h.n++
+		full := Row{"id": fmt.Sprintf("o-test-%d", h.n), "source": "survey", "sigma": 3}
+		for k, v := range row {
+			full[k] = v
+		}
+		line, err := json.Marshal(full)
+		if err != nil {
+			h.t.Fatal(err)
+		}
+		if err := h.Append(context.Background(), "observations/test.jsonl", append(line, '\n')); err != nil {
+			h.t.Fatal(err)
+		}
+	}
+}
+
+// Derive loads and derives the present state.
+func (h *House) Derive() (*building.Building, *geometry.Result) {
+	h.t.Helper()
+	b, err := building.Load(context.Background(), h, building.Limits{})
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	r, err := geometry.Derive(context.Background(), b, geometry.Options{})
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	return b, r
+}
+
+// By finds an object by its id.
+func By[T any](t testing.TB, items []T, id func(T) string, want string) T {
+	t.Helper()
+	i := slices.IndexFunc(items, func(x T) bool { return id(x) == want })
+	if i < 0 {
+		t.Fatalf("%s does not exist", want)
+	}
+	return items[i]
+}

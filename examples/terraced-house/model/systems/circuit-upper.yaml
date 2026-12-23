@@ -1,0 +1,358 @@
+system:
+  id: "sys-circuit-upper"
+  type: "elec:circuit"
+  name: "Upper floor"
+  names: {de: "Obergeschoss"}
+  source: "n-board"
+points:
+  - id: "p-circuit-upper-1-1"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-2", "p-bedroom-3"]}, anchor: "p-bedroom-2"}
+  - id: "p-circuit-upper-1-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-1-3"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-2-1"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-2-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-2-3"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-2", "p-bedroom-3"]}, anchor: "p-bedroom-2"}
+  - id: "p-circuit-upper-3-1"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-2", "p-bedroom-3"]}, anchor: "p-bedroom-2"}
+  - id: "p-circuit-upper-3-2"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}, anchor: "p-bedroom-1"}
+  - id: "p-circuit-upper-4-1"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}, anchor: "p-bedroom-1"}
+  - id: "p-circuit-upper-4-2"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}, anchor: "p-bedroom-4"}
+  - id: "p-circuit-upper-5-1"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}, anchor: "p-bedroom-4"}
+  - id: "p-circuit-upper-5-2"
+    kind: "route"
+    placement: {host: {room: "r-child", edge: ["p-child-4", "p-child-1"]}, anchor: "p-child-4"}
+  - id: "p-circuit-upper-6-1"
+    kind: "route"
+    placement: {host: {room: "r-child", edge: ["p-child-4", "p-child-1"]}, anchor: "p-child-4"}
+  - id: "p-circuit-upper-6-2"
+    kind: "route"
+    placement: {host: {room: "r-child", edge: ["p-child-2", "p-child-3"]}, anchor: "p-child-3"}
+  - id: "p-circuit-upper-7-1"
+    kind: "route"
+    placement: {host: {room: "r-child", edge: ["p-child-2", "p-child-3"]}, anchor: "p-child-3"}
+  - id: "p-circuit-upper-7-2"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-4"}
+  - id: "p-circuit-upper-7-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-1"}
+  - id: "p-circuit-upper-8-1"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-8-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-8-3"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-8-4"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-3", "p-bedroom-4"]}, anchor: "p-bedroom-3"}
+  - id: "p-circuit-upper-8-5"
+    kind: "route"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-3", "p-bedroom-4"]}, anchor: "p-bedroom-3"}
+  - id: "p-circuit-upper-9-1"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-4", "p-studio-5"]}, anchor: "p-studio-4"}
+  - id: "p-circuit-upper-9-2"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-4", "p-studio-5"]}, anchor: "p-studio-4"}
+  - id: "p-circuit-upper-9-3"
+    kind: "route"
+    placement: {host: {room: "r-studio", edge: ["p-studio-4", "p-studio-5"]}, anchor: "p-studio-4"}
+  - id: "p-circuit-upper-10-1"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-10-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-10-3"
+    kind: "route"
+    placement: {host: {room: "r-child", edge: ["p-child-1", "p-child-2"]}, anchor: "p-child-2"}
+  - id: "p-circuit-upper-11-1"
+    kind: "route"
+    placement: {host: {room: "r-storage", edge: ["p-storage-1", "p-storage-2"]}, anchor: "p-storage-2"}
+  - id: "p-circuit-upper-11-2"
+    kind: "route"
+    placement: {host: {room: "r-storage", edge: ["p-storage-1", "p-storage-2"]}, anchor: "p-storage-1"}
+  - id: "p-circuit-upper-11-3"
+    kind: "route"
+    placement: {host: {room: "r-storage", edge: ["p-storage-5", "p-storage-1"]}, anchor: "p-storage-5"}
+  - id: "p-circuit-upper-12-1"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-12-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-12-3"
+    kind: "route"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+  - id: "p-circuit-upper-13-1"
+    kind: "route"
+    placement: {host: {room: "r-storage", edge: ["p-storage-1", "p-storage-2"]}, anchor: "p-storage-2"}
+  - id: "p-circuit-upper-13-2"
+    kind: "route"
+    placement: {host: {room: "r-storage", edge: ["p-storage-1", "p-storage-2"]}, anchor: "p-storage-2"}
+  - id: "p-circuit-upper-13-3"
+    kind: "route"
+    placement: {host: {room: "r-storage", edge: ["p-storage-2", "p-storage-4"]}, anchor: "p-storage-4"}
+  - id: "p-circuit-upper-14-1"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-14-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-14-3"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      anchor: "p-landing-upper-3"
+  - id: "p-circuit-upper-15-1"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-attic", edge: ["p-landing-attic-2", "p-landing-attic-3"]}
+      anchor: "p-landing-attic-3"
+  - id: "p-circuit-upper-15-2"
+    kind: "route"
+    placement:
+      host: {room: "r-landing-attic", edge: ["p-landing-attic-3", "p-landing-attic-4"]}
+      anchor: "p-landing-attic-3"
+nodes:
+  - id: "n-box-upper"
+    name: "Junction box behind the plaster"
+    names: {de: "Abzweigdose unter Putz"}
+    type: "elec:junction_box"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+    hidden: true
+  - id: "n-so-upper-1"
+    type: "elec:socket"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-2", "p-bedroom-3"]}, anchor: "p-bedroom-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-upper-2"
+    type: "elec:socket"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}, anchor: "p-bedroom-1"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-upper-3"
+    type: "elec:socket"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-4", "p-bedroom-1"]}, anchor: "p-bedroom-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-upper-4"
+    type: "elec:socket"
+    placement: {host: {room: "r-child", edge: ["p-child-4", "p-child-1"]}, anchor: "p-child-4"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-upper-5"
+    type: "elec:socket"
+    placement: {host: {room: "r-child", edge: ["p-child-2", "p-child-3"]}, anchor: "p-child-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-so-upper-6"
+    type: "elec:socket"
+    placement: {host: {room: "r-bath", edge: ["p-bath-4", "p-bath-1"]}, anchor: "p-bath-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-switch-bedroom"
+    name: "Switch bedroom"
+    names: {de: "Schalter Schlafzimmer"}
+    type: "elec:switch"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-3", "p-bedroom-4"]}, anchor: "p-bedroom-3"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-light-bedroom"
+    name: "Light bedroom"
+    names: {de: "Licht Schlafzimmer"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-bedroom", edge: ["p-bedroom-3", "p-bedroom-4"]}, anchor: "p-bedroom-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-switch-child"
+    name: "Switch child's room"
+    names: {de: "Schalter Kinderzimmer"}
+    type: "elec:switch"
+    placement: {host: {room: "r-child", edge: ["p-child-1", "p-child-2"]}, anchor: "p-child-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-light-child"
+    name: "Light child's room"
+    names: {de: "Licht Kinderzimmer"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-child", edge: ["p-child-2", "p-child-3"]}, anchor: "p-child-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-switch-bath"
+    name: "Switch bathroom"
+    names: {de: "Schalter Bad"}
+    type: "elec:switch"
+    placement: {host: {room: "r-bath", edge: ["p-bath-1", "p-bath-2"]}, anchor: "p-bath-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-light-bath"
+    name: "Light bathroom"
+    names: {de: "Licht Bad"}
+    type: "elec:luminaire"
+    placement: {host: {room: "r-bath", edge: ["p-bath-2", "p-bath-3"]}, anchor: "p-bath-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-switch-landing"
+    name: "Switch landing"
+    names: {de: "Schalter Flur"}
+    type: "elec:switch"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-2", "p-landing-upper-3"]}
+      anchor: "p-landing-upper-3"
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-light-landing"
+    name: "Light landing"
+    names: {de: "Licht Flur"}
+    type: "elec:luminaire"
+    placement:
+      host: {room: "r-landing-upper", edge: ["p-landing-upper-3", "p-landing-upper-4"]}
+      anchor: "p-landing-upper-3"
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-circuit-upper-1"
+    type: "elec:cable"
+    from: "n-board/out-4"
+    to: "n-box-upper/in"
+    route: [{via: "p-circuit-upper-1-1"}, {via: "p-circuit-upper-1-2"}, {via: "p-circuit-upper-1-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9]}
+  - id: "g-circuit-upper-2"
+    type: "elec:cable"
+    from: "n-box-upper/out"
+    to: "n-so-upper-1/in"
+    route: [{via: "p-circuit-upper-2-1"}, {via: "p-circuit-upper-2-2"}, {via: "p-circuit-upper-2-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-3"
+    type: "elec:cable"
+    from: "n-so-upper-1/out"
+    to: "n-so-upper-2/in"
+    route: [{via: "p-circuit-upper-3-1"}, {via: "p-circuit-upper-3-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-4"
+    type: "elec:cable"
+    from: "n-so-upper-2/out"
+    to: "n-so-upper-3/in"
+    route: [{via: "p-circuit-upper-4-1"}, {via: "p-circuit-upper-4-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-5"
+    type: "elec:cable"
+    from: "n-so-upper-3/out"
+    to: "n-so-upper-4/in"
+    route: [{via: "p-circuit-upper-5-1"}, {via: "p-circuit-upper-5-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-6"
+    type: "elec:cable"
+    from: "n-so-upper-4/out"
+    to: "n-so-upper-5/in"
+    route: [{via: "p-circuit-upper-6-1"}, {via: "p-circuit-upper-6-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-7"
+    type: "elec:cable"
+    from: "n-so-upper-5/out"
+    to: "n-so-upper-6/in"
+    route: [{via: "p-circuit-upper-7-1"}, {via: "p-circuit-upper-7-2"}, {via: "p-circuit-upper-7-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-8"
+    type: "elec:cable"
+    from: "n-box-upper/out-2"
+    to: "n-switch-bedroom/in"
+    route:
+      - {via: "p-circuit-upper-8-1"}
+      - {via: "p-circuit-upper-8-2"}
+      - {via: "p-circuit-upper-8-3"}
+      - {via: "p-circuit-upper-8-4"}
+      - {via: "p-circuit-upper-8-5"}
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-9"
+    type: "elec:cable"
+    from: "n-switch-bedroom/out"
+    to: "n-light-bedroom/in"
+    route: [{via: "p-circuit-upper-9-1"}, {via: "p-circuit-upper-9-2"}, {via: "p-circuit-upper-9-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9]}
+  - id: "g-circuit-upper-10"
+    type: "elec:cable"
+    from: "n-box-upper/out-3"
+    to: "n-switch-child/in"
+    route: [{via: "p-circuit-upper-10-1"}, {via: "p-circuit-upper-10-2"}, {via: "p-circuit-upper-10-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-11"
+    type: "elec:cable"
+    from: "n-switch-child/out"
+    to: "n-light-child/in"
+    route: [{via: "p-circuit-upper-11-1"}, {via: "p-circuit-upper-11-2"}, {via: "p-circuit-upper-11-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9]}
+  - id: "g-circuit-upper-12"
+    type: "elec:cable"
+    from: "n-box-upper/out-4"
+    to: "n-switch-bath/in"
+    route: [{via: "p-circuit-upper-12-1"}, {via: "p-circuit-upper-12-2"}, {via: "p-circuit-upper-12-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-13"
+    type: "elec:cable"
+    from: "n-switch-bath/out"
+    to: "n-light-bath/in"
+    route: [{via: "p-circuit-upper-13-1"}, {via: "p-circuit-upper-13-2"}, {via: "p-circuit-upper-13-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9]}
+  - id: "g-circuit-upper-14"
+    type: "elec:cable"
+    from: "n-box-upper/out-5"
+    to: "n-switch-landing/in"
+    route: [{via: "p-circuit-upper-14-1"}, {via: "p-circuit-upper-14-2"}, {via: "p-circuit-upper-14-3"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9], core.installation: "in_ceiling"}
+  - id: "g-circuit-upper-15"
+    type: "elec:cable"
+    from: "n-switch-landing/out"
+    to: "n-light-landing/in"
+    route: [{via: "p-circuit-upper-15-1"}, {via: "p-circuit-upper-15-2"}]
+    props: {elec.cable: "NYM-J 3x1.5", core.size: [9]}
+controls:
+  - {id: "c-circuit-upper-1", from: "n-switch-bedroom", to: "n-light-bedroom", function: "switch"}
+  - {id: "c-circuit-upper-2", from: "n-switch-child", to: "n-light-child", function: "switch"}
+  - {id: "c-circuit-upper-3", from: "n-switch-bath", to: "n-light-bath", function: "switch"}
+  - {id: "c-circuit-upper-4", from: "n-switch-landing", to: "n-light-landing", function: "switch"}

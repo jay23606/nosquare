@@ -1,0 +1,25 @@
+building: {id: "bldg-main", name: "New building", datum: {point: "p-datum", x_axis_to: "p-datum-x", storey: "s-ground"}}
+storeys:
+  - {id: "s-ground", name: "Ground floor"}
+points:
+  - {id: "p-datum", kind: "reference", note: "origin"}
+  - {id: "p-datum-x", kind: "reference", note: "gives the direction of the x axis"}
+build_ups:
+  - id: "b-outer"
+    name: "Outer wall"
+    layers:
+      - {id: "plaster_1", function: "plaster", material: "plaster"}
+      - {id: "structure_2", function: "structure", material: "masonry"}
+      - {id: "insulation_3", function: "insulation", material: "insulation"}
+  - id: "b-bearing"
+    name: "Load-bearing wall"
+    layers:
+      - {id: "plaster_1", function: "plaster", material: "plaster"}
+      - {id: "structure_2", function: "structure", material: "masonry"}
+      - {id: "plaster_3", function: "plaster", material: "plaster"}
+  - id: "b-partition"
+    name: "Partition"
+    layers:
+      - {id: "plaster_1", function: "plaster", material: "plaster"}
+      - {id: "structure_2", function: "structure", material: "masonry"}
+      - {id: "plaster_3", function: "plaster", material: "plaster"}

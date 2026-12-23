@@ -1,0 +1,95 @@
+# Every setting is explained in docs/operations.md.
+
+image:
+  repository: ghcr.io/layer87-labs/nosquare
+  tag: ""      # default: appVersion
+  digest: ""   # sha256:..., wins over the tag
+  pullPolicy: IfNotPresent
+imagePullSecrets: []
+
+# One is enough for hundreds of people. Rate limits are counted per replica.
+replicas: 1
+
+# The address people type. Required.
+baseURL: ""
+
+# Further NOSQUARE_* variables, for example:
+#   NOSQUARE_ADMIN_EMAILS: you@example.org
+#   NOSQUARE_REGISTRATION: request
+#   NOSQUARE_TRUSTED_PROXIES: 10.0.0.0/8   # where the ingress controller connects from; required with ingress or httpRoute
+#   NOSQUARE_PRIVACY_URL: https://example.org/privacy
+#   NOSQUARE_IMPRINT_URL: https://example.org/imprint
+#   NOSQUARE_MCP: "false"      # no AI clients
+settings: {}
+
+database:
+  # Secret with the connection URL of the role that serves. It owns nothing.
+  serverSecret: {name: nosquare-database, key: server-url}
+  # Secret with the connection URL of the role that owns the tables. Only the migration gets it.
+  ownerSecret: {name: nosquare-database, key: owner-url}
+
+smtp:
+  host: ""     # empty: no mail, people sign in with links of `nosquare admin login-link`
+  port: 587
+  tls: starttls  # starttls, tls or none
+  from: ""     # nosquare <nosquare@example.org>
+  # Secret with the keys username and password; empty for a relay without a login
+  secret: ""
+
+migration:
+  enabled: true
+  # Before anything else is installed or upgraded. Argo CD runs these hooks as PreSync.
+  annotations:
+    helm.sh/hook: pre-install,pre-upgrade
+    helm.sh/hook-weight: "0"
+    helm.sh/hook-delete-policy: before-hook-creation
+  resources:
+    requests: {cpu: 20m, memory: 32Mi}
+    limits: {memory: 128Mi}
+
+# Two computations at a time need up to 170 MB each beside the server; see docs/operations.md before lowering this.
+resources:
+  requests: {cpu: 50m, memory: 192Mi}
+  limits: {memory: 512Mi}
+goMemoryLimit: 130MiB
+
+service:
+  type: ClusterIP
+  port: 80
+  annotations: {}
+
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  tlsSecret: ""
+
+# Gateway API, instead of an ingress
+httpRoute:
+  enabled: false
+  parentRefs: []
+
+networkPolicy:
+  enabled: true
+  # Who may reach the pages: the namespace or pods of the ingress controller. Required with ingress or httpRoute.
+  # Empty: everybody in the cluster.
+  ingressFrom: []
+  # Who may read /metrics. Empty: nobody.
+  metricsFrom: []
+  # Where database and mail relay are, as NetworkPolicy peers. Empty: any address on that port.
+  database: {to: [], port: 5432}
+  smtp: {to: []}
+  # HTTPS to public addresses, for the metadata documents of AI clients
+  https: true
+
+serviceMonitor:
+  enabled: false
+  labels: {}
+  interval: 60s
+
+podAnnotations: {}
+podLabels: {}
+nodeSelector: {}
+tolerations: []
+affinity: {}
+priorityClassName: ""

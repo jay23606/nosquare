@@ -1,0 +1,27 @@
+storey: {id: "s-ground", outline: ["p-out-1", "p-out-2", "p-out-3", "p-out-4"]}
+points:
+  - {id: "p-out-1", kind: "outline"}
+  - {id: "p-out-2", kind: "outline"}
+  - {id: "p-out-3", kind: "outline"}
+  - {id: "p-out-4", kind: "outline"}
+  - {id: "p-kitchen-1", kind: "corner"}
+  - {id: "p-kitchen-2", kind: "corner"}
+  - {id: "p-kitchen-3", kind: "corner"}
+  - {id: "p-kitchen-4", kind: "corner"}
+  - {id: "p-door-1", kind: "opening_edge", on: ["p-kitchen-1", "p-kitchen-2"]}
+  - {id: "p-door-2", kind: "opening_edge", on: ["p-kitchen-1", "p-kitchen-2"]}
+rooms:
+  - id: "r-kitchen"
+    name: "Kitchen"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-kitchen-1", "p-door-1", "p-door-2", "p-kitchen-2", "p-kitchen-3", "p-kitchen-4"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+walls:
+  - {id: "w-1", type: "core:wall", faces: [{room: "r-kitchen", edge: ["p-kitchen-1", "p-kitchen-2"]}, {outline: "s-ground", edge: ["p-out-1", "p-out-2"]}]}
+  - {id: "w-2", type: "core:wall", faces: [{room: "r-kitchen", edge: ["p-kitchen-2", "p-kitchen-3"]}, {outline: "s-ground", edge: ["p-out-2", "p-out-3"]}]}
+  - {id: "w-3", type: "core:wall", faces: [{room: "r-kitchen", edge: ["p-kitchen-3", "p-kitchen-4"]}, {outline: "s-ground", edge: ["p-out-3", "p-out-4"]}]}
+  - {id: "w-4", type: "core:wall", faces: [{room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, {outline: "s-ground", edge: ["p-out-4", "p-out-1"]}]}
+openings:
+  - {id: "op-door", type: "core:door", host: "w-1", reference: "structural", jambs: {inside: ["p-door-1", "p-door-2"]}}

@@ -1,0 +1,5 @@
+{{define "main"}}<section class="narrow card">
+  <h1>{{.T "close.done"}}</h1>
+  <p>{{.T "delete.until"}} <time datetime="{{.Machine .Data.Until}}">{{.Date .Data.Until}}</time> {{.T "close.come_back"}}</p>
+  <p class="muted">{{.T "close.erased"}} {{.T "delete.backups" "days" (print .Data.BackupDays)}}</p>
+</section>{{end}}

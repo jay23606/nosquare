@@ -1,0 +1,448 @@
+// Package check finds what contradicts, what is unusual and what is missing. It never changes anything.
+package check
+
+import (
+	"cmp"
+	"context"
+	"math"
+	"slices"
+	"strings"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/canon"
+	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/internal/i18n"
+	"github.com/layer87-labs/nosquare/internal/plane"
+	"github.com/layer87-labs/nosquare/observation"
+	"github.com/layer87-labs/nosquare/solve"
+)
+
+// Class says what a finding means and what has to be done about it.
+type Class string
+
+const (
+	Contradiction Class = "contradiction"  // two statements cannot both be true
+	Anomaly       Class = "anomaly"        // possible but unusual; can be confirmed in findings.yaml
+	Recheck       Class = "recheck"        // probably wrong, but chance can still explain it
+	Undetermined  Class = "undetermined"   // a measurement is missing
+	PlanDeviation Class = "plan_deviation" // the building differs from its drawings
+	Question      Class = "question"       // still to be answered
+	Info          Class = "info"
+)
+
+// Severity is error, warning or info.
+type Severity string
+
+const (
+	Error   Severity = "error"
+	Warning Severity = "warning"
+	Notice  Severity = "info"
+)
+
+func (c Class) severity() Severity {
+	switch c {
+	case Contradiction:
+		return Error
+	case Anomaly, Recheck, Undetermined:
+		return Warning
+	default:
+		return Notice
+	}
+}
+
+// Status of a finding.
+type Status string
+
+const (
+	Open      Status = "open"
+	Confirmed Status = "confirmed"
+)
+
+// Finding is one result of a check. Its id is built from the rule and the objects and therefore stable.
+type Finding struct {
+	ID       string   `json:"id"`
+	Rule     string   `json:"rule"`
+	Class    Class    `json:"class"`
+	Severity Severity `json:"severity"`
+	Status   Status   `json:"status"`
+	Objects  []string `json:"objects"`
+	Value    *float64 `json:"value"`
+	Unit     string   `json:"unit"`
+	Message  string   `json:"message"`
+
+	text i18n.Text
+}
+
+// In returns the finding with its message in a language.
+func (f Finding) In(lang string) Finding {
+	if f.text.Format != "" {
+		f.Message = f.text.In(lang)
+	}
+	return f
+}
+
+// say changes the message, keeping it translatable.
+func (f *Finding) say(text i18n.Text) { f.text, f.Message = text, text.In("en") }
+
+// StaleGeometry is the rule for a stored geometry that does not belong to the input.
+const StaleGeometry = "stale_geometry"
+
+// rules maps every rule to its class and its message.
+var rules = map[string]struct {
+	class Class
+	text  string
+}{
+	StaleGeometry:                {Contradiction, "derived/geometry.json does not match the input; run derive"},
+	"measurement_conflict":       {Contradiction, "cannot be true together with the others, %s %s off%s"},
+	"measurement_doubtful":       {Recheck, "please measure again: %s %s off the others%s; chance can still explain it"},
+	"room_impossible":            {Contradiction, "the measurements give no possible room: one of them is far off"},
+	"outline_impossible":         {Contradiction, "the outside walls cross each other: a measurement is far off"},
+	"wall_impossible":            {Contradiction, "the two faces of the wall do not lie opposite each other"},
+	"layers_thickness_mismatch":  {Contradiction, "layers add up to %s mm, the wall is %s to %s mm thick"},
+	"network_disconnected":       {Contradiction, "%s node(s) are not connected to the source"},
+	"niche_too_deep":             {Recheck, "the niche is as deep as the wall or deeper"},
+	"niche_overlaps":             {Recheck, "the niche shares its place with an opening or another niche"},
+	"opening_outside_wall":       {Contradiction, "opening reaches beyond its wall"},
+	"outside_building":           {Contradiction, "lies outside the outline of the building"},
+	"point_not_on_wall":          {Contradiction, "thickness was measured at a point that is not on the wall"},
+	"constraint_malformed":       {Contradiction, "constraint has the wrong number of points"},
+	"ring_clockwise":             {Contradiction, "boundary is listed clockwise; it has to run counter-clockwise"},
+	"fixture_through_surface":    {Anomaly, "reaches %s mm beyond the %s"},
+	"object_blocks_door":         {Anomaly, "stands in the way of %s: %s mm"},
+	"objects_overlap":            {Anomaly, "is %s mm inside of %s"},
+	"object_impossible":          {Contradiction, "cannot be built with these sizes"},
+	"wall_gap":                   {Anomaly, "part of the storey belongs to no room and no wall"},
+	"level_change_between_rooms": {Anomaly, "floor changes by %s mm at this opening"},
+	"surface_not_level":          {Anomaly, "surface slopes by %s mm per m"},
+	"wall_out_of_plumb":          {Anomaly, "wall leans by %s mm per m"},
+	"angle_not_right":            {Anomaly, "corners are up to %s degrees off a right angle"},
+	"undetermined":               {Undetermined, "measurements are missing"},
+	"position_missing":           {Undetermined, "position is not known"},
+	"reference_not_convertible":  {Undetermined, "raw dimension cannot be converted: plaster thickness is unknown"},
+	"plan_deviation":             {PlanDeviation, "plan and survey differ by %s mm"},
+	"chain_not_closed":           {Anomaly, "dimensions add up to %s mm, the drawing says %s mm"},
+	"chain_geometry_difference":  {Anomaly, "the drawing says %s mm between them, the model has %s mm"},
+	"drawing_difference":         {Anomaly, "%s says %s, %s says %s; %s"},
+	"slab_below_ceiling":         {Anomaly, "raw slab reaches %s mm below the ceilings under it"},
+	"raw_height_not_convertible": {Undetermined, "raw height cannot be converted: floor or ceiling build-up is unknown"},
+	"open_question":              {Question, "%s"},
+	"unregistered_type":          {Info, "type is not registered and is drawn generically"},
+}
+
+func newFinding(rule string, objects []string, params ...any) Finding {
+	r := rules[rule]
+	f := Finding{
+		ID:   "f-" + strings.Join(append([]string{strings.ReplaceAll(rule, "_", "-")}, objects...), "-"),
+		Rule: rule, Class: r.class, Severity: r.class.severity(), Status: Open, Objects: objects,
+	}
+	f.say(i18n.M(r.text, params...))
+	return f
+}
+
+func (f Finding) with(value float64, unit string) Finding {
+	f.Value, f.Unit = &value, unit
+	return f
+}
+
+var number = canon.FormatNumber
+
+// checker collects the findings of one run.
+type checker struct {
+	*plane.Kit
+	b      *building.Building
+	r      *geometry.Result
+	g      *geometry.Geometry
+	rooms  map[string]*geometry.Room
+	points map[string]pointAt // determined ones, on demand
+	found  []Finding
+}
+
+func (c *checker) add(f Finding) { c.found = append(c.found, f) }
+
+// measured adds a finding whose message begins with its value.
+func (c *checker) measured(rule string, value float64, unit string, objects ...string) {
+	c.add(newFinding(rule, objects, number(value)).with(value, unit))
+}
+
+// Run returns all findings, the serious ones first. stored is the input hash of the geometry that is saved with the
+// building, see geometry.StoredHash.
+func Run(ctx context.Context, b *building.Building, r *geometry.Result, stored string) ([]Finding, error) {
+	c := &checker{Kit: plane.NewKit(ctx), b: b, r: r, g: r.Geometry, rooms: map[string]*geometry.Room{}}
+	for _, room := range c.g.Rooms {
+		c.rooms[room.ID] = room
+	}
+	if stored != c.g.InputHash {
+		c.add(newFinding(StaleGeometry, []string{"derived"}))
+	}
+	c.measurements()
+	c.walls()
+	c.eachRoom()
+	c.openings()
+	c.networks()
+	c.fixtures()
+	c.freeObjects()
+	c.drawings()
+	c.slabs()
+	for name, t := range c.g.Types {
+		if !t.Registered {
+			c.add(newFinding("unregistered_type", []string{name}))
+		}
+	}
+	if err := c.Err(); err != nil {
+		return nil, err
+	}
+	c.confirm()
+	order := map[Severity]int{Error: 0, Warning: 1, Notice: 2}
+	slices.SortStableFunc(c.found, func(a, b Finding) int {
+		return cmp.Or(cmp.Compare(order[a.Severity], order[b.Severity]), cmp.Compare(a.Rule, b.Rule), cmp.Compare(a.ID, b.ID))
+	})
+	return c.found, nil
+}
+
+func (c *checker) measurements() {
+	for _, s := range c.r.Report.Skipped {
+		objects := s.Objects
+		if s.Rule == "point_not_on_wall" {
+			objects = []string{s.ID}
+		}
+		c.add(newFinding(s.Rule, objects))
+	}
+	rows := byID(c.b.Observations)
+	unitOf := func(id string) string {
+		if rows[id].Kind == observation.Angle {
+			return "degrees"
+		}
+		return "mm"
+	}
+	wrong := func(certain bool, ids []string, value float64, group i18n.Text) {
+		rule, unit := "measurement_doubtful", unitOf(ids[0])
+		if certain {
+			rule = "measurement_conflict"
+		}
+		c.add(newFinding(rule, ids, number(value), i18n.M(unit), group).with(value, unit))
+	}
+	explained := map[string]bool{}
+	for _, conflict := range c.r.Report.Conflicts {
+		var ids []string
+		for _, s := range conflict.Suspects {
+			ids, explained[s.ID] = append(ids, s.ID), true
+		}
+		var group i18n.Text
+		if len(ids) > 1 {
+			group = i18n.M(" (or one of the %d listed: they explain it equally well)", len(ids))
+		}
+		wrong(conflict.Strength == solve.Contradiction, ids, conflict.Suspects[0].OffBy, group)
+	}
+	for _, s := range c.r.Report.Suspects {
+		if explained[s.ID] {
+			continue
+		}
+		o, unit := rows[s.ID], unitOf(s.ID)
+		if o.Source != "plan" {
+			wrong(math.Abs(*s.Standardized) >= solve.Certain, []string{o.ID}, s.Residual, i18n.Text{})
+		} else if math.Abs(s.Residual) > 30 {
+			c.measured("plan_deviation", s.Residual, unit, o.ID)
+		}
+	}
+}
+
+func (c *checker) walls() {
+	for _, w := range c.g.Walls {
+		total, variance := 0.0, w.Thickness.Sigma*w.Thickness.Sigma
+		known, complete := 0, true
+		for _, layer := range w.Layers {
+			if layer.Remainder {
+				complete = false
+				continue
+			}
+			known++
+			q := layer.Thickness
+			if q.Value == nil {
+				complete = false
+			} else {
+				total += *q.Value
+			}
+			if q.Sigma != nil {
+				variance += *q.Sigma * *q.Sigma
+			}
+		}
+		total = plane.R1(total)
+		tolerance := max(5, 3*math.Sqrt(variance))
+		tooThick, tooThin := total > w.Thickness.Max+tolerance, total < w.Thickness.Min-tolerance
+		if known > 0 && (tooThick || complete && tooThin) {
+			c.add(newFinding("layers_thickness_mismatch", []string{w.ID},
+				number(total), number(w.Thickness.Min), number(w.Thickness.Max)).with(total, "mm"))
+		}
+		for _, face := range w.Faces {
+			if lean := face.Lean.Value; lean != nil && math.Abs(*lean) > 10 {
+				side := w.Storey
+				if face.Room != nil {
+					side = *face.Room
+				}
+				c.measured("wall_out_of_plumb", *lean, "mm/m", w.ID, side)
+			}
+		}
+	}
+}
+
+func (c *checker) eachRoom() {
+	for _, r := range c.g.Rooms {
+		worst, turn := c.corners(r)
+		// without a measured diagonal the angles come from the plan: a blocked room is not a crooked house
+		if worst > 2 && !c.diagonalBlocked(r) {
+			c.measured("angle_not_right", plane.R1(worst), "degrees", r.ID)
+		}
+		if turn < 0 {
+			c.add(newFinding("ring_clockwise", []string{r.ID}))
+		}
+		for part, s := range map[string]*geometry.Surface{"floor": r.Floor, "ceiling": r.Ceiling} {
+			if s.Slope != nil && s.Slope.PerMetre > 5 {
+				c.measured("surface_not_level", s.Slope.PerMetre, "mm/m", r.ID, part)
+			}
+		}
+		if !r.Determined {
+			c.add(newFinding("undetermined", []string{r.ID}))
+		}
+	}
+}
+
+// corners returns the largest deviation from a right angle, where the corner is meant to have one, and the sum of
+// all turns in degrees, which is negative for a clockwise ring.
+func (c *checker) corners(r *geometry.Room) (worst, turn float64) {
+	var pts []geometry.Point2
+	for i, id := range r.Points {
+		if len(c.b.Point(id).On) == 0 {
+			pts = append(pts, r.Polygon[i])
+		}
+	}
+	for i, here := range pts {
+		v, w := pts[(i+len(pts)-1)%len(pts)].Sub(here), pts[(i+1)%len(pts)].Sub(here)
+		angle := math.Mod(math.Atan2(w.Cross(v), w.Dot(v))*180/math.Pi+360, 360)
+		turn += 180 - angle
+		if off := min(math.Abs(angle-90), math.Abs(angle-270)); off < 30 {
+			worst = max(worst, off)
+		}
+	}
+	return worst, turn
+}
+
+func (c *checker) diagonalBlocked(r *geometry.Room) bool {
+	ring := slices.DeleteFunc(slices.Clone(r.Points), func(p string) bool { return len(c.b.Point(p).On) > 0 })
+	isDiagonal := func(p, q string) bool {
+		i, k := slices.Index(ring, p), slices.Index(ring, q)
+		if i < 0 || k < 0 {
+			return false
+		}
+		apart := max(i, k) - min(i, k)
+		return apart >= 2 && apart != len(ring)-1
+	}
+	blocked := false
+	for _, o := range c.b.Observations {
+		switch o.Kind {
+		case observation.Distance:
+			if isDiagonal(o.From, o.To) {
+				return false
+			}
+		case observation.Skip, observation.Note:
+			if label := strings.Split(o.Label, "|"); len(label) == 3 && isDiagonal(label[1], label[2]) {
+				blocked = true
+			}
+		}
+	}
+	return blocked
+}
+
+func (c *checker) openings() {
+	for _, o := range c.g.Openings {
+		if o.Rooms[0] == nil || o.Rooms[1] == nil || o.Type == "core:window" {
+			continue
+		}
+		inside, outside := c.rooms[*o.Rooms[0]], c.rooms[*o.Rooms[1]]
+		if inside == nil || outside == nil || len(inside.Floor.Facets) == 0 || len(outside.Floor.Facets) == 0 {
+			continue
+		}
+		level := func(r *geometry.Room, quad [4]geometry.Point3) float64 {
+			return plane.NewSurface(r.Floor.Facets).Z(plane.Mid(quad[0].Plan(), quad[1].Plan()))
+		}
+		if step := level(outside, o.QuadOutside) - level(inside, o.QuadInside); math.Abs(step) > 10 {
+			c.measured("level_change_between_rooms", plane.R1(step), "mm", *o.Rooms[0], *o.Rooms[1], o.ID)
+		}
+	}
+}
+
+// slabs of known thickness have to fit between the floor above and the ceiling below.
+func (c *checker) slabs() {
+	below, given := map[string]string{}, map[string]bool{}
+	for i, s := range c.g.Storeys {
+		if i > 0 {
+			below[s.ID] = c.g.Storeys[i-1].ID
+		}
+	}
+	for _, o := range c.b.Observations {
+		if o.Kind == observation.Dimension && o.Param == "slab_thickness" {
+			given[o.Target.ID] = true
+		}
+	}
+	for _, slab := range c.g.Slabs {
+		storey, ok := below[slab.Storey]
+		if !ok || !given[slab.Storey] && !given[slab.Room] {
+			continue
+		}
+		low := math.Inf(1)
+		var bodies []plane.Shape
+		for _, s := range slab.Solids {
+			if s.Role != "body" {
+				continue
+			}
+			bodies = append(bodies, plane.Polygon(plane.PlanRing(s.Bottom)))
+			for _, p := range s.Bottom {
+				low = min(low, p[2])
+			}
+		}
+		c.At(slab.ID)
+		shape, highest := c.Union(bodies...), math.Inf(-1)
+		for _, r := range c.g.Rooms {
+			if r.Storey != storey || len(r.Ceiling.Facets) == 0 {
+				continue
+			}
+			room := plane.Polygon(r.Polygon)
+			if !room.Near(shape, 0) || c.Intersection(room, shape).Area() <= 1e4 {
+				continue
+			}
+			for _, f := range r.Ceiling.Facets {
+				for _, p := range f {
+					highest = max(highest, p[2])
+				}
+			}
+		}
+		if depth := highest - low; len(bodies) > 0 && depth > rounding {
+			c.measured("slab_below_ceiling", plane.R1(depth), "mm", slab.ID)
+		}
+	}
+}
+
+// confirm marks anomalies that a person has confirmed, and reopens them when the value has moved since.
+func (c *checker) confirm() {
+	key := func(rule string, objects []string) string {
+		return rule + " " + strings.Join(slices.Compact(slices.Sorted(slices.Values(objects))), " ")
+	}
+	known := map[string]building.Finding{}
+	for _, f := range c.b.Findings {
+		if f.Status == string(Confirmed) {
+			known[key(f.Rule, f.Objects)] = f
+		}
+	}
+	for i := range c.found {
+		f := &c.found[i]
+		match, ok := known[key(f.Rule, f.Objects)]
+		if !ok || f.Class != Anomaly || match.Confirmation == nil {
+			continue
+		}
+		if match.Derived == nil || f.Value == nil ||
+			math.Abs(*f.Value-match.Derived.Value) <= match.Confirmation.ValidWithin {
+			f.Status = Confirmed
+		} else {
+			f.say(i18n.M("%s (confirmed for %s, reopened)", f.text, number(match.Derived.Value)))
+		}
+	}
+}

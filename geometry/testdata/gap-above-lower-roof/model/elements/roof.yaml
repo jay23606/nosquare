@@ -1,0 +1,15 @@
+points:
+  - {id: "p-roof-0-0", kind: "roof"}
+  - {id: "p-roof-2-0", kind: "roof"}
+  - {id: "p-roof-2-4", kind: "roof"}
+  - {id: "p-roof-0-4", kind: "roof"}
+  - {id: "p-roof-2-1", kind: "roof"}
+  - {id: "p-roof-4-1", kind: "roof"}
+  - {id: "p-roof-4-3", kind: "roof"}
+  - {id: "p-roof-2-3", kind: "roof"}
+elements:
+  - id: "e-roof"
+    type: "core:roof"
+    planes:
+      - {id: "plane-0", points: ["p-roof-0-0", "p-roof-2-0", "p-roof-2-4", "p-roof-0-4"]}
+      - {id: "plane-1", points: ["p-roof-2-1", "p-roof-4-1", "p-roof-4-3", "p-roof-2-3"]}

@@ -1,0 +1,271 @@
+package geometry
+
+import (
+	"math"
+	"slices"
+
+	"github.com/layer87-labs/nosquare/building"
+	"github.com/layer87-labs/nosquare/internal/plane"
+	"github.com/layer87-labs/nosquare/observation"
+)
+
+func pointer[T any](value T) *T { return &value }
+
+func r1(value float64) float64 { return plane.R1(value) }
+
+// quantity rounds a determined value and its uncertainty to 0.1.
+func quantity(value, sigma float64, provenance Provenance) Quantity {
+	return rounded(value, sigma, provenance, true, 1)
+}
+
+func rounded(value, sigma float64, provenance Provenance, determined bool, digits int) Quantity {
+	return Quantity{
+		pointer(plane.Round(value, digits)), pointer(plane.Round(sigma, digits)), provenance, determined,
+	}
+}
+
+// unknown is a quantity that nobody has measured.
+func unknown() Quantity { return Quantity{Provenance: observation.Assumed} }
+
+// assume is a default: a value without uncertainty that does not count as determined.
+func assume(value float64) Quantity {
+	return Quantity{Value: pointer(r1(value)), Provenance: observation.Assumed}
+}
+
+func (q *Quantity) known() bool { return q != nil && q.Value != nil }
+
+// number returns the value, or 0 when there is none.
+func (q *Quantity) number() float64 {
+	if !q.known() {
+		return 0
+	}
+	return *q.Value
+}
+
+func (q *Quantity) uncertainty() float64 {
+	if q == nil || q.Sigma == nil {
+		return 0
+	}
+	return *q.Sigma
+}
+
+func orUnknown(q *Quantity) Quantity {
+	if q == nil {
+		return unknown()
+	}
+	return *q
+}
+
+// revalued is a copy of an observation after a conversion.
+func revalued(o *observation.Observation, value, sigma float64) *observation.Observation {
+	changed := *o
+	changed.Value, changed.Sigma = observation.Value{value}, sigma
+	return &changed
+}
+
+// combine is the mean of several observations of the same thing, weighted by 1/sigma².
+func combine(rows []*observation.Observation) Quantity {
+	total, sum := 0.0, 0.0
+	for _, o := range rows {
+		w := 1 / (o.Sigma * o.Sigma)
+		total += w
+		sum += w * o.Value.Number()
+	}
+	return quantity(sum/total, 1/math.Sqrt(total), observation.Dominant(rows))
+}
+
+// dimensions are the `dimension` observations by target and parameter.
+type dimensions map[[2]string][]*observation.Observation
+
+func newDimensions(rows []*observation.Observation) dimensions {
+	d := dimensions{}
+	for _, o := range rows {
+		if o.Kind == observation.Dimension {
+			key := [2]string{o.Target.ID, o.Param}
+			d[key] = append(d[key], o)
+		}
+	}
+	return d
+}
+
+func (d dimensions) get(target, param string) *Quantity {
+	if rows := d[[2]string{target, param}]; len(rows) > 0 {
+		return pointer(combine(rows))
+	}
+	return nil
+}
+
+func (d dimensions) value(target, param string, standard float64) (float64, Provenance) {
+	if q := d.get(target, param); q != nil {
+		return q.number(), q.Provenance
+	}
+	return standard, observation.Assumed
+}
+
+func (d dimensions) number(target, param string, standard float64) float64 {
+	value, _ := d.value(target, param, standard)
+	return value
+}
+
+// model joins the building and its dimensions: everything that needs no coordinates.
+type model struct {
+	b      *building.Building
+	dims   dimensions
+	roomOf map[string]string // boundary point -> room
+}
+
+func newModel(b *building.Building) *model {
+	m := &model{b, newDimensions(b.Observations), map[string]string{}}
+	for _, s := range b.Storeys {
+		for _, r := range s.Rooms {
+			for _, p := range r.Boundary {
+				m.roomOf[p] = r.ID
+			}
+		}
+	}
+	return m
+}
+
+// facePoints lists the points of a face in ring direction: the room, or for the outside ring the building, is on
+// the left.
+func (m *model) facePoints(room, outline string, edge []string) []string {
+	ring := m.b.FaceRing(building.Face{Room: room, Outline: outline, Edge: edge})
+	i, j := slices.Index(ring, edge[0]), slices.Index(ring, edge[1])
+	way := func(from, to int) []string {
+		var points []string
+		for k := range (to-from+len(ring))%len(ring) + 1 {
+			points = append(points, ring[(from+k)%len(ring)])
+		}
+		return points
+	}
+	// the shorter way round: fewest real corners between the ends, however many jambs lie on the side
+	forward, backward := way(i, j), way(j, i)
+	a, b := len(m.straight(forward)), len(m.straight(backward))
+	if b < a || a == b && len(backward) < len(forward) {
+		return backward
+	}
+	return forward
+}
+
+func (m *model) face(f building.Face) []string { return m.facePoints(f.Room, f.Outline, f.Edge) }
+
+// onLine reports whether a point is declared to lie on the line between two others.
+func (m *model) onLine(point string) bool { return len(m.b.Point(point).On) == 2 }
+
+// straight leaves out the points that lie on the line between others: only real bends remain.
+func (m *model) straight(points []string) []string {
+	var result []string
+	for i, p := range points {
+		if i == 0 || i == len(points)-1 || !m.onLine(p) {
+			result = append(result, p)
+		}
+	}
+	return result
+}
+
+// corners are the points of a ring without those that lie on its sides.
+func (m *model) corners(ring []string) []string {
+	return slices.DeleteFunc(slices.Clone(ring), m.onLine)
+}
+
+// extra is a thickness that a raw dimension has to be converted by.
+type extra struct{ value, sigma float64 }
+
+const bothSides = -1
+
+// plaster is the known thickness of the plaster on one side of a wall or on both; false when a layer is unknown.
+func (m *model) plaster(w *building.Wall, side int) (extra, bool) {
+	buildUp := m.b.BuildUp(w)
+	if buildUp == nil {
+		return extra{}, false
+	}
+	total := extra{}
+	add := func(layer building.Layer) bool {
+		if layer.Function != "plaster" {
+			return true
+		}
+		q := m.layer(w.ID, buildUp.ID, layer.ID)
+		if q == nil {
+			return false
+		}
+		total = extra{total.value + q.number(), math.Hypot(total.sigma, q.uncertainty())}
+		return true
+	}
+	layers := buildUp.Layers
+	if len(layers) == 0 {
+		return extra{}, true
+	}
+	if side != 1 && !add(layers[0]) {
+		return extra{}, false
+	}
+	if side != 0 && len(layers) > 1 && !add(layers[len(layers)-1]) {
+		return extra{}, false
+	}
+	return total, true
+}
+
+// layer is the thickness of a layer in this wall or, without one, in its build-up.
+func (m *model) layer(wall, buildUp, layer string) *Quantity {
+	if q := m.dims.get(wall+"/"+layer, "thickness"); q != nil {
+		return q
+	}
+	return m.dims.get(buildUp+"/"+layer, "thickness")
+}
+
+func surfaceOf(r *building.Room, part string) *building.Surface {
+	if part == "floor" {
+		return &r.Floor
+	}
+	return &r.Ceiling
+}
+
+// buildUp is the distance from the finished surface to the raw structure: the existing layers, else the value of
+// the storey.
+func (m *model) buildUp(room, part string) *Quantity {
+	var found []*Quantity
+	layered := false
+	for _, layer := range surfaceOf(m.b.Room(room), part).Layers {
+		if layer.State.Or() != building.Existing {
+			continue
+		}
+		layered = true
+		if layer.Function != "structure" && layer.Function != "joists" {
+			found = append(found, m.dims.get(room+"/"+part+"/"+layer.ID, "thickness"))
+		}
+	}
+	if !layered {
+		return m.dims.get(m.b.Owner(room), part+"_build_up")
+	}
+	total, sigma, provenance := 0.0, 0.0, []Provenance{observation.Plan}
+	for i, q := range found {
+		if q == nil {
+			return nil
+		}
+		if i == 0 {
+			provenance = nil
+		}
+		total, sigma, provenance = total+q.number(), math.Hypot(sigma, q.uncertainty()), append(provenance, q.Provenance)
+	}
+	return pointer(quantity(total, sigma, observation.Weakest(provenance...)))
+}
+
+// storeyBuildUp is the floor build-up of a storey: its own value, or what all rooms have in common.
+func (m *model) storeyBuildUp(storey string) *Quantity {
+	if own := m.dims.get(storey, "floor_build_up"); own != nil {
+		return own
+	}
+	var common *Quantity
+	for _, r := range m.b.Storey(storey).Rooms {
+		if r.Floor.Surface == "none" || m.b.Registry.Outdoor(r.Type) {
+			continue
+		}
+		q := m.buildUp(r.ID, "floor")
+		if q == nil || common != nil && q.number() != common.number() {
+			return nil
+		}
+		if common == nil {
+			common = q
+		}
+	}
+	return common
+}

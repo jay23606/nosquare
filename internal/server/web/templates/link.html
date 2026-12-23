@@ -1,0 +1,18 @@
+{{define "main"}}<section class="narrow card">
+  {{if and .Data.State.Usable .Data.State.SameBrowser}}
+  <h1>{{.T "link.title"}}</h1>
+  <p>{{.T "link.about"}}</p>
+  <form method="post" action="/sign-in/link" class="stack">
+    <input type="hidden" name="token" value="{{.Data.Token}}">
+    <button class="btn primary" autofocus>{{.T "link.confirm"}}</button>
+  </form>
+  {{else if .Data.State.Usable}}
+  <h1>{{.T "link.other_title"}}</h1>
+  <p>{{.T "link.other"}}</p>
+  <p><a class="btn" href="/sign-in">{{.T "link.here"}}</a></p>
+  {{else}}
+  <h1>{{.T "link.dead_title"}}</h1>
+  <p>{{.T "link.dead"}}</p>
+  <p><a class="btn primary" href="/sign-in">{{.T "link.new"}}</a></p>
+  {{end}}
+</section>{{end}}

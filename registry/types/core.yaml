@@ -1,0 +1,53 @@
+types:
+  - {type: "core:room", category: "room", names: {en: "Room", de: "Raum"}, ifc: "IfcSpace"}
+  - {type: "core:shaft", category: "room", names: {en: "Shaft", de: "Schacht"}, ifc: "IfcSpace"}
+  - {type: "core:void", category: "room", names: {en: "Void", de: "Luftraum"}, ifc: "IfcSpace"}
+  - {type: "core:terrace", category: "room", names: {en: "Terrace", de: "Terrasse"}, ifc: "IfcSpace", outdoor: true}
+  - {type: "core:wall", category: "wall", names: {en: "Wall", de: "Wand"}, ifc: "IfcWall"}
+  - {type: "core:glass_wall", category: "wall", names: {en: "Glass wall", de: "Glaswand"}, ifc: "IfcCurtainWall", appearance: "glass"}
+  - {type: "core:curtain_wall", category: "wall", names: {en: "Facade", de: "Fassade"}, ifc: "IfcCurtainWall", appearance: "glass"}
+  - {type: "core:railing", category: "wall", names: {en: "Railing", de: "Geländer"}, ifc: "IfcRailing", appearance: "bars"}
+  - {type: "core:door", category: "opening", names: {en: "Door", de: "Tür"}, ifc: "IfcDoor"}
+  - {type: "core:window", category: "opening", names: {en: "Window", de: "Fenster"}, ifc: "IfcWindow"}
+  - {type: "core:passage", category: "opening", names: {en: "Passage", de: "Durchgang"}, ifc: "IfcOpeningElement"}
+  - {type: "core:niche", category: "element", names: {en: "Niche", de: "Nische"}, ifc: "IfcOpeningElement", size: [1000, 120, 1000], group: "opening"}
+  - {type: "core:roof_window", category: "element", names: {en: "Roof window", de: "Dachfenster"}, ifc: "IfcWindow", size: [780, 1180, 100], appearance: "glass", group: "opening"}
+  - {type: "core:roof", category: "element", names: {en: "Roof", de: "Dach"}, ifc: "IfcRoof", group: "roof"}
+  - {type: "core:skylight", category: "element", names: {en: "Glass roof", de: "Glasdach"}, ifc: "IfcRoof", appearance: "glass", group: "roof"}
+  - {type: "core:stair", category: "element", names: {en: "Stair", de: "Treppe"}, ifc: "IfcStair", group: "stair"}
+  - {type: "core:chimney", category: "element", names: {en: "Chimney", de: "Schornstein"}, ifc: "IfcChimney", size: [400, 400, 1000], group: "chimney"}
+  - {type: "core:column", category: "element", names: {en: "Column", de: "Stütze"}, ifc: "IfcColumn", size: [400, 400, 3000], group: "structure", load_bearing: true}
+  - {type: "core:beam", category: "element", names: {en: "Beam", de: "Balken"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:boxed_beam", category: "element", names: {en: "Boxed-in beam", de: "Verkleideter Balken"}, ifc: "IfcBeam", group: "structure"}
+  - {type: "core:joists", category: "element", names: {en: "Exposed joists", de: "Sichtbare Balkenlage"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:ceiling_void", category: "element", names: {en: "Void above the ceiling", de: "Leerraum über der Decke"}, ifc: "IfcSpace", group: "void"}
+  - {type: "core:lift", category: "element", names: {en: "Lift car", de: "Aufzugskabine"}, ifc: "IfcTransportElement", size: [1100, 1400, 2200], group: "equipment"}
+  - {type: "core:step", category: "element", names: {en: "Step", de: "Stufe"}, ifc: "IfcStairFlight", size: [900, 300, 100], group: "stair"}
+  - {type: "core:kitchen_unit", category: "element", names: {en: "Kitchen unit", de: "Küchenzeile"}, ifc: "IfcFurniture", size: [2400, 600, 900], group: "furniture"}
+  - {type: "core:object", category: "element", names: {en: "Object", de: "Gegenstand"}, ifc: "IfcFurniture", size: [1000, 500, 1000], group: "furniture"}
+  - {type: "core:shelf", category: "element", names: {en: "Shelf", de: "Regal"}, ifc: "IfcFurniture", size: [800, 300, 1800], group: "furniture"}
+  - {type: "core:bench", category: "element", names: {en: "Bench", de: "Bank"}, ifc: "IfcFurniture", size: [1400, 400, 460], group: "furniture"}
+  - {type: "core:table", category: "element", names: {en: "Table", de: "Tisch"}, ifc: "IfcFurniture", size: [1600, 900, 750], group: "furniture"}
+  - {type: "core:chair", category: "element", names: {en: "Chair", de: "Stuhl"}, ifc: "IfcFurniture", size: [450, 500, 850], group: "furniture"}
+  - {type: "core:bed", category: "element", names: {en: "Bed", de: "Bett"}, ifc: "IfcFurniture", size: [1600, 2080, 900], group: "furniture"}
+  - {type: "core:wardrobe", category: "element", names: {en: "Wardrobe", de: "Schrank"}, ifc: "IfcFurniture", size: [1500, 600, 2100], group: "furniture"}
+  - {type: "core:sofa", category: "element", names: {en: "Sofa", de: "Sofa"}, ifc: "IfcFurniture", size: [2100, 900, 800], group: "furniture"}
+  - {type: "core:stove", category: "element", names: {en: "Stove", de: "Ofen"}, ifc: "IfcSpaceHeater", size: [500, 450, 1050], group: "furniture"}
+  - {type: "core:radiator_cover", category: "element", names: {en: "Radiator cover", de: "Heizkörperverkleidung"}, ifc: "IfcFurniture", size: [1200, 220, 850], group: "furniture"}
+  - {type: "core:plant", category: "element", names: {en: "Plant", de: "Pflanze"}, ifc: "IfcFurniture", size: [600, 600, 1200], group: "furniture"}
+  - {type: "core:cooktop", category: "element", names: {en: "Cooktop", de: "Kochfeld"}, ifc: "IfcElectricAppliance", size: [600, 520, 10], group: "equipment"}
+  - {type: "core:balustrade", category: "element", names: {en: "Balustrade", de: "Brüstungsgeländer"}, ifc: "IfcRailing", size: [2000, 60, 1100], appearance: "glass", group: "railing"}
+  - {type: "core:canopy", category: "element", names: {en: "Canopy", de: "Vordach"}, ifc: "IfcRoof", size: [3000, 1500, 200], group: "outdoor"}
+  - {type: "core:planter", category: "element", names: {en: "Planter", de: "Pflanzkübel"}, ifc: "IfcFurniture", size: [2000, 600, 600], group: "outdoor"}
+  - {type: "core:plant_enclosure", category: "element", names: {en: "Rooftop plant room", de: "Technikaufbau"}, ifc: "IfcBuildingElementProxy", size: [5000, 5000, 2500], group: "equipment"}
+  - {type: "core:rafter", category: "element", names: {en: "Rafter", de: "Sparren"}, ifc: "IfcMember", group: "structure", load_bearing: true}
+  - {type: "core:purlin", category: "element", names: {en: "Purlin", de: "Pfette"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:collar_tie", category: "element", names: {en: "Collar tie", de: "Kehlbalken"}, ifc: "IfcMember", group: "structure", load_bearing: true}
+  - {type: "core:wall_plate", category: "element", names: {en: "Wall plate", de: "Fußpfette"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:trimmer", category: "element", names: {en: "Trimmer", de: "Wechsel"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:ring_beam", category: "element", names: {en: "Ring beam", de: "Ringanker"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:lintel", category: "element", names: {en: "Lintel", de: "Sturz"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:upstand_beam", category: "element", names: {en: "Upstand beam", de: "Überzug"}, ifc: "IfcBeam", group: "structure", load_bearing: true}
+  - {type: "core:post", category: "element", names: {en: "Post", de: "Pfosten"}, ifc: "IfcColumn", group: "structure", load_bearing: true}
+  - {type: "core:brace", category: "element", names: {en: "Brace", de: "Strebe"}, ifc: "IfcMember", group: "structure", load_bearing: true}
+  - {type: "core:slab_opening", category: "element", names: {en: "Slab opening", de: "Deckenöffnung"}, ifc: "IfcOpeningElement", group: "opening"}

@@ -1,0 +1,422 @@
+# Nosquare server: design
+
+How the optional server is built and why. To run one, read [operations.md](operations.md). Local use needs no server.
+
+Marking: **[verified]** = source read on 2026-12-23 (list at the end), **[measured]** = number from this project, **[assumed]** = estimate.
+
+Every section states one decision, the reason in a sentence and the alternative in half a sentence.
+
+## 0. Scope
+
+Three ways to use Nosquare, one binary:
+
+| Mode | Command | Storage | Accounts |
+|---|---|---|---|
+| Local | `nosquare serve <dir>` | the building directory | none, listens on 127.0.0.1 only |
+| Self-hosted | `nosquare serve --database-url ...` | PostgreSQL | built in |
+| Public instance | same as self-hosted | PostgreSQL | built in, registration closed at first |
+
+What the server does: sign people in, store buildings with their versions, run `derive` and `check` from the core, deliver the viewer and `geometry.json`, share by link, accept an AI client over MCP.
+
+What it does not do: render anything (the browser does), edit geometry, run AI models, send any mail other than sign-in and invitation mail, track visitors.
+
+## 1. Packages and process model
+
+**Decision: one Go module, one static binary, one container image, one process type. PostgreSQL is the only other moving part.** Reason: an instance must cost almost nothing to run and a home user must be able to start it with two containers. Alternative: separate API, worker and MCP services, which buys nothing below thousands of active users.
+
+```
+cmd/nosquare/            CLI entry: derive, check, status, ..., serve, db, admin
+geometry/, solve/, ...  the core; no network, no database
+internal/server/
+  httpapi/              routing, middleware, JSON API, problem responses
+  web/                  HTML pages (html/template), embedded viewer bundle, message catalogues de/en
+  auth/                 magic link, sessions, OIDC sign-in, access requests
+  oauth/                who an AI client is: its published document and redirect addresses
+  store/                all SQL (pgx/v5), migrations, row-level security setup
+  jobs/                 derive worker pool, mail outbox sender, retention sweeper
+  mail/                 SMTP sending, plain-text templates
+  obs/                  slog setup, trace id, metrics, health
+api/openapi.yaml        the HTTP contract (source of truth)
+deploy/helm/nosquare/    Helm chart
+deploy/compose/         docker compose for home users
+```
+
+Rules:
+- The core never imports `internal/server`. The server calls the same functions the CLI calls.
+- Only `store` contains SQL. Every store function takes an `Actor` (account, OAuth grant, share link or system) as its first argument; there is no function without one.
+- Dependencies stay few and pure Go: `pgx/v5` and the official MCP Go SDK. No web framework: `net/http` with its route patterns is enough.
+
+**Web pages:** server-rendered HTML with small plain scripts, viewer bundle embedded unchanged as the web component it already is. Reason: five simple pages (sign-in, buildings, members, links, sessions) do not justify a second front-end application. All display text comes from message catalogues (`de`, `en`) from the first page on.
+
+**Container image:** `cgr.dev/chainguard/static`, user 65532, read-only root file system, no writable volume, all capabilities dropped, seccomp `RuntimeDefault`, no service account token mounted. Uploads are read as a bounded stream in memory, so no temp directory is needed. Built for `amd64` and `arm64`, signed, with an SBOM.
+
+**Configuration:** environment variables `NOSQUARE_*`, optionally a file. Secrets are only credentials for other systems (database URL, SMTP password, OIDC client secret). The server has no signing key of its own: every token is random and stored as a hash, so there is no key to rotate or leak.
+
+**Replicas:** the process keeps no state between requests (sessions and tokens are in PostgreSQL, MCP runs in stateless mode, see 5). One replica is the default; two work without sticky sessions. Background jobs (mail outbox, retention) take a PostgreSQL advisory lock, so only one replica runs them. In-memory rate limits are per replica; the limits that matter for abuse are counted in PostgreSQL (see 3).
+
+**Migrations:** numbered, forward-only SQL files embedded in the binary; `nosquare db migrate` applies them under an advisory lock and records a checksum per file. In Kubernetes this runs as a Helm pre-upgrade Job with the owner role; `serve` runs as a restricted role and refuses to start when the schema version does not match. Docker compose sets `NOSQUARE_AUTO_MIGRATE=true`. Reason for an own 150-line runner instead of a migration library: fewer dependencies and exactly one behaviour. Every migration must be compatible with the previous binary (add first, remove one release later), so a rolling update never breaks.
+
+## 2. PostgreSQL schema
+
+PostgreSQL 16 or newer. Ids are UUIDv7 generated in Go. All timestamps `timestamptz`. E-mail is `citext`.
+
+### Tables
+
+| Table | Key columns | Notes |
+|---|---|---|
+| `accounts` | id, email (unique), name, company, locale, status, building_limit, is_admin, created_at, deleted_at | one row per person |
+| `identities` | account_id, issuer, subject (unique together) | OIDC sign-ins linked to an account |
+| `access_requests` | id, email, name, company, message, status, decided_by, decided_at | request form of the closed phase |
+| `login_tokens` | id, email, token_hash, code_hash, browser_hash, purpose, expires_at, used_at, attempts | magic links, see 4 |
+| `sessions` | id, account_id, token_hash, created_at, last_used_at, expires_at, revoked_at, client_hint | browser sessions |
+| `buildings` | id, name, head_version_id, settings (jsonb), stored_bytes, created_by, created_at, deleted_at | no address column; anything about the building itself lives in its files |
+| `building_members` | building_id, account_id, role (`owner`, `editor`, `viewer`), added_by | access is per building |
+| `invitations` | id, building_id, email, role, token_hash, invited_by, expires_at, accepted_at, revoked_at | 7 days, one use |
+| `blobs` | building_id, hash (sha256), raw_size, data (bytea, gzip) | primary key (building_id, hash); immutable |
+| `versions` | id, building_id, seq, parent_id, manifest (jsonb: path -> hash, size), input_hash, core_version, summary (jsonb), message, created_by, via, pinned, created_at | immutable; unique (building_id, seq) |
+| `geometries` | building_id, input_hash, core_version, blob_hash, created_at | derived result, see below |
+| `share_links` | id, building_id, version_id (null = follows head), token_hash, label, options (jsonb), expires_at, revoked_at, views | see 7 |
+| `oauth_clients`, `grants`, `grant_buildings`, `grant_tokens`, `confirmations` | see 5 | codes and tokens stored as hashes |
+| `idempotency_keys` | account_id, key, request_hash, status, response, created_at | 24 hours |
+| `mail_outbox` | id, kind, recipient, body, attempts, send_after, sent_at | body emptied after sending, final failure or refusal; never logged |
+| `rate_counters` | bucket, window_start, count | only for mail and request-form limits |
+| `audit_log` | id, at, actor_kind, actor_id, building_id, action, target, trace_id, ip_prefix, details (jsonb) | append-only: the server role has INSERT and SELECT only |
+
+**Members per building, no organisations.** Reason: the wish is "invite someone to my house", and one join table expresses it; an organisation layer would need its own roles, billing owner and transfer rules that nobody has asked for. Alternative: organisations own buildings; it can be added later as an optional `org_id` on `buildings` without touching versions.
+
+**Instance admins** (`is_admin`, set from `NOSQUARE_ADMIN_EMAILS`) decide access requests, set an account's building limit and disable accounts. They have no access to buildings they are not a member of; there is no bypass role in the application.
+
+### Versions as immutable snapshots
+
+A building is the set of files of a building directory (data-model.md section 3). The server does not model observations or rooms in SQL. Reason: the core stays the only authority on the format, and a schema change of the building data never becomes a database migration. Alternative: observations as rows, which would duplicate the core's validation in SQL.
+
+- Each file is stored once per building as a blob, addressed by the SHA-256 of its uncompressed bytes and stored gzip-compressed. A version is a manifest that maps paths to hashes. A change of one observation file adds one small blob and one manifest row.
+- **Deduplication is per building, not across accounts.** Reason: sharing blobs across tenants leaks whether someone else already has the same file and makes deletion a reference-counting problem; two different houses share almost nothing anyway.
+- gzip, not zstd. Reason: the stored bytes are sent to the browser unchanged with `Content-Encoding: gzip`, with no CPU and no extra dependency; zstd would save an estimated 10 to 15 % [assumed].
+- `input_hash` is the hash over the sorted manifest of all input files. `geometry.json` is not part of the manifest: it is a derived result, stored in `geometries` under (`input_hash`, `core_version`). It is kept for the head version, pinned versions and versions a share link points to. For any other version it is dropped after 30 days and recomputed on request, which is exact because `derive` is deterministic for a given core version.
+- Restoring an old version creates a new version with the old manifest. History is never rewritten.
+- A building's versions are kept until its storage quota is reached; then the write is refused with an error that names the fix (delete old unpinned versions). There is no silent thinning.
+
+### Attachments (photos, plan PDFs)
+
+**Decision: none yet. Later optional, off by default, stored in PostgreSQL with hard limits.** Reason: photos are the only thing that could turn 60 kB per house into hundreds of megabytes, they are the most sensitive content, and the wish is PostgreSQL as the only storage. Alternative: an S3-compatible store, sensible only when one instance holds more than about 20 GB of attachments.
+
+Until then `evidence/...` references in observations stay what they are: a path and a hash; the file stays with its owner. When enabled: PDF, JPEG, PNG and WebP only (checked by content, not by name), 10 MB per file, 50 MB per building, images re-encoded with metadata such as GPS position removed, PDFs only ever sent as a download, never shown inline, never included in a share link unless switched on per link.
+
+### Protection against cross-tenant access
+
+**Decision: both query scoping and row-level security (RLS).** Reason: one forgotten `WHERE` must not be enough to show a stranger's floor plan; RLS makes the database refuse it. Alternative: scoping only, which is what most small services do and what most cross-tenant leaks come from.
+
+- Every request runs in one transaction that begins with `SET LOCAL app.actor_kind`, `app.account_id` or `app.share_link_id`. This also works behind a transaction-mode connection pooler.
+- Tables with a `building_id` have RLS enabled, but not forced (deviation from the first version of this plan). Reason: `pg_dump` run by the owner of the tables refuses forced tables, so backups would need a superuser. Forcing only matters for the owner, and the server refuses to start as the owner, as a superuser or as a role with `BYPASSRLS`. Policies allow a row when the actor is a member of that building (checked through a `SECURITY DEFINER` function to avoid policy recursion) or when the share link belongs to it. Write policies additionally require role `owner` or `editor`.
+- The server connects as a role that owns nothing, has no `BYPASSRLS` and cannot change policies. Migrations use a separate owner role.
+- Sign-in tables (`login_tokens`, `sessions`, `grant_tokens`) have no tenant and are reachable only through the `auth` and `oauth` packages.
+
+### Growth
+
+| Item | Size | Basis |
+|---|---|---|
+| Input files of a house, compressed | about 25 kB | [measured] 60 kB total minus 35 kB geometry |
+| Geometry of a house | 35 kB | [measured] |
+| One further version | about 7 kB | [assumed] one changed observation file plus manifest |
+| House with 50 versions, 1.5 geometries kept | about 0.45 MB | computed |
+| 120-room office, same assumptions | about 1.5 MB | [measured] base, [assumed] versions |
+| Audit log row | about 0.3 kB | [assumed] |
+
+Small instance (50 people, 100 buildings): below 100 MB. 10,000 houses with 50 versions each: about 4.5 GB plus indexes. A 2 GB volume is enough for the small instance and 10 GB for a long time. A test checks the numbers with the example buildings.
+
+### Backup and restore
+
+- The database is the whole state. Self-hosted: a nightly `pg_dump` (documented command in the compose directory). Kubernetes: whatever the PostgreSQL operator offers, preferably continuous archiving with point-in-time recovery, backups encrypted, 30 days kept.
+- `nosquare db verify` re-hashes every blob and checks every manifest. It runs after each restore drill and weekly.
+- Restore drill: restore into an empty database, run `db verify`, start the server against it, open one building. Do it before you invite people, then every quarter.
+- Every member can download a building with all versions as one archive (also the portability export, see 8). That is the user's own backup and the way to move to another instance.
+
+## 3. HTTP API
+
+**Decision: a small JSON API under `/api/v1`, described first in `api/openapi.yaml` (OpenAPI 3.1), handlers written by hand.** A contract test fails when a route or response does not match the file. Reason: the description is what other people build against, so it must not be an afterthought; generated server code is not worth a tool chain for about 30 operations. The web pages, the CLI and the MCP tools use the same store functions.
+
+| Group | Operations |
+|---|---|
+| Session | request link, confirm link, sign out, list and revoke sessions |
+| Access | submit access request; admin: list, approve, reject |
+| Buildings | list, create (upload archive), get, rename, delete, restore within 30 days, export |
+| Versions | list, get, create (upload archive or append observations), pin, restore, delete unpinned |
+| Results | geometry, status, findings, next measurements for a version |
+| Members | list, invite, change role, remove, leave |
+| Share links | list, create, revoke |
+| Account | get, update, export, delete; list and revoke connected AI clients |
+
+- **Errors** follow RFC 9457 (`application/problem+json`) with three extra fields: `code` (stable, e.g. `E_VERSION_CONFLICT`; the core's own error codes pass through unchanged), `trace_id`, and `next` (one line, what to do). Messages are translatable; clients switch on `code`.
+- **Lost updates:** every write to a building sends `If-Match` with the head version id it was based on. A different head gives `412` with the current head; a missing header gives `428`. `geometry.json` is served with a strong `ETag` (its hash) and, on a versioned URL, `Cache-Control: private, immutable`.
+- **Idempotency:** creating requests accept `Idempotency-Key`. The same key with the same body returns the stored response for 24 hours; the same key with a different body gives `422`. Observations carry their own ids, so adding an observation that already exists with the same content is a no-op and with different content is a conflict.
+- **AI clients** have a limit by network that is ten times wider, because hosted clients send the requests of all their users from a few addresses, and the same limit per account as people, counted separately from the person's browser.
+- **Rate limits:** token buckets in memory per account and per network prefix (/24 for IPv4, /56 for IPv6), answered with `429` and `Retry-After`. Counted in PostgreSQL because they cost money or reputation: sign-in mails (3 per address and requesting network in 15 minutes and 10 per day, so that a stranger cannot use up somebody else's share; 30 per address per day from everywhere; 10 per network per hour; an instance-wide daily cap that counts only mails that are really sent) and access requests.
+- **Quotas** (defaults of the public instance, all configurable, per account adjustable by an admin):
+
+| Quota | Default |
+|---|---|
+| Buildings owned per account | 10 |
+| Stored bytes per building (all versions, compressed) | 20 MB |
+| Stored bytes of all buildings of an owner | the two above multiplied; deleted buildings count until they are erased |
+| One upload | 2 MB compressed, 10 MB unpacked, 500 files |
+| New versions per building per day | 200 |
+| Versions per building | 500; beyond that the oldest one that is not pinned goes |
+| Files per version | 500 |
+| Values in the files of a building | 1 000 000, YAML counts twice; counted before anything is parsed, because 50 kB of archive can hold millions. The office example with 118 rooms has 450 000 |
+| Buildings owned by somebody who was only invited | 0 until an administrator approves them (`NOSQUARE_LIMIT_BUILDINGS_INVITED`); not in mode `open` |
+| Answers kept for repeated requests per account | 200 answers and 1 MB for 24 hours; the oldest go first |
+| Invitations to one address per day | 3 per inviting account, 10 altogether |
+| Members per building | 20 |
+| Active share links per building | 10 |
+| Request body outside uploads | 256 kB |
+
+- **Cross-site protection:** state-changing requests pass through `http.CrossOriginProtection` (Go 1.25) and must be JSON or multipart with the session cookie `SameSite=Lax`. Bearer tokens are accepted only on `/mcp` and for the CLI, never together with a cookie.
+- Security headers on every page: a strict `Content-Security-Policy` without inline script, `frame-ancestors 'none'` (except embed, see 7), `Referrer-Policy: same-origin` (with `no-referrer` browsers send `Origin: null` with forms, which the cross-site protection needs), `X-Content-Type-Options: nosniff`.
+
+## 4. Sign-in
+
+**Decision: the server is its own identity system. E-mail magic link is the base, OIDC is an optional extra, passkeys come later.** Reason: it must run without any external identity provider.
+
+### Registration modes
+
+`NOSQUARE_REGISTRATION` is `closed` (only invited or approved addresses), `request` (closed plus a public request form: e-mail, name, company optional, a line of text) or `open`. The public instance starts with `request`. In `open` mode the first confirmed link for an unknown address creates the account.
+
+### Magic link
+
+1. The person enters an e-mail address. The answer is always the same page ("if this address may sign in, a mail is on its way") after the same time; the mail is queued in `mail_outbox` and sent by a background job. Unknown addresses get no mail in `closed` and `request` mode, so the server cannot be used to send mail to strangers.
+2. The server creates 32 random bytes as link token and a separate 8-character code, stores only their SHA-256 hashes, valid 15 minutes, one use. At the same time it sets a short-lived `__Host-` cookie with a random value in the requesting browser and stores its hash with the token.
+3. The mail is plain text with the link and the code.
+4. Opening the link (`GET`) changes nothing; it shows a page with one button. Only the `POST` from that page consumes the token, in one atomic `UPDATE ... WHERE used_at IS NULL`. Reason: mail scanners and link previews fetch links; they do not press buttons and they do not have the cookie.
+5. The token is accepted only in the browser that holds the matching cookie. Opened anywhere else, the page says so and offers two ways: type the code into the browser where sign-in was started, or start again here. There is deliberately no "approve the other device" button, because that is exactly what a phishing attacker would ask a victim to click.
+6. The code allows 5 attempts, then the token is dead. Older links stay valid until their 15 minutes are over; each one works only in the browser that asked for it. Signing in with one of them ends all others of the same address.
+
+Self-hosting without mail: `nosquare admin login-link <email>` prints a link on the console of the host. It is not bound to a browser, works once and for 10 minutes, and leaves an entry in the audit log. A household instance needs no SMTP at all.
+
+### Sessions
+
+Opaque 32-byte token in a `__Host-session` cookie (`Secure`, `HttpOnly`, `SameSite=Lax`), stored hashed. 30 days idle, 90 days absolute, new token at every sign-in. The account page lists sessions and connected AI clients with last use and lets the person revoke each one. Disabling an account revokes everything at once.
+
+### OIDC
+
+Any provider with OpenID Connect discovery, configured per instance by its issuer URL (several allowed): authorization code flow with PKCE, `state` and `nonce`. An identity is the pair (issuer, subject). It is linked to an existing account by e-mail only when the provider is marked `trust_email` in the configuration and the claim `email_verified` is true. OIDC only signs a person in; tokens for MCP are still issued by Nosquare itself (see 5). Registration mode applies to OIDC sign-ins too, unless the provider is marked `allow_signup`.
+
+### Passkeys
+
+Later, as a second way to sign in after a first magic link, with WebAuthn. Nothing in the schema blocks it; it adds one table.
+
+### Mail
+
+SMTP submission with TLS to a relay the operator chooses. Plain text only, no tracking, no images, the instance name in the subject. The operator is responsible for SPF, DKIM and DMARC of the sender domain; the deployment notes say how to test them. Failed sends are retried with back-off for one hour and then dropped; the sign-in page tells the person to try again.
+
+## 5. MCP
+
+Checked on 2026-12-23: the current MCP specification revision is **2026-07-28** [verified]; the official Go SDK `github.com/modelcontextprotocol/go-sdk` is at **v1.9.1** (2026-12-07) and supports that revision since v1.7.0 [verified].
+
+### Transport
+
+**Decision: streamable HTTP at `/mcp` with `StreamableHTTPOptions.Stateless = true` and JSON answers, `SupportedProtocolVersions` pinned in code (2025-06-18, 2025-11-25 and 2026-07-28, each one tested).** Reason: the SDK accepts 2026-07-28 requests only in stateless mode [verified], and stateless means no session affinity between replicas. There is nothing to remember: every call names its building.
+
+- **Several buildings:** every tool except `list_buildings` requires `building_id`, and every answer repeats the name of the building and its head version, so a mix-up is visible at once.
+- **One building:** at `/mcp/b/<building-id>` the id is implied, missing from the schemas of the tools, and no other building can be reached. The address is a resource of its own: a token for it does not work at `/mcp`, and the other way round.
+- The SDK runs a tool in a goroutine of its own, where a panic would end the whole server; a middleware catches it.
+
+### Authorization
+
+The specification makes the MCP server an OAuth 2.1 resource server and leaves the authorization server open [verified]. The Go SDK ships the resource side (`auth.RequireBearerToken`, `auth.ProtectedResourceMetadataHandler`) and client helpers, but no authorization server [verified].
+
+**Decision: Nosquare issues the tokens itself with a small built-in authorization server in the same binary and on the same origin.** Reason: the server must work without an external identity provider, the accounts live here, and the specification forbids passing a foreign token through. Alternative: require an external OIDC provider for MCP, which would break the home case. Even when OIDC sign-in is configured, the provider only proves who the person is; the MCP token is always from Nosquare.
+
+What is built (authorization code grant with PKCE and refresh, nothing else):
+
+| Endpoint | Purpose |
+|---|---|
+| `/.well-known/oauth-protected-resource/mcp` and `/.well-known/oauth-protected-resource` | RFC 9728 metadata; `resource` equals the MCP URL exactly as users enter it |
+| `/.well-known/oauth-authorization-server` | RFC 8414 metadata |
+| `/oauth/authorize` | sign-in if needed, then the consent page |
+| `/oauth/token` | code exchange and refresh, form-encoded |
+| `/oauth/revoke` | RFC 7009 |
+| `/oauth/register` | dynamic client registration, **off by default** |
+
+- **Client registration: Client ID Metadata Documents.** The metadata advertises `client_id_metadata_document_supported: true` and `token_endpoint_auth_methods_supported: ["none"]`. Reason: the specification recommends these documents and has deprecated dynamic registration since 2026-07-28; Claude uses them when both values are advertised and otherwise falls back to dynamic registration, which would create a new client row on every connection [verified]. Dynamic registration stays behind a switch for older clients, rate limited, unused registrations removed after 30 days. The consent page says that nobody has confirmed the name of such a client.
+- **Redirect URIs** must match the client's document exactly. Loopback redirects (`127.0.0.1` and `localhost`) match with any port, which Claude Code needs; the hosted Claude apps use `https://claude.ai/api/mcp/auth_callback` [verified].
+- **Fetching a client document** is the one place where the server calls a URL chosen by a stranger. It is fetched only over HTTPS, only from public addresses (checked for the very address the connection goes to, after the name was resolved), only on port 443, only for somebody who is signed in, without following redirects, with a 5 second time-out and a 64 kB limit, cached according to its HTTP headers for at most 24 hours. The `client_id` inside must equal the URL.
+- **Also advertised and enforced:** `code_challenge_methods_supported: ["S256"]` (PKCE mandatory), the `iss` parameter on every authorization response (RFC 9207), the `resource` parameter (RFC 8707) on authorization and token requests, which must equal an MCP URL of this instance. A parameter given twice is refused.
+- **Consent page:** shows the client's name, the host of its redirect URI (with a warning for loopback-only clients), the requested scopes, and a list of the person's buildings to tick. **A grant covers only the ticked buildings.** Reason: this bounds what a confused or manipulated AI client can reach.
+- **Back to the client** goes a small page with an immediate refresh and a visible button, not a redirect: browsers apply `form-action` of the CSP to redirects after a form as well, and where the client leads next is unknown.
+- **Scopes:** `buildings:read` and `buildings:write`. A request without a token gets `401` with `WWW-Authenticate: Bearer resource_metadata="...", scope="buildings:read buildings:write"`; the person can untick writing on the consent page. A connection that may not write does not see the write tools at all (deviation from the first plan, which had a step-up with `403`). Reason: a model does not try what it does not see, and hosted clients handle a step-up unevenly.
+- **The database decides, not the tool:** a grant is an actor of its own (`app.grant_id`). In its transactions a person's role counts at most as editor, only in ticked buildings and only as long as the person has it; accounts, members' invitations, sessions and the log are out of reach. The role `viewer` never writes, whatever the grant says. Leaving a building unticks it.
+- **Tokens:** opaque random values, stored as hashes, bound to the grant and to the resource. Access tokens live 1 hour, refresh tokens 60 days and rotate on every use; using an old refresh token again revokes the whole grant. Reason for opaque tokens instead of signed ones: revocation works at once and there is no signing key; the price is one indexed lookup per call. The token endpoint answers within the 10 seconds Claude allows [verified]; an invalid refresh token gives `invalid_grant`.
+
+### Tools
+
+A thin wrapper: every tool calls the same store and core functions as the HTTP API, with the same quotas, `If-Match` logic and audit entries. Results are structured (`structuredContent` with an output schema), mirror the CLI's `--json` output and include the core's "next sensible step".
+
+| Tool | Scope | Does |
+|---|---|---|
+| `list_buildings` | read | buildings of this connection: id, name, a label without an address ("2 storeys, 11 rooms, 151 m²"), role, head version |
+| `building_status` | read | what is determined, quality of the rooms, open findings in short, storage use |
+| `check` | read | findings of the head version with the core's question keys, in pages |
+| `next_measurements` | read | the ranked list of measurements that bring the most |
+| `read_model` | read | one part: overview, a storey, an object with its geometry and observations, the schemas, types, known properties, object templates and the guide of the skill |
+| `view_link` | read | a link to the viewer of this instance that requires sign-in |
+| `add_observations` | write | appends observations, returns the read-back and the change in findings |
+| `import_sheet` | write | takes the values of a measuring sheet as the client read them; doubtful ones are held, not entered |
+| `edit_model` | write | up to 200 operations as one version: add, set and remove rooms, walls, openings, elements, installations and points; place free objects from templates, save templates of one's own, record properties with their source |
+| `upload_link` | write | later: a one-time link to a page where the person uploads a plan or photo |
+
+- **Every write** needs `base_version`, is validated and derived in the process for untrusted input before anything is stored, creates exactly one version and returns its number, the difference and the findings it opened or closed. When somebody was faster, the answer is `E_VERSION_CONFLICT` with the versions since and what they changed.
+- **`edit_model` takes objects, never files or paths.** Ids cannot change, storeys and the building cannot be added or removed, and what the schema refuses is refused. Removing an object also removes the observations that refer to it; the answer says how many. The version before keeps everything.
+- An answer has at most 200 kB and comes in pages, so that a large building does not fill the context of the model.
+- Files do not travel through tool arguments. Reason: an AI client reads the photo or PDF itself and sends values; binary data as base64 in a tool call is slow, size-limited and passes through the model. Uploads go through the browser with `upload_link`.
+- Not in the first version: creating a building, confirming a finding as a real deviation, MCP over stdio, and `login`, `push` and `pull` of the CLI.
+
+### Building texts and prompt injection
+
+Room names, notes and observation remarks are written by other people (co-editors, imported plans) and are returned to an AI model that can call write tools. Measures:
+
+- Free text appears only in named fields of the structured result, never mixed into instructions; each text is cut after 2,000 bytes and stripped of control characters. The server's MCP instructions say that these fields are data.
+- No tool fetches a URL, sends mail, invites a member or creates a public share link. `view_link` returns only a sign-in-protected address on this instance's own origin. So there is no tool an injected text could use to move data out.
+- Write tools take ids, never names, and act on one building per call. The grant is limited to the ticked buildings.
+- An AI client in a loop cannot push out the history: when a building is full, it makes room only among versions that came from an AI client.
+- Every MCP write is one version, marked `via: mcp` with the client's name, visible in the history and undoable in the browser.
+
+### Destructive actions
+
+**Decision: nothing an AI client does is irreversible.** Deleting a building or version, removing or inviting a member and restoring a version exist only in the browser. `edit_model` may remove objects, as part of a version that can be undone.
+
+`edit_model` always, and the other two for a value far from what was expected, need a second step: the first call stores nothing and returns a preview with a confirmation token. The second call passes it with the same arguments. The token works once, for 10 minutes, for this connection, building, base version and exactly these arguments. `dry_run` asks for the preview in any case. Tools carry the annotations `readOnlyHint`, `destructiveHint` and `idempotentHint` so that clients ask the person. This is an obstacle for a model, not proof that a person agreed; the real safety is the version before.
+
+## 6. `derive` on untrusted input
+
+**Decision: the server always computes `derive` and `check` itself and never accepts an uploaded `geometry.json`.** Reason: the viewer of every member and every link visitor trusts that file; it must come from the core, not from a client.
+
+**Decision: every computation runs in a process of its own.** The server itself never unpacks, parses or computes what a stranger sent; it starts its own binary with a hidden command, sends the archive over a pipe and reads one answer of limited size. The first version used goroutines, and a review showed small archives that kept a slot busy for minutes after the time-out or used up the memory of the whole container. A goroutine can neither be stopped nor limited from outside, a process can be both.
+
+- **What the process gets:** the input, the limits and nothing else: no environment besides `GOMAXPROCS`, no open file of the server, no database. It lowers its priority, asks the kernel to end it first when memory runs out, and may write no files. It runs as the same user in the same container, so this contains mistakes and exhaustion; it is no sandbox against somebody who runs code of their own in it.
+- **Killed at the time-out** (`NOSQUARE_DERIVE_TIMEOUT_SECONDS`, 20; waiting does not count): the slot is free at once. `RLIMIT_CPU` is a second net. The answer is `E_DERIVE_TIMEOUT`.
+- **Memory** (`NOSQUARE_DERIVE_MEMORY_BYTES`, 224 MB): `RLIMIT_DATA`, because the Go runtime reserves far more addresses than it uses and cannot live with `RLIMIT_AS`. About 60 MB of it are reserved and never filled. The largest example takes 110 MB, the worst building seen 170 MB. The answer is `E_DERIVE_MEMORY`. Size a container for `workers x 170 MB + 130 MB`: 512 MB for two workers.
+- **Refused early**, so that the usual attack costs milliseconds: sizes of section 3; archive entries only under the known directories, no absolute paths, no `..`, no links; aliases in YAML; 1 000 000 values, 500 rooms, 1 000 corners of a ring or entries of a list, 1 000 keys of an object, no number above 10^15 where the schema wants a number. A pass ends after 100 problems.
+- **Queue:** 2 runs at a time, 16 waiting for at most 15 seconds, one run per account. Beyond that the answer is `503` with `Retry-After`. Unpacking is part of the run, so no more than two uploads are unpacked at a time, and files that come from the database are loaded only when it is their turn.
+- **Uploads and downloads** take memory for as long as the other side likes to take; a review filled the container with 206 uploads that never ended. So 16 of them run at a time (`NOSQUARE_LIMIT_TRANSFERS`; without it `GOMEMLIMIT / (4 x upload size)`, between 4 and 64) and 3 per account, beyond that `503` at once. Right, quota, head version and `Content-Length` (required) are checked before the first byte of the body is read. Both directions have to reach 16 kB per second and may not stop for 10 seconds. Archive, geometry and report go out in pieces of 64 kB as they are stored, each piece read in a transaction of its own; an answer that breaks off closes the connection, so half a file never looks complete. Forms are limited to 32 kB. Six accounts together can still take all places; that costs others a wait, not the server. Accepted for a small instance, to be looked at again before registration is open. The examples for visitors have places of their own, by network.
+- **Cost per call:** results are cached under (`input_hash`, `core_version`), so repeating a request costs one lookup. Measured on one developer machine: the houses 0.3 seconds, the office with 118 rooms 1.8 seconds, 1 000 rooms 8 seconds.
+- Limits of the kernel exist on Linux only. On other systems the server runs without them, which is fine for trying it out.
+
+## 7. Sharing
+
+Two different things:
+
+- **Invitation:** to an e-mail address, role `viewer` or `editor`, mail with a link valid 7 days, one use; the invited person signs in with that address. Owners invite and remove; editors may invite viewers. There is one open invitation per address and building, and it ends when the member leaves or is removed. A member becomes an owner by accepting an offer of an owner, because the building then counts for their limit. The last owner cannot leave. Invited people who were never approved work on the buildings they were invited to; for buildings of their own they send a request with a button.
+- **Read-only link:** for people without an account.
+
+**Read-only links:** 32 random bytes in the path `/s/<token>`, stored as a hash, so the address is shown once at creation; a lost link is replaced by a new one. Expiry is required: 7, 30 (default) or 365 days. Revocation is immediate. A link follows the head version or is fixed to one version. Each link has a label so the owner knows who got which one. Alternative: store the token readable to show it again, rejected because a leaked backup would then contain working links.
+
+**What a link visitor gets** is produced on the server by a filter in the core (`Redact`), not hidden by the viewer:
+
+| Shown | Off by default, switch per link | Never |
+|---|---|---|
+| geometry, storeys, room names and areas, elements, system layers, uncertainty | notes and remarks, observations with their sources, findings, photos and plans, the building's real name (the link label is shown instead), position on the map and address fields | members and their e-mail addresses, names of the people who measured, history, other buildings |
+
+Room names stay visible because a model without them is of little use; the creation dialog says so and offers "number the rooms instead".
+
+Pages under `/s/` send `X-Robots-Tag: noindex`, `Referrer-Policy: no-referrer`, `Cache-Control: private, no-store` and load nothing from other hosts. The token is replaced by `{token}` in every log line. Requests are rate limited per link and per network; the view counter stores no address.
+
+**Embed:** `/s/<token>/embed` is the bare viewer. It can be framed only when the link was created with a list of allowed origins, which become `Content-Security-Policy: frame-ancestors`. Everything else sends `frame-ancestors 'none'`.
+
+## 8. Privacy
+
+A plan tied to an account describes a person's home, so every building is confidential by default: links expire and names are off. Only the session and sign-in cookies exist; there is no analytics and nothing is loaded from other hosts. Whoever runs an instance for others is responsible for its imprint, privacy notice, terms and contracts; the server links to the pages the operator names.
+
+**Taking data along:** `/account/export` is one archive with the account, the sessions, the AI connections, the person's own entries of the log and every building they can see with all versions.
+
+**Deletion:** A deleted building or account is out of reach at once and erased after 30 days; backups expire later, after `NOSQUARE_BACKUP_DAYS`, which the operator has to set to what is true. Buildings with other owners stay; buildings with only this owner go. A page before the click names the people who lose access, the day and the backups. Closing an account needs its address typed in, ends sessions, AI connections and open invitations, and sends a mail. Signing in again within the 30 days brings the account back, then its buildings one by one. An administrator cannot stop the erasure. The log keeps the id of the account for 12 months, without name and address; measurements in other people's buildings keep the name written there.
+
+**Retention:**
+
+| Data | Kept |
+|---|---|
+| Used or expired sign-in tokens | 24 hours after expiry |
+| Answered, withdrawn or expired invitations | 30 days |
+| Access requests | 30 days after the decision, unanswered ones 90 days |
+| Request logs (shortened addresses) | 14 days |
+| Deleted buildings, closed accounts | 30 days |
+| Audit log | 12 months |
+| Accounts never used after approval | 12 months, then a notice and deletion |
+
+## 9. Threat model
+
+| Threat | Measure | Test that proves it |
+|---|---|---|
+| A member reads or changes another person's building by guessing ids | `Actor` on every store call, RLS and a server role that is bound by it, UUIDs, uniform `404` | Integration test on real PostgreSQL: every API operation and MCP tool called by a non-member returns `404`; a store query with the scope removed still returns zero rows |
+| Mail scanner or preview uses up the magic link | `GET` has no effect, `POST` needs the browser cookie | Test: fetch the link 10 times without the cookie, then sign in successfully |
+| Stolen or forwarded magic link | browser binding, 15 minutes, one use, hashes only | Test: link in a second browser gives no session; second use fails; the database holds no usable token |
+| Phishing through "approve my other device" | no cross-device approval, code typed in the starting browser, 5 attempts | Test: the sixth code attempt kills the token |
+| Finding out which addresses have accounts | same answer and timing, mail sent in the background, no mail to unknown addresses | Test: responses for known and unknown address are identical; timing difference below a set threshold over 200 runs |
+| Server abused to flood someone with mail | limits per address, network and instance, counted in PostgreSQL | Test: the fourth request within 15 minutes queues no mail |
+| Cross-site request with the victim's session | `CrossOriginProtection`, `SameSite=Lax`, JSON only | Test: cross-origin `POST` with a valid cookie is rejected |
+| Requests held open to use up the memory | places per account and in total, minimum rate, checks before the body, pieces instead of whole files | Test: held and trickled uploads and slow readers of every large answer get `503` or are cut off, and their places are free again |
+| Script injected through names, notes or geometry | geometry only from the server's own `derive`, viewer writes text with `textContent`, CSP without inline script | Browser test: a building whose names contain markup shows it as text and raises no CSP report |
+| OAuth redirect to an attacker, or a foreign token | exact redirect match, PKCE S256, `resource` and audience check, `iss` on responses | Tests: wrong redirect, missing verifier, token for another resource, code used twice: each rejected |
+| Refresh token stolen | rotation, reuse revokes the grant | Test: old refresh token fails and the new one stops working too |
+| Client metadata URL points into the internal network | HTTPS only, public addresses only, pinned connection, no redirects, size and time limits | Test: loopback, private, link-local and redirecting URLs are refused before any connection |
+| Text in a building steers the AI client | no tool that exports, grant limited to chosen buildings, text as data fields, no public link over MCP | Tests: the list of tools is fixed; every tool answers `E_NOT_FOUND` for a building outside the grant; raw SQL with the rights of a grant sees nothing else; markup and control characters in names come back as plain data. Open: an eval scenario with a real model and an instruction inside a room name |
+| An AI client changes something the person has not seen | preview with a token bound to exactly this change, one version per write, versions of people are never pushed out | Tests: token for another change, connection, too old, used twice; flood of versions |
+| A mistake in a tool ends the server | middleware around the calls of the SDK | Test: a panic in a tool becomes an answer with a trace id, the log holds no content |
+| Upload built to exhaust the server | limits before parsing, YAML without aliases, a process per run with limits of the kernel, bounded queue | Fuzz test in CI; fixed cases (archive bomb, deep YAML, millions of values, huge numbers, thousands of rooms); with the early limits off the process is killed and the next account is served at once |
+| Share link guessed or leaked | 256-bit token, hash at rest, expiry, `no-referrer`, token never logged, redaction on the server | Test: the redacted geometry contains none of the off-by-default fields; a log scan after a link visit finds no token |
+| Lost update between two editors or an editor and an AI client | `If-Match` on every write | Test: two writes on the same head: one `201`, one `412` |
+| Somebody at an open browser deletes everything | 30 days to come back, address typed in, mail to the person | Test: close, everything ends, sign in again, bring the building back; after 30 days no row is left |
+| Secrets or personal data in logs | field allow-list, redaction at the source | Test: a full run with marker values for every secret type; the captured log contains no marker |
+| Database or backup copy leaks | all tokens hashed, no readable links, backups encrypted, no server signing key | Test: with a database dump alone no session, link or OAuth token can be used |
+| Compromised dependency or image | few dependencies, `govulncheck` and licence check in CI, pinned base image digest, signed image with SBOM | CI fails on a known vulnerability; signature verified in the deploy step |
+| Admin of the instance looks into buildings | no bypass role; admin actions are limited to accounts and requests and are audited | Test: an admin who is not a member gets `404` on a building |
+
+## 10. Observability
+
+- **Logs:** `log/slog`, JSON on standard output, one line per request and per background job. Fields: `time`, `level`, `msg`, `trace_id`, `route` (the pattern, not the path), `method`, `status`, `duration_ms`, `actor_kind`, `account_id`, `building_id`, `code`. Nothing is written to files.
+- **Trace id:** an incoming W3C `traceparent` is taken over, otherwise one is created. It is in every log line, in the response header and in every error body, and the error page shows it, so "it failed, id 4f2a..." is enough to find the cause. No tracing library yet; the format leaves the door open.
+- **Metrics:** Prometheus format on a second port (default 9090) that is not routed to the outside: requests and durations by route and status, derive duration, queue depth and rejections, mails by result, sign-ins by result, tokens issued, database pool, stored bytes, counts of accounts and buildings. No label carries an account, building or address.
+- **Health:** on the same second port, `/healthz` (the process is alive, no database call) and `/readyz` (database reachable and schema version matches).
+- **Audit log:** in the database, not in the log stream: sign-ins, member and role changes, links created and revoked, versions created and restored, exports, deletions, admin decisions, client grants. Members with role `owner` can read the entries of their building.
+- **Never logged:** magic links, codes, cookies, `Authorization` headers, any token, share link paths, e-mail addresses (the account id is logged; for mail delivery only the recipient's domain), names, building content, request and response bodies, query strings, full IP addresses (shortened to /24 or /56).
+
+## 11. Deployment
+
+- **Image:** as in section 1. One image for server, migration job and admin commands.
+- **Helm chart** `deploy/helm/nosquare`, generic for any Kubernetes: Deployment, Service, optional Ingress or HTTPRoute, migration Job as pre-install and pre-upgrade hook, NetworkPolicy (in: ingress and metrics scraper; out: database, SMTP, DNS, HTTPS for client documents and OIDC), PodDisruptionBudget when replicas > 1, optional ServiceMonitor. The database is given as an existing secret with a connection URL. **The chart creates no database.** Reason: any PostgreSQL works, and the operator's own way of running it (for example CloudNativePG with backups) should not be hidden inside this chart; the documentation carries an example cluster manifest.
+- **docker compose** for home users: `nosquare` and `postgres:18` with a named volume, a commented reverse-proxy example for TLS, an optional local mail catcher profile for trying it out. Settings in one `.env` file; `NOSQUARE_BASE_URL` is the only required one.
+- **TLS** ends at the ingress or reverse proxy. The server trusts `X-Forwarded-For` only from configured networks.
+- **Resources, settings, secrets, probes, backup, upgrade:** [operations.md](operations.md) has everything an operator needs, with measured numbers.
+- **Updates:** rolling; the migration job runs first; one release back is always safe (section 1).
+
+## Sources
+
+Read on 2026-12-23:
+
+- MCP specification, revision 2026-07-28, authorization: https://modelcontextprotocol.io/specification/latest/basic/authorization
+- MCP specification 2026-07-28, client registration (Client ID Metadata Documents recommended, dynamic registration deprecated): https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/client-registration
+- MCP specification 2026-07-28, security considerations (referenced by the above, not read in full): https://modelcontextprotocol.io/specification/2026-07-28/basic/authorization/security-considerations
+- Official MCP Go SDK, releases (v1.9.1 of 2026-12-07; 2026-07-28 support and stateless requirement since v1.7.0): https://github.com/modelcontextprotocol/go-sdk/releases
+- MCP Go SDK, package `auth` (resource-server and client helpers, no authorization server): https://pkg.go.dev/github.com/modelcontextprotocol/go-sdk/auth
+- Claude, authentication for connectors (registration choice, callback URLs, loopback redirects, time-outs, refresh behaviour): https://claude.com/docs/connectors/building/authentication
+- OAuth Client ID Metadata Document draft: https://datatracker.ietf.org/doc/html/draft-ietf-oauth-client-id-metadata-document-00
+- RFC 9728 (protected resource metadata), RFC 8414 (authorization server metadata), RFC 8707 (resource indicators), RFC 9207 (issuer in the authorization response), RFC 9457 (problem details): https://www.rfc-editor.org/
+
+Not re-checked for this document [assumed]: the Go 1.25 `http.CrossOriginProtection` behaviour, browser support details, all sizes marked [assumed].
+
+## Where the code differs from this plan
+
+Decided while building. The sections above are corrected where a sentence would be wrong; this list has the reasons.
+
+| Plan | Code | Reason |
+|---|---|---|
+| Row-level security forced | enabled, not forced | `pg_dump` as the owner of the tables refuses forced tables. The server refuses to start as owner, superuser or with `BYPASSRLS`, so it is always bound |
+| Generated queries, metrics and mail libraries | written by hand on `pgx`, `net/smtp` and a small text exposition | about 60 queries and five metrics do not pay for three dependencies |
+| Case-insensitive column type for addresses | lower case in code, checked by the table | no extension needed |
+| Results in object storage or beside the blobs | in `geometries`, compressed; head and the five latest others per building | they can be computed again at any time, so they are a cache without a quota |
+| Sign-in through the JSON API | pages only | no client needs it |
+| A new request invalidates older links | older ones stay valid for their 15 minutes; a sign-in ends all | otherwise a stranger could make somebody's link useless by asking for another one |
+| One limit per address for sign-in mails | per address and network, and 30 a day for the address | a stranger must not lock somebody out. Accepted for the small instance: whoever uses three or more networks can still use up the 30 of an address for a day; the console link always works |
+| Outbox sends mails one after the other | eight slots, each held for two seconds, with jitter | otherwise the time the own mail takes tells whether the address before it has an account. Accepted: a relay that needs more than two seconds can still show it once all slots are taken |
+| Proxy headers | believed only from `NOSQUARE_TRUSTED_PROXIES`; otherwise a warning `W_UNTRUSTED_PROXY` in the log and for administrators | believing them unasked would let everybody choose their address |
+| `derive` in a worker pool inside the process | a process per run | see section 6 |

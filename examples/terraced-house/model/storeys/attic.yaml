@@ -1,0 +1,175 @@
+storey: {id: "s-attic", outline: ["p-attic-x1", "p-attic-x2", "p-attic-x3", "p-attic-x4"]}
+points:
+  - {id: "p-attic-x1", kind: "outline"}
+  - {id: "p-attic-x2", kind: "outline"}
+  - {id: "p-attic-x3", kind: "outline"}
+  - {id: "p-attic-x4", kind: "outline"}
+  - {id: "p-studio-1", kind: "corner"}
+  - {id: "p-studio-2", kind: "corner"}
+  - {id: "p-studio-3", kind: "kink"}
+  - {id: "p-studio-4", kind: "corner"}
+  - {id: "p-studio-5", kind: "corner"}
+  - {id: "p-studio-6", kind: "kink"}
+  - {id: "p-landing-attic-1", kind: "corner"}
+  - {id: "p-landing-attic-2", kind: "corner"}
+  - {id: "p-landing-attic-3", kind: "corner"}
+  - {id: "p-landing-attic-4", kind: "corner"}
+  - {id: "p-storage-1", kind: "corner"}
+  - {id: "p-storage-2", kind: "corner"}
+  - {id: "p-storage-3", kind: "kink"}
+  - {id: "p-storage-4", kind: "corner"}
+  - {id: "p-storage-5", kind: "corner"}
+  - {id: "p-storage-6", kind: "kink"}
+  - {id: "p-studio-door-j1", kind: "opening_edge", on: ["p-studio-4", "p-studio-5"]}
+  - {id: "p-studio-door-j2", kind: "opening_edge", on: ["p-studio-4", "p-studio-5"]}
+  - {id: "p-studio-door-j3", kind: "opening_edge", on: ["p-landing-attic-1", "p-landing-attic-2"]}
+  - {id: "p-studio-door-j4", kind: "opening_edge", on: ["p-landing-attic-1", "p-landing-attic-2"]}
+  - {id: "p-storage-door-j1", kind: "opening_edge", on: ["p-landing-attic-3", "p-landing-attic-4"]}
+  - {id: "p-storage-door-j2", kind: "opening_edge", on: ["p-landing-attic-3", "p-landing-attic-4"]}
+  - {id: "p-storage-door-j3", kind: "opening_edge", on: ["p-storage-1", "p-storage-2"]}
+  - {id: "p-storage-door-j4", kind: "opening_edge", on: ["p-storage-1", "p-storage-2"]}
+rooms:
+  - id: "r-studio"
+    name: "Studio"
+    names: {de: "Atelier"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-studio-1"
+      - "p-studio-2"
+      - "p-studio-3"
+      - "p-studio-4"
+      - "p-studio-door-j1"
+      - "p-studio-door-j2"
+      - "p-studio-5"
+      - "p-studio-6"
+    floor: {surface: "points"}
+    ceiling: {surface: "points", breaklines: [["p-studio-6", "p-studio-3"]]}
+  - id: "r-landing-attic"
+    name: "Attic landing"
+    names: {de: "Flur Dachgeschoss"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-landing-attic-1"
+      - "p-studio-door-j4"
+      - "p-studio-door-j3"
+      - "p-landing-attic-2"
+      - "p-landing-attic-3"
+      - "p-storage-door-j1"
+      - "p-storage-door-j2"
+      - "p-landing-attic-4"
+    floor: {surface: "level", openings: ["e-stair-upper"]}
+    ceiling: {surface: "points"}
+  - id: "r-storage"
+    name: "Storage"
+    names: {de: "Abstellraum"}
+    type: "core:room"
+    lod: 2
+    boundary:
+      - "p-storage-1"
+      - "p-storage-door-j4"
+      - "p-storage-door-j3"
+      - "p-storage-2"
+      - "p-storage-3"
+      - "p-storage-4"
+      - "p-storage-5"
+      - "p-storage-6"
+    floor: {surface: "level"}
+    ceiling: {surface: "points", breaklines: [["p-storage-6", "p-storage-3"]]}
+walls:
+  - id: "w-studio-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-studio", edge: ["p-studio-1", "p-studio-2"]}
+      - {outline: "s-attic", edge: ["p-attic-x1", "p-attic-x2"]}
+    build_up: "b-frame"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-studio-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-studio", edge: ["p-studio-2", "p-studio-4"]}
+      - {outline: "s-attic", edge: ["p-attic-x2", "p-attic-x3"]}
+    build_up: "b-party"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-studio-landing-attic"
+    type: "core:wall"
+    faces:
+      - {room: "r-studio", edge: ["p-studio-4", "p-studio-5"]}
+      - {room: "r-landing-attic", edge: ["p-landing-attic-1", "p-landing-attic-2"]}
+    build_up: "b-inner-frame"
+    top: "ceiling"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-studio-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-studio", edge: ["p-studio-5", "p-studio-1"]}
+      - {outline: "s-attic", edge: ["p-attic-x4", "p-attic-x1"]}
+    build_up: "b-party"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-attic-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-attic", edge: ["p-landing-attic-2", "p-landing-attic-3"]}
+      - {outline: "s-attic", edge: ["p-attic-x2", "p-attic-x3"]}
+    build_up: "b-party"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-attic-storage"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-attic", edge: ["p-landing-attic-3", "p-landing-attic-4"]}
+      - {room: "r-storage", edge: ["p-storage-1", "p-storage-2"]}
+    build_up: "b-inner-frame"
+    top: "ceiling"
+    props: {Pset_WallCommon.LoadBearing: true}
+  - id: "w-landing-attic-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-landing-attic", edge: ["p-landing-attic-4", "p-landing-attic-1"]}
+      - {outline: "s-attic", edge: ["p-attic-x4", "p-attic-x1"]}
+    build_up: "b-party"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-storage-out-1"
+    type: "core:wall"
+    faces:
+      - {room: "r-storage", edge: ["p-storage-2", "p-storage-4"]}
+      - {outline: "s-attic", edge: ["p-attic-x2", "p-attic-x3"]}
+    build_up: "b-party"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-storage-out-2"
+    type: "core:wall"
+    faces:
+      - {room: "r-storage", edge: ["p-storage-4", "p-storage-5"]}
+      - {outline: "s-attic", edge: ["p-attic-x3", "p-attic-x4"]}
+    build_up: "b-frame"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+  - id: "w-storage-out-3"
+    type: "core:wall"
+    faces:
+      - {room: "r-storage", edge: ["p-storage-5", "p-storage-1"]}
+      - {outline: "s-attic", edge: ["p-attic-x4", "p-attic-x1"]}
+    build_up: "b-party"
+    top: "roof"
+    props: {Pset_WallCommon.IsExternal: true, Pset_WallCommon.LoadBearing: true}
+openings:
+  - id: "op-studio-door"
+    type: "core:door"
+    host: "w-studio-landing-attic"
+    jambs: {inside: ["p-studio-door-j1", "p-studio-door-j2"], outside: ["p-studio-door-j3", "p-studio-door-j4"]}
+    reference: "structural"
+    hinge: "p-studio-door-j1"
+    swing: "r-studio"
+  - id: "op-storage-door"
+    type: "core:door"
+    host: "w-landing-attic-storage"
+    jambs: {inside: ["p-storage-door-j1", "p-storage-door-j2"], outside: ["p-storage-door-j3", "p-storage-door-j4"]}
+    reference: "structural"
+    hinge: "p-storage-door-j1"
+    swing: "r-storage"

@@ -1,0 +1,247 @@
+import type { Layer, Quantity } from '../contract.ts';
+import { contentsOfWall, disciplineOf, isShutOff, shutOffValves } from '../disciplines.ts';
+import { dict, type Lang } from '../i18n.ts';
+import { type Entity, type Model, nodeOf, type Trace } from '../model.ts';
+import { isInternal, propertyName, propertyText, propsOf } from '../properties.ts';
+import { PROVENANCE_COLORS } from '../scene/styles.ts';
+import type { Format } from '../units.ts';
+import { h, icon } from './dom.ts';
+import { lineName } from './lines.ts';
+
+export interface DetailActions {
+  select(id: string): void;
+  focus(room: string | null): void;
+  zoom(id: string): void;
+  hide(id: string): void;
+  close(): void;
+  toggle(id: string): void;
+  /** Shows the whole building see-through, so that the run can be followed through all storeys. */
+  showRun(): void;
+  /** Highlights lines and boxes through everything in front of them. */
+  show(ids: string[]): void;
+  setTrace(scope: 'run' | 'path'): void;
+  /** Colours the building by a property. */
+  colorBy(key: string): void;
+}
+export interface DetailContext {
+  model: Model;
+  format: Format;
+  lang: Lang;
+  room: string | null;
+  /** The storey shown alone, if any. */
+  storey: string | null;
+  trace: Trace | null;
+  scope: 'run' | 'path';
+  lit: Set<string>;
+  actions: DetailActions;
+}
+
+const PROP_HIDDEN = new Set(['core.size', 'core.sashes']);
+const SOURCE_COLORS: Record<string, string> = { survey: PROVENANCE_COLORS.survey, lidar: PROVENANCE_COLORS.survey, plan: PROVENANCE_COLORS.plan, photo: PROVENANCE_COLORS.plan, statement: PROVENANCE_COLORS.plan, assumption: PROVENANCE_COLORS.assumed };
+
+export function detailPanel(e: Entity, c: DetailContext): HTMLElement {
+  const { model, format, lang, actions } = c;
+  const t = dict[lang];
+  const f = t.f;
+  const rows: HTMLElement[] = [];
+  const row = (name: string, value: string | Node | null, q?: Quantity | null) => {
+    if (value === null || value === '') return;
+    const dot = q ? h('span', { class: 'dot', style: `background:${PROVENANCE_COLORS[q.determined ? q.provenance : 'undetermined']}`, title: q.determined ? t.prov[q.provenance] : t.undetermined }) : null;
+    rows.push(h('div', { class: 'row' }, h('dt', {}, name), h('dd', {}, value, dot)));
+  };
+  const len = (name: string, q: Quantity | null) => q && q.value !== null && row(name, format.quantity(q), q);
+  const link = (id: string, text = model.label(id, lang)) => h('button', { class: 'link', onclick: () => actions.select(id) }, text);
+  const sections: (HTMLElement | null)[] = [];
+  const section = (title: string, ...body: (Node | string | null)[]) => sections.push(h('section', {}, h('h3', {}, title), ...body));
+  const list = (ids: string[]) =>
+    h('ul', { class: 'items' }, ...ids.map((id) => h('li', {}, h('button', { class: 'item', onclick: () => actions.select(id) }, h('span', { class: 'swatch', style: `background:${swatch(model, id)}` }), h('span', { class: 'grow' }, model.label(id, lang)), h('small', {}, extra(id))))));
+  const extra = (id: string) => {
+    const x = model.entities.get(id);
+    return x?.kind === 'segment' ? format.length(x.data.length) : '';
+  };
+  const layers = (items: Layer[]) =>
+    h('ol', { class: 'strata' }, ...items.map((l) => h('li', { class: l.state === 'planned' ? 'planned' : '' },
+      h('span', { class: 'grow' }, `${t.functions[l.function] ?? l.function}`, h('small', {}, model.materialName(l.material, lang) + (l.state && l.state !== 'existing' ? ` · ${t.states[l.state] ?? l.state}` : '') + (l.drop?.value ? ` · ${t.dropBy} ${format.length(l.drop.value)}` : ''))),
+      h('span', { class: 'num' }, l.thickness.value === null ? '–' : format.length(l.thickness.value), l.remainder ? h('small', {}, t.remainder) : null))));
+
+  const size = (d: number[], labels: string[]) => row(labels.join(' × '), format.lengths(d));
+
+  switch (e.kind) {
+    case 'room': {
+      const d = e.data;
+      if (d.area.value !== null) row(f.area, format.quantity(d.area, 'area'), d.area);
+      row(f.clearHeight, d.clear_height.min === d.clear_height.max ? format.length(d.clear_height.max) : `${format.length(d.clear_height.min)} – ${format.length(d.clear_height.max)}`, { ...d.clear_height, value: d.clear_height.max });
+      if (d.raw) {
+        row(f.rawArea, `${format.number(d.raw.area, 2)} m²`);
+        if (d.raw.clear_height) row(f.rawHeight, format.length(d.raw.clear_height));
+      }
+      row(f.perimeter, format.length(d.perimeter));
+      row(f.volume, `${format.number(d.volume, 1)} m³`);
+      if (d.floor.slope && d.floor.slope.mm_per_m >= 1) row(f.slope, `${format.number(d.floor.slope.mm_per_m, 0)} mm/m`);
+      len(f.floorBuildUp, d.floor.build_up ?? null);
+      len(f.slabThickness, model.storey(d.storey)?.slab_thickness ?? null);
+      if (d.floor.layers.length) section(t.floorLayers, layers(d.floor.layers));
+      if (d.ceiling.layers.length) section(t.ceilingLayers, layers(d.ceiling.layers));
+      const openings = model.geo.openings.filter((o) => o.rooms.includes(d.id)).map((o) => o.id);
+      if (openings.length) section(t.openings, list(openings));
+      const equipment = [...model.entities.values()].filter((x) => (x.kind === 'node' || x.kind === 'element') && x.rooms.includes(d.id)).map((x) => x.id);
+      if (equipment.length) section(t.equipment, list(equipment));
+      break;
+    }
+    case 'wall': {
+      const d = e.data;
+      const q = { ...d.thickness, value: d.thickness.mean };
+      row(f.thickness, d.thickness.max - d.thickness.min > 1 ? `${format.length(d.thickness.min)} – ${format.length(d.thickness.max)}` : format.quantity(q), q);
+      const line = d.faces[0]?.line ?? [];
+      row(f.length, format.length(line.slice(1).reduce((s, p, i) => s + Math.hypot(p[0] - line[i][0], p[1] - line[i][1]), 0)));
+      row(f.height, format.length(Math.max(...d.solids.flatMap((s) => s.top.map((p) => p[2]))) - Math.min(...d.solids.flatMap((s) => s.bottom.map((p) => p[2])))));
+      row(f.external, d.external ? t.yes : t.no);
+      if (d.load_bearing !== undefined) row(f.loadBearing, d.load_bearing ? t.yes : t.no);
+      const lean = d.faces.find((x) => x.lean.value);
+      if (lean) row(f.lean, `${format.number(lean.lean.value!, 1)} mm/m`, lean.lean);
+      if (d.layers.length) section(t.layersOf, layers(d.layers));
+      if (d.openings.length) section(t.openings, list(d.openings));
+      break;
+    }
+    case 'opening': {
+      const d = e.data;
+      len(f.width, d.width);
+      len(f.height, d.height);
+      len(f.sill, d.sill_height);
+      len(f.clearWidth, d.clear_width);
+      len(f.clearPassage, d.clear_height);
+      row(f.reference, d.reference === 'structural' ? t.structural : t.finished);
+      if (d.storeys) row(f.storeys, d.storeys.map((s) => model.storeyName(s, lang)).join(', '));
+      section(t.parts.walls, list(d.walls ?? [d.wall]));
+      break;
+    }
+    case 'slab':
+      row(f.thickness, format.length(Math.max(...e.data.solids.filter((s) => s.role === 'body').map((s) => s.top[0][2] - s.bottom[0][2]))));
+      break;
+    case 'roof':
+      for (const p of e.data.planes) row(`${f.pitch} · ${p.id}`, `${format.number(p.pitch_deg, 1)}° · ${format.number(p.area, 1)} m²`);
+      len(f.thickness, e.data.planes[0]?.thickness ?? null);
+      break;
+    case 'stair':
+      row(f.risers, String(e.data.risers));
+      len(f.rise, e.data.rise);
+      len(f.going, e.data.going);
+      len(f.width, e.data.width);
+      break;
+    case 'element': {
+      const d = e.data;
+      if (d.size.length === 3) size(d.size, d.axis ? [f.length, f.width, f.height] : [f.width, f.depth, f.height]);
+      if ((d.count ?? 1) > 1) row(f.count, String(d.count));
+      if (d.spacing) row(f.spacing, format.length(d.spacing));
+      if (d.section && d.section !== 'rectangle') row(f.section, t.sections[d.section] ?? d.section);
+      if (d.pitch_deg) row(f.pitch, `${format.number(d.pitch_deg, 1)}°`);
+      if (d.load_bearing !== undefined) row(f.loadBearing, d.load_bearing ? t.yes : t.no);
+      if (d.opening) row(t.openings, link(d.opening));
+      break;
+    }
+    case 'node': {
+      const d = e.data;
+      if (d.surface) row(f.heatedArea, `${format.number(d.surface.area, 1)} m²`);
+      else {
+        row(f.mounting, format.length(d.mounting_height));
+        size(d.size, [f.width, f.depth, f.height]);
+      }
+      if (d.gang) row(f.gang, `${d.gang.index + 1} / ${d.gang.count}`);
+      if (d.hidden) row(f.concealed, t.yes);
+      break;
+    }
+    case 'segment': {
+      const d = e.data;
+      row(f.length, format.length(d.length));
+      if (d.size?.length === 1) row(f.diameter, `${format.number(d.size[0], 0)} mm`);
+      else if (d.size) row(f.crossSection, `${d.size.map((v) => format.number(v, 0)).join(' × ')} mm`);
+      row(f.from, link(nodeOf(d.from)));
+      row(f.to, link(nodeOf(d.to)));
+      break;
+    }
+  }
+
+  if (e.kind !== 'room' && e.rooms.length) {
+    row(f.room, h('span', { class: 'links' }, ...e.rooms.slice(0, 6).map((r) => h('button', { class: 'link', onclick: () => actions.focus(r) }, model.roomName(r, lang)))));
+  }
+  const storey = model.storey(e.storey);
+  if (storey) row(f.storey, model.name(storey, lang));
+  if (e.system) row(f.system, model.name(e.system, lang) === model.typeName(e.system.type, lang) ? model.name(e.system, lang) : `${model.name(e.system, lang)} · ${model.typeName(e.system.type, lang)}`);
+
+  if (c.trace) {
+    const ids = c.scope === 'run' ? c.trace.run : c.trace.path;
+    const total = ids.reduce((s, id) => s + (model.entities.get(id)?.kind === 'segment' ? (model.entities.get(id)!.data as { length: number }).length : 0), 0);
+    const tab = (scope: 'run' | 'path', text: string) => h('button', { role: 'radio', 'aria-checked': String(c.scope === scope), onclick: () => actions.setTrace(scope) }, text);
+    const storeys = model.storeysOf(ids);
+    const others = ids.filter((id) => id !== e.id);
+    section(t.run,
+      c.trace.path.length > 1 ? h('div', { class: 'segmented', role: 'radiogroup', 'aria-label': t.run }, tab('run', t.wholeRun), tab('path', t.pathToSource)) : null,
+      h('p', { class: 'muted' }, `${model.name(c.trace.system, lang)} · ${ids.length} ${t.parts_n} · ${format.length(total)} ${t.total}`),
+      storeys.length > 1 ? h('p', { class: 'muted' }, storeys.map((s) => model.storeyName(s, lang)).join(' → ')) : null,
+      storeys.length > 1 && c.storey ? h('button', { class: 'btn', onclick: () => actions.showRun() }, icon('layers', 14), t.showRun) : null,
+      list(c.scope === 'path' ? others : others.sort((a, b) => Number(model.entities.get(a)?.kind === 'segment') - Number(model.entities.get(b)?.kind === 'segment'))));
+  }
+  if (e.system && (e.kind === 'segment' || e.kind === 'node') && ['water', 'gas'].includes(disciplineOf(model, e.system) ?? '') && !isShutOff(model, e.type)) {
+    for (const system of model.systemsOf(e.id).filter((s) => ['water', 'gas'].includes(disciplineOf(model, s) ?? ''))) {
+      const valves = shutOffValves(model, e.id, system);
+      const name = model.systemsOf(e.id).length > 1 ? `${t.shutOff} · ${model.name(system, lang)}` : t.shutOff;
+      section(name, valves ? list(valves) : h('p', { class: 'muted' }, t.shutOffUnknown));
+    }
+  }
+  if (e.kind === 'wall') {
+    const inside = contentsOfWall(model, e.data);
+    section(`${t.inWall}${inside.length ? ` (${inside.length})` : ''}`,
+      inside.length ? h('button', { class: 'btn', onclick: () => actions.show(inside.map((x) => x.id)) }, icon('layers', 14), t.inWallShow) : null,
+      inside.length ? h('ul', { class: 'items' }, ...inside.map((x) => h('li', {}, h('button', { class: 'item', onclick: () => actions.select(x.id) },
+        h('span', { class: 'swatch', style: `background:${swatch(model, x.id)}` }), h('span', { class: 'grow' }, lineName(model, x.id, lang)), h('small', {}, x.length === null ? '' : format.meters(x.length)))))) : null,
+      h('p', { class: 'muted' }, inside.length ? t.inWallNote : t.inWallNone));
+  }
+  const { acts, actedBy } = model.controlsOf(e.id);
+  const unique = (ids: string[]) => [...new Set(ids)];
+  if (acts.length) section(t.actsOn, list(unique(acts.map((x) => x.to))));
+  if (actedBy.length) section(t.actedBy, list(unique(actedBy.map((x) => x.from))));
+
+  const props = Object.entries(propsOf(e)).filter(([k]) => !PROP_HIDDEN.has(k));
+  if (props.length) {
+    const sources = model.geo.property_sources[e.id] ?? {};
+    section(t.properties, h('dl', { class: 'props' }, ...props.map(([k, v]) => {
+      const info = model.geo.properties[k];
+      const name = propertyName(model, k, lang);
+      const plain = isInternal(model, k) || typeof v === 'object';
+      return h('div', { class: 'row' },
+        h('dt', { title: k }, plain ? name : h('button', { class: 'link', title: `${t.colorBy}: ${name}`, onclick: () => actions.colorBy(k) }, name), !info && !k.startsWith('core.') ? h('small', { title: t.ownPropertyHint }, ` ${t.ownProperty}`) : null),
+        h('dd', { class: v === null ? 'muted' : null }, propertyText(info, v, lang, format),
+          sources[k] ? h('span', { class: 'dot', style: `background:${SOURCE_COLORS[sources[k]]}`, title: t.sources[sources[k]] }) : null));
+    })));
+  }
+
+  const s = e.status;
+  const quality = h('div', { class: 'badges' },
+    s.determined
+      ? h('span', { class: 'badge' }, h('span', { class: 'dot', style: `background:${PROVENANCE_COLORS[s.provenance]}` }), t.prov[s.provenance] ?? s.provenance)
+      : h('span', { class: 'badge warn', title: t.undeterminedHint }, h('span', { class: 'dot', style: `background:${PROVENANCE_COLORS.undetermined}` }), t.undetermined),
+    e.sigma !== null && h('span', { class: 'badge', title: f.uncertainty }, format.sigma(e.sigma)),
+    h('span', { class: 'badge' }, t.states[s.state] ?? s.state));
+
+  const lamps = model.lampsOf(e.id);
+  const on = lamps.some((id) => c.lit.has(id));
+  return h('div', { class: 'detail-body' },
+    h('header', {},
+      h('div', { class: 'grow' }, h('p', { class: 'eyebrow' }, model.typeName(e.type, lang)), h('h2', {}, model.label(e.id, lang))),
+      h('button', { class: 'icon-btn', 'aria-label': t.close, title: t.close, onclick: actions.close }, icon('close'))),
+    quality,
+    !s.determined && h('p', { class: 'note' }, t.undeterminedHint),
+    h('div', { class: 'actions' },
+      e.kind === 'room' && h('button', { class: 'btn', onclick: () => actions.focus(c.room === e.id ? null : e.id) }, icon('target'), c.room === e.id ? t.unfocus : t.focus),
+      e.kind !== 'room' && h('button', { class: 'btn', onclick: () => actions.zoom(e.id) }, icon('target'), t.zoomTo),
+      e.kind !== 'room' && h('button', { class: 'btn', onclick: () => actions.hide(e.id) }, icon('hide'), t.hideThis),
+      lamps.length > 0 && h('button', { class: 'btn', 'aria-pressed': String(on), onclick: () => actions.toggle(e.id) }, icon('lamp'), on ? t.on : t.off)),
+    h('dl', {}, ...rows),
+    ...sections,
+    h('p', { class: 'id' }, e.id));
+}
+
+export function swatch(model: Model, id: string): string {
+  const e = model.entities.get(id);
+  return e?.system ? (model.geo.types[e.system.type]?.color ?? '#71717a') : 'var(--border-strong)';
+}

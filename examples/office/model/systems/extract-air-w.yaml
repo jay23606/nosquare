@@ -1,0 +1,879 @@
+system:
+  id: "sys-extract-air-w"
+  type: "hvac:extract_air"
+  name: "Extract air west"
+  names: {de: "Abluft West"}
+  medium: "air"
+  source: "n-ahu-extract-w"
+points:
+  - id: "p-extract-air-w-4-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-extract-air-w-5-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-extract-air-w-6-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+  - id: "p-extract-air-w-6-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+  - id: "p-extract-air-w-7-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-3"}
+  - id: "p-extract-air-w-7-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-2"}
+  - id: "p-extract-air-w-8-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-3"}
+  - id: "p-extract-air-w-8-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-3"}
+  - id: "p-extract-air-w-9-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+  - id: "p-extract-air-w-9-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+  - id: "p-extract-air-w-10-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-extract-air-w-10-2"
+    kind: "route"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-3", "p-south-1-0-4"]}, anchor: "p-south-1-0-3"}
+  - id: "p-extract-air-w-11-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-extract-air-w-11-2"
+    kind: "route"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+  - id: "p-extract-air-w-12-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-extract-air-w-12-2"
+    kind: "route"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-3", "p-south-3-0-4"]}, anchor: "p-south-3-0-3"}
+  - id: "p-extract-air-w-13-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-extract-air-w-13-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-2", "p-wc-women-w-0-3"]}
+      anchor: "p-wc-women-w-0-3"
+  - id: "p-extract-air-w-14-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-extract-air-w-14-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+  - id: "p-extract-air-w-15-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+  - id: "p-extract-air-w-15-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-2"
+  - id: "p-extract-air-w-16-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-extract-air-w-16-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+  - id: "p-extract-air-w-17-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+  - id: "p-extract-air-w-17-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-1", "p-inner-2-0-2"]}, anchor: "p-inner-2-0-1"}
+  - id: "p-extract-air-w-18-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-extract-air-w-19-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-extract-air-w-20-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+  - id: "p-extract-air-w-20-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+  - id: "p-extract-air-w-21-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-3"}
+  - id: "p-extract-air-w-21-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-2"}
+  - id: "p-extract-air-w-22-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-3"}
+  - id: "p-extract-air-w-22-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-3"}
+  - id: "p-extract-air-w-23-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+  - id: "p-extract-air-w-23-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+  - id: "p-extract-air-w-24-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-extract-air-w-24-2"
+    kind: "route"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-3", "p-south-1-1-4"]}, anchor: "p-south-1-1-3"}
+  - id: "p-extract-air-w-25-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-extract-air-w-25-2"
+    kind: "route"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+  - id: "p-extract-air-w-26-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-extract-air-w-26-2"
+    kind: "route"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-3", "p-south-3-1-4"]}, anchor: "p-south-3-1-3"}
+  - id: "p-extract-air-w-27-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-extract-air-w-27-2"
+    kind: "route"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-3", "p-void-hall-1-4"]}, anchor: "p-void-hall-1-4"}
+  - id: "p-extract-air-w-28-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-extract-air-w-28-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-3"
+  - id: "p-extract-air-w-29-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-extract-air-w-29-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+  - id: "p-extract-air-w-30-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+  - id: "p-extract-air-w-30-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-extract-air-w-31-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-extract-air-w-31-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+  - id: "p-extract-air-w-32-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+  - id: "p-extract-air-w-32-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-1", "p-inner-2-1-2"]}, anchor: "p-inner-2-1-1"}
+  - id: "p-extract-air-w-33-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-extract-air-w-34-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-extract-air-w-35-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+  - id: "p-extract-air-w-35-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+  - id: "p-extract-air-w-36-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-3"}
+  - id: "p-extract-air-w-36-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-2"}
+  - id: "p-extract-air-w-37-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-3"}
+  - id: "p-extract-air-w-37-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-3"}
+  - id: "p-extract-air-w-38-1"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+  - id: "p-extract-air-w-38-2"
+    kind: "route"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+  - id: "p-extract-air-w-39-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-extract-air-w-39-2"
+    kind: "route"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-3", "p-south-1-2-4"]}, anchor: "p-south-1-2-3"}
+  - id: "p-extract-air-w-40-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-extract-air-w-40-2"
+    kind: "route"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-3", "p-south-2-2-4"]}, anchor: "p-south-2-2-3"}
+  - id: "p-extract-air-w-41-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-extract-air-w-41-2"
+    kind: "route"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-3", "p-south-3-2-4"]}, anchor: "p-south-3-2-3"}
+  - id: "p-extract-air-w-42-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-extract-air-w-42-2"
+    kind: "route"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-3", "p-south-4-2-4"]}, anchor: "p-south-4-2-3"}
+  - id: "p-extract-air-w-43-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-extract-air-w-43-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-3"
+  - id: "p-extract-air-w-44-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-extract-air-w-44-2"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+  - id: "p-extract-air-w-45-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+  - id: "p-extract-air-w-45-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-extract-air-w-46-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-extract-air-w-46-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+  - id: "p-extract-air-w-47-1"
+    kind: "route"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+  - id: "p-extract-air-w-47-2"
+    kind: "route"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-1", "p-inner-2-2-2"]}, anchor: "p-inner-2-2-1"}
+nodes:
+  - id: "n-ahu-extract-w"
+    name: "Air handling unit, extract air"
+    names: {de: "Lüftungsgerät Abluft"}
+    type: "hvac:air_handler"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+    ports: [{id: "out", role: "out"}]
+  - id: "n-duct-extract-w-2"
+    type: "hvac:duct_junction"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-2", "p-shaft-w-2-3"]}, anchor: "p-shaft-w-2-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-duct-extract-w-1"
+    type: "hvac:duct_junction"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-2", "p-shaft-w-1-3"]}, anchor: "p-shaft-w-1-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}, {id: "out-2", role: "out"}]
+  - id: "n-duct-extract-w-0"
+    type: "hvac:duct_junction"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-2", "p-shaft-w-0-3"]}, anchor: "p-shaft-w-0-2"}
+    ports: [{id: "in", role: "in"}, {id: "out", role: "out"}]
+  - id: "n-duct-extract-n-w-0"
+    type: "hvac:duct_junction"
+    placement:
+      host: {room: "r-corridor-n-0", edge: ["p-corridor-n-0-1", "p-corridor-n-0-2"]}
+      anchor: "p-corridor-n-0-1"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+  - id: "n-duct-extract-s-w-0"
+    type: "hvac:duct_junction"
+    placement:
+      host: {room: "r-corridor-s-0", edge: ["p-corridor-s-0-1", "p-corridor-s-0-2"]}
+      anchor: "p-corridor-s-0-1"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+  - id: "n-extract-w-0-1"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-2"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-3"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-2", "p-open-w-0-3"]}, anchor: "p-open-w-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-4"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-0", edge: ["p-open-w-0-4", "p-open-w-0-1"]}, anchor: "p-open-w-0-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-5"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-3", "p-south-1-0-4"]}, anchor: "p-south-1-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-6"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-2-0", edge: ["p-south-2-0-3", "p-south-2-0-4"]}, anchor: "p-south-2-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-7"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-3-0", edge: ["p-south-3-0-3", "p-south-3-0-4"]}, anchor: "p-south-3-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-8"
+    type: "hvac:diffuser"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-2", "p-wc-women-w-0-3"]}
+      anchor: "p-wc-women-w-0-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-9"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-10"
+    type: "hvac:diffuser"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-11"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-inner-1-0", edge: ["p-inner-1-0-1", "p-inner-1-0-2"]}, anchor: "p-inner-1-0-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-0-12"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-inner-2-0", edge: ["p-inner-2-0-1", "p-inner-2-0-2"]}, anchor: "p-inner-2-0-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-duct-extract-n-w-1"
+    type: "hvac:duct_junction"
+    placement:
+      host: {room: "r-corridor-n-1", edge: ["p-corridor-n-1-1", "p-corridor-n-1-2"]}
+      anchor: "p-corridor-n-1-1"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+  - id: "n-duct-extract-s-w-1"
+    type: "hvac:duct_junction"
+    placement:
+      host: {room: "r-corridor-s-1", edge: ["p-corridor-s-1-1", "p-corridor-s-1-2"]}
+      anchor: "p-corridor-s-1-1"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-extract-w-1-1"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-2"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-3"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-2", "p-open-w-1-3"]}, anchor: "p-open-w-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-4"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-1", edge: ["p-open-w-1-4", "p-open-w-1-1"]}, anchor: "p-open-w-1-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-5"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-1-1", edge: ["p-south-1-1-3", "p-south-1-1-4"]}, anchor: "p-south-1-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-6"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-2-1", edge: ["p-south-2-1-3", "p-south-2-1-4"]}, anchor: "p-south-2-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-7"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-3-1", edge: ["p-south-3-1-3", "p-south-3-1-4"]}, anchor: "p-south-3-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-8"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-void-hall-1", edge: ["p-void-hall-1-3", "p-void-hall-1-4"]}, anchor: "p-void-hall-1-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-9"
+    type: "hvac:diffuser"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-10"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-11"
+    type: "hvac:diffuser"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-12"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-1", "p-inner-1-1-2"]}, anchor: "p-inner-1-1-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-1-13"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-inner-2-1", edge: ["p-inner-2-1-1", "p-inner-2-1-2"]}, anchor: "p-inner-2-1-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-duct-extract-n-w-2"
+    type: "hvac:duct_junction"
+    placement:
+      host: {room: "r-corridor-n-2", edge: ["p-corridor-n-2-1", "p-corridor-n-2-2"]}
+      anchor: "p-corridor-n-2-1"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+      - {id: "out-7", role: "out"}
+      - {id: "out-8", role: "out"}
+  - id: "n-duct-extract-s-w-2"
+    type: "hvac:duct_junction"
+    placement:
+      host: {room: "r-corridor-s-2", edge: ["p-corridor-s-2-1", "p-corridor-s-2-2"]}
+      anchor: "p-corridor-s-2-1"
+    ports:
+      - {id: "in", role: "in"}
+      - {id: "out", role: "out"}
+      - {id: "out-2", role: "out"}
+      - {id: "out-3", role: "out"}
+      - {id: "out-4", role: "out"}
+      - {id: "out-5", role: "out"}
+      - {id: "out-6", role: "out"}
+  - id: "n-extract-w-2-1"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-2"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-2"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-3"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-2", "p-open-w-2-3"]}, anchor: "p-open-w-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-4"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-open-w-2", edge: ["p-open-w-2-4", "p-open-w-2-1"]}, anchor: "p-open-w-2-4"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-5"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-1-2", edge: ["p-south-1-2-3", "p-south-1-2-4"]}, anchor: "p-south-1-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-6"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-2-2", edge: ["p-south-2-2-3", "p-south-2-2-4"]}, anchor: "p-south-2-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-7"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-3-2", edge: ["p-south-3-2-3", "p-south-3-2-4"]}, anchor: "p-south-3-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-8"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-south-4-2", edge: ["p-south-4-2-3", "p-south-4-2-4"]}, anchor: "p-south-4-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-9"
+    type: "hvac:diffuser"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-3"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-10"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-11"
+    type: "hvac:diffuser"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-2"
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-12"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-1", "p-inner-1-2-2"]}, anchor: "p-inner-1-2-1"}
+    ports: [{id: "in", role: "in"}]
+  - id: "n-extract-w-2-13"
+    type: "hvac:diffuser"
+    placement: {host: {room: "r-inner-2-2", edge: ["p-inner-2-2-1", "p-inner-2-2-2"]}, anchor: "p-inner-2-2-1"}
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-extract-air-w-1"
+    type: "hvac:duct"
+    from: "n-ahu-extract-w/out"
+    to: "n-duct-extract-w-2/in"
+    route: []
+    props: {core.size: [600, 500]}
+  - id: "g-extract-air-w-2"
+    type: "hvac:duct"
+    from: "n-duct-extract-w-2/out"
+    to: "n-duct-extract-w-1/in"
+    route: []
+    props: {core.size: [600, 500]}
+  - id: "g-extract-air-w-3"
+    type: "hvac:duct"
+    from: "n-duct-extract-w-1/out"
+    to: "n-duct-extract-w-0/in"
+    route: []
+    props: {core.size: [600, 500]}
+  - id: "g-extract-air-w-4"
+    type: "hvac:duct"
+    from: "n-duct-extract-w-0/out"
+    to: "n-duct-extract-n-w-0/in"
+    route: [{via: "p-extract-air-w-4-1"}]
+    props: {core.size: [600, 300], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-5"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out"
+    to: "n-duct-extract-s-w-0/in"
+    route: [{via: "p-extract-air-w-5-1"}]
+    props: {core.size: [500, 300], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-6"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-2"
+    to: "n-extract-w-0-1/in"
+    route: [{via: "p-extract-air-w-6-1"}, {via: "p-extract-air-w-6-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-7"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-3"
+    to: "n-extract-w-0-2/in"
+    route: [{via: "p-extract-air-w-7-1"}, {via: "p-extract-air-w-7-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-8"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-4"
+    to: "n-extract-w-0-3/in"
+    route: [{via: "p-extract-air-w-8-1"}, {via: "p-extract-air-w-8-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-9"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-5"
+    to: "n-extract-w-0-4/in"
+    route: [{via: "p-extract-air-w-9-1"}, {via: "p-extract-air-w-9-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-10"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-0/out"
+    to: "n-extract-w-0-5/in"
+    route: [{via: "p-extract-air-w-10-1"}, {via: "p-extract-air-w-10-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-11"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-0/out-2"
+    to: "n-extract-w-0-6/in"
+    route: [{via: "p-extract-air-w-11-1"}, {via: "p-extract-air-w-11-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-12"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-0/out-3"
+    to: "n-extract-w-0-7/in"
+    route: [{via: "p-extract-air-w-12-1"}, {via: "p-extract-air-w-12-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-13"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-6"
+    to: "n-extract-w-0-8/in"
+    route: [{via: "p-extract-air-w-13-1"}, {via: "p-extract-air-w-13-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-14"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-7"
+    to: "n-extract-w-0-9/in"
+    route: [{via: "p-extract-air-w-14-1"}, {via: "p-extract-air-w-14-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-15"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-0/out-8"
+    to: "n-extract-w-0-10/in"
+    route: [{via: "p-extract-air-w-15-1"}, {via: "p-extract-air-w-15-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-16"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-0/out-4"
+    to: "n-extract-w-0-11/in"
+    route: [{via: "p-extract-air-w-16-1"}, {via: "p-extract-air-w-16-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-17"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-0/out-5"
+    to: "n-extract-w-0-12/in"
+    route: [{via: "p-extract-air-w-17-1"}, {via: "p-extract-air-w-17-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-18"
+    type: "hvac:duct"
+    from: "n-duct-extract-w-1/out-2"
+    to: "n-duct-extract-n-w-1/in"
+    route: [{via: "p-extract-air-w-18-1"}]
+    props: {core.size: [600, 300], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-19"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out"
+    to: "n-duct-extract-s-w-1/in"
+    route: [{via: "p-extract-air-w-19-1"}]
+    props: {core.size: [500, 300], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-20"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-2"
+    to: "n-extract-w-1-1/in"
+    route: [{via: "p-extract-air-w-20-1"}, {via: "p-extract-air-w-20-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-21"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-3"
+    to: "n-extract-w-1-2/in"
+    route: [{via: "p-extract-air-w-21-1"}, {via: "p-extract-air-w-21-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-22"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-4"
+    to: "n-extract-w-1-3/in"
+    route: [{via: "p-extract-air-w-22-1"}, {via: "p-extract-air-w-22-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-23"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-5"
+    to: "n-extract-w-1-4/in"
+    route: [{via: "p-extract-air-w-23-1"}, {via: "p-extract-air-w-23-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-24"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-1/out"
+    to: "n-extract-w-1-5/in"
+    route: [{via: "p-extract-air-w-24-1"}, {via: "p-extract-air-w-24-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-25"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-1/out-2"
+    to: "n-extract-w-1-6/in"
+    route: [{via: "p-extract-air-w-25-1"}, {via: "p-extract-air-w-25-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-26"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-1/out-3"
+    to: "n-extract-w-1-7/in"
+    route: [{via: "p-extract-air-w-26-1"}, {via: "p-extract-air-w-26-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-27"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-1/out-4"
+    to: "n-extract-w-1-8/in"
+    route: [{via: "p-extract-air-w-27-1"}, {via: "p-extract-air-w-27-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-28"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-6"
+    to: "n-extract-w-1-9/in"
+    route: [{via: "p-extract-air-w-28-1"}, {via: "p-extract-air-w-28-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-29"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-7"
+    to: "n-extract-w-1-10/in"
+    route: [{via: "p-extract-air-w-29-1"}, {via: "p-extract-air-w-29-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-30"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-1/out-8"
+    to: "n-extract-w-1-11/in"
+    route: [{via: "p-extract-air-w-30-1"}, {via: "p-extract-air-w-30-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-31"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-1/out-5"
+    to: "n-extract-w-1-12/in"
+    route: [{via: "p-extract-air-w-31-1"}, {via: "p-extract-air-w-31-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-32"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-1/out-6"
+    to: "n-extract-w-1-13/in"
+    route: [{via: "p-extract-air-w-32-1"}, {via: "p-extract-air-w-32-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-33"
+    type: "hvac:duct"
+    from: "n-duct-extract-w-2/out-2"
+    to: "n-duct-extract-n-w-2/in"
+    route: [{via: "p-extract-air-w-33-1"}]
+    props: {core.size: [600, 300], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-34"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out"
+    to: "n-duct-extract-s-w-2/in"
+    route: [{via: "p-extract-air-w-34-1"}]
+    props: {core.size: [500, 300], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-35"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-2"
+    to: "n-extract-w-2-1/in"
+    route: [{via: "p-extract-air-w-35-1"}, {via: "p-extract-air-w-35-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-36"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-3"
+    to: "n-extract-w-2-2/in"
+    route: [{via: "p-extract-air-w-36-1"}, {via: "p-extract-air-w-36-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-37"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-4"
+    to: "n-extract-w-2-3/in"
+    route: [{via: "p-extract-air-w-37-1"}, {via: "p-extract-air-w-37-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-38"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-5"
+    to: "n-extract-w-2-4/in"
+    route: [{via: "p-extract-air-w-38-1"}, {via: "p-extract-air-w-38-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-39"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-2/out"
+    to: "n-extract-w-2-5/in"
+    route: [{via: "p-extract-air-w-39-1"}, {via: "p-extract-air-w-39-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-40"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-2/out-2"
+    to: "n-extract-w-2-6/in"
+    route: [{via: "p-extract-air-w-40-1"}, {via: "p-extract-air-w-40-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-41"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-2/out-3"
+    to: "n-extract-w-2-7/in"
+    route: [{via: "p-extract-air-w-41-1"}, {via: "p-extract-air-w-41-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-42"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-2/out-4"
+    to: "n-extract-w-2-8/in"
+    route: [{via: "p-extract-air-w-42-1"}, {via: "p-extract-air-w-42-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-43"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-6"
+    to: "n-extract-w-2-9/in"
+    route: [{via: "p-extract-air-w-43-1"}, {via: "p-extract-air-w-43-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-44"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-7"
+    to: "n-extract-w-2-10/in"
+    route: [{via: "p-extract-air-w-44-1"}, {via: "p-extract-air-w-44-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-45"
+    type: "hvac:duct"
+    from: "n-duct-extract-n-w-2/out-8"
+    to: "n-extract-w-2-11/in"
+    route: [{via: "p-extract-air-w-45-1"}, {via: "p-extract-air-w-45-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-46"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-2/out-5"
+    to: "n-extract-w-2-12/in"
+    route: [{via: "p-extract-air-w-46-1"}, {via: "p-extract-air-w-46-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}
+  - id: "g-extract-air-w-47"
+    type: "hvac:duct"
+    from: "n-duct-extract-s-w-2/out-6"
+    to: "n-extract-w-2-13/in"
+    route: [{via: "p-extract-air-w-47-1"}, {via: "p-extract-air-w-47-2"}]
+    props: {core.size: [250], core.material: "galvanised steel", core.installation: "in_ceiling"}

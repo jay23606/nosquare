@@ -1,0 +1,352 @@
+openapi: 3.1.0
+info:
+  title: Nosquare server
+  version: "1"
+  license: {name: Apache-2.0, identifier: Apache-2.0}
+  description: |
+    Store buildings with their versions and get the geometry the server computes from them. A session cookie of the web
+    pages signs requests in; requests that change something also need the `Origin` header browsers send.
+    An object the caller may not see answers like one that does not exist: 404.
+servers: [{url: /api/v1}]
+security: [{session: []}]
+paths:
+  /buildings:
+    get:
+      summary: Buildings of the account, the latest change first
+      responses:
+        "200": {description: List, content: {application/json: {schema: {$ref: "#/components/schemas/BuildingList"}}}}
+        default: {$ref: "#/components/responses/Problem"}
+    post:
+      summary: Create a building from an archive
+      parameters:
+        - {$ref: "#/components/parameters/IdempotencyKey"}
+        - {name: name, in: query, description: "Display name; default: the name in the files", schema: {type: string, maxLength: 200}}
+      requestBody: {$ref: "#/components/requestBodies/Archive"}
+      responses:
+        "201": {$ref: "#/components/responses/Version"}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    get:
+      summary: One building; its ETag is the head version
+      responses:
+        "200": {$ref: "#/components/responses/Building"}
+        default: {$ref: "#/components/responses/Problem"}
+    patch:
+      summary: Rename
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, additionalProperties: false, required: [name], properties: {name: {type: string, minLength: 1, maxLength: 200}}}}}
+      responses:
+        "200": {$ref: "#/components/responses/Building"}
+        default: {$ref: "#/components/responses/Problem"}
+    delete:
+      summary: Delete; owners can restore it for 30 days
+      responses:
+        "204": {description: Deleted}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/restore:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    post:
+      summary: Take a deletion back
+      responses:
+        "200": {$ref: "#/components/responses/Building"}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    get:
+      summary: Versions, the latest first, without their files
+      responses:
+        "200":
+          description: List
+          content: {application/json: {schema: {type: object, required: [versions], additionalProperties: false, properties: {versions: {type: array, items: {$ref: "#/components/schemas/Version"}}}}}}
+        default: {$ref: "#/components/responses/Problem"}
+    post:
+      summary: Replace the files of the building; earlier versions stay
+      parameters: [{$ref: "#/components/parameters/IfMatch"}, {$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody: {$ref: "#/components/requestBodies/Archive"}
+      responses:
+        "200": {$ref: "#/components/responses/Version"}
+        "201": {$ref: "#/components/responses/Version"}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/observations:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    post:
+      summary: Append measurements, all of them or none
+      parameters: [{$ref: "#/components/parameters/IfMatch"}, {$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [session, observations]
+              properties:
+                session: {type: string, description: "e.g. 2026-12-23-a"}
+                message: {type: string, maxLength: 200}
+                confirmed: {type: boolean, description: Accept values far from the present geometry}
+                observations: {type: array, items: {type: object}, description: Rows as in docs/data-model.md; missing ids are filled in}
+      responses:
+        "200": {$ref: "#/components/responses/Version"}
+        "201": {$ref: "#/components/responses/Version"}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions/{version}:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Version"}]
+    get:
+      summary: One version with the hashes of its files
+      responses:
+        "200": {$ref: "#/components/responses/Version"}
+        default: {$ref: "#/components/responses/Problem"}
+    delete:
+      summary: Delete an old version that is not pinned
+      responses:
+        "204": {description: Deleted}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions/{version}/restore:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Version"}]
+    post:
+      summary: Make a new version with the files of an old one
+      parameters: [{$ref: "#/components/parameters/IfMatch"}, {$ref: "#/components/parameters/IdempotencyKey"}]
+      responses:
+        "200": {$ref: "#/components/responses/Version"}
+        "201": {$ref: "#/components/responses/Version"}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions/{version}/pin:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Version"}]
+    put:
+      summary: Protect a version from being deleted
+      responses:
+        "204": {description: Pinned}
+        default: {$ref: "#/components/responses/Problem"}
+    delete:
+      summary: Take the protection back
+      responses:
+        "204": {description: No longer pinned}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions/{version}/geometry:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Version"}]
+    get:
+      summary: geometry.json as in docs/geometry-format.md, computed by the server
+      responses:
+        "200": {description: Geometry, content: {application/json: {schema: {type: object, required: [format, version, input_hash]}}}}
+        "304": {description: Not changed}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions/{version}/report:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Version"}]
+    get:
+      summary: How well the measurements fit together
+      responses:
+        "200": {description: Report, content: {application/json: {schema: {type: object, required: [input_hash, suspects, undetermined_points]}}}}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/versions/{version}/archive:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Version"}]
+    get:
+      summary: The files of a version, byte for byte as they were uploaded
+      responses:
+        "200": {description: Archive, content: {application/zip: {}}}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/members:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    get:
+      summary: Members
+      responses:
+        "200":
+          description: List
+          content: {application/json: {schema: {type: object, required: [members], additionalProperties: false, properties: {members: {type: array, items: {$ref: "#/components/schemas/Member"}}}}}}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/members/{account}:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Account"}]
+    patch:
+      summary: Change a role; owners only. The last owner stays owner (409). The role of an owner is offered by mail (202) and holds once the member accepts it.
+      requestBody: {required: true, content: {application/json: {schema: {type: object, additionalProperties: false, required: [role], properties: {role: {$ref: "#/components/schemas/Role"}}}}}}
+      responses:
+        "202": {description: Offered}
+        "204": {description: Changed}
+        default: {$ref: "#/components/responses/Problem"}
+    delete:
+      summary: Remove a member (owners) or leave (the own account)
+      responses:
+        "204": {description: Removed}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/invitations:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    get:
+      summary: Open invitations; owners and editors
+      responses:
+        "200":
+          description: List
+          content: {application/json: {schema: {type: object, required: [invitations], additionalProperties: false, properties: {invitations: {type: array, items: {$ref: "#/components/schemas/Invitation"}}}}}}
+        default: {$ref: "#/components/responses/Problem"}
+    post:
+      summary: Invite an address. One mail is sent; an earlier invitation of the same address becomes void, unless the caller is an editor and somebody else sent it (409). Editors may invite viewers. With hand_over whoever accepts becomes an owner and the caller an editor.
+      parameters: [{$ref: "#/components/parameters/IdempotencyKey"}]
+      requestBody:
+        required: true
+        content: {application/json: {schema: {type: object, additionalProperties: false, required: [email, role], properties: {email: {type: string, format: email}, role: {enum: [viewer, editor, hand_over]}}}}}
+      responses:
+        "201": {description: Invited, content: {application/json: {schema: {type: object, additionalProperties: false, required: [id], properties: {id: {type: string}}}}}}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/invitations/{invitation}:
+    parameters: [{$ref: "#/components/parameters/Building"}, {$ref: "#/components/parameters/Invitation"}]
+    delete:
+      summary: Withdraw an invitation
+      responses:
+        "204": {description: Withdrawn}
+        default: {$ref: "#/components/responses/Problem"}
+  /buildings/{building}/audit:
+    parameters: [{$ref: "#/components/parameters/Building"}]
+    get:
+      summary: The latest 200 entries of the activity log; owners only
+      responses:
+        "200":
+          description: List
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [entries]
+                properties:
+                  entries:
+                    type: array
+                    items:
+                      type: object
+                      additionalProperties: false
+                      required: [at, actor, action, target, trace_id, details]
+                      properties:
+                        at: {type: string, format: date-time}
+                        actor: {type: string}
+                        action: {type: string}
+                        target: {type: string}
+                        trace_id: {type: string}
+                        details: {type: object, additionalProperties: {type: string}}
+        default: {$ref: "#/components/responses/Problem"}
+  /invitations:
+    get:
+      summary: Open invitations to the own address
+      responses:
+        "200":
+          description: List
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [invitations]
+                properties:
+                  invitations:
+                    type: array
+                    items: {type: object, additionalProperties: false, required: [id, building, name, role, inviter], properties: {id: {type: string}, building: {type: string}, name: {type: string}, role: {$ref: "#/components/schemas/Role"}, inviter: {type: string}}}
+        default: {$ref: "#/components/responses/Problem"}
+  /invitations/{invitation}/accept:
+    parameters: [{$ref: "#/components/parameters/Invitation"}]
+    post:
+      summary: Become a member
+      responses:
+        "200": {$ref: "#/components/responses/Building"}
+        default: {$ref: "#/components/responses/Problem"}
+  /invitations/{invitation}/decline:
+    parameters: [{$ref: "#/components/parameters/Invitation"}]
+    post:
+      summary: Decline
+      responses:
+        "204": {description: Declined}
+        default: {$ref: "#/components/responses/Problem"}
+components:
+  securitySchemes:
+    session: {type: apiKey, in: cookie, name: __Host-session}
+  parameters:
+    Building: {name: building, in: path, required: true, schema: {type: string, format: uuid}}
+    Version: {name: version, in: path, required: true, schema: {type: string, format: uuid}}
+    Account: {name: account, in: path, required: true, schema: {type: string, format: uuid}}
+    Invitation: {name: invitation, in: path, required: true, schema: {type: string, format: uuid}}
+    IfMatch: {name: If-Match, in: header, required: true, description: "Head version the change is based on. Another head: 412. Missing: 428.", schema: {type: string}}
+    IdempotencyKey: {name: Idempotency-Key, in: header, description: The same key with the same request returns the first answer for 24 hours, schema: {type: string, minLength: 8, maxLength: 128}}
+  requestBodies:
+    Archive:
+      required: true
+      description: The directory of a building. Derived files are ignored; the server computes them itself.
+      content:
+        application/zip: {}
+        application/gzip: {}
+        multipart/form-data:
+          schema: {type: object, required: [archive], properties: {archive: {type: string}, name: {type: string}, message: {type: string}}}
+  responses:
+    Building: {description: Building, content: {application/json: {schema: {$ref: "#/components/schemas/Building"}}}}
+    Version: {description: Version, content: {application/json: {schema: {$ref: "#/components/schemas/Version"}}}}
+    Problem: {description: Problem, content: {application/problem+json: {schema: {$ref: "#/components/schemas/Problem"}}}}
+  schemas:
+    Role: {enum: [owner, editor, viewer]}
+    Member:
+      type: object
+      additionalProperties: false
+      required: [account, name, email, role, added_at]
+      properties: {account: {type: string}, name: {type: string}, email: {type: string}, role: {$ref: "#/components/schemas/Role"}, added_at: {type: string, format: date-time}}
+    Invitation:
+      type: object
+      additionalProperties: false
+      required: [id, email, role, inviter, created_at, expires_at]
+      properties: {id: {type: string}, email: {type: string}, role: {enum: [owner, editor, viewer, hand_over]}, inviter: {type: string}, created_at: {type: string, format: date-time}, expires_at: {type: string, format: date-time}}
+    Summary:
+      type: object
+      properties:
+        name: {type: string}
+        names: {type: object, additionalProperties: {type: string}}
+        storeys: {type: integer}
+        rooms: {type: integer}
+        net_area: {type: number, description: m²}
+        observations: {type: integer}
+        undetermined: {type: integer, description: Points without a determined position}
+        suspects: {type: integer, description: Measurements that contradict others}
+    Building:
+      type: object
+      additionalProperties: false
+      required: [id, name, role, head, stored_bytes, created_at, updated_at]
+      properties:
+        id: {type: string}
+        name: {type: string}
+        role: {enum: [owner, editor, viewer]}
+        head: {type: string}
+        stored_bytes: {type: integer}
+        created_at: {type: string, format: date-time}
+        updated_at: {type: string, format: date-time}
+        members: {type: integer, description: In lists only}
+        summary: {$ref: "#/components/schemas/Summary"}
+    BuildingList:
+      type: object
+      additionalProperties: false
+      required: [buildings]
+      properties: {buildings: {type: array, items: {$ref: "#/components/schemas/Building"}}}
+    Version:
+      type: object
+      additionalProperties: false
+      required: [id, building, seq, message, author, via, pinned, created_at, input_hash, core_version, summary]
+      properties:
+        id: {type: string}
+        building: {type: string}
+        seq: {type: integer}
+        parent: {type: string}
+        message: {type: string}
+        author: {type: string}
+        via: {enum: [web, api, mcp]}
+        pinned: {type: boolean}
+        created_at: {type: string, format: date-time}
+        input_hash: {type: string}
+        core_version: {type: string}
+        summary: {$ref: "#/components/schemas/Summary"}
+        files:
+          type: object
+          additionalProperties: {type: object, additionalProperties: false, required: [hash, size], properties: {hash: {type: string, pattern: "^[0-9a-f]{64}$"}, size: {type: integer}}}
+    Problem:
+      type: object
+      required: [type, title, status, detail, code, trace_id]
+      properties:
+        type: {type: string}
+        title: {type: string}
+        status: {type: integer}
+        detail: {type: string, description: In the language of the account}
+        code: {type: string, pattern: "^E_", description: Stable; switch on this}
+        trace_id: {type: string, pattern: "^[0-9a-f]{32}$"}
+        next: {type: string, description: What to do}
+        errors: {type: array, description: Problems of the files as the core reports them, items: {type: object, required: [code, message, place]}}

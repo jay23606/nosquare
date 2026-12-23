@@ -1,0 +1,29 @@
+---
+title: Detached house
+description: A new house from its building plan, with heat pump, underfloor heating and KNX lighting.
+tableOfContents: false
+---
+
+import Demo from '../../../components/Demo.astro';
+
+<div class="demo-page">
+
+<p class="lead">A new house, entered from its building plan before anyone has measured it. Two storeys, eleven rooms, a heat pump with underfloor heating, KNX lighting.</p>
+
+<Demo building="detached-house" auto />
+
+</div>
+
+## The story
+
+The owners have the plan, but the plan does not show what is in the walls. So the pipes and cables were added as networks: each one starts at a source, runs through fittings and ends at a tap, a socket or a lamp.
+
+That is why the model can answer questions. It does not search for blue lines near the washbasin. It follows the pipe back to the water entry and names the first valve on the way. The command line gives the same answer: see [`nosquare trace`](../../reference/cli/#nosquare-trace).
+
+## What to look for
+
+- **The valve.** Click any tap or radiator in the full view. The panel lists the valves that shut it off.
+- **The lighting.** KNX has two layers. The cable only shows what is wired to what. The relations show which button switches which lamp, and that is the part nobody remembers after five years.
+- **The honesty.** Everything here comes from the plan. Once a room is measured, its walls change colour in the last view and their margin of error shrinks.
+
+The building is invented. Its files are in [`examples/detached-house`](https://github.com/layer87-labs/nosquare/tree/main/examples/detached-house).

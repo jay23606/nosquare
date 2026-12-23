@@ -1,0 +1,15 @@
+[
+  {"kind": "distance", "from": "p-kitchen-1", "to": "p-kitchen-2", "value": 4212, "instrument": "laser", "source": "survey"},
+  {"kind": "distance", "from": "p-kitchen-2", "to": "p-kitchen-3", "value": 3655, "instrument": "laser", "source": "survey"},
+  {"kind": "distance", "from": "p-kitchen-3", "to": "p-kitchen-4", "value": 4180, "instrument": "laser", "source": "survey"},
+  {"kind": "distance", "from": "p-kitchen-4", "to": "p-kitchen-1", "value": 3690, "instrument": "laser", "source": "survey"},
+  {"kind": "distance", "from": "p-kitchen-1", "to": "p-kitchen-3", "value": 5531, "instrument": "laser", "source": "survey"},
+  {"kind": "distance", "from": "p-kitchen-2", "to": "p-kitchen-4", "value": 5637, "instrument": "laser", "source": "survey"},
+  {"kind": "distance", "from": "p-kitchen-1", "to": "p-door-1", "value": 640, "instrument": "folding_rule", "source": "survey"},
+  {"kind": "distance", "from": "p-door-1", "to": "p-door-2", "value": 885, "instrument": "folding_rule", "source": "survey"},
+  {"kind": "distance", "from": "p-door-2", "to": "p-kitchen-2", "value": 2687, "instrument": "laser", "source": "survey"},
+  {"kind": "clear_height", "at": "p-kitchen-1", "value": 2450, "instrument": "laser", "source": "survey"},
+  {"kind": "dimension", "target": "op-door", "param": "height_left", "value": 2010, "instrument": "folding_rule", "reference": "structural", "source": "survey"},
+  {"kind": "thickness", "wall": "w-1", "at": "p-door-1", "value": 300, "instrument": "folding_rule", "reference": "finished", "source": "survey"},
+  {"kind": "thickness", "wall": "w-1", "at": "p-door-2", "value": 300, "instrument": "folding_rule", "reference": "finished", "source": "survey"}
+]

@@ -1,0 +1,17 @@
+bindings:
+  - {target: "n-radiator-parlour-1", entity: "climate.parlour", role: "setpoint"}
+  - {target: "n-radiator-parlour-2", entity: "climate.parlour", role: "setpoint"}
+  - {target: "n-radiator-kitchen", entity: "climate.kitchen", role: "setpoint"}
+  - {target: "n-radiator-washroom", entity: "climate.washroom", role: "setpoint"}
+  - {target: "n-radiator-bedroom-1", entity: "climate.bedroom", role: "setpoint"}
+  - {target: "n-radiator-bedroom-3", entity: "climate.bedroom", role: "setpoint"}
+  - {target: "n-radiator-child", entity: "climate.child", role: "setpoint"}
+  - {target: "n-radiator-bath", entity: "climate.bath", role: "setpoint"}
+  - {target: "n-radiator-studio", entity: "climate.studio", role: "setpoint"}
+  - {target: "n-spot-parlour-1", entity: "light.spot_parlour_1", role: "state"}
+  - {target: "n-spot-parlour-2", entity: "light.spot_parlour_2", role: "state"}
+  - {target: "n-spot-parlour-3", entity: "light.spot_parlour_3", role: "state"}
+  - {target: "n-light-bedroom", entity: "light.bedroom", role: "state"}
+  - {target: "n-light-child", entity: "light.child", role: "state"}
+  - {target: "n-light-bath", entity: "light.bath", role: "state"}
+  - {target: "n-light-landing", entity: "light.landing", role: "state"}

@@ -1,0 +1,50 @@
+---
+title: Drawings
+description: Floor plans, sections, elevations, services and structure to scale as PDF, SVG and DXF, with real sheets of the example buildings.
+---
+
+```sh
+nosquare draw my-house                        # one floor plan per storey, PDF
+nosquare draw --all my-house                  # every kind of sheet
+nosquare draw --room r-kitchen --furniture my-house
+nosquare draw --type section --format dxf my-house
+```
+
+The files go to `my-house/drawings`. The program chooses scale and paper; `--scale 1:50` sets the scale.
+
+[![Floor plan of the ground floor of the detached house, with rows of dimensions](../../../assets/floor-plan.webp)](../../sheets/plan-ground.svg)
+
+A picture opens the sheet itself. All of them are made by the program from the [invented buildings](../../demo/detached-house/) when this site is built.
+
+## The sheets
+
+| Kind | What is on it | Example |
+|---|---|---|
+| `plan` | cut 1 m above the floor: walls by material, doors with their swing, windows, stairs, three rows of dimensions, room names and areas | [ground floor](../../sheets/plan-ground.svg) |
+| `section` | storeys, heights, stairs, floor build-up, roof slope. One through the stair, one across; `--at` sets your own line | [section A](../../sheets/section-a.svg) |
+| `elevation` | the four sides, with levels | [south-east](../../sheets/elevation-south-east.svg) |
+| `site` | the roof from above. Not an official site plan | [site](../../sheets/site.svg) |
+| `room` | one room and all its walls unrolled, with every socket and tap measured from the corner. Made for drilling, tiling and furniture | [kitchen](../../sheets/room-kitchen.svg) |
+| `systems` | the floor plan in grey with one trade on top: water, heating, power, control, ventilation, gas, exhaust | [water](../../sheets/services-water-ground.svg) |
+| `structure` | load-bearing parts with a list of members, as far as somebody recorded them | [roof](../../sheets/structure-roof.svg) |
+
+[![All walls of the kitchen unrolled side by side, with window, sink and sockets](../../../assets/room-sheet.webp)](../../sheets/room-kitchen.svg)
+
+## Formats
+
+- **PDF** to print. Print at 100 %, not "fit to page", and check the scale bar with a ruler.
+- **SVG** for the browser.
+- **DXF** for a CAD program: full size in millimetres, layers by trade, real dimension objects.
+
+## What the sheet tells you about itself
+
+- The title block states how accurate the dimensions are, how many rooms are measured, and where the rest comes from.
+- What nobody measured is drawn pale and dashed. It is never made up.
+- Walls are drawn as measured. Opposite dimensions of a room may differ, because the room is crooked.
+- Measured dimensions are rounded to 5 mm, others to 1 cm. `--precision 1` gives millimetres.
+
+## What such a drawing is worth
+
+It is good for planning a kitchen, for briefing a tradesperson and for your own records. **It is not a permit document**, and every sheet says so. Whoever signs drawings for an authority is liable for them and will check the dimensions first. The DXF file can shorten that work.
+
+The rules behind the drawings are in [Architectural drawings](https://github.com/layer87-labs/nosquare/blob/main/docs/architectural-drawings.md).

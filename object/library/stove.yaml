@@ -1,0 +1,40 @@
+object:
+  name: "Wood stove"
+  names: {de: "Kaminofen"}
+  type: "core:stove"
+  note: "pipe is the length of the flue above the stove"
+params:
+  - {name: "width", default: 500, min: 100, max: 8000}
+  - {name: "depth", default: 450, min: 50, max: 5000}
+  - {name: "height", default: 1050, min: 20, max: 4000}
+  - {name: "pipe", default: 0, min: 0, max: 3000}
+colors: {body: "dark_grey", window: "glass"}
+parts:
+  - {name: "plinth", shape: "box", at: [30, 30, 0], size: ["width - 60", "depth - 60", 60], color: "body"}
+  - {name: "body", shape: "box", at: [0, 0, 60], size: ["width", "depth - 20", "height - 90"], color: "body"}
+  - name: "door"
+    shape: "board"
+    lies: "front"
+    at: ["width * 0.12", "depth - 20", "height * 0.42"]
+    size: ["width * 0.76", "height * 0.42"]
+    thickness: 15
+    color: "black"
+  - name: "window"
+    shape: "board"
+    lies: "front"
+    at: ["width * 0.2", "depth - 5", "height * 0.47"]
+    size: ["width * 0.6", "height * 0.32"]
+    thickness: 4
+    color: "window"
+  - name: "top"
+    shape: "board"
+    at: ["0 - 10", 0, "height - 30"]
+    size: ["width + 20", "depth"]
+    thickness: 30
+    color: "body"
+  - name: "pipe"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2 - 10", "height"]
+    radius: 75
+    length: "pipe"
+    color: "body"

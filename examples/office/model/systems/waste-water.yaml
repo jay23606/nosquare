@@ -1,0 +1,1622 @@
+system:
+  id: "sys-waste-water"
+  type: "plumb:waste_water"
+  name: "Waste water"
+  names: {de: "Abwasser"}
+  medium: "waste water"
+  source: "n-sewer"
+points:
+  - id: "p-waste-water-1-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-1-2"
+    kind: "route"
+    placement: {host: {room: "r-south-1-0", edge: ["p-south-1-0-1", "p-south-1-0-2"]}, anchor: "p-south-1-0-2"}
+  - id: "p-waste-water-1-3"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-1"}
+  - id: "p-waste-water-2-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-2", "p-wc-women-w-0-3"]}
+      anchor: "p-wc-women-w-0-2"
+  - id: "p-waste-water-2-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-w-0", edge: ["p-lift-w-0-1", "p-lift-w-0-2"]}, anchor: "p-lift-w-0-2"}
+  - id: "p-waste-water-2-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-3-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-2", "p-wc-women-w-0-3"]}
+      anchor: "p-wc-women-w-0-2"
+  - id: "p-waste-water-3-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-w-0", edge: ["p-lift-w-0-2", "p-lift-w-0-3"]}, anchor: "p-lift-w-0-3"}
+  - id: "p-waste-water-3-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-4-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-2", "p-wc-women-w-0-3"]}
+      anchor: "p-wc-women-w-0-3"
+  - id: "p-waste-water-4-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-4-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-5-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-1"
+  - id: "p-waste-water-5-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-w-0", edge: ["p-lift-w-0-2", "p-lift-w-0-3"]}, anchor: "p-lift-w-0-3"}
+  - id: "p-waste-water-5-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-6-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-0", edge: ["p-wc-women-w-0-4", "p-wc-women-w-0-1"]}
+      anchor: "p-wc-women-w-0-4"
+  - id: "p-waste-water-6-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-w-0", edge: ["p-lift-w-0-3", "p-lift-w-0-4"]}, anchor: "p-lift-w-0-3"}
+  - id: "p-waste-water-6-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-7-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-2"}
+  - id: "p-waste-water-7-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-2"
+  - id: "p-waste-water-7-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-8-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+  - id: "p-waste-water-8-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-3"
+  - id: "p-waste-water-8-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-9-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+  - id: "p-waste-water-9-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-3"
+  - id: "p-waste-water-9-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-10-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-2", "p-wc-men-w-0-3"]}, anchor: "p-wc-men-w-0-3"}
+  - id: "p-waste-water-10-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-3", "p-wc-access-w-0-4"]}
+      anchor: "p-wc-access-w-0-3"
+  - id: "p-waste-water-10-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-11-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-4", "p-wc-men-w-0-1"]}, anchor: "p-wc-men-w-0-1"}
+  - id: "p-waste-water-11-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-1", "p-wc-access-w-0-2"]}
+      anchor: "p-wc-access-w-0-2"
+  - id: "p-waste-water-11-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-12-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-0", edge: ["p-wc-men-w-0-4", "p-wc-men-w-0-1"]}, anchor: "p-wc-men-w-0-1"}
+  - id: "p-waste-water-12-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-2"
+  - id: "p-waste-water-12-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-13-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-2"
+  - id: "p-waste-water-13-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-2"
+  - id: "p-waste-water-13-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-14-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-4", "p-wc-access-w-0-1"]}
+      anchor: "p-wc-access-w-0-4"
+  - id: "p-waste-water-14-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-0", edge: ["p-wc-access-w-0-2", "p-wc-access-w-0-3"]}
+      anchor: "p-wc-access-w-0-3"
+  - id: "p-waste-water-14-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+  - id: "p-waste-water-16-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-2"
+  - id: "p-waste-water-16-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-3"
+  - id: "p-waste-water-16-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-17-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-2"
+  - id: "p-waste-water-17-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-3"
+  - id: "p-waste-water-17-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-18-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-2", "p-wc-women-w-1-3"]}
+      anchor: "p-wc-women-w-1-3"
+  - id: "p-waste-water-18-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-18-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-19-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-1"
+  - id: "p-waste-water-19-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-waste-water-19-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-20-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-1", edge: ["p-wc-women-w-1-4", "p-wc-women-w-1-1"]}
+      anchor: "p-wc-women-w-1-4"
+  - id: "p-waste-water-20-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-w-1", edge: ["p-lift-w-1-3", "p-lift-w-1-4"]}, anchor: "p-lift-w-1-3"}
+  - id: "p-waste-water-20-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-21-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-2"}
+  - id: "p-waste-water-21-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-waste-water-21-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-22-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+  - id: "p-waste-water-22-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-3"
+  - id: "p-waste-water-22-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-23-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+  - id: "p-waste-water-23-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-3"
+  - id: "p-waste-water-23-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-24-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-2", "p-wc-men-w-1-3"]}, anchor: "p-wc-men-w-1-3"}
+  - id: "p-waste-water-24-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-3", "p-wc-access-w-1-4"]}
+      anchor: "p-wc-access-w-1-3"
+  - id: "p-waste-water-25-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-4", "p-wc-men-w-1-1"]}, anchor: "p-wc-men-w-1-1"}
+  - id: "p-waste-water-25-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-1", "p-wc-access-w-1-2"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-waste-water-25-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-26-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-1", edge: ["p-wc-men-w-1-4", "p-wc-men-w-1-1"]}, anchor: "p-wc-men-w-1-1"}
+  - id: "p-waste-water-26-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-waste-water-26-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-27-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-waste-water-27-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-waste-water-27-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-28-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-4", "p-wc-access-w-1-1"]}
+      anchor: "p-wc-access-w-1-4"
+  - id: "p-waste-water-28-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-2", "p-wc-access-w-1-3"]}
+      anchor: "p-wc-access-w-1-3"
+  - id: "p-waste-water-28-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-29-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-1", edge: ["p-inner-1-1-4", "p-inner-1-1-1"]}, anchor: "p-inner-1-1-4"}
+  - id: "p-waste-water-29-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-1", edge: ["p-wc-access-w-1-1", "p-wc-access-w-1-2"]}
+      anchor: "p-wc-access-w-1-2"
+  - id: "p-waste-water-29-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+  - id: "p-waste-water-31-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-2"
+  - id: "p-waste-water-31-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-3"
+  - id: "p-waste-water-31-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-32-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-2"
+  - id: "p-waste-water-32-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-3"
+  - id: "p-waste-water-32-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-33-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-2", "p-wc-women-w-2-3"]}
+      anchor: "p-wc-women-w-2-3"
+  - id: "p-waste-water-33-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-33-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-34-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-1"
+  - id: "p-waste-water-34-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-waste-water-34-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-35-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-w-2", edge: ["p-wc-women-w-2-4", "p-wc-women-w-2-1"]}
+      anchor: "p-wc-women-w-2-4"
+  - id: "p-waste-water-35-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-w-2", edge: ["p-lift-w-2-3", "p-lift-w-2-4"]}, anchor: "p-lift-w-2-3"}
+  - id: "p-waste-water-35-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-36-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-2"}
+  - id: "p-waste-water-36-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-waste-water-36-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-37-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+  - id: "p-waste-water-37-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-3"
+  - id: "p-waste-water-37-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-38-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+  - id: "p-waste-water-38-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-3"
+  - id: "p-waste-water-38-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-39-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-2", "p-wc-men-w-2-3"]}, anchor: "p-wc-men-w-2-3"}
+  - id: "p-waste-water-39-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-3", "p-wc-access-w-2-4"]}
+      anchor: "p-wc-access-w-2-3"
+  - id: "p-waste-water-40-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-4", "p-wc-men-w-2-1"]}, anchor: "p-wc-men-w-2-1"}
+  - id: "p-waste-water-40-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-1", "p-wc-access-w-2-2"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-waste-water-40-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-41-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-w-2", edge: ["p-wc-men-w-2-4", "p-wc-men-w-2-1"]}, anchor: "p-wc-men-w-2-1"}
+  - id: "p-waste-water-41-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-waste-water-41-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-42-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-waste-water-42-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-waste-water-42-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-43-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-4", "p-wc-access-w-2-1"]}
+      anchor: "p-wc-access-w-2-4"
+  - id: "p-waste-water-43-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-2", "p-wc-access-w-2-3"]}
+      anchor: "p-wc-access-w-2-3"
+  - id: "p-waste-water-43-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-44-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-1-2", edge: ["p-inner-1-2-4", "p-inner-1-2-1"]}, anchor: "p-inner-1-2-4"}
+  - id: "p-waste-water-44-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-w-2", edge: ["p-wc-access-w-2-1", "p-wc-access-w-2-2"]}
+      anchor: "p-wc-access-w-2-2"
+  - id: "p-waste-water-44-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+  - id: "p-waste-water-45-1"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-45-2"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-2"}
+  - id: "p-waste-water-45-3"
+    kind: "route"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-1"}
+  - id: "p-waste-water-46-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-4", "p-wc-women-e-0-1"]}
+      anchor: "p-wc-women-e-0-1"
+  - id: "p-waste-water-46-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-e-0", edge: ["p-lift-e-0-1", "p-lift-e-0-2"]}, anchor: "p-lift-e-0-2"}
+  - id: "p-waste-water-46-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-47-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-4", "p-wc-women-e-0-1"]}
+      anchor: "p-wc-women-e-0-1"
+  - id: "p-waste-water-47-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-e-0", edge: ["p-lift-e-0-2", "p-lift-e-0-3"]}, anchor: "p-lift-e-0-3"}
+  - id: "p-waste-water-47-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-48-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-4", "p-wc-women-e-0-1"]}
+      anchor: "p-wc-women-e-0-4"
+  - id: "p-waste-water-48-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-48-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-49-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-2"
+  - id: "p-waste-water-49-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-e-0", edge: ["p-lift-e-0-2", "p-lift-e-0-3"]}, anchor: "p-lift-e-0-3"}
+  - id: "p-waste-water-49-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-50-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-0", edge: ["p-wc-women-e-0-2", "p-wc-women-e-0-3"]}
+      anchor: "p-wc-women-e-0-3"
+  - id: "p-waste-water-50-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-e-0", edge: ["p-lift-e-0-3", "p-lift-e-0-4"]}, anchor: "p-lift-e-0-3"}
+  - id: "p-waste-water-50-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-51-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-4", "p-wc-men-e-0-1"]}, anchor: "p-wc-men-e-0-1"}
+  - id: "p-waste-water-51-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-2"
+  - id: "p-waste-water-51-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-52-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-4", "p-wc-men-e-0-1"]}, anchor: "p-wc-men-e-0-4"}
+  - id: "p-waste-water-52-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-waste-water-52-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-53-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-4", "p-wc-men-e-0-1"]}, anchor: "p-wc-men-e-0-4"}
+  - id: "p-waste-water-53-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-waste-water-53-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-54-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-4", "p-wc-men-e-0-1"]}, anchor: "p-wc-men-e-0-4"}
+  - id: "p-waste-water-54-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-3", "p-wc-access-e-0-4"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-waste-water-54-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-55-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-2", "p-wc-men-e-0-3"]}, anchor: "p-wc-men-e-0-2"}
+  - id: "p-waste-water-55-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-1", "p-wc-access-e-0-2"]}
+      anchor: "p-wc-access-e-0-2"
+  - id: "p-waste-water-55-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-56-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-0", edge: ["p-wc-men-e-0-2", "p-wc-men-e-0-3"]}, anchor: "p-wc-men-e-0-2"}
+  - id: "p-waste-water-56-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-2"
+  - id: "p-waste-water-56-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-57-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-4", "p-wc-access-e-0-1"]}
+      anchor: "p-wc-access-e-0-1"
+  - id: "p-waste-water-57-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-2"
+  - id: "p-waste-water-57-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-58-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-waste-water-58-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-0", edge: ["p-wc-access-e-0-2", "p-wc-access-e-0-3"]}
+      anchor: "p-wc-access-e-0-3"
+  - id: "p-waste-water-58-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+  - id: "p-waste-water-60-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-4", "p-wc-women-e-1-1"]}
+      anchor: "p-wc-women-e-1-1"
+  - id: "p-waste-water-60-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-4", "p-wc-women-e-1-1"]}
+      anchor: "p-wc-women-e-1-4"
+  - id: "p-waste-water-60-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-61-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-4", "p-wc-women-e-1-1"]}
+      anchor: "p-wc-women-e-1-1"
+  - id: "p-waste-water-61-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-4", "p-wc-women-e-1-1"]}
+      anchor: "p-wc-women-e-1-4"
+  - id: "p-waste-water-61-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-62-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-4", "p-wc-women-e-1-1"]}
+      anchor: "p-wc-women-e-1-4"
+  - id: "p-waste-water-62-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-62-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-63-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-2"
+  - id: "p-waste-water-63-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-waste-water-63-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-64-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-1", edge: ["p-wc-women-e-1-2", "p-wc-women-e-1-3"]}
+      anchor: "p-wc-women-e-1-3"
+  - id: "p-waste-water-64-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-e-1", edge: ["p-lift-e-1-3", "p-lift-e-1-4"]}, anchor: "p-lift-e-1-3"}
+  - id: "p-waste-water-64-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-65-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-4", "p-wc-men-e-1-1"]}, anchor: "p-wc-men-e-1-1"}
+  - id: "p-waste-water-65-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-2"
+  - id: "p-waste-water-65-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-66-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-4", "p-wc-men-e-1-1"]}, anchor: "p-wc-men-e-1-4"}
+  - id: "p-waste-water-66-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-waste-water-66-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-67-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-4", "p-wc-men-e-1-1"]}, anchor: "p-wc-men-e-1-4"}
+  - id: "p-waste-water-67-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-waste-water-67-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-68-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-4", "p-wc-men-e-1-1"]}, anchor: "p-wc-men-e-1-4"}
+  - id: "p-waste-water-68-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-3", "p-wc-access-e-1-4"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-waste-water-68-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-69-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-2", "p-wc-men-e-1-3"]}, anchor: "p-wc-men-e-1-2"}
+  - id: "p-waste-water-69-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-1", "p-wc-access-e-1-2"]}
+      anchor: "p-wc-access-e-1-2"
+  - id: "p-waste-water-69-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-70-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-1", edge: ["p-wc-men-e-1-2", "p-wc-men-e-1-3"]}, anchor: "p-wc-men-e-1-2"}
+  - id: "p-waste-water-70-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-2"
+  - id: "p-waste-water-70-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-71-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-4", "p-wc-access-e-1-1"]}
+      anchor: "p-wc-access-e-1-1"
+  - id: "p-waste-water-71-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-2"
+  - id: "p-waste-water-71-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-72-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-waste-water-72-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-2", "p-wc-access-e-1-3"]}
+      anchor: "p-wc-access-e-1-3"
+  - id: "p-waste-water-72-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-73-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-1", edge: ["p-inner-4-1-2", "p-inner-4-1-3"]}, anchor: "p-inner-4-1-3"}
+  - id: "p-waste-water-73-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-1", edge: ["p-wc-access-e-1-1", "p-wc-access-e-1-2"]}
+      anchor: "p-wc-access-e-1-2"
+  - id: "p-waste-water-73-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+  - id: "p-waste-water-75-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-4", "p-wc-women-e-2-1"]}
+      anchor: "p-wc-women-e-2-1"
+  - id: "p-waste-water-75-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-4", "p-wc-women-e-2-1"]}
+      anchor: "p-wc-women-e-2-4"
+  - id: "p-waste-water-75-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-76-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-4", "p-wc-women-e-2-1"]}
+      anchor: "p-wc-women-e-2-1"
+  - id: "p-waste-water-76-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-4", "p-wc-women-e-2-1"]}
+      anchor: "p-wc-women-e-2-4"
+  - id: "p-waste-water-76-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-77-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-4", "p-wc-women-e-2-1"]}
+      anchor: "p-wc-women-e-2-4"
+  - id: "p-waste-water-77-2"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-77-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-78-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-2"
+  - id: "p-waste-water-78-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-waste-water-78-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-79-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-women-e-2", edge: ["p-wc-women-e-2-2", "p-wc-women-e-2-3"]}
+      anchor: "p-wc-women-e-2-3"
+  - id: "p-waste-water-79-2"
+    kind: "route"
+    placement: {host: {room: "r-lift-e-2", edge: ["p-lift-e-2-3", "p-lift-e-2-4"]}, anchor: "p-lift-e-2-3"}
+  - id: "p-waste-water-79-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-80-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-4", "p-wc-men-e-2-1"]}, anchor: "p-wc-men-e-2-1"}
+  - id: "p-waste-water-80-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-2"
+  - id: "p-waste-water-80-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-81-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-4", "p-wc-men-e-2-1"]}, anchor: "p-wc-men-e-2-4"}
+  - id: "p-waste-water-81-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-waste-water-81-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-82-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-4", "p-wc-men-e-2-1"]}, anchor: "p-wc-men-e-2-4"}
+  - id: "p-waste-water-82-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-waste-water-82-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-83-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-4", "p-wc-men-e-2-1"]}, anchor: "p-wc-men-e-2-4"}
+  - id: "p-waste-water-83-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-3", "p-wc-access-e-2-4"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-waste-water-83-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-84-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-2", "p-wc-men-e-2-3"]}, anchor: "p-wc-men-e-2-2"}
+  - id: "p-waste-water-84-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-1", "p-wc-access-e-2-2"]}
+      anchor: "p-wc-access-e-2-2"
+  - id: "p-waste-water-84-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-85-1"
+    kind: "route"
+    placement: {host: {room: "r-wc-men-e-2", edge: ["p-wc-men-e-2-2", "p-wc-men-e-2-3"]}, anchor: "p-wc-men-e-2-2"}
+  - id: "p-waste-water-85-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-2"
+  - id: "p-waste-water-85-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-86-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-4", "p-wc-access-e-2-1"]}
+      anchor: "p-wc-access-e-2-1"
+  - id: "p-waste-water-86-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-2"
+  - id: "p-waste-water-86-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-87-1"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-waste-water-87-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-2", "p-wc-access-e-2-3"]}
+      anchor: "p-wc-access-e-2-3"
+  - id: "p-waste-water-87-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+  - id: "p-waste-water-88-1"
+    kind: "route"
+    placement: {host: {room: "r-inner-4-2", edge: ["p-inner-4-2-2", "p-inner-4-2-3"]}, anchor: "p-inner-4-2-3"}
+  - id: "p-waste-water-88-2"
+    kind: "route"
+    placement:
+      host: {room: "r-wc-access-e-2", edge: ["p-wc-access-e-2-1", "p-wc-access-e-2-2"]}
+      anchor: "p-wc-access-e-2-2"
+  - id: "p-waste-water-88-3"
+    kind: "route"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+nodes:
+  - id: "n-sewer"
+    name: "Sewer connection"
+    names: {de: "Kanalanschluss"}
+    type: "plumb:sewer_outlet"
+    placement: {host: {room: "r-south-8-0", edge: ["p-south-8-0-1", "p-south-8-0-2"]}, anchor: "p-south-8-0-1"}
+    ports: [{id: "in", role: "in"}, {id: "in-2", role: "in"}]
+  - id: "n-stack-w-0"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-w-0", edge: ["p-shaft-w-0-1", "p-shaft-w-0-2"]}, anchor: "p-shaft-w-0-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+      - {id: "in-7", role: "in"}
+      - {id: "in-8", role: "in"}
+      - {id: "in-9", role: "in"}
+      - {id: "in-10", role: "in"}
+      - {id: "in-11", role: "in"}
+      - {id: "in-12", role: "in"}
+      - {id: "in-13", role: "in"}
+      - {id: "in-14", role: "in"}
+  - id: "n-stack-w-1"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-w-1", edge: ["p-shaft-w-1-1", "p-shaft-w-1-2"]}, anchor: "p-shaft-w-1-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+      - {id: "in-7", role: "in"}
+      - {id: "in-8", role: "in"}
+      - {id: "in-9", role: "in"}
+      - {id: "in-10", role: "in"}
+      - {id: "in-11", role: "in"}
+      - {id: "in-12", role: "in"}
+      - {id: "in-13", role: "in"}
+      - {id: "in-14", role: "in"}
+      - {id: "in-15", role: "in"}
+  - id: "n-stack-w-2"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-w-2", edge: ["p-shaft-w-2-1", "p-shaft-w-2-2"]}, anchor: "p-shaft-w-2-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+      - {id: "in-7", role: "in"}
+      - {id: "in-8", role: "in"}
+      - {id: "in-9", role: "in"}
+      - {id: "in-10", role: "in"}
+      - {id: "in-11", role: "in"}
+      - {id: "in-12", role: "in"}
+      - {id: "in-13", role: "in"}
+      - {id: "in-14", role: "in"}
+  - id: "n-stack-e-0"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-e-0", edge: ["p-shaft-e-0-1", "p-shaft-e-0-2"]}, anchor: "p-shaft-e-0-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+      - {id: "in-7", role: "in"}
+      - {id: "in-8", role: "in"}
+      - {id: "in-9", role: "in"}
+      - {id: "in-10", role: "in"}
+      - {id: "in-11", role: "in"}
+      - {id: "in-12", role: "in"}
+      - {id: "in-13", role: "in"}
+      - {id: "in-14", role: "in"}
+  - id: "n-stack-e-1"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-e-1", edge: ["p-shaft-e-1-1", "p-shaft-e-1-2"]}, anchor: "p-shaft-e-1-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+      - {id: "in-7", role: "in"}
+      - {id: "in-8", role: "in"}
+      - {id: "in-9", role: "in"}
+      - {id: "in-10", role: "in"}
+      - {id: "in-11", role: "in"}
+      - {id: "in-12", role: "in"}
+      - {id: "in-13", role: "in"}
+      - {id: "in-14", role: "in"}
+      - {id: "in-15", role: "in"}
+  - id: "n-stack-e-2"
+    type: "plumb:junction"
+    placement: {host: {room: "r-shaft-e-2", edge: ["p-shaft-e-2-1", "p-shaft-e-2-2"]}, anchor: "p-shaft-e-2-2"}
+    ports:
+      - {id: "out", role: "out"}
+      - {id: "in", role: "in"}
+      - {id: "in-2", role: "in"}
+      - {id: "in-3", role: "in"}
+      - {id: "in-4", role: "in"}
+      - {id: "in-5", role: "in"}
+      - {id: "in-6", role: "in"}
+      - {id: "in-7", role: "in"}
+      - {id: "in-8", role: "in"}
+      - {id: "in-9", role: "in"}
+      - {id: "in-10", role: "in"}
+      - {id: "in-11", role: "in"}
+      - {id: "in-12", role: "in"}
+      - {id: "in-13", role: "in"}
+      - {id: "in-14", role: "in"}
+segments:
+  - id: "g-waste-water-1"
+    type: "plumb:pipe"
+    from: "n-stack-w-0/out"
+    to: "n-sewer/in"
+    route: [{via: "p-waste-water-1-1"}, {via: "p-waste-water-1-2"}, {via: "p-waste-water-1-3"}]
+    props: {core.size: [160], core.material: "PP"}
+  - id: "g-waste-water-2"
+    type: "plumb:pipe"
+    from: "n-wc-w-0-1/out"
+    to: "n-stack-w-0/in"
+    route: [{via: "p-waste-water-2-1"}, {via: "p-waste-water-2-2"}, {via: "p-waste-water-2-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-3"
+    type: "plumb:pipe"
+    from: "n-wc-w-0-2/out"
+    to: "n-stack-w-0/in-2"
+    route: [{via: "p-waste-water-3-1"}, {via: "p-waste-water-3-2"}, {via: "p-waste-water-3-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-4"
+    type: "plumb:pipe"
+    from: "n-wc-w-0-3/out"
+    to: "n-stack-w-0/in-3"
+    route: [{via: "p-waste-water-4-1"}, {via: "p-waste-water-4-2"}, {via: "p-waste-water-4-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-5"
+    type: "plumb:pipe"
+    from: "n-basin-w-0-4/out"
+    to: "n-stack-w-0/in-4"
+    route: [{via: "p-waste-water-5-1"}, {via: "p-waste-water-5-2"}, {via: "p-waste-water-5-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-6"
+    type: "plumb:pipe"
+    from: "n-basin-w-0-5/out"
+    to: "n-stack-w-0/in-5"
+    route: [{via: "p-waste-water-6-1"}, {via: "p-waste-water-6-2"}, {via: "p-waste-water-6-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-7"
+    type: "plumb:pipe"
+    from: "n-wc-w-0-6/out"
+    to: "n-stack-w-0/in-6"
+    route: [{via: "p-waste-water-7-1"}, {via: "p-waste-water-7-2"}, {via: "p-waste-water-7-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-8"
+    type: "plumb:pipe"
+    from: "n-wc-w-0-7/out"
+    to: "n-stack-w-0/in-7"
+    route: [{via: "p-waste-water-8-1"}, {via: "p-waste-water-8-2"}, {via: "p-waste-water-8-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-9"
+    type: "plumb:pipe"
+    from: "n-urinal-w-0-8/out"
+    to: "n-stack-w-0/in-8"
+    route: [{via: "p-waste-water-9-1"}, {via: "p-waste-water-9-2"}, {via: "p-waste-water-9-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-10"
+    type: "plumb:pipe"
+    from: "n-urinal-w-0-9/out"
+    to: "n-stack-w-0/in-9"
+    route: [{via: "p-waste-water-10-1"}, {via: "p-waste-water-10-2"}, {via: "p-waste-water-10-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-11"
+    type: "plumb:pipe"
+    from: "n-basin-w-0-10/out"
+    to: "n-stack-w-0/in-10"
+    route: [{via: "p-waste-water-11-1"}, {via: "p-waste-water-11-2"}, {via: "p-waste-water-11-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-12"
+    type: "plumb:pipe"
+    from: "n-basin-w-0-11/out"
+    to: "n-stack-w-0/in-11"
+    route: [{via: "p-waste-water-12-1"}, {via: "p-waste-water-12-2"}, {via: "p-waste-water-12-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-13"
+    type: "plumb:pipe"
+    from: "n-wc-w-0-12/out"
+    to: "n-stack-w-0/in-12"
+    route: [{via: "p-waste-water-13-1"}, {via: "p-waste-water-13-2"}, {via: "p-waste-water-13-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-14"
+    type: "plumb:pipe"
+    from: "n-basin-w-0-13/out"
+    to: "n-stack-w-0/in-13"
+    route: [{via: "p-waste-water-14-1"}, {via: "p-waste-water-14-2"}, {via: "p-waste-water-14-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-15"
+    type: "plumb:pipe"
+    from: "n-stack-w-1/out"
+    to: "n-stack-w-0/in-14"
+    route: []
+    props: {core.size: [125], core.material: "cast iron"}
+  - id: "g-waste-water-16"
+    type: "plumb:pipe"
+    from: "n-wc-w-1-1/out"
+    to: "n-stack-w-1/in"
+    route: [{via: "p-waste-water-16-1"}, {via: "p-waste-water-16-2"}, {via: "p-waste-water-16-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-17"
+    type: "plumb:pipe"
+    from: "n-wc-w-1-2/out"
+    to: "n-stack-w-1/in-2"
+    route: [{via: "p-waste-water-17-1"}, {via: "p-waste-water-17-2"}, {via: "p-waste-water-17-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-18"
+    type: "plumb:pipe"
+    from: "n-wc-w-1-3/out"
+    to: "n-stack-w-1/in-3"
+    route: [{via: "p-waste-water-18-1"}, {via: "p-waste-water-18-2"}, {via: "p-waste-water-18-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-19"
+    type: "plumb:pipe"
+    from: "n-basin-w-1-4/out"
+    to: "n-stack-w-1/in-4"
+    route: [{via: "p-waste-water-19-1"}, {via: "p-waste-water-19-2"}, {via: "p-waste-water-19-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-20"
+    type: "plumb:pipe"
+    from: "n-basin-w-1-5/out"
+    to: "n-stack-w-1/in-5"
+    route: [{via: "p-waste-water-20-1"}, {via: "p-waste-water-20-2"}, {via: "p-waste-water-20-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-21"
+    type: "plumb:pipe"
+    from: "n-wc-w-1-6/out"
+    to: "n-stack-w-1/in-6"
+    route: [{via: "p-waste-water-21-1"}, {via: "p-waste-water-21-2"}, {via: "p-waste-water-21-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-22"
+    type: "plumb:pipe"
+    from: "n-wc-w-1-7/out"
+    to: "n-stack-w-1/in-7"
+    route: [{via: "p-waste-water-22-1"}, {via: "p-waste-water-22-2"}, {via: "p-waste-water-22-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-23"
+    type: "plumb:pipe"
+    from: "n-urinal-w-1-8/out"
+    to: "n-stack-w-1/in-8"
+    route: [{via: "p-waste-water-23-1"}, {via: "p-waste-water-23-2"}, {via: "p-waste-water-23-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-24"
+    type: "plumb:pipe"
+    from: "n-urinal-w-1-9/out"
+    to: "n-stack-w-1/in-9"
+    route: [{via: "p-waste-water-24-1"}, {via: "p-waste-water-24-2"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-25"
+    type: "plumb:pipe"
+    from: "n-basin-w-1-10/out"
+    to: "n-stack-w-1/in-10"
+    route: [{via: "p-waste-water-25-1"}, {via: "p-waste-water-25-2"}, {via: "p-waste-water-25-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-26"
+    type: "plumb:pipe"
+    from: "n-basin-w-1-11/out"
+    to: "n-stack-w-1/in-11"
+    route: [{via: "p-waste-water-26-1"}, {via: "p-waste-water-26-2"}, {via: "p-waste-water-26-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-27"
+    type: "plumb:pipe"
+    from: "n-wc-w-1-12/out"
+    to: "n-stack-w-1/in-12"
+    route: [{via: "p-waste-water-27-1"}, {via: "p-waste-water-27-2"}, {via: "p-waste-water-27-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-28"
+    type: "plumb:pipe"
+    from: "n-basin-w-1-13/out"
+    to: "n-stack-w-1/in-13"
+    route: [{via: "p-waste-water-28-1"}, {via: "p-waste-water-28-2"}, {via: "p-waste-water-28-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-29"
+    type: "plumb:pipe"
+    from: "n-kitchen-sink-w-1-14/out"
+    to: "n-stack-w-1/in-14"
+    route: [{via: "p-waste-water-29-1"}, {via: "p-waste-water-29-2"}, {via: "p-waste-water-29-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-30"
+    type: "plumb:pipe"
+    from: "n-stack-w-2/out"
+    to: "n-stack-w-1/in-15"
+    route: []
+    props: {core.size: [125], core.material: "cast iron"}
+  - id: "g-waste-water-31"
+    type: "plumb:pipe"
+    from: "n-wc-w-2-1/out"
+    to: "n-stack-w-2/in"
+    route: [{via: "p-waste-water-31-1"}, {via: "p-waste-water-31-2"}, {via: "p-waste-water-31-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-32"
+    type: "plumb:pipe"
+    from: "n-wc-w-2-2/out"
+    to: "n-stack-w-2/in-2"
+    route: [{via: "p-waste-water-32-1"}, {via: "p-waste-water-32-2"}, {via: "p-waste-water-32-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-33"
+    type: "plumb:pipe"
+    from: "n-wc-w-2-3/out"
+    to: "n-stack-w-2/in-3"
+    route: [{via: "p-waste-water-33-1"}, {via: "p-waste-water-33-2"}, {via: "p-waste-water-33-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-34"
+    type: "plumb:pipe"
+    from: "n-basin-w-2-4/out"
+    to: "n-stack-w-2/in-4"
+    route: [{via: "p-waste-water-34-1"}, {via: "p-waste-water-34-2"}, {via: "p-waste-water-34-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-35"
+    type: "plumb:pipe"
+    from: "n-basin-w-2-5/out"
+    to: "n-stack-w-2/in-5"
+    route: [{via: "p-waste-water-35-1"}, {via: "p-waste-water-35-2"}, {via: "p-waste-water-35-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-36"
+    type: "plumb:pipe"
+    from: "n-wc-w-2-6/out"
+    to: "n-stack-w-2/in-6"
+    route: [{via: "p-waste-water-36-1"}, {via: "p-waste-water-36-2"}, {via: "p-waste-water-36-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-37"
+    type: "plumb:pipe"
+    from: "n-wc-w-2-7/out"
+    to: "n-stack-w-2/in-7"
+    route: [{via: "p-waste-water-37-1"}, {via: "p-waste-water-37-2"}, {via: "p-waste-water-37-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-38"
+    type: "plumb:pipe"
+    from: "n-urinal-w-2-8/out"
+    to: "n-stack-w-2/in-8"
+    route: [{via: "p-waste-water-38-1"}, {via: "p-waste-water-38-2"}, {via: "p-waste-water-38-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-39"
+    type: "plumb:pipe"
+    from: "n-urinal-w-2-9/out"
+    to: "n-stack-w-2/in-9"
+    route: [{via: "p-waste-water-39-1"}, {via: "p-waste-water-39-2"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-40"
+    type: "plumb:pipe"
+    from: "n-basin-w-2-10/out"
+    to: "n-stack-w-2/in-10"
+    route: [{via: "p-waste-water-40-1"}, {via: "p-waste-water-40-2"}, {via: "p-waste-water-40-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-41"
+    type: "plumb:pipe"
+    from: "n-basin-w-2-11/out"
+    to: "n-stack-w-2/in-11"
+    route: [{via: "p-waste-water-41-1"}, {via: "p-waste-water-41-2"}, {via: "p-waste-water-41-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-42"
+    type: "plumb:pipe"
+    from: "n-wc-w-2-12/out"
+    to: "n-stack-w-2/in-12"
+    route: [{via: "p-waste-water-42-1"}, {via: "p-waste-water-42-2"}, {via: "p-waste-water-42-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-43"
+    type: "plumb:pipe"
+    from: "n-basin-w-2-13/out"
+    to: "n-stack-w-2/in-13"
+    route: [{via: "p-waste-water-43-1"}, {via: "p-waste-water-43-2"}, {via: "p-waste-water-43-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-44"
+    type: "plumb:pipe"
+    from: "n-kitchen-sink-w-2-14/out"
+    to: "n-stack-w-2/in-14"
+    route: [{via: "p-waste-water-44-1"}, {via: "p-waste-water-44-2"}, {via: "p-waste-water-44-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-45"
+    type: "plumb:pipe"
+    from: "n-stack-e-0/out"
+    to: "n-sewer/in-2"
+    route: [{via: "p-waste-water-45-1"}, {via: "p-waste-water-45-2"}, {via: "p-waste-water-45-3"}]
+    props: {core.size: [160], core.material: "PP"}
+  - id: "g-waste-water-46"
+    type: "plumb:pipe"
+    from: "n-wc-e-0-1/out"
+    to: "n-stack-e-0/in"
+    route: [{via: "p-waste-water-46-1"}, {via: "p-waste-water-46-2"}, {via: "p-waste-water-46-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-47"
+    type: "plumb:pipe"
+    from: "n-wc-e-0-2/out"
+    to: "n-stack-e-0/in-2"
+    route: [{via: "p-waste-water-47-1"}, {via: "p-waste-water-47-2"}, {via: "p-waste-water-47-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-48"
+    type: "plumb:pipe"
+    from: "n-wc-e-0-3/out"
+    to: "n-stack-e-0/in-3"
+    route: [{via: "p-waste-water-48-1"}, {via: "p-waste-water-48-2"}, {via: "p-waste-water-48-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-49"
+    type: "plumb:pipe"
+    from: "n-basin-e-0-4/out"
+    to: "n-stack-e-0/in-4"
+    route: [{via: "p-waste-water-49-1"}, {via: "p-waste-water-49-2"}, {via: "p-waste-water-49-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-50"
+    type: "plumb:pipe"
+    from: "n-basin-e-0-5/out"
+    to: "n-stack-e-0/in-5"
+    route: [{via: "p-waste-water-50-1"}, {via: "p-waste-water-50-2"}, {via: "p-waste-water-50-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-51"
+    type: "plumb:pipe"
+    from: "n-wc-e-0-6/out"
+    to: "n-stack-e-0/in-6"
+    route: [{via: "p-waste-water-51-1"}, {via: "p-waste-water-51-2"}, {via: "p-waste-water-51-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-52"
+    type: "plumb:pipe"
+    from: "n-wc-e-0-7/out"
+    to: "n-stack-e-0/in-7"
+    route: [{via: "p-waste-water-52-1"}, {via: "p-waste-water-52-2"}, {via: "p-waste-water-52-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-53"
+    type: "plumb:pipe"
+    from: "n-urinal-e-0-8/out"
+    to: "n-stack-e-0/in-8"
+    route: [{via: "p-waste-water-53-1"}, {via: "p-waste-water-53-2"}, {via: "p-waste-water-53-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-54"
+    type: "plumb:pipe"
+    from: "n-urinal-e-0-9/out"
+    to: "n-stack-e-0/in-9"
+    route: [{via: "p-waste-water-54-1"}, {via: "p-waste-water-54-2"}, {via: "p-waste-water-54-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-55"
+    type: "plumb:pipe"
+    from: "n-basin-e-0-10/out"
+    to: "n-stack-e-0/in-10"
+    route: [{via: "p-waste-water-55-1"}, {via: "p-waste-water-55-2"}, {via: "p-waste-water-55-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-56"
+    type: "plumb:pipe"
+    from: "n-basin-e-0-11/out"
+    to: "n-stack-e-0/in-11"
+    route: [{via: "p-waste-water-56-1"}, {via: "p-waste-water-56-2"}, {via: "p-waste-water-56-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-57"
+    type: "plumb:pipe"
+    from: "n-wc-e-0-12/out"
+    to: "n-stack-e-0/in-12"
+    route: [{via: "p-waste-water-57-1"}, {via: "p-waste-water-57-2"}, {via: "p-waste-water-57-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-58"
+    type: "plumb:pipe"
+    from: "n-basin-e-0-13/out"
+    to: "n-stack-e-0/in-13"
+    route: [{via: "p-waste-water-58-1"}, {via: "p-waste-water-58-2"}, {via: "p-waste-water-58-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-59"
+    type: "plumb:pipe"
+    from: "n-stack-e-1/out"
+    to: "n-stack-e-0/in-14"
+    route: []
+    props: {core.size: [125], core.material: "cast iron"}
+  - id: "g-waste-water-60"
+    type: "plumb:pipe"
+    from: "n-wc-e-1-1/out"
+    to: "n-stack-e-1/in"
+    route: [{via: "p-waste-water-60-1"}, {via: "p-waste-water-60-2"}, {via: "p-waste-water-60-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-61"
+    type: "plumb:pipe"
+    from: "n-wc-e-1-2/out"
+    to: "n-stack-e-1/in-2"
+    route: [{via: "p-waste-water-61-1"}, {via: "p-waste-water-61-2"}, {via: "p-waste-water-61-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-62"
+    type: "plumb:pipe"
+    from: "n-wc-e-1-3/out"
+    to: "n-stack-e-1/in-3"
+    route: [{via: "p-waste-water-62-1"}, {via: "p-waste-water-62-2"}, {via: "p-waste-water-62-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-63"
+    type: "plumb:pipe"
+    from: "n-basin-e-1-4/out"
+    to: "n-stack-e-1/in-4"
+    route: [{via: "p-waste-water-63-1"}, {via: "p-waste-water-63-2"}, {via: "p-waste-water-63-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-64"
+    type: "plumb:pipe"
+    from: "n-basin-e-1-5/out"
+    to: "n-stack-e-1/in-5"
+    route: [{via: "p-waste-water-64-1"}, {via: "p-waste-water-64-2"}, {via: "p-waste-water-64-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-65"
+    type: "plumb:pipe"
+    from: "n-wc-e-1-6/out"
+    to: "n-stack-e-1/in-6"
+    route: [{via: "p-waste-water-65-1"}, {via: "p-waste-water-65-2"}, {via: "p-waste-water-65-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-66"
+    type: "plumb:pipe"
+    from: "n-wc-e-1-7/out"
+    to: "n-stack-e-1/in-7"
+    route: [{via: "p-waste-water-66-1"}, {via: "p-waste-water-66-2"}, {via: "p-waste-water-66-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-67"
+    type: "plumb:pipe"
+    from: "n-urinal-e-1-8/out"
+    to: "n-stack-e-1/in-8"
+    route: [{via: "p-waste-water-67-1"}, {via: "p-waste-water-67-2"}, {via: "p-waste-water-67-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-68"
+    type: "plumb:pipe"
+    from: "n-urinal-e-1-9/out"
+    to: "n-stack-e-1/in-9"
+    route: [{via: "p-waste-water-68-1"}, {via: "p-waste-water-68-2"}, {via: "p-waste-water-68-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-69"
+    type: "plumb:pipe"
+    from: "n-basin-e-1-10/out"
+    to: "n-stack-e-1/in-10"
+    route: [{via: "p-waste-water-69-1"}, {via: "p-waste-water-69-2"}, {via: "p-waste-water-69-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-70"
+    type: "plumb:pipe"
+    from: "n-basin-e-1-11/out"
+    to: "n-stack-e-1/in-11"
+    route: [{via: "p-waste-water-70-1"}, {via: "p-waste-water-70-2"}, {via: "p-waste-water-70-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-71"
+    type: "plumb:pipe"
+    from: "n-wc-e-1-12/out"
+    to: "n-stack-e-1/in-12"
+    route: [{via: "p-waste-water-71-1"}, {via: "p-waste-water-71-2"}, {via: "p-waste-water-71-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-72"
+    type: "plumb:pipe"
+    from: "n-basin-e-1-13/out"
+    to: "n-stack-e-1/in-13"
+    route: [{via: "p-waste-water-72-1"}, {via: "p-waste-water-72-2"}, {via: "p-waste-water-72-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-73"
+    type: "plumb:pipe"
+    from: "n-kitchen-sink-e-1-14/out"
+    to: "n-stack-e-1/in-14"
+    route: [{via: "p-waste-water-73-1"}, {via: "p-waste-water-73-2"}, {via: "p-waste-water-73-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-74"
+    type: "plumb:pipe"
+    from: "n-stack-e-2/out"
+    to: "n-stack-e-1/in-15"
+    route: []
+    props: {core.size: [125], core.material: "cast iron"}
+  - id: "g-waste-water-75"
+    type: "plumb:pipe"
+    from: "n-wc-e-2-1/out"
+    to: "n-stack-e-2/in"
+    route: [{via: "p-waste-water-75-1"}, {via: "p-waste-water-75-2"}, {via: "p-waste-water-75-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-76"
+    type: "plumb:pipe"
+    from: "n-wc-e-2-2/out"
+    to: "n-stack-e-2/in-2"
+    route: [{via: "p-waste-water-76-1"}, {via: "p-waste-water-76-2"}, {via: "p-waste-water-76-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-77"
+    type: "plumb:pipe"
+    from: "n-wc-e-2-3/out"
+    to: "n-stack-e-2/in-3"
+    route: [{via: "p-waste-water-77-1"}, {via: "p-waste-water-77-2"}, {via: "p-waste-water-77-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-78"
+    type: "plumb:pipe"
+    from: "n-basin-e-2-4/out"
+    to: "n-stack-e-2/in-4"
+    route: [{via: "p-waste-water-78-1"}, {via: "p-waste-water-78-2"}, {via: "p-waste-water-78-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-79"
+    type: "plumb:pipe"
+    from: "n-basin-e-2-5/out"
+    to: "n-stack-e-2/in-5"
+    route: [{via: "p-waste-water-79-1"}, {via: "p-waste-water-79-2"}, {via: "p-waste-water-79-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-80"
+    type: "plumb:pipe"
+    from: "n-wc-e-2-6/out"
+    to: "n-stack-e-2/in-6"
+    route: [{via: "p-waste-water-80-1"}, {via: "p-waste-water-80-2"}, {via: "p-waste-water-80-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-81"
+    type: "plumb:pipe"
+    from: "n-wc-e-2-7/out"
+    to: "n-stack-e-2/in-7"
+    route: [{via: "p-waste-water-81-1"}, {via: "p-waste-water-81-2"}, {via: "p-waste-water-81-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-82"
+    type: "plumb:pipe"
+    from: "n-urinal-e-2-8/out"
+    to: "n-stack-e-2/in-8"
+    route: [{via: "p-waste-water-82-1"}, {via: "p-waste-water-82-2"}, {via: "p-waste-water-82-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-83"
+    type: "plumb:pipe"
+    from: "n-urinal-e-2-9/out"
+    to: "n-stack-e-2/in-9"
+    route: [{via: "p-waste-water-83-1"}, {via: "p-waste-water-83-2"}, {via: "p-waste-water-83-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-84"
+    type: "plumb:pipe"
+    from: "n-basin-e-2-10/out"
+    to: "n-stack-e-2/in-10"
+    route: [{via: "p-waste-water-84-1"}, {via: "p-waste-water-84-2"}, {via: "p-waste-water-84-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-85"
+    type: "plumb:pipe"
+    from: "n-basin-e-2-11/out"
+    to: "n-stack-e-2/in-11"
+    route: [{via: "p-waste-water-85-1"}, {via: "p-waste-water-85-2"}, {via: "p-waste-water-85-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-86"
+    type: "plumb:pipe"
+    from: "n-wc-e-2-12/out"
+    to: "n-stack-e-2/in-12"
+    route: [{via: "p-waste-water-86-1"}, {via: "p-waste-water-86-2"}, {via: "p-waste-water-86-3"}]
+    props: {core.size: [110], core.material: "PP"}
+  - id: "g-waste-water-87"
+    type: "plumb:pipe"
+    from: "n-basin-e-2-13/out"
+    to: "n-stack-e-2/in-13"
+    route: [{via: "p-waste-water-87-1"}, {via: "p-waste-water-87-2"}, {via: "p-waste-water-87-3"}]
+    props: {core.size: [50], core.material: "PP"}
+  - id: "g-waste-water-88"
+    type: "plumb:pipe"
+    from: "n-kitchen-sink-e-2-14/out"
+    to: "n-stack-e-2/in-14"
+    route: [{via: "p-waste-water-88-1"}, {via: "p-waste-water-88-2"}, {via: "p-waste-water-88-3"}]
+    props: {core.size: [50], core.material: "PP"}

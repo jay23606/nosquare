@@ -1,0 +1,26 @@
+object: {name: "Round table", names: {de: "Runder Tisch"}, type: "core:table", note: "Top on one column"}
+params:
+  - {name: "width", default: 1100, min: 100, max: 8000}
+  - {name: "depth", default: 1100, min: 50, max: 5000}
+  - {name: "height", default: 750, min: 20, max: 4000}
+  - {name: "top", default: 30, min: 5, max: 120}
+colors: {top: "wood", leg: "dark_grey"}
+parts:
+  - name: "top"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", "height - top"]
+    radius: "width / 2"
+    length: "top"
+    color: "top"
+  - name: "column"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", 20]
+    radius: 45
+    length: "height - top - 20"
+    color: "leg"
+  - name: "foot"
+    shape: "cylinder"
+    at: ["width / 2", "depth / 2", 0]
+    radius: "width * 0.28"
+    length: 20
+    color: "leg"

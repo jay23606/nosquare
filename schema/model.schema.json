@@ -1,0 +1,1704 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://nosquare.invalid/schema/model-1.json",
+  "title": "nosquare building directory, schema 1; one $defs entry per file kind",
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)+$"
+    },
+    "state": {
+      "enum": [
+        "existing",
+        "planned",
+        "under_construction",
+        "removed"
+      ],
+      "description": "construction state"
+    },
+    "props": {
+      "type": "object"
+    },
+    "placement": {
+      "type": "object",
+      "description": "numbers come from a 'position' observation: along the edge, height, depth into the room (on an element: sideways from its axis)",
+      "additionalProperties": false,
+      "required": [
+        "host",
+        "anchor"
+      ],
+      "properties": {
+        "host": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "room",
+                "edge"
+              ],
+              "properties": {
+                "room": {
+                  "$ref": "#/$defs/id"
+                },
+                "edge": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/id"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "element"
+              ],
+              "properties": {
+                "element": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          ]
+        },
+        "anchor": {
+          "$ref": "#/$defs/id",
+          "description": "end of the edge or run from which 'along' counts"
+        },
+        "from": {
+          "enum": [
+            "floor",
+            "ceiling",
+            "storey",
+            "underside"
+          ],
+          "description": "zero of 'height'; default floor, on an element: underside"
+        },
+        "align": {
+          "enum": [
+            "middle",
+            "side"
+          ],
+          "description": "what 'along' leads to: the middle of the back (default) or the side next to the anchor, so that 0 puts it into the corner"
+        },
+        "turn": {
+          "type": "number",
+          "minimum": -360,
+          "maximum": 360,
+          "description": "degrees counter-clockwise seen from above, around the middle of the back; 0: back to the wall"
+        }
+      }
+    },
+    "point": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "corner",
+            "opening_edge",
+            "kink",
+            "outline",
+            "reference",
+            "route",
+            "roof",
+            "axis",
+            "stair",
+            "beam",
+            "structure"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "on": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "lies on the straight line between these two points"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "surface": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface"
+      ],
+      "properties": {
+        "surface": {
+          "enum": [
+            "level",
+            "plane",
+            "points",
+            "none",
+            "roof"
+          ],
+          "description": "roof: only for ceilings; follows the underside of the roof up to the measured clear height, and to the ridge when there is none"
+        },
+        "breaklines": {
+          "type": "array",
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/id"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "description": "stairs and slab openings that cut the surface; slab openings do so on their own"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "function",
+              "material"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "function": {
+                "enum": [
+                  "plaster",
+                  "structure",
+                  "infill",
+                  "insulation",
+                  "cladding",
+                  "air",
+                  "membrane",
+                  "boards",
+                  "joists",
+                  "suspended",
+                  "screed",
+                  "finish"
+                ]
+              },
+              "material": {
+                "type": "string"
+              },
+              "state": {
+                "$ref": "#/$defs/state"
+              }
+            }
+          },
+          "description": "from the room into the structure; thickness and drop by dimension observations on '<room>/<floor|ceiling>/<layer>'"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    },
+    "type": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9-]*(:[a-z0-9_-]+)+$"
+    },
+    "room": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "type",
+        "lod",
+        "boundary",
+        "floor",
+        "ceiling"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "lod": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "boundary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "uniqueItems": true,
+          "description": "counter-clockwise seen from above, including points on the sides"
+        },
+        "floor": {
+          "$ref": "#/$defs/surface"
+        },
+        "ceiling": {
+          "$ref": "#/$defs/surface"
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    },
+    "face": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "edge"
+      ],
+      "properties": {
+        "room": {
+          "$ref": "#/$defs/id"
+        },
+        "outline": {
+          "$ref": "#/$defs/id",
+          "description": "storey whose outside ring carries the edge"
+        },
+        "edge": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        }
+      },
+      "oneOf": [
+        {
+          "required": [
+            "room"
+          ]
+        },
+        {
+          "required": [
+            "outline"
+          ]
+        }
+      ]
+    },
+    "wall": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "faces"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "faces": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/face"
+          },
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "build_up": {
+          "$ref": "#/$defs/id"
+        },
+        "top": {
+          "enum": [
+            "storey",
+            "ceiling",
+            "roof",
+            "height"
+          ],
+          "description": "where the wall ends; default storey; height: own 'height' dimension"
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "note": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    },
+    "opening": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "host",
+        "jambs",
+        "reference"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "host": {
+          "$ref": "#/$defs/id"
+        },
+        "jambs": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "inside"
+          ],
+          "properties": {
+            "inside": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "on face 0 of the host"
+            },
+            "outside": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              },
+              "minItems": 2,
+              "maxItems": 2,
+              "description": "on face 1"
+            }
+          }
+        },
+        "reference": {
+          "enum": [
+            "finished",
+            "structural"
+          ]
+        },
+        "hinge": {
+          "$ref": "#/$defs/id"
+        },
+        "swing": {
+          "$ref": "#/$defs/id",
+          "description": "room into which the leaf opens"
+        },
+        "sashes": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "from",
+              "to",
+              "kind"
+            ],
+            "properties": {
+              "from": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1,
+                "description": "part of the width, counted from jamb 0"
+              },
+              "to": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "fixed",
+                  "turn",
+                  "tilt",
+                  "tilt_turn",
+                  "slide"
+                ]
+              },
+              "hinge": {
+                "enum": [
+                  0,
+                  1
+                ],
+                "description": "side of the sash that carries the hinges: 0 towards jamb 0"
+              }
+            }
+          }
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "note": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "continues_in": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "description": "walls of the storeys above that the same opening cuts"
+        }
+      }
+    },
+    "build_up": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "layers"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "layers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "function",
+              "material"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "function": {
+                "enum": [
+                  "plaster",
+                  "structure",
+                  "infill",
+                  "insulation",
+                  "cladding",
+                  "air",
+                  "membrane",
+                  "boards",
+                  "joists",
+                  "suspended",
+                  "screed",
+                  "finish"
+                ]
+              },
+              "material": {
+                "type": "string"
+              }
+            }
+          },
+          "minItems": 1,
+          "description": "from face 0 to face 1; thickness by dimension observations on '<build-up or wall>/<layer>'"
+        }
+      }
+    },
+    "element": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "passes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "description": "storeys, from bottom to top"
+        },
+        "room": {
+          "$ref": "#/$defs/id"
+        },
+        "run": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "maxItems": 2,
+          "description": "beam: ends of its axis; joists: direction of the joists"
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "flights": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "line",
+              "risers"
+            ],
+            "properties": {
+              "line": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              },
+              "risers": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "winders": {
+                "type": "integer",
+                "minimum": 2,
+                "description": "wedge-shaped treads that turn the stair into this flight, instead of a landing; the first one takes the place of the landing, every further one adds a riser"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "planes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "points"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 3
+              },
+              "material": {
+                "type": "string"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "note": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        },
+        "line": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 2,
+          "description": "structural member: ends of its axis with heights (coordinates of three numbers); more points make a bent one"
+        },
+        "closed": {
+          "type": "boolean",
+          "description": "the line returns to its first point, e.g. a ring beam"
+        },
+        "level": {
+          "enum": [
+            "underside",
+            "axis",
+            "top"
+          ],
+          "description": "which height of the cross-section the line gives; default underside"
+        },
+        "section": {
+          "enum": [
+            "rectangle",
+            "round",
+            "i",
+            "u",
+            "l",
+            "t"
+          ],
+          "description": "cross-section; default rectangle. Sizes by dimension observations: width, height, web, flange"
+        },
+        "ends": {
+          "enum": [
+            "square",
+            "plumb"
+          ],
+          "description": "cut of an inclined member; default square"
+        },
+        "towards": {
+          "$ref": "#/$defs/id",
+          "description": "array: the member is repeated from its line to this point; dimensions spacing, start, count"
+        },
+        "last": {
+          "type": "boolean",
+          "description": "array: one more member stands exactly at the end"
+        },
+        "omit": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "description": "array: numbers of members that are left out, counted from 1"
+        },
+        "over": {
+          "$ref": "#/$defs/id",
+          "description": "lintel: the opening it spans"
+        },
+        "load_bearing": {
+          "type": "boolean",
+          "description": "default from the type"
+        },
+        "outline": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 3,
+          "description": "slab opening: its corners"
+        },
+        "around": {
+          "$ref": "#/$defs/id",
+          "description": "slab opening: element or stair it leaves room for; dimension clearance"
+        },
+        "slabs": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "minItems": 1,
+          "description": "slab opening: storeys whose floor slab it cuts"
+        },
+        "reference": {
+          "enum": [
+            "finished",
+            "raw"
+          ],
+          "description": "stair: which floors it connects; default finished"
+        },
+        "construction": {
+          "enum": [
+            "solid",
+            "open"
+          ],
+          "description": "stairs: open = boards of `tread_thickness` (default 40) between two strings; default solid"
+        },
+        "object": {
+          "$ref": "#/$defs/slug",
+          "description": "free object: name of its template, model/objects/<name>.yaml or one of the library. Parameters by dimension observations"
+        },
+        "colors": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/palette"
+          },
+          "description": "free object: other colours than those of the template"
+        },
+        "mirror": {
+          "type": "boolean",
+          "description": "free object: left and right exchanged"
+        }
+      }
+    },
+    "node": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "placement",
+        "ports"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "placement": {
+          "$ref": "#/$defs/placement"
+        },
+        "mount": {
+          "enum": [
+            "wall",
+            "ceiling",
+            "floor",
+            "inline"
+          ],
+          "description": "default: the usual one of the type"
+        },
+        "surface": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "host",
+            "on",
+            "inset"
+          ],
+          "properties": {
+            "host": {
+              "$ref": "#/$defs/id"
+            },
+            "on": {
+              "enum": [
+                "floor",
+                "ceiling"
+              ]
+            },
+            "inset": {
+              "type": "number"
+            }
+          }
+        },
+        "ports": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "role"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9_-]+$"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          },
+          "minItems": 1
+        },
+        "hidden": {
+          "type": "boolean"
+        },
+        "gang": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "index"
+          ],
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "index": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "note": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    },
+    "segment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "type",
+        "from",
+        "to",
+        "route"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "type": "string"
+        },
+        "names": {
+          "$ref": "#/$defs/names"
+        },
+        "type": {
+          "$ref": "#/$defs/type"
+        },
+        "from": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[A-Za-z0-9_-]+$"
+        },
+        "to": {
+          "type": "string",
+          "pattern": "^[a-z0-9-]+/[A-Za-z0-9_-]+$"
+        },
+        "route": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "via"
+            ],
+            "properties": {
+              "via": {
+                "$ref": "#/$defs/id"
+              }
+            }
+          }
+        },
+        "props": {
+          "$ref": "#/$defs/props"
+        },
+        "note": {
+          "type": "string"
+        },
+        "state": {
+          "$ref": "#/$defs/state"
+        }
+      }
+    },
+    "control": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "from",
+        "to",
+        "function"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "from": {
+          "$ref": "#/$defs/id"
+        },
+        "to": {
+          "$ref": "#/$defs/id"
+        },
+        "function": {
+          "type": "string"
+        },
+        "channel": {
+          "type": "string"
+        }
+      }
+    },
+    "nosquare": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "nosquare",
+        "locale",
+        "instruments"
+      ],
+      "properties": {
+        "schema": {
+          "type": "integer"
+        },
+        "nosquare": {
+          "type": "string"
+        },
+        "locale": {
+          "type": "string"
+        },
+        "instruments": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "sigma"
+            ],
+            "properties": {
+              "sigma": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    "building_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "building",
+        "storeys"
+      ],
+      "properties": {
+        "building": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "name",
+            "datum"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "name": {
+              "type": "string"
+            },
+            "names": {
+              "$ref": "#/$defs/names"
+            },
+            "description": {
+              "type": "string"
+            },
+            "datum": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "point",
+                "x_axis_to",
+                "storey"
+              ],
+              "properties": {
+                "point": {
+                  "$ref": "#/$defs/id"
+                },
+                "x_axis_to": {
+                  "$ref": "#/$defs/id"
+                },
+                "storey": {
+                  "$ref": "#/$defs/id"
+                }
+              }
+            }
+          }
+        },
+        "storeys": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "names": {
+                "$ref": "#/$defs/names"
+              }
+            }
+          },
+          "minItems": 1,
+          "description": "from bottom to top"
+        },
+        "build_ups": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/build_up"
+          }
+        },
+        "grid": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "id",
+              "name",
+              "points"
+            ],
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/id"
+              },
+              "name": {
+                "type": "string"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 2,
+                "maxItems": 2
+              }
+            }
+          }
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        }
+      }
+    },
+    "storey_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "storey",
+        "points",
+        "rooms",
+        "walls",
+        "openings"
+      ],
+      "properties": {
+        "storey": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "outline"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "outline": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/id"
+              }
+            },
+            "outline_parts": {
+              "type": "array",
+              "items": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/id"
+                },
+                "minItems": 3
+              },
+              "description": "outside rings of parts that are not connected to the outline, e.g. the attics of two wings"
+            }
+          }
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "rooms": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/room"
+          }
+        },
+        "walls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/wall"
+          }
+        },
+        "openings": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/opening"
+          }
+        }
+      }
+    },
+    "elements_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "elements"
+      ],
+      "properties": {
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "elements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/element"
+          }
+        }
+      }
+    },
+    "system_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "system",
+        "nodes",
+        "segments"
+      ],
+      "properties": {
+        "system": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "type",
+            "name"
+          ],
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/id"
+            },
+            "type": {
+              "$ref": "#/$defs/type"
+            },
+            "name": {
+              "type": "string"
+            },
+            "names": {
+              "$ref": "#/$defs/names"
+            },
+            "medium": {
+              "type": "string"
+            },
+            "source": {
+              "$ref": "#/$defs/id"
+            },
+            "fed_by": {
+              "$ref": "#/$defs/id",
+              "description": "system that feeds the source, e.g. the cold water in front of a hot water tank"
+            }
+          }
+        },
+        "points": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/point"
+          }
+        },
+        "nodes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/node"
+          }
+        },
+        "segments": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/segment"
+          }
+        },
+        "controls": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/control"
+          }
+        }
+      }
+    },
+    "bindings_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "bindings"
+      ],
+      "properties": {
+        "bindings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "target",
+              "entity",
+              "role"
+            ],
+            "properties": {
+              "target": {
+                "$ref": "#/$defs/id"
+              },
+              "entity": {
+                "type": "string"
+              },
+              "role": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "names": {
+      "type": "object",
+      "propertyNames": {
+        "pattern": "^[a-z]{2}(-[A-Z]{2})?$"
+      },
+      "additionalProperties": {
+        "type": "string"
+      },
+      "description": "the name in other languages"
+    },
+    "palette": {
+      "enum": [
+        "wood",
+        "light_wood",
+        "dark_wood",
+        "white",
+        "light_grey",
+        "grey",
+        "dark_grey",
+        "black",
+        "metal",
+        "fabric",
+        "dark_fabric",
+        "stone",
+        "brick",
+        "glass",
+        "green"
+      ],
+      "description": "a small neutral palette; views choose the exact tone"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "maxLength": 64
+    },
+    "expression": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      ],
+      "description": "a number in mm (turn: degrees) or arithmetic with parameters: + - * / and brackets, e.g. \"(width - 40) / 2\""
+    },
+    "object_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "object",
+        "params",
+        "parts"
+      ],
+      "properties": {
+        "object": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "type"
+          ],
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "names": {
+              "$ref": "#/$defs/names"
+            },
+            "type": {
+              "$ref": "#/$defs/type"
+            },
+            "note": {
+              "type": "string"
+            },
+            "corner": {
+              "enum": [
+                "left",
+                "right"
+              ],
+              "description": "side, seen from the front, that belongs into a corner of the room; the object is mirrored for the other corner"
+            }
+          }
+        },
+        "params": {
+          "type": "array",
+          "maxItems": 40,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "name",
+              "default"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$",
+                "description": "English and readable, e.g. seat_height"
+              },
+              "default": {
+                "type": "number"
+              },
+              "min": {
+                "type": "number"
+              },
+              "max": {
+                "type": "number"
+              }
+            }
+          },
+          "description": "width, depth and height have to be there: the box around the object. Lengths in mm; a param can also be a count or an angle"
+        },
+        "colors": {
+          "type": "object",
+          "maxProperties": 16,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,31}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/palette"
+          },
+          "description": "names for colours that a placed object can change"
+        },
+        "parts": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 200,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "shape"
+            ],
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "shape": {
+                "enum": [
+                  "box",
+                  "board",
+                  "cylinder",
+                  "tube",
+                  "prism",
+                  "wedge"
+                ]
+              },
+              "at": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/expression"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "left, back, lower corner seen from the front: x to the right, y away from the wall, z up; cylinder: middle of its foot; tube: middle of its first end. Default 0, 0, 0"
+              },
+              "size": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/expression"
+                },
+                "minItems": 2,
+                "maxItems": 3,
+                "description": "box, wedge: width, depth, height; board: its two long sides"
+              },
+              "thickness": {
+                "$ref": "#/$defs/expression",
+                "description": "board"
+              },
+              "lies": {
+                "enum": [
+                  "flat",
+                  "front",
+                  "side"
+                ],
+                "description": "board: flat (width, depth), upright facing the front (width, height), upright as a side (depth, height). Default flat"
+              },
+              "front": {
+                "$ref": "#/$defs/expression",
+                "description": "wedge: height at its front edge; size gives the height at the back"
+              },
+              "radius": {
+                "$ref": "#/$defs/expression"
+              },
+              "radius_top": {
+                "$ref": "#/$defs/expression",
+                "description": "cylinder: another radius at the top, e.g. a pot or a lamp shade"
+              },
+              "length": {
+                "$ref": "#/$defs/expression",
+                "description": "cylinder: height; prism: how far the outline is drawn out"
+              },
+              "to": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/expression"
+                },
+                "minItems": 3,
+                "maxItems": 3,
+                "description": "tube: middle of its other end"
+              },
+              "outline": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/expression"
+                  },
+                  "minItems": 2,
+                  "maxItems": 2
+                },
+                "minItems": 3,
+                "maxItems": 64,
+                "description": "prism: corners relative to 'at'; along z: x and y, along x: y and z, along y: x and z"
+              },
+              "along": {
+                "enum": [
+                  "x",
+                  "y",
+                  "z"
+                ],
+                "description": "prism: direction in which the outline is drawn out; default z"
+              },
+              "turn": {
+                "$ref": "#/$defs/expression",
+                "description": "degrees counter-clockwise seen from above, around 'at'"
+              },
+              "color": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]{0,31}$",
+                "description": "a colour of the palette or a name from 'colors'"
+              },
+              "repeat": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 2,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "count"
+                  ],
+                  "properties": {
+                    "count": {
+                      "$ref": "#/$defs/expression",
+                      "description": "rounded; 0 leaves the part out"
+                    },
+                    "step": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/expression"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "from one copy to the next"
+                    },
+                    "span": {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/$defs/expression"
+                      },
+                      "minItems": 3,
+                      "maxItems": 3,
+                      "description": "from the first copy to the last one; the others are spread evenly"
+                    }
+                  },
+                  "oneOf": [
+                    {
+                      "required": [
+                        "step"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "span"
+                      ]
+                    }
+                  ]
+                },
+                "description": "copies in a row; two entries make a grid"
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "shape": {
+                      "const": "box"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "size"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "shape": {
+                      "const": "board"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "size",
+                    "thickness"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "shape": {
+                      "const": "cylinder"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "radius",
+                    "length"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "shape": {
+                      "const": "tube"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "to",
+                    "radius"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "shape": {
+                      "const": "prism"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "outline",
+                    "length"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "shape": {
+                      "const": "wedge"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "size",
+                    "front"
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      },
+      "description": "model/objects/<name>.yaml: a free object made of simple parts. No code: numbers, parameters, + - * /"
+    }
+  }
+}

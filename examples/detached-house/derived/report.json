@@ -1,0 +1,51 @@
+{
+ "conflicts": [],
+ "defaults": [],
+ "folded_rooms": [],
+ "input_hash": "d979755d637c261724bb7163882d24944cfc293c2cd3d70383bb30a2a8ba0aa2",
+ "largest_residuals": [
+  {"id": "o-assumed-0001", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0001", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0001", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0001", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0002", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0002", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0002", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0003", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0003", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0003", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0003", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0004", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0004", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0004", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0005", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0005", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0005", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0005", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0006", "residual": 0, "sigma": 10, "standardized": null},
+  {"id": "o-assumed-0006", "residual": 0, "sigma": 10, "standardized": null}
+ ],
+ "overridden_assumptions": [],
+ "quality": {
+  "rooms": {
+   "r-bath": {"grade": "view", "sigma": 42.8},
+   "r-bedroom": {"grade": "view", "sigma": 43.4},
+   "r-child-1": {"grade": "view", "sigma": 43.4},
+   "r-child-2": {"grade": "view", "sigma": 43},
+   "r-hall": {"grade": "view", "sigma": 41.8},
+   "r-kitchen": {"grade": "view", "sigma": 41.3},
+   "r-landing": {"grade": "view", "sigma": 42.9},
+   "r-living": {"grade": "view", "sigma": 39.4},
+   "r-shower": {"grade": "view", "sigma": 42.4},
+   "r-study": {"grade": "view", "sigma": 42.2},
+   "r-utility": {"grade": "view", "sigma": 43.4}
+  },
+  "storeys": {"s-ground": {"grade": "view", "sigma": 43.4}, "s-upper": {"grade": "view", "sigma": 44.3}}
+ },
+ "redundancy": {"checkable": 51, "measurements": 185},
+ "scatter": 1,
+ "skipped": [],
+ "straightness": 3,
+ "suspects": [],
+ "undetermined_points": []
+}

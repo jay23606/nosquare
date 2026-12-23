@@ -1,0 +1,15 @@
+{{define "main"}}<section class="narrow wide card">
+  <h1>{{.T "close.title"}}</h1>
+  {{if .Data.Problem}}{{template "problem" .}}{{end}}
+  <ul class="steps">
+    <li>{{.T "close.at_once"}}</li>
+    {{range .Data.Buildings}}<li><strong>{{.Name}}</strong>: {{if .Stays}}{{$.T "close.stays"}}{{else if .Others}}{{$.T "close.goes_for_all" "count" (print (len .Others))}} <a href="/buildings/{{.ID}}">{{$.T "close.hand_over"}}</a>{{else}}{{$.T "close.goes"}}{{end}}</li>{{end}}
+    <li>{{.T "delete.until"}} <time datetime="{{.Machine .Data.Until}}">{{.Date .Data.Until}}</time> {{.T "close.come_back"}}</li>
+    <li>{{.T "close.erased"}} {{.T "delete.backups" "days" (print .Data.BackupDays)}}</li>
+    <li>{{.T "close.left"}}</li>
+  </ul>
+  <p><a href="/account/export" download>{{.T "close.export"}}</a></p>
+  <form method="post" action="/account/close" class="stack">
+    <label>{{.T "close.type" "address" .Data.Email}} <input type="email" name="email" required autocomplete="off" maxlength="254"></label>
+    <div class="pair"><button class="btn danger">{{.T "close.title"}}</button><a class="btn" href="/account">{{.T "close.cancel"}}</a></div></form>
+</section>{{end}}

@@ -1,0 +1,74 @@
+{{- include "nosquare.checkExposure" . -}}
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: {{ include "nosquare.name" . }}
+  labels: {{- include "nosquare.labels" . | nindent 4 }}
+spec:
+  replicas: {{ .Values.replicas }}
+  selector:
+    matchLabels: {{- include "nosquare.selector" . | nindent 6 }}
+  strategy:
+    rollingUpdate: {maxSurge: 1, maxUnavailable: 0}
+  template:
+    metadata:
+      labels:
+        {{- include "nosquare.labels" . | nindent 8 }}
+        app.kubernetes.io/component: server
+        {{- with .Values.podLabels }}{{ toYaml . | nindent 8 }}{{ end }}
+      {{- with .Values.podAnnotations }}
+      annotations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    spec:
+      {{- include "nosquare.podSecurity" . | nindent 6 }}
+      terminationGracePeriodSeconds: 30 # running requests get 20
+      containers:
+        - name: nosquare
+          image: {{ include "nosquare.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: [serve]
+          env:
+            - {name: NOSQUARE_BASE_URL, value: {{ required "baseURL is required, e.g. https://nosquare.example.org" .Values.baseURL | quote }}}
+            - {name: GOMEMLIMIT, value: {{ .Values.goMemoryLimit | quote }}}
+            - name: NOSQUARE_DATABASE_URL
+              valueFrom: {secretKeyRef: {name: {{ .Values.database.serverSecret.name }}, key: {{ .Values.database.serverSecret.key }}}}
+            {{- with .Values.smtp }}{{ if .host }}
+            - {name: NOSQUARE_SMTP_HOST, value: {{ .host | quote }}}
+            - {name: NOSQUARE_SMTP_PORT, value: {{ .port | quote }}}
+            - {name: NOSQUARE_SMTP_TLS, value: {{ .tls | quote }}}
+            - {name: NOSQUARE_MAIL_FROM, value: {{ required "smtp.from is required with smtp.host" .from | quote }}}
+            {{- if .secret }}
+            - name: NOSQUARE_SMTP_USERNAME
+              valueFrom: {secretKeyRef: {name: {{ .secret }}, key: username}}
+            - name: NOSQUARE_SMTP_PASSWORD
+              valueFrom: {secretKeyRef: {name: {{ .secret }}, key: password}}
+            {{- end }}{{ end }}{{ end }}
+            {{- range $name, $value := .Values.settings }}
+            - {name: {{ $name }}, value: {{ $value | toString | quote }}}
+            {{- end }}
+          ports:
+            - {name: http, containerPort: 8080}
+            - {name: ops, containerPort: 9090}
+          readinessProbe:
+            httpGet: {path: /readyz, port: ops}
+            periodSeconds: 5
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet: {path: /healthz, port: ops}
+            periodSeconds: 20
+            timeoutSeconds: 3
+            failureThreshold: 5
+          resources: {{- toYaml .Values.resources | nindent 12 }}
+          securityContext: {{- include "nosquare.containerSecurity" . | nindent 12 }}
+      {{- with .Values.priorityClassName }}
+      priorityClassName: {{ . }}
+      {{- end }}
+      {{- with .Values.nodeSelector }}
+      nodeSelector: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.tolerations }}
+      tolerations: {{- toYaml . | nindent 8 }}
+      {{- end }}
+      {{- with .Values.affinity }}
+      affinity: {{- toYaml . | nindent 8 }}
+      {{- end }}

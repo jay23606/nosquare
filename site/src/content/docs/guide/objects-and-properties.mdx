@@ -1,0 +1,71 @@
+---
+title: Furniture and properties
+description: Put shelves, benches and your own objects into a room, and record facts such as triple glazing.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import list from '../../../generated/object-list.txt?raw';
+import walls from '../../../generated/object-walls.txt?raw';
+import added from '../../../generated/object-add.txt?raw';
+import recorded from '../../../generated/prop-set.txt?raw';
+import crate from '../../../../samples/objects/crate-shelf.yaml?raw';
+
+Walls, doors and pipes are measured. Two more things make a model useful: what stands in the rooms, and what you know about the parts.
+
+## Put a shelf into a room
+
+The program knows a few pieces of furniture. Sizes are parameters.
+
+```sh
+nosquare object list
+```
+
+<Code code={list} lang="text" wrap />
+
+An object stands at a wall, at a distance from a corner. The corners have numbers:
+
+```sh
+nosquare object walls --room r-study
+```
+
+<Code code={walls} lang="text" wrap />
+
+```sh
+nosquare object add shelf --room r-study --wall 4-1 --from-corner 4 --distance 300 \
+  --set width=900,depth=300,height=1800,shelves=6
+```
+
+<Code code={added} lang="text" wrap />
+
+`nosquare check` tells you when an object goes through a wall, blocks a door or stands in another one. In the drawings, objects appear with `--furniture`.
+
+## Build your own
+
+The bench you made yourself is not in the list. A template describes it with simple parts: boxes, boards, wedges, cylinders, tubes and prisms. It is data, not a program, so a template from somebody else can do no harm.
+
+<Code code={crate} lang="yaml" title="crate-shelf.yaml" wrap />
+
+```sh
+nosquare object save crate-shelf crate-shelf.yaml   # checks it and keeps it in the building
+nosquare object view crate-shelf                    # a small picture, to compare with a photo
+```
+
+An AI agent with the [skill](../claude-code/) can write such a template from a photo and one known length. Sizes read from a photo are stored as estimates.
+
+## Record what you know
+
+Windows have glazing, doors have a fire rating, a boiler has a year. These are properties:
+
+```sh
+nosquare prop set op-kitchen-south glazing=triple
+```
+
+<Code code={recorded} lang="text" wrap />
+
+- `nosquare prop set --type window --room Kitchen glazing=double` sets many at once.
+- `nosquare prop list --known` shows the keys the program knows. Your own keys are kept as well.
+- `nosquare export csv` writes a table for a spreadsheet.
+
+A property has a source and a date, like a measurement. The latest one counts, and the older one stays in the history. In the [viewer](../viewer/) you can colour the building by a property and filter by its value.
+
+This is no inventory: there are no prices, quantities or receipts.

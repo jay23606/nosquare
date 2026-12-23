@@ -1,0 +1,49 @@
+---
+title: Survey with Claude Code
+description: Install the skill, start the agent in the building folder and talk.
+---
+
+import { Code } from '@astrojs/starlight/components';
+import dictation from '../../../generated/dictation.txt?raw';
+
+The skill teaches an AI agent the survey procedure. It comes with the program, in the matching version.
+
+```sh
+nosquare init my-house --name "My house"
+nosquare skill install my-house
+cd my-house
+claude
+```
+
+The second command copies the skill to `my-house/.claude/skills/nosquare`. Repeat it after an update of the program.
+
+## Start with a plan
+
+Drop a photo of the floor plan into the session, or describe the house:
+
+> This is the ground floor. Kitchen, living room, hall, small bathroom under the stairs. The door between kitchen and living room is gone, there is only an opening.
+
+The agent lists rooms and openings and waits for your yes. Then it writes the files and gives you the measuring sheet. Check the plan on the sheet first: a wrong door is easy to fix now and annoying later.
+
+## Dictate
+
+> Kitchen: 370, 196, 370, 197, 419, 420, height 245
+
+Values without a name go around the room, corner 1 to 2 first, then the diagonals. The program sorts them, not the AI:
+
+<Code code={dictation} lang="text" />
+
+The agent reads this back. Only after your yes is it stored. If a value is ambiguous, you are asked which one you meant. English and German are understood.
+
+## Ask
+
+- "Which rooms are not finished?"
+- "What should I measure next, I have ten minutes?"
+- "Which valve do I close for the washbasin upstairs?"
+- "The floor in the bedroom has always been sloping, that is fine."
+
+The last one is recorded as a confirmed finding, with your reason and the date.
+
+## Other agents
+
+The skill is plain text and every command can answer in JSON with `--json`. An agent that can run commands and read Markdown can use it. Only Claude Code has a ready-made installation.

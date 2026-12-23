@@ -1,0 +1,6 @@
+building:
+  id: "bldg-main"
+  name: "My house"
+  datum: {point: "p-kitchen-1", x_axis_to: "p-kitchen-2", storey: "s-ground"}
+storeys:
+  - {id: "s-ground", name: "Ground floor"}

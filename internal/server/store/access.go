@@ -1,0 +1,122 @@
+package store
+
+import (
+	"context"
+	"time"
+)
+
+// AccessRequest is what somebody without an account sent.
+type AccessRequest struct {
+	ID, Email, Name, Company, Message, Locale, Status string
+	CreatedAt                                         time.Time
+	HasAccount                                        bool
+}
+
+const requestColumns = `r.id, r.email, r.name, r.company, r.message, r.locale, r.status, r.created_at,
+	exists (select from accounts a where a.email = r.email)`
+
+// AskForAccess stores a request. A second one from the same address changes nothing and is not reported.
+func (t *Tx) AskForAccess(ctx context.Context, r AccessRequest) error {
+	return t.exec(ctx, `insert into access_requests (id, email, name, company, message, locale) values ($1, $2, $3, $4, $5, $6)
+		on conflict do nothing`, NewID(), r.Email, r.Name, r.Company, r.Message, r.Locale)
+}
+
+// AccessRequests returns the open ones first, then what was decided lately.
+func (t *Tx) AccessRequests(ctx context.Context) ([]AccessRequest, error) {
+	return collect[AccessRequest](ctx, t, `select `+requestColumns+` from access_requests r
+		order by r.status <> 'pending', coalesce(r.decided_at, r.created_at) desc limit 200`)
+}
+
+// Asked tells whether a request of the current account waits for a decision.
+func (t *Tx) Asked(ctx context.Context, email string) (asked bool, err error) {
+	err = t.tx.QueryRow(ctx, `select exists (select from access_requests where status = 'pending' and email = $1)`, email).Scan(&asked)
+	return asked, err
+}
+
+// OpenRequests counts the requests that wait for a decision.
+func (t *Tx) OpenRequests(ctx context.Context) (count int, err error) {
+	err = t.tx.QueryRow(ctx, `select count(*) from access_requests where status = 'pending'`).Scan(&count)
+	return count, err
+}
+
+// Decide closes an open request.
+func (t *Tx) Decide(ctx context.Context, id string, approve bool) (AccessRequest, error) {
+	status := "rejected"
+	if approve {
+		status = "approved"
+	}
+	return single[AccessRequest](ctx, t, `update access_requests r set status = $2, decided_at = now(), decided_by = $3
+		where r.id = $1 and r.status = 'pending' returning `+requestColumns, id, status, t.actor.account)
+}
+
+// Accounts lists all accounts for an administrator, without anything about their buildings.
+func (t *Tx) Accounts(ctx context.Context) ([]Person, error) {
+	return collect[Person](ctx, t, `select `+personColumns+` from accounts where app_is_admin() order by created_at desc, id desc limit 1000`)
+}
+
+// Administer changes status and limit of an account.
+func (t *Tx) Administer(ctx context.Context, account, status string, limit *int) error {
+	var done bool
+	if err := t.tx.QueryRow(ctx, `select administer_account($1, $2, $3)`, account, status, limit).Scan(&done); err != nil {
+		return err
+	}
+	if !done {
+		return ErrNotFound
+	}
+	return nil
+}
+
+// Counts describe the size of the instance.
+type Counts struct{ Accounts, Buildings, StoredBytes int64 }
+
+// InstanceCounts are for the metrics.
+func (t *Tx) InstanceCounts(ctx context.Context) (Counts, error) {
+	return single[Counts](ctx, t, `select accounts, buildings, stored_bytes from instance_counts()`)
+}
+
+// AuditEntry is one line of the audit log.
+type AuditEntry struct {
+	At                             time.Time
+	Actor, Action, Target, TraceID string
+	Details                        map[string]string
+}
+
+// Audit records what the actor of this transaction did. The entry exists if and only if the step itself is committed.
+func (t *Tx) Audit(ctx context.Context, origin Origin, building, action, target string, details map[string]string) error {
+	if details == nil {
+		details = map[string]string{}
+	}
+	account := t.actor.account
+	if account == "" {
+		account = origin.Account
+	}
+	return t.exec(ctx, `insert into audit_log (id, actor_kind, actor_id, building_id, action, target, trace_id, network, details)
+		values ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+		NewID(), t.actor.Kind(), null(account), null(building), action, target, origin.TraceID, origin.Network, details)
+}
+
+// Origin is where a request came from. The network is shortened, so it does not identify a person.
+type Origin struct {
+	TraceID, Network string
+	Account          string // only for the sign-in procedure, which has no account yet
+}
+
+// AuditLog returns the latest entries of a building; owners only.
+func (t *Tx) AuditLog(ctx context.Context, building string, limit int) ([]AuditEntry, error) {
+	return collect[AuditEntry](ctx, t, `select l.at, coalesce(nullif(a.name, ''), a.email, ''), l.action, l.target, l.trace_id, l.details
+		from audit_log l left join accounts a on a.id = l.actor_id where l.building_id = $1 order by l.at desc, l.id desc limit $2`,
+		building, limit)
+}
+
+// OwnLog returns everything in the log that the current account has done.
+func (t *Tx) OwnLog(ctx context.Context) ([]AuditEntry, error) {
+	return collect[AuditEntry](ctx, t, `select l.at, '', l.action, l.target, l.trace_id, l.details
+		from audit_log l where l.actor_id = $1 order by l.at desc, l.id desc`, t.actor.account)
+}
+
+func null(text string) *string {
+	if text == "" {
+		return nil
+	}
+	return &text
+}

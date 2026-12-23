@@ -1,0 +1,70 @@
+{{define "head"}}{{if .Asset "viewer.js"}}<script type="module" src="{{.Asset "viewer.js"}}"></script>{{end}}{{end}}
+{{define "main"}}{{$b := .Data.Building}}<div class="page">
+<div class="head">
+  <div><h1>{{$b.Name}}</h1>
+    <p class="muted small">{{.Data.Shown.Info.Storeys}} {{.T "buildings.storeys"}} · {{.Data.Shown.Info.Rooms}} {{.T "buildings.rooms"}} · {{.Area .Data.Shown.Info.NetArea 1}} {{.T "building.area"}} · {{.Data.Shown.Info.Observations}} {{.T "building.observations"}}</p></div>
+  <div class="pair"><a class="btn" href="/buildings/{{$b.ID}}/view{{if not .Data.Head}}?version={{.Data.Shown.ID}}{{end}}">{{.T "building.full"}}</a>
+    {{if $b.CanWrite}}<a class="btn primary" href="/buildings/{{$b.ID}}/new">{{.T "upload.version"}}</a>{{end}}</div>
+</div>
+{{if not .Data.Head}}<div class="notice"><p>{{.T "building.old" "seq" (print .Data.Shown.Seq)}} <a href="/buildings/{{$b.ID}}">{{.T "building.to_head"}}</a></p></div>{{end}}
+{{if or .Data.Shown.Info.Undetermined .Data.Shown.Info.Suspects}}<div class="notice">
+  {{with .Data.Shown.Info.Undetermined}}<p>{{.}} {{$.T "building.undetermined"}}</p>{{end}}{{with .Data.Shown.Info.Suspects}}<p>{{.}} {{$.T "building.suspects"}}</p>{{end}}</div>{{end}}
+<div class="stage">{{if .Asset "viewer.js"}}<nosquare-viewer src="{{.Data.Source}}" lang="{{.Language}}"></nosquare-viewer>{{else}}<p class="muted">{{.T "building.no_viewer"}}</p>{{end}}</div>
+<div class="columns">
+<section class="card" id="versions">
+  <h2>{{.T "versions.title"}}</h2>
+  <ul class="rows">{{range .Data.Versions}}
+    <li><div class="grow"><strong>{{$.T "versions.number" "seq" (print .Seq)}}</strong>
+        {{if eq .ID $b.HeadID}}<span class="badge">{{$.T "versions.present"}}</span>{{end}}{{if .Pinned}} <span class="badge">{{$.T "versions.pinned"}}</span>{{end}}{{if and (eq .ID $.Data.Shown.ID) (not $.Data.Head)}} <span class="badge">{{$.T "versions.shown"}}</span>{{end}}
+        {{if .Message}}<p>{{.Message}}</p>{{end}}
+        <small><time datetime="{{$.Machine .CreatedAt}}">{{$.Date .CreatedAt}}</time>{{if .Author}} {{$.T "versions.by"}} {{.Author}}{{end}}{{with .Client}} {{$.T "versions.with"}} {{.}}{{end}}</small></div>
+      <details class="menu"><summary class="btn small">{{$.T "versions.more"}}</summary><div class="card">
+        {{if ne .ID $.Data.Shown.ID}}<a href="/buildings/{{$b.ID}}?version={{.ID}}">{{$.T "versions.show"}}</a>{{end}}
+        <a href="/api/v1/buildings/{{$b.ID}}/versions/{{.ID}}/archive" download>{{$.T "versions.download"}}</a>
+        {{if $b.CanWrite}}<form method="post" action="/buildings/{{$b.ID}}/versions/{{.ID}}"><input type="hidden" name="head" value="{{$b.HeadID}}">
+          {{if ne .ID $b.HeadID}}<button name="action" value="restore">{{$.T "versions.restore"}}</button>{{end}}
+          {{if .Pinned}}<button name="action" value="unpin">{{$.T "versions.unpin"}}</button>{{else}}<button name="action" value="pin">{{$.T "versions.pin"}}</button>
+          {{if ne .ID $b.HeadID}}<button class="danger" name="action" value="delete" data-confirm="{{$.T "versions.confirm_delete"}}">{{$.T "versions.delete"}}</button>{{end}}{{end}}</form>{{end}}
+      </div></details></li>{{end}}
+  </ul>
+</section>
+<div class="pile">
+<section class="card" id="members">
+  <h2>{{.T "members.title"}}</h2>
+  {{if .Data.Invited}}<div class="notice good" role="status"><p>{{.T "members.sent"}}</p></div>{{end}}
+  <ul class="rows">{{range .Data.Members}}{{$me := eq .AccountID $.Person.ID}}
+    <li><div class="grow"><strong>{{or .Name .Email}}</strong>{{if $me}} <span class="badge">{{$.T "members.you"}}</span>{{end}}<small>{{.Email}} · {{$.T (print "role." .Role)}}</small></div>
+      {{if or $me (eq $b.Role "owner")}}<details class="menu"><summary class="btn small">{{$.T "versions.more"}}</summary><div class="card">
+        <form method="post" action="/buildings/{{$b.ID}}/members/{{.AccountID}}">
+          {{if eq $b.Role "owner"}}{{if ne .Role "owner"}}<button name="role" value="owner" data-confirm="{{$.T "members.confirm_owner"}}">{{$.T "members.make_owner"}}</button>{{end}}
+          {{if ne .Role "editor"}}<button name="role" value="editor">{{$.T "members.make_editor"}}</button>{{end}}
+          {{if ne .Role "viewer"}}<button name="role" value="viewer">{{$.T "members.make_viewer"}}</button>{{end}}{{end}}
+          {{if $me}}<button class="danger" name="action" value="remove" data-confirm="{{$.T "members.confirm_leave"}}">{{$.T "members.leave"}}</button>
+          {{else}}<button class="danger" name="action" value="remove" data-confirm="{{$.T "members.confirm_remove"}}">{{$.T "members.remove"}}</button>{{end}}</form></div></details>{{end}}</li>{{end}}
+    {{range .Data.Invitations}}<li><div class="grow"><strong>{{.Email}}</strong> <span class="badge">{{$.T "members.invited"}}</span><small>{{$.T (print "role." .Role)}} · {{$.T "members.until"}} <time datetime="{{$.Machine .ExpiresAt}}">{{$.Date .ExpiresAt}}</time></small></div>
+      <form method="post" action="/buildings/{{$b.ID}}/invitations/{{.ID}}/revoke"><button class="btn small">{{$.T "members.revoke"}}</button></form></li>{{end}}
+  </ul>
+  {{if $b.CanWrite}}<form method="post" action="/buildings/{{$b.ID}}/invitations" class="invite">
+    <label>{{.T "members.invite_address"}} <input type="email" name="email" required maxlength="254" autocomplete="off"></label>
+    <label>{{.T "members.role"}} <select name="role"><option value="viewer">{{.T "role.viewer"}}</option>{{if eq $b.Role "owner"}}<option value="editor">{{.T "role.editor"}}</option>{{end}}</select></label>
+    <button class="btn">{{.T "members.invite"}}</button></form>{{end}}
+</section>
+{{if .Data.MCP}}<section class="card">
+  <h2>{{.T "connections.title"}}</h2>
+  <p class="muted">{{.T "connections.one"}}</p>
+  {{template "address" .}}
+  <p class="small"><a href="/account#connections">{{.T "connections.all"}}</a></p>
+</section>{{end}}
+</div>
+{{if $b.CanWrite}}<section class="card">
+  <h2>{{.T "building.settings"}}</h2>
+  <form method="post" action="/buildings/{{$b.ID}}/name" class="stack"><label>{{.T "field.name"}} <input name="name" value="{{$b.Name}}" required maxlength="200"></label>
+    <div class="pair"><button class="btn">{{.T "building.rename"}}</button></div></form>
+  {{if eq $b.Role "owner"}}<p><a href="/buildings/{{$b.ID}}/log">{{.T "log.title"}}</a></p>
+  <form method="post" action="/buildings/{{$b.ID}}/invitations" class="stack"><input type="hidden" name="role" value="hand_over">
+    <label>{{.T "members.hand_over"}} <input type="email" name="email" required maxlength="254" autocomplete="off"></label><p class="muted">{{.T "members.hand_over_about"}}</p>
+    <div class="pair"><button class="btn">{{.T "members.hand_over_send"}}</button></div></form>
+  <p><a class="btn danger" href="/buildings/{{$b.ID}}/delete">{{.T "building.delete"}}</a></p>{{end}}
+</section>{{end}}
+</div>
+</div>{{end}}

@@ -1,0 +1,25 @@
+system: {id: "sys-flue", type: "hvac:flue", name: "Flue", names: {de: "Abgas"}, medium: "flue gas", source: "n-boiler"}
+points:
+  - id: "p-flue-1-1"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+  - id: "p-flue-1-2"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+  - id: "p-flue-1-3"
+    kind: "route"
+    placement: {host: {room: "r-kitchen", edge: ["p-kitchen-4", "p-kitchen-1"]}, anchor: "p-kitchen-1"}
+nodes:
+  - id: "n-chimney-top"
+    name: "Chimney top"
+    names: {de: "Schornsteinkopf"}
+    type: "hvac:flue_top"
+    placement: {host: {room: "r-storage", edge: ["p-storage-5", "p-storage-1"]}, anchor: "p-storage-1"}
+    ports: [{id: "in", role: "in"}]
+segments:
+  - id: "g-flue-1"
+    type: "hvac:flue_pipe"
+    from: "n-boiler/out"
+    to: "n-chimney-top/in"
+    route: [{via: "p-flue-1-1"}, {via: "p-flue-1-2"}, {via: "p-flue-1-3"}]
+    props: {core.size: [100], core.material: "stainless steel"}

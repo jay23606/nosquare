@@ -1,0 +1,33 @@
+{{- if .Values.migration.enabled }}
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: {{ include "nosquare.name" . }}-migrate
+  labels: {{- include "nosquare.labels" . | nindent 4 }}
+  {{- with .Values.migration.annotations }}
+  annotations: {{- toYaml . | nindent 4 }}
+  {{- end }}
+spec:
+  backoffLimit: 6
+  activeDeadlineSeconds: 600
+  template:
+    metadata:
+      labels:
+        {{- include "nosquare.labels" . | nindent 8 }}
+        app.kubernetes.io/component: migration
+    spec:
+      {{- include "nosquare.podSecurity" . | nindent 6 }}
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: {{ include "nosquare.image" . }}
+          imagePullPolicy: {{ .Values.image.pullPolicy }}
+          args: [db, migrate]
+          env:
+            - name: NOSQUARE_DATABASE_URL # names the role that gets the rights
+              valueFrom: {secretKeyRef: {name: {{ .Values.database.serverSecret.name }}, key: {{ .Values.database.serverSecret.key }}}}
+            - name: NOSQUARE_DATABASE_OWNER_URL
+              valueFrom: {secretKeyRef: {name: {{ .Values.database.ownerSecret.name }}, key: {{ .Values.database.ownerSecret.key }}}}
+          resources: {{- toYaml .Values.migration.resources | nindent 12 }}
+          securityContext: {{- include "nosquare.containerSecurity" . | nindent 12 }}
+{{- end }}

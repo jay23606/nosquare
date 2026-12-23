@@ -1,0 +1,59 @@
+{"id": "o-assumed-0001", "kind": "constraint", "relation": "level", "target": {"room": "r-parlour", "surface": "floor"}, "sigma": 10, "to": "s-ground", "source": "assumption"}
+{"id": "o-assumed-0002", "kind": "constraint", "relation": "level", "target": {"room": "r-corridor", "surface": "floor"}, "sigma": 10, "to": "s-ground", "source": "assumption"}
+{"id": "o-assumed-0003", "kind": "constraint", "relation": "level", "target": {"room": "r-stair-hall", "surface": "floor"}, "sigma": 10, "to": "s-ground", "source": "assumption"}
+{"id": "o-assumed-0004", "kind": "constraint", "relation": "level", "target": {"room": "r-kitchen", "surface": "floor"}, "sigma": 10, "source": "assumption"}
+{"id": "o-assumed-0005", "kind": "constraint", "relation": "level", "target": {"room": "r-washroom", "surface": "floor"}, "sigma": 10, "to": "s-ground", "source": "assumption"}
+{"id": "o-assumed-0006", "kind": "constraint", "relation": "level", "target": {"room": "r-bedroom", "surface": "floor"}, "sigma": 10, "to": "s-upper", "source": "assumption"}
+{"id": "o-assumed-0007", "kind": "constraint", "relation": "level", "target": {"room": "r-landing-upper", "surface": "floor"}, "sigma": 10, "to": "s-upper", "source": "assumption"}
+{"id": "o-assumed-0008", "kind": "constraint", "relation": "level", "target": {"room": "r-child", "surface": "floor"}, "sigma": 10, "to": "s-upper", "source": "assumption"}
+{"id": "o-assumed-0009", "kind": "constraint", "relation": "level", "target": {"room": "r-bath", "surface": "floor"}, "sigma": 10, "to": "s-upper", "source": "assumption"}
+{"id": "o-assumed-0010", "kind": "constraint", "relation": "level", "target": {"room": "r-studio", "surface": "floor"}, "sigma": 10, "to": "s-attic", "source": "assumption"}
+{"id": "o-assumed-0011", "kind": "constraint", "relation": "level", "target": {"room": "r-landing-attic", "surface": "floor"}, "sigma": 10, "to": "s-attic", "source": "assumption"}
+{"id": "o-assumed-0012", "kind": "constraint", "relation": "level", "target": {"room": "r-storage", "surface": "floor"}, "sigma": 10, "to": "s-attic", "source": "assumption"}
+{"id": "o-assumed-0013", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-parlour-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0014", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-parlour-corridor"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0015", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-parlour-stair-hall"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0016", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-parlour-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0017", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0018", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0019", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-corridor-stair-hall"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0020", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stair-hall-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0021", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stair-hall-kitchen"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0022", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stair-hall-washroom"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0023", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-stair-hall-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0024", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-kitchen-washroom"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0025", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-kitchen-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0026", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-kitchen-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0027", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-washroom-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0028", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-washroom-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0029", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-bedroom-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0030", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-bedroom-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0031", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-bedroom-landing-upper"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0032", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-bedroom-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0033", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-upper-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0034", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-upper-child"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0035", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-upper-bath"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0036", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-upper-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0037", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-child-bath"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0038", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-child-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0039", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-child-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0040", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-bath-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0041", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-bath-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0042", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-studio-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0043", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-studio-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0044", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-studio-landing-attic"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0045", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-studio-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0046", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-attic-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0047", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-attic-storage"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0048", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-landing-attic-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0049", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-storage-out-1"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0050", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-storage-out-2"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0051", "kind": "constraint", "relation": "plumb", "target": {"wall": "w-storage-out-3"}, "sigma": 5, "source": "assumption"}
+{"id": "o-assumed-0052", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x1", "p-upper-x1"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0053", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x2", "p-upper-x2"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0054", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x3", "p-upper-x3"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0055", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x4", "p-upper-x4"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0056", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x1", "p-attic-x1"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0057", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x2", "p-attic-x2"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0058", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x3", "p-attic-x3"], "sigma": 20, "source": "assumption"}
+{"id": "o-assumed-0059", "kind": "constraint", "relation": "plumb", "points": ["p-ground-x4", "p-attic-x4"], "sigma": 20, "source": "assumption"}

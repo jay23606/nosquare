@@ -1,0 +1,17 @@
+# Changelog
+
+What users notice, newest first. Versions follow [Semantic Versioning](https://semver.org/); before 1.0 a new minor version may change file formats, and says so here.
+
+## 0.1.0 (not released yet)
+
+First version.
+
+- Survey: fillable measuring sheet (PDF), dictated and typed values, advice what to measure next.
+- Geometry from measurements with a margin of error for every dimension; contradictions with the likely culprit.
+- Rooms, walls and openings from the dimension chains of a construction drawing.
+- 3D viewer in the browser, also as one file that works offline.
+- Drawings to scale: floor plans, sections, elevations, site, rooms, building services, structure, as PDF, SVG and DXF.
+- Pipes, cables and valves as a network: what shuts off what.
+- Properties such as glazing, and free objects such as shelves from templates.
+- Optional server for several people: sign-in by mail link, sharing with roles, versions, export and deletion, and a connection for AI clients (MCP). With Docker Compose and a Helm chart.
+- Skill for AI agents. Messages in English and German.

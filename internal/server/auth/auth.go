@@ -1,0 +1,349 @@
+// Package auth signs people in: by a link in a mail, by the code in the same mail, or by a link that the operator
+// prints on the host. See docs/server.md, section 4.
+package auth
+
+import (
+	"context"
+	"crypto/rand"
+	"encoding/base64"
+	"encoding/hex"
+	"errors"
+	"net/url"
+	"slices"
+	"strings"
+	"time"
+	"unicode/utf8"
+
+	"github.com/layer87-labs/nosquare/internal/server/config"
+	"github.com/layer87-labs/nosquare/internal/server/i18n"
+	"github.com/layer87-labs/nosquare/internal/server/store"
+)
+
+const (
+	linkValid       = 15 * time.Minute
+	consoleValid    = 10 * time.Minute
+	SessionIdle     = 30 * 24 * time.Hour
+	SessionAbsolute = 90 * 24 * time.Hour
+	InvitationValid = 7 * 24 * time.Hour
+	approvalValid   = 24 * time.Hour
+)
+
+var (
+	// ErrTooMany means that a limit for mails or requests is reached.
+	ErrTooMany = errors.New("too many requests")
+	// ErrInvalid covers a used, expired, wrong or foreign link or code. The caller learns no more than that.
+	ErrInvalid = errors.New("the link or code is not valid")
+)
+
+// Service signs people in.
+type Service struct {
+	Store  *store.Store
+	Config config.Config
+	Kick   func() // tells the outbox that there is mail
+	Rates  Rates
+}
+
+// Rates limit what a stranger can cause.
+type Rates struct {
+	MailsPerAddress, MailsPerAddressDay int // from one network, in 15 minutes and in a day
+	MailsPerAddressTotal                int // from everywhere, in a day
+	MailsPerNetwork                     int // for all addresses, in an hour
+	RequestsPerNetwork                  int // for access, in a day
+	MailsToStranger                     int // invitations to one address, in a day
+}
+
+// DefaultRates are the limits of docs/server.md, section 3.
+var DefaultRates = Rates{MailsPerAddress: 3, MailsPerAddressDay: 10, MailsPerAddressTotal: 30, MailsPerNetwork: 10, RequestsPerNetwork: 10, MailsToStranger: 3}
+
+// Secret returns 32 random bytes as text for a link or a cookie.
+func Secret() string {
+	var b [32]byte
+	rand.Read(b[:]) // never fails
+	return base64.RawURLEncoding.EncodeToString(b[:])
+}
+
+// without letters and digits that look alike; 32 characters, so every random byte maps without bias
+const codeAlphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+
+func newCode() string {
+	var b [8]byte
+	rand.Read(b[:])
+	for i := range b {
+		b[i] = codeAlphabet[b[i]%32]
+	}
+	return string(b[:])
+}
+
+// codeHash binds a code to the address and the browser. The browser secret is not in the database, so a copy of the
+// database does not help to find the code.
+func codeHash(email, browser, code string) []byte {
+	code = strings.Map(func(c rune) rune {
+		if c == ' ' || c == '-' {
+			return -1
+		}
+		return c
+	}, strings.ToUpper(code))
+	return store.Hash(email + "\n" + browser + "\n" + code)
+}
+
+func addressBucket(kind, email string) string {
+	return kind + ":" + hex.EncodeToString(store.Hash(email))
+}
+
+// RequestLink starts a sign-in and returns the secret for a cookie of the browser that asked. Nothing here looks at
+// whether the address has an account: the same statements run for every address, and the outbox decides later whether
+// a mail is sent. So neither the answer nor its timing tells who has an account.
+func (s *Service) RequestLink(ctx context.Context, origin store.Origin, email, language, next string) (string, error) {
+	link, browser, code := Secret(), Secret(), newCode()
+	err := s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		// Mostly counted for address and network together: a stranger who asks for links to somebody's address uses up
+		// the stranger's own share, not the one of the person who wants to sign in.
+		address := addressBucket("sign-in", email)
+		here := address + "@" + origin.Network
+		ok, err := tx.Allow(ctx,
+			store.Rate{Bucket: here, Limit: s.Rates.MailsPerAddress, Window: 15 * time.Minute},
+			store.Rate{Bucket: here, Limit: s.Rates.MailsPerAddressDay, Window: 24 * time.Hour},
+			store.Rate{Bucket: address, Limit: s.Rates.MailsPerAddressTotal, Window: 24 * time.Hour},
+			store.Rate{Bucket: "sign-in-network:" + origin.Network, Limit: s.Rates.MailsPerNetwork, Window: time.Hour})
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return ErrTooMany
+		}
+		if err := tx.CreateLoginToken(ctx, store.LoginToken{
+			Email: email, TokenHash: store.Hash(link), CodeHash: codeHash(email, browser, code), BrowserHash: store.Hash(browser),
+			NextPath: LocalPath(next), Valid: linkValid,
+		}); err != nil {
+			return err
+		}
+		return tx.Queue(ctx, store.Mail{
+			Kind: store.MailSignIn, Recipient: email, TraceID: origin.TraceID,
+			Subject: i18n.T(language, "mail.sign_in.subject", "instance", s.Config.InstanceName),
+			Body: i18n.T(language, "mail.sign_in.body", "instance", s.Config.InstanceName, "host", s.Config.BaseURL.Host,
+				"link", s.linkURL(link), "code", code[:4]+"-"+code[4:]),
+		}, linkValid)
+	})
+	if err != nil {
+		return "", err
+	}
+	s.Kick()
+	return browser, nil
+}
+
+func (s *Service) linkURL(secret string) string {
+	return s.Config.BaseURL.String() + "/sign-in/link?token=" + url.QueryEscape(secret)
+}
+
+// Inspect says whether a link can be used by this browser. It changes nothing.
+func (s *Service) Inspect(ctx context.Context, link, browser string) (state store.LinkState, err error) {
+	err = s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		state, err = tx.InspectLink(ctx, store.Hash(link), store.Hash(browser))
+		return err
+	})
+	return state, err
+}
+
+// SignedIn is a new session.
+type SignedIn struct {
+	Secret string // for the session cookie
+	Next   string // where the person wanted to go, may be empty
+}
+
+// ByLink signs in with a link. browser is the cookie of the browser that asked for it.
+func (s *Service) ByLink(ctx context.Context, origin store.Origin, link, browser, hint, language string) (result SignedIn, err error) {
+	err = s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		redeemed, err := tx.RedeemLink(ctx, store.Hash(link), store.Hash(browser))
+		if errors.Is(err, store.ErrNotFound) {
+			return ErrInvalid
+		} else if err != nil {
+			return err
+		}
+		result, err = s.signIn(ctx, tx, origin, redeemed, hint, language)
+		return err
+	})
+	return result, err
+}
+
+// ByCode signs in with the code from the mail, typed into the browser that asked for it.
+func (s *Service) ByCode(ctx context.Context, origin store.Origin, code, browser, hint, language string) (result SignedIn, err error) {
+	valid := false
+	err = s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		redeemed, ok, err := tx.TryCode(ctx, store.Hash(browser), func(email string) []byte { return codeHash(email, browser, code) })
+		if err != nil || !ok {
+			return err // nil commits the failed attempt
+		}
+		valid = true
+		result, err = s.signIn(ctx, tx, origin, redeemed, hint, language)
+		return err
+	})
+	if err == nil && !valid {
+		err = ErrInvalid
+	}
+	return result, err
+}
+
+func (s *Service) signIn(ctx context.Context, tx *store.Tx, origin store.Origin, r store.Redeemed, hint, language string) (SignedIn, error) {
+	if ok, err := s.maySignIn(ctx, tx, r.Email); err != nil {
+		return SignedIn{}, err
+	} else if !ok {
+		return SignedIn{}, ErrInvalid
+	}
+	reopened, err := tx.ReopenAccount(ctx, r.Email)
+	if err != nil {
+		return SignedIn{}, err
+	}
+	person, err := tx.EnsureAccount(ctx, r.Email, "", "", language, s.newLimit(r.Email))
+	if err != nil {
+		return SignedIn{}, err
+	}
+	if reopened {
+		origin.Account = person.ID
+		if err := tx.Audit(ctx, origin, "", "account.reopen", "", nil); err != nil {
+			return SignedIn{}, err
+		}
+	}
+	if slices.Contains(s.Config.AdminEmails, r.Email) && !person.IsAdmin {
+		if err := tx.SyncAdmins(ctx, s.Config.AdminEmails); err != nil {
+			return SignedIn{}, err
+		}
+	}
+	way := "mail"
+	if r.Console {
+		way = "console" // made on the host, not by the person
+	}
+	secret := Secret()
+	if err := tx.CreateSession(ctx, person.ID, store.Hash(secret), hint, SessionAbsolute); err != nil {
+		return SignedIn{}, err
+	}
+	origin.Account = person.ID
+	return SignedIn{secret, r.NextPath}, tx.Audit(ctx, origin, "", "session.create", hint, map[string]string{"way": way})
+}
+
+// newLimit is for accounts that nobody has approved: whoever was invited may work with that building, but not go on from
+// there with buildings and invitations of their own.
+func (s *Service) newLimit(email string) *int {
+	if s.Config.Registration == config.Open || slices.Contains(s.Config.AdminEmails, email) {
+		return nil
+	}
+	return &s.Config.Limits.BuildingsInvited
+}
+
+func (s *Service) maySignIn(ctx context.Context, tx *store.Tx, email string) (bool, error) {
+	known, may, err := tx.MaySignIn(ctx, email)
+	if err != nil || may {
+		return may, err
+	}
+	return !known && (s.Config.Registration == config.Open || slices.Contains(s.Config.AdminEmails, email)), nil
+}
+
+// MayReceive decides for the outbox whether a sign-in mail goes out.
+func (s *Service) MayReceive(ctx context.Context, tx *store.Tx, email string) (bool, error) {
+	return s.maySignIn(ctx, tx, email)
+}
+
+// ConsoleLink creates a link for the operator of the host. It works in any browser, once, for 10 minutes, and creates
+// the account if there is none. That it was created is in the audit log.
+func (s *Service) ConsoleLink(ctx context.Context, email string) (string, error) {
+	link := Secret()
+	err := s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		person, err := tx.EnsureAccount(ctx, email, "", "", i18n.Languages[0], nil)
+		if err != nil {
+			return err
+		}
+		if person.Status == "disabled" {
+			return errors.New("this account is disabled")
+		}
+		if err := tx.CreateLoginToken(ctx, store.LoginToken{Email: email, Console: true, TokenHash: store.Hash(link), Valid: consoleValid}); err != nil {
+			return err
+		}
+		return tx.Audit(ctx, store.Origin{Account: person.ID}, "", "login_link.create", "console", nil)
+	})
+	return s.linkURL(link), err
+}
+
+// AskForAccess stores the request form of somebody without an account. The answer is the same for every address.
+func (s *Service) AskForAccess(ctx context.Context, origin store.Origin, r store.AccessRequest) error {
+	return s.Store.As(ctx, store.Anonymous, func(tx *store.Tx) error {
+		ok, err := tx.Allow(ctx,
+			store.Rate{Bucket: addressBucket("access", r.Email), Limit: 3, Window: 24 * time.Hour},
+			store.Rate{Bucket: "access-network:" + origin.Network, Limit: s.Rates.RequestsPerNetwork, Window: 24 * time.Hour})
+		if err != nil {
+			return err
+		}
+		if !ok {
+			return ErrTooMany
+		}
+		return tx.AskForAccess(ctx, r)
+	})
+}
+
+// Decide approves or rejects a request on behalf of an administrator. Approval creates the account and sends a mail;
+// a rejection is silent.
+func (s *Service) Decide(ctx context.Context, admin store.Actor, origin store.Origin, id string, approve bool) error {
+	err := s.Store.As(ctx, admin, func(tx *store.Tx) error {
+		r, err := tx.Decide(ctx, id, approve)
+		if err != nil {
+			return err
+		}
+		action := "access.reject"
+		if approve {
+			action = "access.approve"
+			person, err := tx.EnsureAccount(ctx, r.Email, r.Name, r.Company, r.Locale, nil)
+			if err != nil {
+				return err
+			}
+			if person.BuildingLimit != nil && *person.BuildingLimit <= s.Config.Limits.BuildingsInvited { // so far only invited
+				if err := tx.Administer(ctx, person.ID, person.Status, nil); err != nil {
+					return err
+				}
+			}
+			if err := tx.Queue(ctx, store.Mail{
+				Kind: store.MailApproval, Recipient: r.Email, TraceID: origin.TraceID,
+				Subject: i18n.T(r.Locale, "mail.approval.subject", "instance", s.Config.InstanceName),
+				Body: i18n.T(r.Locale, "mail.approval.body", "instance", s.Config.InstanceName, "host", s.Config.BaseURL.Host,
+					"link", s.Config.BaseURL.String()+"/sign-in"),
+			}, approvalValid); err != nil {
+				return err
+			}
+		}
+		return tx.Audit(ctx, origin, "", action, id, nil)
+	})
+	if err == nil {
+		s.Kick()
+	}
+	return err
+}
+
+// Session returns who a session cookie belongs to.
+func (s *Service) Session(ctx context.Context, secret string) (session store.Session, person store.Person, err error) {
+	err = s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		session, person, err = tx.FindSession(ctx, store.Hash(secret), SessionIdle)
+		return err
+	})
+	return session, person, err
+}
+
+// End revokes the session of a secret, if there is one.
+func (s *Service) End(ctx context.Context, secret string) error {
+	return s.Store.As(ctx, store.Auth, func(tx *store.Tx) error {
+		session, person, err := tx.FindSession(ctx, store.Hash(secret), SessionIdle)
+		if err == nil {
+			err = tx.RevokeSession(ctx, person.ID, session.ID)
+		}
+		if errors.Is(err, store.ErrNotFound) {
+			return nil
+		}
+		return err
+	})
+}
+
+// LocalPath returns a path on this instance, or "" for anything that could lead elsewhere.
+func LocalPath(path string) string {
+	u, err := url.Parse(path)
+	if err != nil || u.IsAbs() || u.Host != "" || len(path) > 3000 || !strings.HasPrefix(path, "/") ||
+		strings.HasPrefix(path, "//") || strings.ContainsAny(path, "\\\r\n\t\x00") || !utf8.ValidString(path) {
+		return ""
+	}
+	return path
+}

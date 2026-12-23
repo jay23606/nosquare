@@ -1,0 +1,20 @@
+storey: {id: "s-cellar", outline: ["p-cellar-0-0", "p-cellar-3-0", "p-cellar-3-4", "p-cellar-0-4"]}
+rooms:
+  - id: "r-cellar"
+    name: "r-cellar"
+    type: "core:room"
+    lod: 1
+    boundary: ["p-cellar-0d3-0d3", "p-cellar-2d7-0d3", "p-cellar-2d7-3d7", "p-cellar-0d3-3d7"]
+    floor: {surface: "level"}
+    ceiling: {surface: "level"}
+walls: []
+openings: []
+points:
+  - {id: "p-cellar-0-0", kind: "corner"}
+  - {id: "p-cellar-3-0", kind: "corner"}
+  - {id: "p-cellar-3-4", kind: "corner"}
+  - {id: "p-cellar-0-4", kind: "corner"}
+  - {id: "p-cellar-0d3-0d3", kind: "corner"}
+  - {id: "p-cellar-2d7-0d3", kind: "corner"}
+  - {id: "p-cellar-2d7-3d7", kind: "corner"}
+  - {id: "p-cellar-0d3-3d7", kind: "corner"}

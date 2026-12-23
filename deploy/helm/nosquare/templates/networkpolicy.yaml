@@ -1,0 +1,44 @@
+{{- if .Values.networkPolicy.enabled }}
+{{- $p := .Values.networkPolicy }}
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: {{ include "nosquare.name" . }}
+  labels: {{- include "nosquare.labels" . | nindent 4 }}
+spec:
+  podSelector:
+    matchLabels:
+      {{- include "nosquare.selector" . | nindent 6 }}
+      app.kubernetes.io/component: server
+  policyTypes: [Ingress, Egress]
+  ingress:
+    - ports: [{port: http}]
+      {{- with $p.ingressFrom }}
+      from: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- with $p.metricsFrom }}
+    - ports: [{port: ops}]
+      from: {{- toYaml . | nindent 8 }}
+    {{- end }}
+  egress:
+    - ports: [{port: 53, protocol: UDP}, {port: 53, protocol: TCP}]
+    - ports: [{port: {{ $p.database.port }}}]
+      {{- with $p.database.to }}
+      to: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- if .Values.smtp.host }}
+    - ports: [{port: {{ .Values.smtp.port }}}]
+      {{- with $p.smtp.to }}
+      to: {{- toYaml . | nindent 8 }}
+      {{- end }}
+    {{- end }}
+    {{- if $p.https }}
+    - ports: [{port: 443}]
+      to:
+        - ipBlock:
+            cidr: 0.0.0.0/0
+            except: [10.0.0.0/8, 100.64.0.0/10, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16]
+        - ipBlock:
+            cidr: 2000::/3
+    {{- end }}
+{{- end }}
