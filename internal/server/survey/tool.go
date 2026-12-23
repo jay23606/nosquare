@@ -34,6 +34,8 @@ const (
 	ToolAdd     = "add"
 	ToolImport  = "import"
 	ToolEdit    = "edit"
+	ToolCreate  = "create" // without files: makes them
+	ToolPlan    = "plan"
 	// for pages, see paper.go
 	ToolOutline  = "outline"
 	ToolSheet    = "sheet"
@@ -106,6 +108,8 @@ func (j *job) tool(ctx context.Context, files map[string][]byte) (*Result, error
 		return j.importSheet(ctx, now)
 	case ToolEdit:
 		return j.edit(ctx, now)
+	case ToolPlan:
+		return j.plan(ctx, now)
 	case ToolOutline:
 		return j.outline(ctx, now)
 	case ToolSheet:
