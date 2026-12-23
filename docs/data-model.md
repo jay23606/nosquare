@@ -233,7 +233,24 @@ Every object with an id can carry properties. `registry/types/properties.yaml` l
 
 A property is written in `props` of the model or, better, as an observation: that has a source, a date and a history. The observation wins, a later one replaces an earlier one, and `null` says that nobody knows (it also takes back a value of the model or type). `nosquare prop set --type window --room Kitchen glazing=double` writes observations, `nosquare obs parse "all windows in the kitchen are double glazed"` proposes that command, `nosquare export csv` writes a table. `core.risers` and `core.stringers` change the solids of a stair.
 
-This is not an inventory: no quantities, prices or documents.
+Prices and documents are not kept.
+
+### Counted fittings and the bill of quantities
+
+Not everything that exists is worth placing. `model/fittings.yaml` says how many units of a type a room has:
+
+```yaml
+# model/fittings.yaml (invented)
+fittings:
+  - {id: "fit-kitchen-socket", type: "elec:socket", room: "r-kitchen", count: 3, gangs: 2, source: "survey"}
+  - {id: "fit-kitchen-switch", type: "elec:switch", room: "r-kitchen", count: 1, props: {core.switch_kind: "series"}, source: "survey"}
+```
+
+The first entry is three double sockets: six sockets in three frames. `gangs` exists for sockets, switches, data outlets and KNX push buttons; each of them has a cover frame unless `core.cover_frame` is `false`. A frame that mixes a socket and a switch can only be said with placed nodes (`gang`). An entry counts what is **not** placed in the plan; when a room has both of a type, the list says so.
+
+`nosquare quantities` adds up openings, placed nodes, counted entries, frames and room surfaces, filtered by storey, room, type or property. Every line says how much of it was measured, read from a plan or assumed. A size that nobody measured is `?`, never a standard size, and what an order would need and is not recorded is listed with its count. `nosquare count set` writes entries; `nosquare obs parse "kitchen: three double sockets, one double rocker"` proposes the commands.
+
+How the numbers are formed: openings whose width, height and sill differ by no more than 10 mm are one line, which says from how much to how much. The wall area is the girth times the clear height under a level ceiling (clear height within 50 mm); otherwise ceiling and floor are followed edge by edge along the outline, and a room whose ceiling does not reach all the way round has no wall area. Openings are taken off. The skirting board is the girth less doors and passages, and less every other opening whose bottom is less than 60 mm above the floor of that room.
 
 ### Free objects
 
