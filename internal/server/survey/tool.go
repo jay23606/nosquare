@@ -19,6 +19,7 @@ import (
 	"github.com/layer87-labs/nosquare/geometry"
 	"github.com/layer87-labs/nosquare/storage"
 	"github.com/layer87-labs/nosquare/survey"
+	"github.com/layer87-labs/nosquare/todo"
 )
 
 // What AI clients ask about a building or change in it. All of it reads files of strangers, so it runs in the process of
@@ -44,6 +45,10 @@ const (
 	// see quantities.go
 	ToolQuantities = "quantities"
 	ToolCounted    = "counted" // the same for a page or as a file
+	// see entries.go
+	ToolTodo  = "todo"
+	ToolList  = "list" // the same for a page or as a file
+	ToolEntry = "entry"
 )
 
 // Tool is one question or change.
@@ -52,7 +57,8 @@ type Tool struct {
 	Args     []byte // JSON, one of the types below
 	Language string
 	By, Time string
-	// Confirmed takes values far from what was expected.
+	Via      string // ToolEntry: which way it came: browser or ai
+	// Confirmed takes values far from what was expected, and changes entries of the to-do list.
 	Confirmed bool
 	Newer     map[string][]byte // ToolCompare: the state to compare with
 	Sheets    map[string][]byte // ToolImport, ToolReturned: records of sheets by id, as ToolSheet has made them, gzip
@@ -124,6 +130,12 @@ func (j *job) tool(ctx context.Context, files map[string][]byte) (*Result, error
 		return j.quantities(ctx, now)
 	case ToolDraw:
 		return j.drawing(ctx, now)
+	case ToolTodo:
+		return j.todo(now)
+	case ToolList:
+		return j.list(ctx, now)
+	case ToolEntry:
+		return j.entry(ctx, now)
 	}
 	return nil, fault.New(fault.Usage, "", "unknown tool")
 }
@@ -137,12 +149,14 @@ func (t *Tool) arguments(target any) error {
 }
 
 // answered turns an answer into JSON, with all texts of the building cut to a length and free of control characters.
-func answered(answer any) (*Result, error) {
+func answered(answer any) (*Result, error) { return answeredWith(answer, harmlessJSON) }
+
+func answeredWith(answer any, clean func([]byte) ([]byte, error)) (*Result, error) {
 	data, err := canon.JSON(answer)
 	if err != nil {
 		return nil, err
 	}
-	if data, err = harmlessJSON(data); err != nil {
+	if data, err = clean(data); err != nil {
 		return nil, err
 	}
 	if len(data) > answerBytes {
@@ -151,41 +165,51 @@ func answered(answer any) (*Result, error) {
 	return &Result{Answer: data}, nil
 }
 
-func harmlessJSON(data []byte) ([]byte, error) {
+func harmlessJSON(data []byte) ([]byte, error) { return cleanJSON(data, harmlessText) }
+
+// visibleJSON keeps the length of texts, for those that a person goes on writing.
+func visibleJSON(data []byte) ([]byte, error) { return cleanJSON(data, visibleText) }
+
+func cleanJSON(data []byte, clean func(string) string) ([]byte, error) {
 	var value any
 	if err := json.Unmarshal(data, &value); err != nil {
 		return nil, err
 	}
-	return json.Marshal(harmless(value))
+	return json.Marshal(cleaned(value, clean))
 }
 
-func harmless(value any) any {
+func cleaned(value any, clean func(string) string) any {
 	switch v := value.(type) {
 	case string:
-		return harmlessText(v)
+		return clean(v)
 	case []any:
 		for i := range v {
-			v[i] = harmless(v[i])
+			v[i] = cleaned(v[i], clean)
 		}
 	case map[string]any:
 		for key, item := range v {
-			if clean := harmlessText(key); clean != key {
+			if other := clean(key); other != key {
 				delete(v, key)
-				key = clean
+				key = other
 			}
-			v[key] = harmless(item)
+			v[key] = cleaned(item, clean)
 		}
 	}
 	return value
 }
 
-func harmlessText(text string) string {
-	text = strings.Map(func(r rune) rune {
+// visibleText is a text without control characters and others that nobody sees.
+func visibleText(text string) string {
+	return strings.Map(func(r rune) rune {
 		if r != '\n' && (unicode.IsControl(r) || unicode.Is(unicode.Cf, r)) {
 			return -1
 		}
 		return r
 	}, text)
+}
+
+func harmlessText(text string) string {
+	text = visibleText(text)
 	if len(text) <= noteLength {
 		return text
 	}
@@ -288,6 +312,9 @@ func page[T any](items []T, offset, limit, bytes int) (shown []T, next int) {
 	shown = []T{}
 	for i := max(offset, 0); i < len(items); i++ {
 		data, err := canon.JSON(items[i])
+		if err == nil {
+			data, err = json.Marshal(json.RawMessage(data)) // as it is sent, where < > & take six bytes each
+		}
 		if err != nil {
 			continue
 		}
@@ -327,6 +354,9 @@ type Change struct {
 	NeedsConfirm bool            `json:"needs_confirmation"`
 	Doubtful     []string        `json:"doubtful,omitempty"` // why a confirmation is needed
 	Import       any             `json:"import,omitempty"`
+	EntryBefore  *todo.Item      `json:"entry_before,omitempty"`
+	Entry        *todo.Item      `json:"entry,omitempty"`
+	Entries      []int           `json:"entries,omitempty"`      // numbers of several new ones
 	Added        []*canon.Node   `json:"observations,omitempty"` // as they were understood
 	Difference   Difference      `json:"difference"`
 	Findings     FindingsChanged `json:"findings"`
@@ -376,10 +406,18 @@ func (j *job) changed(ctx context.Context, now *state, files map[string][]byte, 
 	if err != nil {
 		return nil, err
 	}
+	return j.changedTo(now, after, c)
+}
+
+func (j *job) changedTo(now, after *state, c Change) (*Result, error) {
 	c.Difference = difference(now.b, after.b)
 	c.Findings = compareFindings(now.found, after.found)
 	c.Before, c.After = summaryOf(now.b, now.result), summaryOf(after.b, after.result)
-	answer, err := answered(c)
+	clean := harmlessJSON
+	if c.Entry != nil { // whole, because it may come back
+		clean = visibleJSON
+	}
+	answer, err := answeredWith(c, clean)
 	if err != nil {
 		return nil, err
 	}
@@ -387,7 +425,7 @@ func (j *job) changed(ctx context.Context, now *state, files map[string][]byte, 
 	if err != nil {
 		return nil, err
 	}
-	result.Files, result.Answer = files, answer.Answer
+	result.Files, result.Answer = after.files, answer.Answer
 	return result, nil
 }
 

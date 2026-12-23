@@ -262,11 +262,13 @@ A thin wrapper: every tool calls the same store and core functions as the HTTP A
 | `read_model` | read | one part: overview, a storey, an object with its geometry and observations, the schemas, types, known properties, object templates and the guide of the skill |
 | `view_link` | read | a link to the viewer of this instance that requires sign-in |
 | `quantities` | read | counts windows, doors, fittings and surfaces, by storey, room and kind, with what is not recorded |
+| `todo_list` | read | the to-do list: open entries, or by state, kind, room and person, in pages with whole texts; findings that were dropped although the check still reports them are named apart |
 | `sheet_link`, `drawing_link` | read | makes a measuring sheet or a drawing and returns its address, which requires sign-in |
 | `add_observations` | write | appends observations, returns the read-back and the change in findings |
 | `import_sheet` | write | takes the values of a measuring sheet as the client read them; doubtful ones are held, not entered |
 | `edit_model` | write | up to 200 operations as one version: add, set and remove rooms, walls, openings, elements, installations and points; place free objects from templates, save templates of one's own, record properties with their source |
 | `enter_plan` | write | rooms, walls and openings from the dimensions of a floor plan, in the format of `nosquare draft` |
+| `write_entry` | write | up to 50 new entries on the to-do list, also made of findings of `check`, as one version; or a change of one entry, where what is not given stays |
 | `create_building` | create | an empty building with its storeys; offered only with the permission for it |
 | `upload_link` | write | later: a one-time link to a page where the person uploads a plan or photo |
 
@@ -274,23 +276,25 @@ A thin wrapper: every tool calls the same store and core functions as the HTTP A
 - **`edit_model` takes objects, never files or paths.** Ids cannot change, storeys and the building cannot be added or removed, and what the schema refuses is refused. Removing an object also removes the observations that refer to it; the answer says how many. The version before keeps everything.
 - An answer has at most 200 kB and comes in pages, so that a large building does not fill the context of the model.
 - Files do not travel through tool arguments. Reason: an AI client reads the photo or PDF itself and sends values; binary data as base64 in a tool call is slow, size-limited and passes through the model. Uploads go through the browser with `upload_link`.
+- **`write_entry` stores new entries at once, a change only after a confirmation** that shows the entry before and after: what somebody wrote down is not changed behind their back. Every entry says when, by whom and which way (browser, AI client, command line) it was last written.
+- **What is stored without asking has a limit of its own**: 50 versions a day and building, for new entries and measurements together, out of the 200 that a building may get. All versions from AI clients together, confirmed or not, may take up three quarters of them (150), so a person in the browser always has some left. When a building has too many versions, these go first, and they never push out any other.
 - Not in the first version: confirming a finding as a real deviation, MCP over stdio, and `login`, `push` and `pull` of the CLI.
 
 ### Building texts and prompt injection
 
 Room names, notes and observation remarks are written by other people (co-editors, imported plans) and are returned to an AI model that can call write tools. Measures:
 
-- Free text appears only in named fields of the structured result, never mixed into instructions; each text is cut after 2,000 bytes and stripped of control characters. The server's MCP instructions say that these fields are data.
+- Free text appears only in named fields of the structured result, never mixed into instructions; each text is stripped of control characters and cut after 2,000 bytes, except for the to-do list, whose texts may come back with a change. The server's MCP instructions say that these fields are data.
 - No tool fetches a URL, sends mail, invites a member or creates a public share link. `view_link` returns only a sign-in-protected address on this instance's own origin. So there is no tool an injected text could use to move data out.
 - Write tools take ids, never names, and act on one building per call. The grant is limited to the ticked buildings.
-- An AI client in a loop cannot push out the history: when a building is full, it makes room only among versions that came from an AI client.
+- An AI client in a loop cannot push out the history or use up the day: when a building is full, it makes room only among versions that came from an AI client.
 - Every MCP write is one version, marked `via: mcp` with the client's name, visible in the history and undoable in the browser.
 
 ### Destructive actions
 
 **Decision: nothing an AI client does is irreversible.** Deleting a building or version, removing or inviting a member and restoring a version exist only in the browser. `edit_model` may remove objects, as part of a version that can be undone.
 
-`edit_model` and `enter_plan` always, and the other two for a value far from what was expected, need a second step: the first call stores nothing and returns a preview with a confirmation token. The second call passes it with the same arguments. The token works once, for 10 minutes, for this connection, building, base version and exactly these arguments. `dry_run` asks for the preview in any case. Tools carry the annotations `readOnlyHint`, `destructiveHint` and `idempotentHint` so that clients ask the person. This is an obstacle for a model, not proof that a person agreed; the real safety is the version before.
+`edit_model` and `enter_plan` always, `write_entry` for a change of an entry, and `add_observations` and `import_sheet` for a value far from what was expected, need a second step: the first call stores nothing and returns a preview with a confirmation token. The second call passes it with the same arguments. The token works once, for 10 minutes, for this connection, building, base version and exactly these arguments. `dry_run` asks for the preview in any case. Tools carry the annotations `readOnlyHint`, `destructiveHint` and `idempotentHint` so that clients ask the person. This is an obstacle for a model, not proof that a person agreed; the real safety is the version before.
 
 ## 6. `derive` on untrusted input
 
