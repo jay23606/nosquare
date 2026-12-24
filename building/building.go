@@ -48,16 +48,19 @@ type Building struct {
 	Systems  []*System
 	Bindings []Binding
 	Fittings []Fitting
+	Plot     *Plot // nil: nothing is known around the house
 	Findings []Finding
 	Entries  []Entry
 	Boards   []*Board
+	Found    []*Found
 	Registry *registry.Registry
 	// PropertySources says where values in props come from, by object and key. Values written in the model have none.
 	PropertySources map[string]map[string]string
 
 	Files    []File
 	Sessions []Session
-	// Observations are the active ones of all sessions: those that nothing supersedes.
+	// Observations are the active ones of all sessions: those that nothing supersedes. What gives a point of the plot
+	// its place or height is in Plot.Observations instead.
 	Observations []*observation.Observation
 
 	index            map[string]entry
@@ -181,7 +184,7 @@ func Load(ctx context.Context, source Reader, limits Limits) (*Building, error) 
 		index: map[string]entry{}, templates: map[string]*object.Template{}, storeyIndex: map[string]int{}, wallObservations: map[string][]*observation.Observation{},
 	}}
 	for _, step := range []func(context.Context) error{
-		l.version, l.model, l.sessions, l.findings, l.entries, l.boards, l.registry, l.objects, l.references,
+		l.version, l.model, l.sessions, l.findings, l.entries, l.boards, l.found, l.registry, l.objects, l.references,
 	} {
 		if err := step(ctx); err != nil {
 			return nil, err
@@ -279,7 +282,7 @@ func (l *loader) model(ctx context.Context) error {
 			if name == l.configFile {
 				currentKey(node)
 			}
-			if errors.Is(err, fs.ErrNotExist) && name == fittingsPath {
+			if errors.Is(err, fs.ErrNotExist) && (name == fittingsPath || name == plotPath) {
 				continue // optional
 			}
 			if errors.Is(err, fs.ErrNotExist) {
@@ -356,6 +359,7 @@ func decodeObservation(node *canon.Node, place string) (*observation.Observation
 	if err := node.Decode(row); err != nil {
 		return nil, fault.List{fault.Wrap(fault.Schema, place, err)}
 	}
+	row.AlongKnown = node.Get("along") != nil
 	if row.Kind == observation.Property {
 		if err := node.Get("value").Decode(&row.Content); err != nil {
 			return nil, fault.List{fault.Wrap(fault.Schema, place, err)}
@@ -426,6 +430,23 @@ func (l *loader) boards(ctx context.Context) error {
 	return err
 }
 
+// found reads the lines that somebody came across. They are not an input of the geometry either.
+func (l *loader) found(ctx context.Context) error {
+	node, err := l.yaml(ctx, foundPath)
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil
+	} else if err != nil {
+		return err
+	}
+	l.problems = append(l.problems, schema.Check(schema.Model, "found_file", node, foundPath)...)
+	if len(l.problems) > 0 {
+		return l.problems
+	}
+	return l.decode(File{foundPath, node}, &struct {
+		Found *[]*Found `json:"found"`
+	}{&l.b.Found})
+}
+
 func (l *loader) registry(ctx context.Context) error {
 	names, err := l.source.List(ctx, "types")
 	if err != nil {
@@ -464,6 +485,7 @@ func (l *loader) finish() {
 		}
 	}
 	b.Observations = observation.Active(b.Observations)
+	b.takeOutside()
 	for _, o := range b.Observations {
 		if wall := cmpOr(o.Wall, o.Target.Wall); wall != "" {
 			b.wallObservations[wall] = append(b.wallObservations[wall], o)

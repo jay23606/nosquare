@@ -54,10 +54,10 @@ func labels(items []*board.Item) []string {
 func TestOff(t *testing.T) {
 	v := view(t, nil)
 	q3 := v.Off("dev-q3")
-	if got := labels(q3.Devices); !slices.Equal(got, []string{"A1", "F6"}) {
+	if got := labels(q3.Devices); !slices.Equal(got, []string{"A1", "F6", "F12"}) {
 		t.Errorf("behind Q3: %q", got)
 	}
-	if len(q3.Nodes) != 13 || len(q3.Rooms) != 11 { // the actuator and twelve lights
+	if len(q3.Nodes) != 15 || len(q3.Rooms) != 11 { // the actuator, twelve lights, the gate and the garage
 		t.Errorf("Q3 serves %d nodes in %d rooms", len(q3.Nodes), len(q3.Rooms))
 	}
 	// the breaker that feeds the sub-board takes all of it with it
@@ -65,7 +65,7 @@ func TestOff(t *testing.T) {
 	if len(f8.Devices) != 6 || len(f8.Nodes) != 10 || !slices.Equal(f8.Circuits, []string{"Sockets attic storey, south", "Sockets attic storey, north"}) {
 		t.Errorf("behind F8: %q, %d nodes, %q", labels(f8.Devices), len(f8.Nodes), f8.Circuits)
 	}
-	if n := len(v.Off("dev-q1").Devices); n != 18 {
+	if n := len(v.Off("dev-q1").Devices); n != 19 {
 		t.Errorf("behind the main switch: %d devices", n)
 	}
 	if v.Off("dev-nothing") != nil {
@@ -142,5 +142,52 @@ func TestAlsoFedBy(t *testing.T) {
 	})
 	if got := labels(twice.Off("dev-f2").AlsoFedBy); !slices.Equal(got, []string{"F3"}) {
 		t.Errorf("F2 with the kitchen on F3 too: %q", got)
+	}
+}
+
+// While a box is being recorded a circuit may have no sockets yet; a second feed of it must show all the same.
+func TestAlsoFedByEmptyCircuit(t *testing.T) {
+	v := view(t, func(files map[string][]byte) {
+		files["model/systems/circuit-new.yaml"] = []byte(`system: {id: "sys-circuit-new", type: "elec:circuit", name: "New", source: "n-board"}
+points: []
+nodes: []
+segments: []
+`)
+		const file = "model/boards.yaml"
+		changed := string(files[file])
+		for _, circuit := range []string{"sys-circuit-utility", "sys-circuit-living"} { // F3 and F4
+			changed = strings.Replace(changed, circuit, "sys-circuit-new", 1)
+		}
+		files[file] = []byte(changed)
+	})
+	if got := labels(v.Off("dev-f3").AlsoFedBy); !slices.Equal(got, []string{"F4"}) {
+		t.Errorf("F3: %q", got)
+	}
+}
+
+// A cable of one circuit that ends at a socket of another is a second supply of that socket.
+func TestSecondSupplyThroughACable(t *testing.T) {
+	v := view(t, func(files map[string][]byte) {
+		const file = "model/systems/circuit-utility.yaml"
+		changed := strings.Replace(string(files[file]), "segments:\n",
+			"segments:\n  - {id: \"g-second\", type: \"elec:cable\", from: \"n-board/out-5\", to: \"n-so-kitchen-2/in\", route: []}\n", 1)
+		if changed == string(files[file]) {
+			t.Fatal("no segments to add to")
+		}
+		files[file] = []byte(changed)
+	})
+	var before []string
+	for _, chain := range v.For("n-so-kitchen-2") {
+		before = append(before, board.Label(chain[0].Device))
+	}
+	if !slices.Equal(before, []string{"F2", "F3"}) {
+		t.Errorf("in front of the socket: %q", before)
+	}
+	off := v.Off("dev-f3")
+	if !slices.Contains(off.Nodes, "n-so-kitchen-2") {
+		t.Errorf("F3 does not list the socket: %q", off.Nodes)
+	}
+	if got := labels(off.AlsoFedBy); !slices.Contains(got, "F2") {
+		t.Errorf("F3 also fed by %q", got)
 	}
 }
