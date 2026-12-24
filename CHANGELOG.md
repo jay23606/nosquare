@@ -2,6 +2,16 @@
 
 What users notice, newest first. Versions follow [Semantic Versioning](https://semver.org/); before 1.0 a new minor version may change file formats, and says so here.
 
+## 0.5.1 (2026-12-24)
+
+Invitations can be followed. The update adds one migration, see [Upgrade and rollback](docs/operations.md#upgrade-and-rollback).
+
+- Members who may invite see what has become of an invitation: handed to the mail server, refused with a reason, opened, accepted, declined, withdrawn or expired. It can be sent again. The invited person is told on the page that this is seen. There is no tracking pixel.
+- Whoever wants no invitations by mail can say so on the page behind the link or in the account.
+- Administrators see what has become of mails, and whether somebody they have let in has signed in.
+- One address gets at most 3 invitations a day and 7 in 7 days, with or without an account, and at most 2 a day and 3 in 7 days from one inviter.
+- Erasing an account for good also removes its address from the list of mails.
+
 ## 0.5.0 (2026-12-24)
 
 Everybody can sign up, if whoever runs the server wants that. Read [Open to everybody](docs/operations.md#open-to-everybody) before you switch, and [Upgrade and rollback](docs/operations.md#upgrade-and-rollback) for two new limits that hold for every server.

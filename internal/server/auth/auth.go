@@ -340,6 +340,11 @@ func (s *Service) Remember(ctx context.Context, account, email, known string) (s
 
 // Standing decides for the outbox about a mail, see jobs.Standing.
 func (s *Service) Standing(ctx context.Context, tx *store.Tx, m store.Mail) (jobs.Standing, error) {
+	if m.Kind == store.MailInvitation {
+		if no, err := tx.WantsNoInvitations(ctx, m.Recipient); err != nil || no {
+			return jobs.Refused, err
+		}
+	}
 	account, may, err := tx.MaySignIn(ctx, m.Recipient)
 	if err != nil {
 		return jobs.Refused, err
