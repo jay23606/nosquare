@@ -120,7 +120,7 @@ func planCommand(a *app, flags *flag.FlagSet) func(context.Context, []string) (r
 				return result{}, err
 			}
 			lines := []string{a.t("wrote %s", target),
-				a.t("sheet %s: %d fields on %d pages", sheet.ID, len(sheet.Fields), sheet.Pages)}
+				a.t("sheet %s: %d fields on %d pages", sheet.ID, sheet.Asked(), sheet.Pages)}
 			unplaced := []string{}
 			for _, r := range c.UnplacedRooms() {
 				unplaced = append(unplaced, r.ID)
@@ -150,7 +150,7 @@ func planCommand(a *app, flags *flag.FlagSet) func(context.Context, []string) (r
 					Linked   []string `json:"doors_linked"`
 					Unlinked []string `json:"doors_without_outside_jambs"`
 					Unplaced []string `json:"rooms_without_positions"`
-				}{target, sheet.ID, sheet.Pages, len(sheet.Fields), append([]string{}, linked.Added...), unlinked, unplaced},
+				}{target, sheet.ID, sheet.Pages, sheet.Asked(), append([]string{}, linked.Added...), unlinked, unplaced},
 				lines: lines,
 				next:  "fill it in, then nosquare obs import <file.pdf>",
 			}, nil
@@ -297,7 +297,7 @@ func importCommand(a *app, flags *flag.FlagSet) func(context.Context, []string) 
 				return result{}, err
 			}
 			after := c
-			if !*dry && len(imported.Added) > 0 {
+			if !*dry && len(imported.Added)+len(imported.Found) > 0 {
 				if after, err = survey.Open(ctx, store); err != nil {
 					return result{}, err
 				}
@@ -322,6 +322,13 @@ func importReport(a *app, r *survey.ImportResult, findings []survey.Finding, dry
 	var lines []string
 	for _, v := range r.Readings {
 		lines = append(lines, strings.TrimRight(a.t("read    %s: %q -> %s %s", v.Key, v.Text, mm(v.Value), a.t(v.Note)), " "))
+	}
+	for _, id := range r.Found {
+		if id == "new" {
+			lines = append(lines, a.t("a found line would be written down"))
+		} else {
+			lines = append(lines, a.t("found line written down: %s", id))
+		}
 	}
 	for _, h := range r.Held {
 		expected := ""

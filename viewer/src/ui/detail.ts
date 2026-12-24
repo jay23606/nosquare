@@ -1,6 +1,6 @@
 import type { Ground, Layer, P3, Provenance, Quantity } from '../contract.ts';
 import { contentsOfWall, disciplineOf, isShutOff, shutOffValves } from '../disciplines.ts';
-import { AROUND, around, type Buried, closest, depthRange, onSite } from '../ground.ts';
+import { AROUND, around, type Buried, closest, depthRange, onSite, passing } from '../ground.ts';
 import { dict, type Lang } from '../i18n.ts';
 import { type LiveState, liveRows } from '../live.ts';
 import { type Entity, isOutside, type Model, nodeOf, type Trace } from '../model.ts';
@@ -94,12 +94,19 @@ export function detailPanel(e: Entity, c: DetailContext): HTMLElement {
   const below = () => {
     if (!c.spot) return;
     const found = around(model, c.spot);
+    const called = (id: string) => (id.startsWith('found-') ? `${t.foundLine} ${id.slice(6)}` : lineName(model, id, lang));
+    const near = passing(model, c.spot, found);
+    const lost = model.geo.site?.unplaced ?? [];
     const within = format.meters(AROUND);
     section(`${t.buried}${found.length ? ` (${found.length})` : ''}`,
-      found.length ? h('button', { class: 'btn', onclick: () => actions.show(found.map((x) => x.id)) }, icon('layers', 14), t.highlight) : null,
-      found.length ? h('ul', { class: 'items buried' }, ...found.map((x) => h('li', {}, h('button', { class: 'item', onclick: () => actions.select(x.id) },
-        h('span', { class: 'swatch', style: `background:${swatch(model, x.id)}` }), h('span', { class: 'grow' }, lineName(model, x.id, lang), h('small', { class: x.depth === null ? 'warn' : null }, deep(x)), h('small', {}, [`${format.number(x.distance / 1000, 2)} m ± ${format.number(x.sigma / 1000, 2)} m ${t.away}`, x.certain ? '' : t.placeUncertain, x.state === 'existing' ? '' : t.states[x.state], x.empty ? t.trenchEmpty : ''].filter(Boolean).join(' · '))))))) : null,
-      h('p', { class: 'muted' }, (found.length ? t.buriedNote : t.buriedNone).replace('{d}', within)));
+      found.length ? h('button', { class: 'btn', onclick: () => actions.show(found.filter((x) => !x.found).map((x) => x.id)) }, icon('layers', 14), t.highlight) : null,
+      found.length ? h('ul', { class: 'items buried' }, ...found.map((x) => h('li', {}, h('button', { class: 'item', onclick: () => x.found || actions.select(x.id) },
+        h('span', { class: 'swatch', style: `background:${swatch(model, x.id)}` }), h('span', { class: 'grow' }, called(x.id), h('small', { class: x.depth === null ? 'warn' : null }, deep(x)), h('small', {}, [`${format.number(x.distance / 1000, 2)} m ± ${format.number(x.sigma / 1000, 2)} m ${t.away}`, x.certain ? '' : t.placeUncertain, x.state === 'existing' ? '' : t.states[x.state], x.empty ? t.trenchEmpty : '', x.found ? t.foundPartly : ''].filter(Boolean).join(' · '))))))) : null,
+      near.length ? h('p', { class: 'warn' }, t.passing) : null,
+      near.length ? h('ul', { class: 'lost' }, ...near.map((x) => h('li', {}, called(x.id), h('small', {}, ` ${format.number(x.distance / 1000, 1)} m ${t.away}`)))) : null,
+      lost.length ? h('p', { class: 'warn' }, t.unplaced) : null,
+      lost.length ? h('ul', { class: 'lost' }, ...lost.map((x) => h('li', {}, (x.kind === 'found' ? called(x.id) : model.name(x, lang)) || model.geo.systems.filter((s) => s.id === x.system).map((s) => model.name(s, lang))[0] || x.type, h('small', {}, ` ${x.id}`)))) : null,
+      h('p', { class: 'muted' }, (found.length || near.length || lost.length ? t.buriedNote : t.buriedNone).replace('{d}', within)));
   };
 
   switch (e.kind) {
@@ -238,6 +245,22 @@ export function detailPanel(e: Entity, c: DetailContext): HTMLElement {
       row(f.from, link(nodeOf(d.from)));
       row(f.to, link(nodeOf(d.to)));
       crossed(d.id);
+      break;
+    }
+    case 'found': {
+      const d = e.data;
+      const w = t.found;
+      row(w.kind, [w.kinds[d.kind], d.look, d.color, d.size].filter(Boolean).join(' · '));
+      // never without who says so, and never as a fact
+      row(w.live, d.live === 'dead' ? w.saidDead : d.live === 'live' ? w.saidLive : w.unknownLive);
+      row(w.by, [d.by || w.nobody, d.date].filter(Boolean).join(', '));
+      row(w.guess, d.guess ?? null);
+      row(w.circuit, d.circuit ?? null);
+      row(w.note, d.note ?? null);
+      const heights = d.points.filter((p) => p.height_known).map((p) => format.length(p.p[2] - p.floor));
+      row(w.height, heights.length === d.points.length ? heights.join(', ') : w.heightUnknown);
+      if (d.open_start || d.open_end) row(w.ends, w.goesOnText);
+      row(w.proof, w.noProof);
       break;
     }
   }

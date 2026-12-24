@@ -1,5 +1,5 @@
 import type {
-  Barrier, BuildingElement, Control, Geometry, Named, Node, Opening, P2, P3, Roof, Room, Segment, Site, SiteArea, SiteObject, Slab, Stair, Status, System, Trench, Wall,
+  Barrier, BuildingElement, Control, Found, Geometry, Named, Node, Opening, P2, P3, Roof, Room, Segment, Site, SiteArea, SiteObject, Slab, Stair, Status, System, Trench, Wall,
 } from './contract.ts';
 import type { Lang } from './i18n.ts';
 import { dict } from './i18n.ts';
@@ -28,6 +28,7 @@ export type Entity = Base &
     | { kind: 'element'; data: BuildingElement }
     | { kind: 'node'; data: Node }
     | { kind: 'segment'; data: Segment }
+    | { kind: 'found'; data: Found }
     | { kind: 'plot'; data: Site }
     | { kind: 'area'; data: SiteArea }
     | { kind: 'barrier'; data: Barrier }
@@ -113,6 +114,11 @@ export class Model {
       for (const d of system.segments) {
         put({ kind: 'segment', id: d.id, type: d.type, storey: null, rooms: this.roomsAlong(d.polyline), status: d, sigma: d.sigma, system, data: d });
       }
+    }
+    for (const d of geo.found ?? []) {
+      const status: Status = { state: 'existing', provenance: 'survey', determined: true };
+      const rooms = known(d.points.map((p) => p.room ?? null));
+      put({ kind: 'found', id: d.id, type: 'core:found', storey: d.points[0]?.storey ?? null, rooms, status, sigma: null, data: d });
     }
     this.site(put);
     for (const system of geo.systems) {
@@ -371,6 +377,8 @@ export class Model {
         return `${type} ${this.roomName(e.data.room, lang)}`;
       case 'node':
         return own ?? `${type} ${this.roomName(e.data.room, lang)}`;
+      case 'found':
+        return [`${type} ${e.data.number}`, e.data.look, e.data.size].filter(Boolean).join(' · ');
       case 'segment':
         return own ?? `${type} ${this.name(e.system!, lang)}`;
       case 'element':

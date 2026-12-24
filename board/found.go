@@ -2,9 +2,11 @@ package board
 
 import (
 	"math"
+	"slices"
 
 	"github.com/layer87-labs/nosquare/building"
 	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/observation"
 )
 
 // Place is where a spot of a found line is in the coordinates of the geometry.
@@ -44,7 +46,7 @@ func locate(b *building.Building, points map[string]*geometry.Point, f *building
 			if x, y, ok := at(s.Point); ok {
 				place := Place{Spot: i, Point: geometry.Point3{x, y, 0}}
 				if z := points[s.Point].Z; z != nil {
-					place.Point[2], place.HeightKnown = *z, true
+					place.Point[2] = *z // the terrain: how deep the line lies is not known
 				}
 				result = append(result, place)
 			}
@@ -75,3 +77,98 @@ func locate(b *building.Building, points map[string]*geometry.Point, f *building
 
 // OnWall says whether a distance from a corner still lies on a wall of that length, a little measuring error allowed.
 func OnWall(length, along float64) bool { return along >= -50 && along <= length+50 }
+
+// Attach puts the found lines of a building into its geometry, for the 3D view and the drawings.
+func Attach(b *building.Building, r *geometry.Result) { r.Geometry.Found = Overlay(b, r) }
+
+// Overlay are the found lines with their places. A line none of whose places can be worked out is left out; check
+// reports places that do not fit their wall.
+func Overlay(b *building.Building, g *geometry.Result) []*geometry.Found {
+	if len(b.Found) == 0 {
+		return nil
+	}
+	locate := NewLocator(b, g)
+	rooms := map[string]*geometry.Room{}
+	for _, r := range g.Geometry.Rooms {
+		rooms[r.ID] = r
+	}
+	nodes := map[string]*geometry.Node{}
+	for _, s := range g.Geometry.Systems {
+		for _, n := range s.Nodes {
+			nodes[n.ID] = n
+		}
+	}
+	// floor and ceiling of a room, from the corners of the room
+	span := func(room string, at geometry.Point3) (floor, top float64) {
+		floor, top = math.Inf(1), math.Inf(-1)
+		if r := rooms[room]; r != nil {
+			for _, facet := range r.Floor.Facets {
+				for _, p := range facet {
+					floor = min(floor, p[2])
+				}
+			}
+			for _, facet := range r.Ceiling.Facets {
+				for _, p := range facet {
+					top = max(top, p[2])
+				}
+			}
+		}
+		if math.IsInf(floor, 0) {
+			floor = at[2]
+		}
+		if math.IsInf(top, 0) || top <= floor {
+			top = floor + 2500
+		}
+		return floor, top
+	}
+	var result []*geometry.Found
+	for _, f := range b.Found {
+		out := &geometry.Found{ID: f.ID, Number: f.Number(), Kind: f.Kind, Look: f.Look, Color: f.Color, Size: f.Size,
+			Live: f.Live, By: f.By, Date: f.Date, Guess: f.Guess, Note: f.Note, OpenStart: f.From == "", OpenEnd: f.To == ""}
+		if s := b.System(f.Circuit); s != nil {
+			out.Circuit = name(s.Named, b.Config.Locale, f.Circuit)
+		}
+		end := func(id string) *geometry.FoundPoint {
+			n := nodes[id]
+			if n == nil {
+				return nil
+			}
+			floor, top := span(n.Room, n.Position)
+			return &geometry.FoundPoint{P: n.Position, HeightKnown: n.Determined && n.Provenance != observation.Assumed, Floor: floor, Top: top, Storey: n.Storey, Room: n.Room}
+		}
+		if p := end(f.From); p != nil {
+			out.Points = append(out.Points, p)
+		}
+		places := locate(f)
+		for i, place := range places {
+			room := f.Spots[place.Spot].Room
+			point := &geometry.FoundPoint{P: place.Point, HeightKnown: place.HeightKnown, Room: room}
+			if r := rooms[room]; r != nil {
+				point.Storey = r.Storey
+			}
+			point.Floor, point.Top = span(room, place.Point)
+			if room == "" { // outside there is no floor or ceiling to run between
+				point.Floor, point.Top = place.Point[2], place.Point[2]
+			}
+			if i+1 < len(places) && places[i+1].Spot == place.Spot+1 {
+				point.Joined = sameWall(f.Spots[place.Spot], f.Spots[place.Spot+1])
+			}
+			if !place.HeightKnown {
+				point.P[2] = point.Floor
+			}
+			out.Points = append(out.Points, point)
+		}
+		if p := end(f.To); p != nil {
+			out.Points = append(out.Points, p)
+		}
+		if len(out.Points) > 0 {
+			result = append(result, out)
+		}
+	}
+	return result
+}
+
+func sameWall(a, b building.Spot) bool {
+	return a.Room != "" && a.Room == b.Room && len(a.Edge) == 2 && len(b.Edge) == 2 &&
+		slices.Contains(b.Edge, a.Edge[0]) && slices.Contains(b.Edge, a.Edge[1])
+}

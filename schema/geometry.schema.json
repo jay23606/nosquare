@@ -27,6 +27,7 @@
   ],
   "properties": {
     "site": {"$ref": "#/$defs/site"},
+    "found": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["id", "number", "kind", "live", "open_start", "open_end", "points"], "properties": {"id": {"type": "string"}, "kind": {"type": "string"}, "look": {"type": "string"}, "color": {"type": "string"}, "size": {"type": "string"}, "by": {"type": "string"}, "date": {"type": "string"}, "guess": {"type": "string"}, "note": {"type": "string"}, "circuit": {"type": "string"}, "number": {"type": "integer"}, "live": {"enum": ["live", "dead", "unknown"]}, "open_start": {"type": "boolean"}, "open_end": {"type": "boolean"}, "points": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["p", "height_known", "floor", "top"], "properties": {"p": {"type": "array", "minItems": 3, "maxItems": 3, "items": {"type": "number"}}, "height_known": {"type": "boolean"}, "floor": {"type": "number"}, "top": {"type": "number"}, "storey": {"type": "string"}, "room": {"type": "string"}, "joined": {"type": "boolean"}}}}}}},
     "format": {
       "const": "nosquare-geometry"
     },
@@ -2225,6 +2226,39 @@
       "required": ["id", "name", "bbox", "terrain", "areas", "barriers", "objects", "trenches", "crossings"],
       "description": "since 1.4; the plot around the house, absent without one",
       "properties": {
+        "found": {
+          "type": "array",
+          "description": "spots in the garden at which a found line (model/found.yaml) was seen, one entry per run of spots; between them it probably runs straight, beyond them nobody knows. Absent when there are none",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "kind", "spots", "ground"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "kind": {"enum": ["cable", "pipe", "duct"]},
+              "spots": {"type": "array", "items": {"$ref": "#/$defs/point3"}, "minItems": 1},
+              "ground": {"type": "array", "items": {"$ref": "#/$defs/ground"}}
+            }
+          }
+        },
+        "unplaced": {
+          "type": "array",
+          "description": "lines, devices and trenches recorded in the garden that are nowhere else in this file, because a point they need has no place yet; absent when there are none. Whoever shows what lies in the ground has to name them",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "kind", "type", "state"],
+            "properties": {
+              "id": {"$ref": "#/$defs/id"},
+              "name": {"anyOf": [{"type": "string"}, {"type": "null"}]},
+              "names": {"$ref": "#/$defs/names"},
+              "kind": {"enum": ["line", "device", "trench", "found"]},
+              "type": {"type": "string"},
+              "system": {"$ref": "#/$defs/id"},
+              "state": {"$ref": "#/$defs/state"}
+            }
+          }
+        },
         "id": {"$ref": "#/$defs/id"},
         "name": {"anyOf": [{"type": "string"}, {"type": "null"}]},
         "names": {"$ref": "#/$defs/names"},

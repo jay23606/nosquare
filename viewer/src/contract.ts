@@ -313,6 +313,10 @@ export interface Site {
   barriers: Barrier[];
   objects: SiteObject[];
   trenches: Trench[];
+  /** Spots in the garden at which somebody came across a line. */
+  found?: { id: string; kind: 'cable' | 'pipe' | 'duct'; spots: P3[]; ground: Ground[] }[];
+  /** Recorded in the garden, but a point it needs has no place yet: it is nowhere else. */
+  unplaced?: { id: string; name: string | null; names?: Record<string, string>; kind: 'line' | 'device' | 'trench' | 'found'; type: string; system?: string; state: Status['state'] }[];
   crossings: { segments: [string, string]; at: P2; depths: [number | null, number | null]; clearance: number | null }[];
 }
 export interface Control {
@@ -375,6 +379,8 @@ export interface Geometry {
   elements: BuildingElement[];
   systems: System[];
   site?: Site;
+  /** Cables and pipes of which only a part is known; only in a geometry made for showing. */
+  found?: Found[];
   types: Record<string, TypeInfo>;
   /** Since 1.1, by the text used as `material`. */
   materials: Record<string, MaterialInfo>;
@@ -403,4 +409,35 @@ export function parseGeometry(data: unknown): Geometry {
   const filled = { ...g, types: g.types ?? {}, materials: g.materials ?? {}, objects: g.objects ?? {}, properties: g.properties ?? {}, property_sources: g.property_sources ?? {} } as Record<string, unknown>;
   for (const key of list) filled[key] = g[key] ?? [];
   return filled as unknown as Geometry;
+}
+
+export interface Found {
+  id: string;
+  number: number;
+  kind: 'cable' | 'pipe' | 'duct';
+  look?: string;
+  color?: string;
+  size?: string;
+  /** What somebody says, never a proof. */
+  live: 'live' | 'dead' | 'unknown';
+  by?: string;
+  date?: string;
+  guess?: string;
+  note?: string;
+  circuit?: string;
+  /** The line goes on there and nobody knows where. */
+  open_start: boolean;
+  open_end: boolean;
+  points: FoundPoint[];
+}
+export interface FoundPoint {
+  p: P3;
+  /** Without it the line runs somewhere between `floor` and `top`. */
+  height_known: boolean;
+  floor: number;
+  top: number;
+  storey?: string;
+  room?: string;
+  /** This place and the next were seen on the same wall; every other stretch is a guess. */
+  joined?: boolean;
 }

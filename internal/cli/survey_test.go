@@ -125,7 +125,7 @@ func makeSheet(t *testing.T, root string, args ...string) (string, []string) {
 	}
 	var names []string
 	for _, f := range record.Fields {
-		if !strings.HasPrefix(f.Name, "notes|") {
+		if !strings.HasPrefix(f.Name, "notes|") && !strings.HasPrefix(f.Name, "found|") { // neither is a measurement
 			names = append(names, f.Name)
 		}
 	}
@@ -413,7 +413,7 @@ func TestPhotoAndFlattenedSheetAreReadByEye(t *testing.T) {
 		var expected []string
 		number := 0
 		for _, f := range out.Expected {
-			if !strings.HasPrefix(f.Name, "notes|") {
+			if !strings.HasPrefix(f.Name, "notes|") && !strings.HasPrefix(f.Name, "found|") { // neither is a measurement
 				expected = append(expected, f.Name)
 			}
 			if f.Name == "distance|p-washroom-1|p-washroom-2" {
@@ -483,7 +483,7 @@ func TestSkillIsInstalledWithItsVersion(t *testing.T) {
 	dir := t.TempDir()
 	code, _ := call(t, "skill", "install", dir)
 	text, err := os.ReadFile(filepath.Join(dir, ".claude/skills/nosquare/SKILL.md"))
-	if code != 0 || err != nil || !strings.Contains(string(text), "version: 0.2.0") {
+	if code != 0 || err != nil || !strings.Contains(string(text), "version: 0.3.0") {
 		t.Errorf("code %d, %v", code, err)
 	}
 }

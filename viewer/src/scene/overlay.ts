@@ -1,3 +1,4 @@
+import { foundShape, labelled } from './found.ts';
 import { BufferGeometry, Float32BufferAttribute, Group, LineBasicMaterial, LineDashedMaterial, LineSegments, QuadraticBezierCurve3, Vector3 } from 'three';
 import type { P2, P3, Room } from '../contract.ts';
 import { AROUND, terrainAt } from '../ground.ts';
@@ -62,6 +63,17 @@ export class Overlay {
         for (const s of model.geo.storeys) {
           const p = (s.outline ?? []).reduce((a, b) => (b[0] + b[1] < a[0] + a[1] ? b : a), s.outline?.[0] ?? [0, 0]);
           this.label('storey', [p[0] - 600, p[1] - 600, s.elevation.value ?? 0], model.order.get(s.id) ?? 0, model.name(s, lang), '', 1e6);
+        }
+      }
+    }
+
+    if (state.labels && state.view !== 'walk') {
+      const looking = { mode: state.mode, alone: engine.level !== null, cut: state.cutZ !== null || state.cutV !== null, room: state.room, sel: state.sel };
+      for (const f of (model.geo.found ?? []).filter((f) => labelled(f, looking))) {
+        for (const tip of foundShape(f).open) {
+          const level = model.levelAt(tip[2]);
+          if (engine.level !== null && level !== engine.level) continue;
+          this.label('dim', [tip[0], tip[1], tip[2] + 120], level, `${f.number} · ${t.goesOn}`, '', 2e5);
         }
       }
     }

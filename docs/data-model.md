@@ -420,6 +420,25 @@ An element has exactly one of three shapes: `outline` (lawn, bed, terrace, drive
 
 **Lines outside.** Systems, nodes and segments are those of section 9, and one segment may lead from the distribution board in the cellar to the gate. Outside, a route goes over points of the plot (`via`), and a node stands on one: `placement: {host: {point: "p-gate-left"}, turn: 90}`, its height by the dimension `depth` or `height_above_ground`. The depth of a line at a point is the first of these that is known: the dimension `depth` of `<segment>/<point>`, of the point, of the segment, of the trench that the line follows there (it has this point and the one before or after it in common with the trench). A trench that is only planned tells the depth of planned lines only, and two trenches with different depths tell nothing. When none is, the depth is **unknown**, never a usual value. A trench is shared by all segments whose route follows two or more of its points in a row.
 
+**Hints about lines in the ground.** `check` compares the lines with limits the people of the plot choose themselves. Depth and distance to a tree are compared as they are, without their uncertainty: 520 ± 100 mm against a limit of 500 mm gives no hint, so choose limits with some reserve. `~` marks a depth that was not measured on site. Nosquare has none built in: without a value there is no hint. A hint is never proof that a line lies as a standard or a utility asks.
+
+```yaml
+# invented values, not taken from any standard: ask your electrician or utility
+plot:
+  id: "plot-1"
+  hints:
+    depth: {elec: 500, "plumb:irrigation": 200}   # mm; type of line, type of system or its first part, the most exact one counts
+    from_tree: 1500                               # mm from a line to a tree
+```
+
+| Rule | Says |
+|---|---|
+| `line_shallow` | the shallowest known depth of a line is below the own limit; an unknown depth gives no hint here, `nosquare plan --plot` asks for it |
+| `line_near_tree` | a line passes a tree closer than the own limit |
+| `line_under_planned` | something with `state: planned` (tree, bed, driveway, trench, wall ...) touches a line, or may touch it within the uncertainty of both |
+| `lawn_dry` | sprinklers leave more than 1 m² and 5 % of a lawn dry, seen in plan |
+| `zone_flow` | the `plumb.flow` of all devices behind a zone valve is more than that of the source of the system |
+
 ## Files from before the name
 
 The product was called aufmass until its first release. What was made then stays readable:
@@ -464,3 +483,7 @@ two corners of the wall as `edge`, one of them as `anchor`, `along` from it and 
 `point` of the model, e.g. of the plot. `from` and `to` name the nodes at its ends once they are known, `circuit` the
 circuit. `live` is `live`, `dead` or `unknown`: it repeats what somebody says and is never a proof. While an end is not
 known, `check` asks for it and the to-do list holds the question, also for a line that is said to be dead.
+
+The 3D view and the floor plans show found lines; `derived/geometry.json` does not contain them. On the measuring sheet
+each room has an optional row for one: kind, wall (two corner numbers, the distance counts from the first), height and
+distance in cm, colour or size, note. A value that cannot be is held back and asked about.

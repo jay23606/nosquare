@@ -2,7 +2,14 @@ export type Lang = 'en' | 'de';
 
 const en = {
   outside: 'outside',
-  types: { 'core:slab': 'Floor slab', 'core:plot': 'Plot' } as Record<string, string>,
+  goesOn: 'goes on, unknown',
+  found: {
+    kind: 'Kind', live: 'Live', by: 'Says who', guess: 'Guess', circuit: 'Circuit', note: 'Note', height: 'Height above floor', ends: 'Way', proof: 'Please note',
+    kinds: { cable: 'Cable', pipe: 'Pipe', duct: 'Duct' },
+    saidDead: 'said to be dead', saidLive: 'said to be live', unknownLive: 'not known', nobody: 'nobody named',
+    heightUnknown: 'not measured everywhere: drawn broken', goesOnText: 'goes on, nobody knows where', noProof: 'A record, no proof that anything is dead.',
+  },
+  types: { 'core:slab': 'Floor slab', 'core:found': 'Found line', 'core:plot': 'Plot' } as Record<string, string>,
   title: '3D building viewer',
   loading: 'Loading building …',
   loadError: 'The building could not be loaded.',
@@ -41,6 +48,10 @@ const en = {
   depthAssumed: 'Assumed, nobody measured it.',
   placeUncertain: 'place not certain',
   trenchEmpty: 'content unknown',
+  foundLine: 'Found line',
+  foundPartly: 'seen only in places; nobody knows where it leads',
+  passing: 'Somebody came across these lines nearby. Nobody knows where they lead, maybe through here:',
+  unplaced: 'Recorded in the garden, but nobody has measured where. It may lie here as well:',
   highlight: 'Highlight',
   crossings: 'Crosses',
   clearance: 'between them',
@@ -180,7 +191,14 @@ export type Dict = typeof en;
 
 const de: Dict = {
   outside: 'außen',
-  types: { 'core:slab': 'Bodenplatte / Decke', 'core:plot': 'Grundstück' },
+  goesOn: 'weiter unbekannt',
+  found: {
+    kind: 'Art', live: 'Spannung', by: 'Wer sagt das', guess: 'Vermutung', circuit: 'Stromkreis', note: 'Notiz', height: 'Höhe über Boden', ends: 'Verlauf', proof: 'Hinweis',
+    kinds: { cable: 'Leitung', pipe: 'Rohr', duct: 'Kanal' },
+    saidDead: 'soll tot sein', saidLive: 'soll unter Spannung stehen', unknownLive: 'unbekannt', nobody: 'niemand genannt',
+    heightUnknown: 'nicht überall gemessen: unterbrochen gezeichnet', goesOnText: 'geht weiter, niemand weiß wohin', noProof: 'Eine Aufzeichnung, kein Nachweis der Spannungsfreiheit.',
+  },
+  types: { 'core:slab': 'Bodenplatte / Decke', 'core:found': 'Fund', 'core:plot': 'Grundstück' },
   title: '3D-Gebäudeansicht',
   loading: 'Gebäude wird geladen …',
   loadError: 'Das Gebäude konnte nicht geladen werden.',
@@ -219,6 +237,10 @@ const de: Dict = {
   depthAssumed: 'Angenommen, niemand hat es gemessen.',
   placeUncertain: 'Lage nicht sicher',
   trenchEmpty: 'Inhalt unbekannt',
+  foundLine: 'Fund',
+  foundPartly: 'nur stellenweise gesehen; niemand weiß, wohin sie führt',
+  passing: 'Diese Leitungen hat jemand in der Nähe gefunden. Niemand weiß, wohin sie führen, vielleicht hier entlang:',
+  unplaced: 'Im Garten erfasst, aber niemand hat gemessen, wo. Es kann auch hier liegen:',
   highlight: 'Hervorheben',
   crossings: 'Kreuzt',
   clearance: 'dazwischen',

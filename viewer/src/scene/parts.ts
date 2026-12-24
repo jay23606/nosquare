@@ -3,6 +3,7 @@ import { featureEdges, objectEdges } from '../geometry/edges.ts';
 import { boxSolid, clampSolid, cylinderSolid, emptyMesh, type Mesh, placeSolids, pushPrism, pushRing, pushTriangle, uncoveredSides } from '../geometry/mesh.ts';
 import { openingParts } from '../geometry/opening.ts';
 import { pushTube } from '../geometry/tube.ts';
+import { foundShape, pieces } from './found.ts';
 import { type Entity, inRing, type Model } from '../model.ts';
 import { runsOf, terrainAt } from '../ground.ts';
 import type { PartInput, Role } from './batch.ts';
@@ -416,6 +417,15 @@ export function buildParts(model: Model): PartInput[] {
       });
       parts.push({ entity: entity(x.id), role: 'trench', color: typeColor(x.type), mesh, edges: x.line.slice(1).map((q, i): [P3, P3] => [[...shift([x.line[i]], 25)[0]], [...shift([q], 25)[0]]]), dashed: true, ...outside });
     }
+  }
+  for (const f of geo.found ?? []) {
+    const { strokes, open } = foundShape(f);
+    const mesh: Mesh = emptyMesh();
+    for (const s of strokes) for (const line of s.broken ? pieces(s.line) : [s.line]) pushTube(mesh, line, [s.broken ? 26 : 34], 6);
+    // a knob where the line goes on into the unknown
+    for (const [x, y, z] of open) pushTube(mesh, [[x, y, z - 45], [x, y, z + 45]], [90], 8);
+    const levels = [...new Set(f.points.map((p) => model.levelAt(p.p[2])))].sort((a, b) => a - b);
+    parts.push({ entity: entity(f.id), role: 'found', color: f.live === 'dead' ? '#8b8b94' : '#e11d9a', mesh, levels: levels.length ? levels : [0] });
   }
   return parts;
 }
