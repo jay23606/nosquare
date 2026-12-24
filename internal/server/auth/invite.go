@@ -18,6 +18,7 @@ var ErrTooManyInvitations = errors.New("too many invitations")
 const (
 	invitationsPerInviter = 3
 	invitationsPerAddress = 10
+	invitationsPerNetwork = 30 // of everybody in it
 )
 
 // Invite offers somebody a role in a building and mails them the link. The mail names the proven address of whoever
@@ -32,6 +33,7 @@ func (s *Service) Invite(ctx context.Context, by store.Actor, origin store.Origi
 		}
 		ok, err := tx.Allow(ctx,
 			store.Rate{Bucket: "invite:" + account, Limit: s.Config.Limits.InvitationsPerDay, Window: 24 * time.Hour},
+			store.Rate{Bucket: "invite-network:" + origin.Network, Limit: invitationsPerNetwork, Window: 24 * time.Hour},
 			store.Rate{Bucket: addressBucket("invited-by-"+account, email), Limit: invitationsPerInviter, Window: 24 * time.Hour},
 			store.Rate{Bucket: addressBucket("invited", email), Limit: invitationsPerAddress, Window: 24 * time.Hour})
 		if err != nil {
@@ -46,8 +48,8 @@ func (s *Service) Invite(ctx context.Context, by store.Actor, origin store.Origi
 		}
 		letter := mail.Write(&s.Config, language, mail.Invitation, "inviter", inviter, "address", email,
 			"building", mail.Name(b.Name), "role", i18n.T(language, "invitation.role_"+role),
-			"day", time.Now().Add(InvitationValid).UTC().Format(time.DateOnly),
-			"link", s.Config.BaseURL.String()+"/invitation?token="+secret)
+			"day", mail.Day(language, time.Now().Add(InvitationValid)),
+			"link", s.Config.BaseURL.String()+"/invitation#"+secret)
 		if err := tx.Queue(ctx, store.Mail{
 			Kind: store.MailInvitation, Recipient: email, TraceID: origin.TraceID,
 			Subject: letter.Subject, Body: letter.Body, HTML: letter.HTML, Language: letter.Language,

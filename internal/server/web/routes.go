@@ -19,6 +19,7 @@ func (s *Server) routes(mux *http.ServeMux) {
 	page("POST /sign-in/code", public, s.confirmCode)
 	page("GET /sign-in/link", public, s.linkPage)
 	page("POST /sign-in/link", public, s.confirmLink)
+	page("POST /sign-in/link/open", public, s.openLink)
 	page("POST /sign-out", public, s.signOut)
 	page("GET /request-access", public, s.requestPage)
 	page("POST /request-access", public, s.requestAccess)
@@ -38,7 +39,14 @@ func (s *Server) routes(mux *http.ServeMux) {
 
 	page("GET /admin", admin, s.adminPage)
 	page("POST /admin/requests/{id}", admin, s.decideRequest)
+	page("POST /admin/people", admin, s.letIn)
+	page("GET /admin/accounts/{id}", admin, s.adminAccountPage)
 	page("POST /admin/accounts/{id}", admin, s.administerAccount)
+	page("GET /admin/accounts/{id}/delete", admin, s.adminDeletePage)
+	page("POST /admin/accounts/{id}/delete", admin, s.adminDelete)
+	page("GET /admin/accounts/{id}/erase", admin, s.adminDeletePage)
+	page("POST /admin/accounts/{id}/erase", admin, s.adminDelete)
+	page("GET /admin/log", admin, s.adminLogPage)
 
 	page("GET /buildings", signedIn, s.buildingsPage)
 	page("POST /buildings/ask", signedIn, s.askForBuildings)
@@ -79,6 +87,7 @@ func (s *Server) routes(mux *http.ServeMux) {
 	page("POST /buildings/{building}/members/{account}", signedIn, s.memberAction)
 	page("GET /buildings/{building}/log", signedIn, s.logPage)
 	page("GET /invitation", public, s.invitationPage)
+	page("POST /invitation", public, s.openInvitation)
 	page("GET /invitation/accepted", public, s.acceptedPage)
 	page("POST /invitations/{invitation}", signedIn, s.answerInvitationPage)
 
