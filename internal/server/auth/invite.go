@@ -6,6 +6,7 @@ import (
 	"time"
 
 	"github.com/layer87-labs/nosquare/internal/server/i18n"
+	"github.com/layer87-labs/nosquare/internal/server/mail"
 	"github.com/layer87-labs/nosquare/internal/server/store"
 )
 
@@ -19,8 +20,8 @@ const (
 	invitationsPerAddress = 10
 )
 
-// Invite offers a role in a building to an address and sends one mail. The mail carries no text a person can choose, such
-// as names, so that it is of no use for spam; it names the confirmed address of whoever invites.
+// Invite offers somebody a role in a building and mails them the link. The mail names the proven address of whoever
+// invites; what that person typed, their name and the name of the building, is shortened and kept from becoming a link.
 func (s *Service) Invite(ctx context.Context, by store.Actor, origin store.Origin, inviter, account, building, email, role, language string) (string, error) {
 	secret := Secret()
 	var id string
@@ -39,11 +40,17 @@ func (s *Service) Invite(ctx context.Context, by store.Actor, origin store.Origi
 		if !ok {
 			return ErrTooManyInvitations
 		}
+		b, err := tx.Building(ctx, building)
+		if err != nil {
+			return err
+		}
+		letter := mail.Write(&s.Config, language, mail.Invitation, "inviter", inviter, "address", email,
+			"building", mail.Name(b.Name), "role", i18n.T(language, "invitation.role_"+role),
+			"day", time.Now().Add(InvitationValid).UTC().Format(time.DateOnly),
+			"link", s.Config.BaseURL.String()+"/invitation?token="+secret)
 		if err := tx.Queue(ctx, store.Mail{
 			Kind: store.MailInvitation, Recipient: email, TraceID: origin.TraceID,
-			Subject: i18n.T(language, "mail.invitation.subject", "instance", s.Config.InstanceName),
-			Body: i18n.T(language, "mail.invitation.body", "instance", s.Config.InstanceName, "host", s.Config.BaseURL.Host,
-				"inviter", inviter, "address", email, "link", s.Config.BaseURL.String()+"/invitation?token="+secret),
+			Subject: letter.Subject, Body: letter.Body, HTML: letter.HTML, Language: letter.Language,
 		}, 24*time.Hour); err != nil {
 			return err
 		}
