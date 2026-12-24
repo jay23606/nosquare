@@ -1,10 +1,16 @@
 package draw
 
 import (
+	"maps"
+	"math"
+	"slices"
+	"strconv"
 	"strings"
 	"testing"
 
+	"github.com/layer87-labs/nosquare/building"
 	"github.com/layer87-labs/nosquare/geometry"
+	"github.com/layer87-labs/nosquare/internal/plane"
 )
 
 func TestFoundLineInPlan(t *testing.T) {
@@ -26,5 +32,146 @@ func TestFoundLineInPlan(t *testing.T) {
 	want := "Found 1 · NYM · h 0.30 / ? m · said to be dead (a neighbour) · goes on, unknown"
 	if label != want {
 		t.Errorf("label %q, want %q", label, want)
+	}
+}
+
+// notesOf are the texts of the title block as one line, because long notes are wrapped.
+func notesOf(t *testing.T, g *geometry.Geometry, r Request) string {
+	t.Helper()
+	var all []string
+	for _, x := range sheets(t, modelOf(t, g, "en", 0), r)[0].Paper.Flat() {
+		if text, ok := x.(Text); ok {
+			all = append(all, text.Value)
+		}
+	}
+	return strings.Join(all, " ")
+}
+
+// What a drawing cannot show is named on it: a line behind the plaster that is missing silently is the worst case.
+func TestWhatIsMissingIsNamed(t *testing.T) {
+	g := load(t, "detached-house")
+	g.FoundUnplaced = []geometry.FoundUnplaced{{ID: "found-7", Number: 7, Storey: g.Storeys[0].ID, Room: "r-kitchen", RoomName: "Kitchen"}}
+	attic := "Attic"
+	g.Storeys = append(g.Storeys, &geometry.Storey{ID: "s-attic", Named: building.Named{Name: &attic}})
+	up := *g.Stairs[0]
+	ladder := "Ladder"
+	up.ID, up.To, up.Name, up.Names, up.Rise = "st-attic", "s-attic", &ladder, nil, geometry.Quantity{}
+	g.Stairs = append(g.Stairs, &up)
+	lines, height := "whose place has not been measured yet: Found 7 (Kitchen).", "Not drawn because the height is not known: Attic, Ladder."
+	for kind, want := range map[string][]string{"plan": {lines, height}, "section": {height}, "elevation": {height}} {
+		notes := notesOf(t, g, Request{Types: []string{kind}, Scale: 50})
+		for _, w := range want {
+			if !strings.Contains(notes, w) {
+				t.Errorf("%s lacks %q: %s", kind, w, notes)
+			}
+		}
+	}
+}
+
+// People drill by the sheet of a room, so it warns as well, and only about its own lines.
+func TestTheSheetOfARoomWarnsOfItsLines(t *testing.T) {
+	g := load(t, "detached-house")
+	for n := 1; n <= 23; n++ {
+		g.FoundUnplaced = append(g.FoundUnplaced, geometry.FoundUnplaced{ID: "found-" + strconv.Itoa(n), Number: n, Storey: "s-ground", Room: "r-kitchen", RoomName: "Kitchen"})
+	}
+	for room, want := range map[string]bool{"r-kitchen": true, "r-living": false} {
+		notes := notesOf(t, g, Request{Types: []string{"room"}, Room: room, Scale: 50})
+		if strings.Contains(notes, "WARNING") != want || strings.Contains(notes, "Found 20 (Kitchen), and 3 more.") != want {
+			t.Errorf("%s: %s", room, notes)
+		}
+	}
+}
+
+// The walls are what people drill into: a line is where it was seen, whole only between places seen on the same wall.
+func TestFoundLinesOnTheWalls(t *testing.T) {
+	g := load(t, "detached-house")
+	var kitchen *geometry.Room
+	for _, r := range g.Rooms {
+		if r.ID == "r-kitchen" {
+			kitchen = r
+		}
+	}
+	a, b := kitchen.Polygon[0], kitchen.Polygon[1]
+	u := plane.Unit(a, b)
+	at := func(along, height float64) *geometry.FoundPoint {
+		p := a.Add(along, u)
+		return &geometry.FoundPoint{P: geometry.Point3{p[0], p[1], height}, HeightKnown: height > 0, Joined: true, Storey: "s-ground", Room: "r-kitchen"}
+	}
+	next := b.Add(800, plane.Unit(b, kitchen.Polygon[2]))
+	far := &geometry.FoundPoint{P: geometry.Point3{next[0], next[1], 300}, HeightKnown: true, Storey: "s-ground", Room: "r-kitchen"}
+	g.Found = []*geometry.Found{
+		{ID: "found-1", Number: 1, Kind: "cable", Look: "NYM", OpenEnd: true, Points: []*geometry.FoundPoint{at(500, 1100), at(1700, 1100)}},
+		{ID: "found-2", Number: 2, Kind: "pipe", Points: []*geometry.FoundPoint{at(2500, 0)}},
+		{ID: "found-3", Number: 3, Kind: "cable", Points: []*geometry.FoundPoint{far}},
+	}
+	m := modelOf(t, g, "en", 0)
+	seen := map[string][]string{} // by line and style: the walls
+	labels := map[string]int{}
+	for _, w := range m.wallsOf(m.room["r-kitchen"]) {
+		c := newCanvas(20, m.numbers)
+		w.foundLines(c)
+		for _, x := range c.Flat() {
+			if p, ok := x.(Path); ok && p.Stroke && p.Fill == "" {
+				key := p.Style.ID + " " + p.Style.Dash
+				seen[key] = append(seen[key], strconv.Itoa(int(math.Round(plane.Dist(p.Points[0], p.Points[1])))))
+			}
+			if x, ok := x.(Text); ok {
+				labels[x.Value]++
+			}
+		}
+	}
+	height := strconv.Itoa(int(math.Round(m.room["r-kitchen"].ClearHeight.Max)))
+	want := map[string][]string{"found-1 ": {"1200"}, "found-1 undetermined": {"350"}, "found-2 undetermined": {height}}
+	if !maps.EqualFunc(seen, want, slices.Equal[[]string]) {
+		t.Errorf("%v, want %v", seen, want)
+	}
+	for _, label := range []string{"Found 1 · NYM · h 1.10 / 1.10 m · goes on, unknown", "Found 2 · h ? m", "Found 3 · h 0.30 m"} {
+		if labels[label] != 1 {
+			t.Errorf("%q stands on %d walls: %v", label, labels[label], labels)
+		}
+	}
+}
+
+// Whoever drills from here also meets what was seen from the room behind, but not what is in the wall after that.
+func TestFoundLinesSeenFromTheOtherSide(t *testing.T) {
+	g := load(t, "detached-house")
+	m := modelOf(t, g, "en", 0)
+	var wall *roomWall
+	for _, w := range m.wallsOf(m.room["r-kitchen"]) {
+		if w.letter == "A" {
+			wall = w
+		}
+	}
+	at := func(along, depth float64, known bool, storey string) *geometry.FoundPoint {
+		p := wall.p.Add(along, wall.u).Add(depth, plane.Left(wall.u))
+		return &geometry.FoundPoint{P: geometry.Point3{p[0], p[1], 900}, HeightKnown: known, Joined: true, Storey: storey, Room: "r-living"}
+	}
+	g.Found = []*geometry.Found{
+		{ID: "found-1", Number: 1, Points: []*geometry.FoundPoint{at(500, 205, true, "s-ground")}},
+		{ID: "found-2", Number: 2, Points: []*geometry.FoundPoint{at(500, 900, true, "s-ground")}},
+		{ID: "found-3", Number: 3, Points: []*geometry.FoundPoint{at(500, 205, true, "s-upper")}},
+		{ID: "found-4", Number: 4, Points: []*geometry.FoundPoint{at(500, 205, false, "s-ground"), at(2500, 205, false, "s-ground")}},
+	}
+	m = modelOf(t, g, "en", 0)
+	var got []string
+	stretches := 0
+	for _, w := range m.wallsOf(m.room["r-kitchen"]) {
+		c := newCanvas(20, m.numbers)
+		w.foundLines(c)
+		for _, x := range c.Flat() {
+			if x, ok := x.(Text); ok {
+				got = append(got, w.letter+": "+x.Value)
+			}
+			if p, ok := x.(Path); ok && p.Style.Dash == "undetermined" && math.Abs(p.Points[0][0]-p.Points[1][0]) > 1999 {
+				stretches++
+			}
+		}
+	}
+	want := []string{"A: Found 1 · h 0.90 m · seen from the other side", "A: Found 4 · h ? / ? m · seen from the other side"}
+	if !slices.Equal(got, want) {
+		t.Errorf("%q, want %q", got, want)
+	}
+	if stretches != 2 {
+		t.Errorf("%d broken lines between two places without a height, want one at the floor and one at the ceiling", stretches)
 	}
 }
