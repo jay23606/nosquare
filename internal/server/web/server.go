@@ -51,6 +51,7 @@ type Server struct {
 	inputs    map[inputKey]*jsonschema.Schema
 	toolCalls *obs.Family
 	transfers *transfers
+	pictures  *pictures
 	visits    *transfers // the same for the examples, by network: visitors do not take the places of members
 	requests  *obs.Family
 	duration  *obs.Family
@@ -71,6 +72,7 @@ type call struct {
 	language     string
 	api          bool
 	openRequests int             // for the menu of an administrator
+	answer       []byte          // of the tool that has made the new version
 	leftOut      *survey.LeftOut // files of the uploaded archive that are not kept
 }
 
@@ -101,6 +103,7 @@ func New(s Server) *Server {
 	s.toolCalls = s.Metrics.Counter("tool_calls_total", "Calls of AI clients by tool and result.", "tool", "result")
 	s.mcpServer = s.newMCP()
 	s.transfers = &transfers{limit: s.Config.Limits.Transfers, own: s.Config.Limits.TransfersOwn, byAccount: map[string]int{}}
+	s.pictures = &pictures{}
 	s.visits = &transfers{limit: 4 * s.transfers.limit, own: s.transfers.limit, byAccount: map[string]int{}}
 	s.Metrics.Gauge("transfers", "Uploads and downloads of buildings on their way.", s.transfers.running)
 	s.requests = s.Metrics.Counter("http_requests_total", "Requests by route and status.", "route", "status")

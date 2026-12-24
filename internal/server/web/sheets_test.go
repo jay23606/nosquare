@@ -61,6 +61,11 @@ func TestSheetRound(t *testing.T) {
 	if n := i.count(`select count(*) from versions where building_id = $1`, house); n != 1 {
 		t.Errorf("the preview made %d versions", n)
 	}
+	// with nothing but doubtful values, storing is not what the page asks for first
+	only := ada.upload(base+"/sheets", program.Fill(t, sheet, map[string]string{child1: "38"}), "date", "2026-12-22", "by", "Bob")
+	if strings.Contains(only.Body, "Store as a new version") || !strings.Contains(only.Body, `<button class="btn">Store what is ticked`) {
+		t.Errorf("only a doubtful value: %d %s", only.Status, only.Body)
+	}
 	form := hiddenFields(preview.Body)
 	if a := ada.post(base+"/sheets/values", form...); a.Location != base {
 		t.Fatalf("store: %d %s", a.Status, a.Body)
@@ -105,6 +110,13 @@ func TestPaperRights(t *testing.T) {
 	base := "/buildings/" + house
 	sheet := viewer.pdf(base + "/sheets/pdf?room=r-living&everything=on")
 	viewer.pdf(base + "/drawings/pdf?type=plan&storey=s-ground")
+	pictures := viewer.get(base + "/drawings/pictures") // before the stranger asks, so they are kept already
+	if pictures.Status != http.StatusOK || pictures.Header.Get("Content-Type") != "image/svg+xml" || !strings.Contains(pictures.Body, "<path") {
+		t.Errorf("pictures: %d, %.100s", pictures.Status, pictures.Body)
+	}
+	if a := ada.get(base + "/drawings/pictures"); a.Body != pictures.Body || a.Header.Get("ETag") != pictures.Header.Get("ETag") {
+		t.Error("the same version has other pictures")
+	}
 	if page := viewer.get(base + "/sheets"); page.Status != http.StatusOK || strings.Contains(page.Body, `type="file"`) {
 		t.Errorf("a viewer is offered to upload (%d)", page.Status)
 	}
@@ -114,7 +126,7 @@ func TestPaperRights(t *testing.T) {
 	if a := viewer.post(base+"/sheets/values", "values", "[]"); a.Status != http.StatusForbidden {
 		t.Errorf("a viewer stores: %d", a.Status)
 	}
-	for _, path := range []string{"/sheets", "/sheets/pdf", "/drawings/pdf"} {
+	for _, path := range []string{"/sheets", "/sheets/pdf", "/drawings/pdf", "/drawings/pictures"} {
 		if a := stranger.get(base + path); a.Status != http.StatusNotFound {
 			t.Errorf("a stranger gets %d for %s", a.Status, path)
 		}

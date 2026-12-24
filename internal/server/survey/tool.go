@@ -43,6 +43,7 @@ const (
 	ToolSheet    = "sheet"
 	ToolReturned = "returned"
 	ToolDraw     = "draw"
+	ToolPictures = "pictures" // small ones of all Drawings
 	// see quantities.go
 	ToolQuantities = "quantities"
 	ToolCounted    = "counted" // the same for a page or as a file
@@ -54,11 +55,15 @@ const (
 	ToolBoards = "boards"
 	ToolBoxes  = "boxes" // the same for a page or as a file
 	ToolBoard  = "board" // writes into one
-	ToolDig    = "dig"
-	ToolGround = "dig_page" // the same, also without a place
-	ToolLines  = "found_lines"
-	ToolSeen   = "found_page" // the same, with all a page needs
-	ToolFound  = "found"      // writes one
+	// see boards_form.go: what the form in the browser needs, and what it sends
+	ToolBoardEdit = "board_edit"
+	ToolBoardForm = "board_form"
+	ToolDig       = "dig"
+	ToolGround    = "dig_page" // the same, also without a place
+	ToolLines     = "found_lines"
+	ToolSeen      = "found_page" // the same, with all a page needs
+	ToolFound     = "found"      // writes one
+	ToolRoom      = "room"       // makes one, see rooms.go
 )
 
 // Tool is one question or change.
@@ -138,6 +143,8 @@ func (j *job) tool(ctx context.Context, files map[string][]byte) (*Result, error
 		return j.returned(ctx, now)
 	case ToolQuantities, ToolCounted:
 		return j.quantities(ctx, now)
+	case ToolPictures:
+		return j.pictures(ctx, now)
 	case ToolDraw:
 		return j.drawing(ctx, now)
 	case ToolTodo:
@@ -150,12 +157,18 @@ func (j *job) tool(ctx context.Context, files map[string][]byte) (*Result, error
 		return j.boards(ctx, now)
 	case ToolBoard:
 		return j.board(ctx, now)
+	case ToolBoardEdit:
+		return j.boardEdit(now)
+	case ToolBoardForm:
+		return j.boardForm(ctx, now)
 	case ToolDig, ToolGround:
 		return j.dig(ctx, now)
 	case ToolLines, ToolSeen:
 		return j.lines(ctx, now)
 	case ToolFound:
 		return j.found(ctx, now)
+	case ToolRoom:
+		return j.room(ctx, now)
 	}
 	return nil, fault.New(fault.Usage, "", "unknown tool")
 }
@@ -381,6 +394,7 @@ type Change struct {
 	Devices      []*board.Item   `json:"devices,omitempty"` // of a distribution board, those that were written, as they are afterwards
 	LineBefore   *FoundLine      `json:"found_line_before,omitempty"`
 	Line         *FoundLine      `json:"found_line,omitempty"`   // as it is afterwards
+	Room         *Object         `json:"room,omitempty"`         // the new one of ToolRoom
 	Plan         *PlanRead       `json:"plan,omitempty"`         // what a floor plan was read as, to compare with it
 	Added        []*canon.Node   `json:"observations,omitempty"` // as they were understood
 	Difference   Difference      `json:"difference"`

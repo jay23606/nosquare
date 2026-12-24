@@ -7,6 +7,14 @@
     for (const viewer of document.querySelectorAll('nosquare-viewer')) viewer.setAttribute('theme', root.dataset.theme);
   };
   apply();
+  // a board that has been saved needs no draft any more
+  if (location.search.includes('saved=')) {
+    try {
+      const sent = sessionStorage.getItem('nosquare.board.sent');
+      if (sent) localStorage.removeItem(sent);
+      sessionStorage.removeItem('nosquare.board.sent');
+    } catch { /* storage is off */ }
+  }
   dark.addEventListener('change', apply);
 
   document.addEventListener('DOMContentLoaded', () => {
@@ -38,6 +46,13 @@
     for (const time of document.querySelectorAll('time[datetime]')) time.textContent = format.format(new Date(time.dateTime));
   });
 
+  // signing out takes the drafts of boards with it: the next person at this computer must not read them
+  document.addEventListener('submit', (event) => {
+    if (event.target.getAttribute('action') !== '/sign-out') return;
+    try {
+      for (const k of Object.keys(localStorage)) if (k.startsWith('nosquare.board.')) localStorage.removeItem(k);
+    } catch { /* storage is off */ }
+  });
   document.addEventListener('submit', (event) => {
     const question = event.submitter?.dataset.confirm;
     if (question && !confirm(question)) return event.preventDefault();
@@ -73,6 +88,15 @@
       const name = event.target.listElements().find((element) => element.id === id)?.name ?? id;
       place.prepend(new Option(name, id, true, true));
     }
+  });
+  // Before digging, a tap on the plot in the 3D view chooses the place.
+  addEventListener('nosquare-place', (event) => {
+    const form = document.querySelector('[data-tapped]');
+    if (!form) return;
+    const { x, y, sigma } = event.detail;
+    form.elements.at.value = [x, y, sigma].join(',');
+    form.querySelector('button').disabled = false;
+    document.querySelector('#answer')?.setAttribute('hidden', ''); // it is about another place
   });
   // coming back with the back button must not show a disabled button
   addEventListener('pageshow', (event) => { if (event.persisted) location.reload(); });
